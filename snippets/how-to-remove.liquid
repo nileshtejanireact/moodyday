@@ -1,0 +1,20 @@
+<div class="how-to-remove">
+  {% for metaobject in product.metafields.custom.how_to_remove.value %}
+    <div class="how-to-wrapper {% if metaobject.steps.value.size <= 4 %}row-two{% endif %}">
+      {% for steps in metaobject.steps.value %}
+        <div class="how-to">
+          {% assign index = forloop.index %}
+          {% for images in metaobject.images.value %}
+            {% if index == forloop.index %}
+              {{ images | image_url: width: 200, height: 160 | image_tag: alt: metaobject.images.alt, loading: 'lazy', fetchpriority: 'low' }}
+            {% endif %}
+          {% endfor %}
+          <p>
+            <span>Step {{ forloop.index }}:</span>
+            {{ steps }}
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>

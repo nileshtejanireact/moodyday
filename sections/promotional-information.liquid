@@ -1,0 +1,1104 @@
+{{- 'section-promotional-information.css' | asset_url | stylesheet_tag -}}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} > div {
+    padding-block-start: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_top }});
+    padding-block-end: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_bottom }});
+  }
+
+  {%- if section.settings.enable_custom_colors -%}
+    #shopify-section-{{ section.id }} .color-{{ section.settings.color_scheme }} {
+      {%- render 'section-variables', section: section -%}
+    }
+  {%- endif -%}
+
+  #shopify-section-{{ section.id }} .media img {
+    aspect-ratio: {{ section.settings.image_aspect_ratio }};
+  }
+  
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'logo' -%}
+      .block-{{ block.id }} .section__logo-image img {
+        max-width: {{ block.settings.logo_width }}px;
+        width: auto;
+        height: auto;
+      }
+      .block-{{ block.id }} .section__logo-svg svg {
+        max-width: {{ block.settings.logo_width }}px;
+        width: auto;
+        height: auto;
+      }
+    {%- endif -%}
+  {%- endfor -%}
+{%- endstyle -%}
+
+{%- liquid
+  assign has_media = false
+  assign has_mobile_media = false
+
+  if section.settings.image != blank
+    assign has_media = true
+    if section.settings.image_mobile != blank
+      assign has_mobile_media = true
+    endif 
+  else
+    assign has_media = true
+  endif
+-%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="section-promotional-info section-promotional-info--{{ section.settings.section_layout }} js-animation-fade-in {% if section.settings.section_width == 'max-w-full' %} section--full{% endif %}">
+    <div 
+      class="container {{ section.settings.section_width }}"
+      {% if section.settings.section_width == 'custom' %}
+        style="--page-width: {{ section.settings.section_width_custom }}px"
+      {% endif %}
+    >
+
+      {%- if section.settings.offer_text != blank -%}
+        <div class="section-offer-text">
+          <span>{{ section.settings.offer_text }}</span>
+        </div>
+      {%- endif -%}
+
+      <div class="grid section__grid section__grid--boxed align-{{ section.settings.content_position }}">
+        {%- if has_media -%}
+          <div 
+            class="grid__item section__media section__media-{{ section.settings.desktop_media_position }}-desktop section__media-{{ section.settings.mobile_media_position }}-mobile {% if section.settings.hide_media_on_mobile %} small-hide{% endif %}"
+          >
+            {%- if section.settings.image != blank -%}
+              {%- if has_mobile_media -%}
+                <div class="media small-up-hide">
+                  {%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt | escape -%}
+                </div>
+              {%- endif -%}
+              <div class="media {% if has_mobile_media %}small-hide{% endif %}">
+                {%- render 'image', image: section.settings.image, alt: section.settings.image.alt | escape -%}
+              </div>
+            {%- else -%}
+              <div class="media">
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
+            {%- endif -%}
+            {%- if section.settings.badge_icon != blank -%}
+              <a href="{{ section.settings.badge_link }}" class="section__media-badge">
+                {{ section.settings.badge_icon | image_url: width: 68 | image_tag: loading: 'lazy' }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <div class="grid__item section__content content text-{{ section.settings.content_alignment }} align-{{ section.settings.content_alignment }} text-{{ section.settings.content_alignment_mobile }}--mobile align-{{ section.settings.content_alignment_mobile }}--mobile">
+          <div class="section__content-inner">
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when 'heading' -%}
+                  {%- if block.settings.heading != blank -%}
+                    <h2 
+                      class="section__heading {{ block.settings.heading_size }}"
+                      style="--heading-size-desktop: {{ block.settings.heading_size_desktop }}px;--heading-size-mobile: {{ block.settings.heading_size_mobile }}px;"
+                      {{ block.shopify_attributes }}
+                    >
+                      {{- block.settings.heading | replace: '\n', '<br>' -}}
+                    </h2>
+                  {%- endif -%}
+
+                {%- when 'subheading' -%}
+                  {%- capture discount_text -%}
+                    <span class="discount-code">{{ block.settings.discount_code }} <button data-text="{{ block.settings.discount_code }}" onclick="copyDiscountCode(this)"><svg xmlns="http://www.w3.org/2000/svg" height="20px" width="20px" viewBox="0 0 512 512"><path fill="currentColor" d="M288 448L64 448l0-224 64 0 0-64-64 0c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l224 0c35.3 0 64-28.7 64-64l0-64-64 0 0 64zm-64-96l224 0c35.3 0 64-28.7 64-64l0-224c0-35.3-28.7-64-64-64L224 0c-35.3 0-64 28.7-64 64l0 224c0 35.3 28.7 64 64 64z"></path></svg><span class="tooltip">Copy</span></button></span>
+                  {%- endcapture -%}
+
+                  {%- if block.settings.subheading != blank -%}
+                    <div class="section__subheading text--label" {{ block.shopify_attributes }}>
+                      {%- if block.settings.discount_code != blank -%}
+                        {{- block.settings.subheading | replace: block.settings.discount_code, discount_text -}}
+                      {%- else -%}
+                        {{- block.settings.subheading -}}
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+
+                {%- when 'richtext' -%}
+                  {%- if block.settings.text != blank -%}
+                    <div 
+                      class="section__text rte" 
+                      style="--text-size-desktop: {{ block.settings.text_size_desktop }}px;--text-size-mobile: {{ block.settings.text_size_mobile }}px;"
+                      {{ block.shopify_attributes }}
+                    >
+                      {{- block.settings.text -}}
+                    </div>
+                  {%- endif -%}            
+
+                {%- when 'button' -%}
+                  {%- if block.settings.button_label != blank -%}
+                    <div class="section__button" {{ block.shopify_attributes }} style="--button-radius: {{ block.settings.border_radius }}px;">
+                      {%- liquid
+                        assign button_type = 'link'
+                        
+                        if block.settings.button_attributes contains 'bundle-products-modal-opener'
+                          assign button_type = 'button'
+                        endif 
+                      -%}
+                        
+                      {%- render 'button',
+                        type: button_type,
+                        class: 'button',
+                        attr: block.settings.button_attributes,
+                        custom_classes: block.settings.button_classes,
+                        button_style: block.settings.button_style,
+                        value: block.settings.button_label,
+                        href: block.settings.button_link
+                      -%}
+                    </div>
+                  {%- endif -%}
+
+                {%- when 'shipping_text' -%}
+                  <div class="promo-shipping-text align-self-{{ section.settings.content_alignment }} align-self-{{ section.settings.content_alignment_mobile }}--mobile" {{ block.shopify_attributes }}>
+                    {%- if block.settings.text_1 != blank -%}
+                      <span class="text-1">{{ block.settings.text_1 }}</span>
+                    {%- endif -%}
+                    {%- if block.settings.text_2 != blank -%}
+                      <span class="text-2">{{ block.settings.text_2 }}</span>
+                    {%- endif -%}
+                    {%- if block.settings.text_3 != blank or block.settings.note_text != blank -%}
+                      <span class="text-3">
+                        {{ block.settings.text_3 }}
+                        <p>{{ block.settings.note_text }}</p>
+                      </span>
+                    {%- endif -%}
+                  </div>
+
+                {%- when 'image' -%}
+                  {%- if block.settings.image != blank -%}
+                    <div 
+                      class="section__block-image block-{{ block.id }} {{ block.settings.visible_for }}"
+                      style="--image-width: {{ block.settings.image_width }}px;"
+                      {{ block.shopify_attributes }}
+                    >
+                      {%- render 'image', image: block.settings.image, alt: block.settings.image.alt | escape -%}
+                    </div>
+                  {%- endif -%}
+
+                {%- when 'countdown_timer' -%}
+                  {%- render 'countdown-timer',
+                    id: block.id,
+                    column_type: 'column',
+                    custom_text: block.settings.text,
+                    timer_text_full_letters: true,
+                    timezone: settings.timezone,
+                    timer_year: block.settings.timer_year,
+                    timer_month: block.settings.timer_month,
+                    timer_day: block.settings.timer_day,
+                    timer_hour: block.settings.timer_hour,
+                    timer_minute: block.settings.timer_minute,
+                    show_timer_days: block.settings.show_timer_days,
+                    show_timer_hours: block.settings.show_timer_hours,
+                    show_timer_minutes: block.settings.show_timer_minutes,
+                    show_timer_seconds: block.settings.show_timer_seconds,
+                    timer_end_message: block.settings.timer_end_message,
+                    timer_layout: 2
+                  -%}
+                {%- when 'resetting_timer' -%}
+                  <div class="resetting-timer-block" {{ block.shopify_attributes }}>
+                    {%- if block.settings.text != blank -%}
+                      <div class="resetting-timer-text">{{ block.settings.text }}</div>
+                    {%- endif -%}
+                    <div class="resetting-timer-display">
+                      {%- liquid
+                        assign duration = block.settings.timer_duration | default: '15:00'
+                        assign parts = duration | split: ':'
+                        assign show_days = false
+                        assign show_hours = false
+                        assign show_minutes = true
+                        assign show_seconds = true
+                        
+                        
+                        # Override with user settings
+                        if block.settings.show_timer_days == false
+                          assign show_days = false
+                        elsif block.settings.show_timer_days == true and parts.size >= 4
+                          assign show_days = true
+                        endif
+                        
+                        if block.settings.show_timer_hours == false
+                          assign show_hours = false
+                        elsif block.settings.show_timer_hours == true and parts.size >= 3
+                          assign show_hours = true
+                        endif
+                        
+                        if block.settings.show_timer_minutes == false
+                          assign show_minutes = false
+                        endif
+                        
+                        if block.settings.show_timer_seconds == false
+                          assign show_seconds = false
+                        endif
+                      -%}
+                      
+                      <custom-countdown-timer data-duration="{{ duration }}">
+                        <div class="countdown-display">
+                          {%- if show_days -%}
+                            <span class="countdown-part days-part">
+                              <span class="countdown-number">00</span>
+                              <span class="countdown-label">Days</span>
+                            </span>
+                          {%- endif -%}
+                          {%- if show_hours -%}
+                            <span class="countdown-part hours-part">
+                              <span class="countdown-number">00</span>
+                              <span class="countdown-label">Hours</span>
+                            </span>
+                          {%- endif -%}
+                          {%- if show_minutes -%}
+                            <span class="countdown-part minutes-part">
+                              <span class="countdown-number">00</span>
+                              <span class="countdown-label">Minutes</span>
+                            </span>
+                          {%- endif -%}
+                          {%- if show_seconds -%}
+                            <span class="countdown-part seconds-part">
+                              <span class="countdown-number">00</span>
+                              <span class="countdown-label">Seconds</span>
+                            </span>
+                          {%- endif -%}
+                        </div>
+                      </custom-countdown-timer>
+                    </div>
+                  </div>
+                {%- when 'spacing' -%}
+                  <div 
+                    class="section__spacing block-{{ block.id }}" 
+                    style="--mobile-spacing: {{ block.settings.mobile_spacing }}px;--tablet-spacing: {{ block.settings.tablet_spacing }}px;--desktop-spacing: {{ block.settings.desktop_spacing }}px;"
+                    {{ block.shopify_attributes }}
+                  > </div>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Promotional information",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "section_layout",
+      "label": "t:sections.global.section.layout.label",
+      "options": [
+        {
+          "value": "horizontal",
+          "label": "Horizontal"
+        },
+        {
+          "value": "vertical",
+          "label": "Vertical"
+        }
+      ],
+      "default": "horizontal"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "offer_text",
+      "label": "Offer text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.global.element.image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:sections.global.element.image.for__mobile.label",
+      "info": "t:sections.global.element.image.for__mobile.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_media_on_mobile",
+      "label": "Hide media on mobile",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "image_aspect_ratio",
+      "label": "t:sections.global.aspect_ratio.for__image.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:sections.global.aspect_ratio.options.auto.label"
+        },
+        {
+          "value": "1/1",
+          "label": "1:1"
+        },
+        {
+          "value": "3/4",
+          "label": "3:4"
+        },
+        {
+          "value": "4/3",
+          "label": "4:3"
+        },
+        {
+          "value": "16/9",
+          "label": "16:9"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "desktop_media_position",
+      "label": "Desktop media position",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.global.element.media.position.options.start.label"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.global.element.media.position.options.end.label"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "select",
+      "id": "mobile_media_position",
+      "label": "Mobile media position",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.global.element.media.position.options.start.label"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.global.element.media.position.options.end.label"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Desktop content position",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.global.content.position.options.start.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.global.content.position.options.center.label"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.global.content.position.options.end.label"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "t:sections.global.content.alignment.label",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.global.content.alignment.options.start.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.global.content.alignment.options.center.label"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.global.content.alignment.options.end.label"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment_mobile",
+      "label": "Mobile content alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.global.content.alignment.options.start.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.global.content.alignment.options.center.label"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.global.content.alignment.options.end.label"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.global.header.settings.content",
+      "info": "t:sections.global.header.settings.info"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.global.section_width.label",
+      "options": [
+        {
+          "value": "max-w-page",
+          "label": "t:sections.global.section_width.options.page.label"
+        },
+        {
+          "value": "max-w-fluid",
+          "label": "t:sections.global.section_width.options.fluid.label"
+        },
+        {
+          "value": "max-w-full",
+          "label": "t:sections.global.section_width.options.full.label"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ],
+      "default": "max-w-page"
+    },
+    {
+      "type": "number",
+      "id": "section_width_custom",
+      "label": "Custom container width (in px)",
+      "default": 1200,
+      "visible_if": "{{ section.settings.section_width == 'custom' }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.global.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.global.spacing.spacing_top.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "t:sections.global.spacing.options.none.label"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.global.spacing.spacing_bottom.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "t:sections.global.spacing.options.none.label"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Custom colors"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_custom_colors",
+      "label": "Use custom colors"
+    },
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "gradient_background",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_background",
+      "label": "Secondary background"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "color_foreground",
+      "label": "Primary text"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_text",
+      "label": "Secondary text"
+    },
+    {
+      "type": "color",
+      "id": "color_border",
+      "label": "Border"
+    },
+    {
+      "type": "color",
+      "id": "color_button_background",
+      "label": "Filled button background"
+    },
+    {
+      "type": "color",
+      "id": "color_button_text",
+      "label": "Filled button label"
+    },
+    {
+      "type": "color",
+      "id": "color_button_border",
+      "label": "Filled button border"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_background",
+      "label": "Filled button hover background"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_text",
+      "label": "Filled button hover label"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_border",
+      "label": "Filled button hover border"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_background",
+      "label": "Outlined button background"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_text",
+      "label": "Outlined button label"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_border",
+      "label": "Outlined button border"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_background",
+      "label": "Outlined button hover background"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_text",
+      "label": "Outlined button hover label"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_border",
+      "label": "Outlined button hover border"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "number",
+          "id": "image_width",
+          "label": "Image width (in pixels)",
+          "default": 300
+        },
+        {
+          "type": "select",
+          "id": "visible_for",
+          "label": "Show this section on",
+          "options": [
+            {
+              "value": "small-hide",
+              "label": "Desktop"
+            },
+            {
+              "value": "small-up-hide",
+              "label": "Mobile"
+            },
+            {
+              "value": "both",
+              "label": "Both"
+            }
+          ],
+          "default": "both"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "t:sections.global.element.heading.label",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "t:sections.global.element.heading.label",
+          "default": "Image with text"
+        },
+        {
+          "type": "range",
+          "id": "heading_size_desktop",
+          "label": "Desktop heading size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 25
+        },
+        {
+          "type": "range",
+          "id": "heading_size_mobile",
+          "label": "Mobile heading size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 25
+        }      
+      ]
+    },
+    {
+      "type": "subheading",
+      "name": "t:sections.global.element.subheading.label",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "subheading",
+          "label": "t:sections.global.element.subheading.label",
+          "default": "Subheading text"
+        },
+        {
+          "type": "text",
+          "id": "discount_code",
+          "label": "Discount code"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "name": "t:sections.global.element.text.label",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.global.element.text.label",
+          "default": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>"
+        },
+        {
+          "type": "range",
+          "id": "text_size_desktop",
+          "label": "Desktop text size",
+          "min": 10,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 15
+        },
+        {
+          "type": "range",
+          "id": "text_size_mobile",
+          "label": "Mobile text size",
+          "min": 10,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 15
+        } 
+      ]
+    },
+    {
+      "type": "button",
+      "name": "t:sections.global.element.button.label",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:sections.global.element.button_label.label",
+          "default": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:sections.global.element.button.link.label"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "t:sections.global.element.button.style.label",
+          "options": [
+            {
+              "value": "button--filled",
+              "label": "t:sections.global.element.button.style.options.filled.label"
+            },
+            {
+              "value": "button--outlined",
+              "label": "t:sections.global.element.button.style.options.outlined.label"
+            },
+            {
+              "value": "button--text",
+              "label": "t:sections.global.element.button.style.options.text.label"
+            }
+          ],
+          "default": "button--filled"
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "label": "Border radius",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 8
+        },
+        {
+          "type": "header",
+          "content": "Button Styling & Behavior"
+        },
+        {
+          "type": "text",
+          "id": "button_classes",
+          "label": "CSS Classes",
+          "default": "button--large",
+          "info": "Add custom CSS classes for styling (separate multiple classes with spaces). Example: 'btn btn-primary button--large"
+        },
+        {
+          "type": "text",
+          "id": "button_attributes",
+          "label": "Custom Attributes",
+          "info": "Add additional HTML attributes (e.g., 'data-tracking=\"bundle-button\" aria-label=\"Create bundle\"'). Separate multiple attributes with spaces."
+        }
+      ]
+    },
+    {
+      "type": "shipping_text",
+      "name": "Shipping text",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text_1",
+          "label": "Text 1",
+          "default": "Sell-Out Risk:"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text_2",
+          "label": "Text 2",
+          "default": "High"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text_3",
+          "label": "Text 3",
+          "default": "FREE Shipping"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "note_text",
+          "label": "Note"
+        }
+      ]
+    },
+    {
+      "type": "countdown_timer",
+      "name": "Countdown timer",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "DEAL ENDING IN:"
+        },
+        {
+          "type": "number",
+          "id": "timer_year",
+          "label": "t:sections.global.settings.timer.settings.timer_year.label",
+          "default": 2024
+        },
+        {
+          "type": "select",
+          "id": "timer_month",
+          "label": "t:sections.global.settings.timer.settings.timer_month.label",
+          "options": [
+            {
+              "value": "01",
+              "label": "t:sections.global.settings.timer.settings.timer_month.options.options__1"
+            },
+            {
+              "value": "02",
+              "label": "t:sections.global.settings.timer.settings.timer_month.options.options__2"
+            },
+            {
+              "value": "03",
+              "label": "t:sections.global.settings.timer.settings.timer_month.options.options__3"
+            },
+            {
+              "value": "04",
+              "label": "t:sections.global.settings.timer.settings.timer_month.options.options__4"
+            },
+            {
+              "value": "05",
+              "label": "t:sections.global.settings.timer.settings.timer_month.options.options__5"
+            },
+            {
+              "value": "06",
+              "label": "t:sections.global.settings.timer.settings.timer_month.options.options__6"
+            },
+            {
+              "value": "07",
+              "label": "t:sections.global.settings.timer.settings.timer_month.options.options__7"
+            },
+            {
+              "value": "08",
+              "label": "t:sections.global.settings.timer.settings.timer_month.options.options__8"
+            },
+            {
+              "value": "09",
+              "label": "t:sections.global.settings.timer.settings.timer_month.options.options__9"
+            },
+            {
+              "value": "10",
+              "label": "t:sections.global.settings.timer.settings.timer_month.options.options__10"
+            },
+            {
+              "value": "11",
+              "label": "t:sections.global.settings.timer.settings.timer_month.options.options__11"
+            },
+            {
+              "value": "12",
+              "label": "t:sections.global.settings.timer.settings.timer_month.options.options__12"
+            }
+          ],
+          "default": "01"
+        },
+        {
+          "type": "range",
+          "id": "timer_day",
+          "label": "t:sections.global.settings.timer.settings.timer_day.label",
+          "min": 1,
+          "max": 31,
+          "step": 1,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "timer_hour",
+          "label": "t:sections.global.settings.timer.settings.timer_hour.label",
+          "min": 0,
+          "max": 23,
+          "step": 1,
+          "default": 0,
+          "unit": "h"
+        },
+        {
+          "type": "range",
+          "id": "timer_minute",
+          "label": "t:sections.global.settings.timer.settings.timer_minute.label",
+          "min": 0,
+          "max": 59,
+          "step": 1,
+          "default": 0,
+          "unit": "m"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "timer_end_message",
+          "label": "t:sections.callout-banner.settings.timer_end_message.label",
+          "info": "t:sections.callout-banner.settings.timer_end_message.info",
+          "default": "Deal has ended"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.global.header.parts_display_settings.content"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_timer_days",
+          "label": "t:sections.global.settings.timer.settings.show_timer_days.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_timer_hours",
+          "label": "t:sections.global.settings.timer.settings.show_timer_hours.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_timer_minutes",
+          "label": "t:sections.global.settings.timer.settings.show_timer_minutes.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_timer_seconds",
+          "label": "t:sections.global.settings.timer.settings.show_timer_seconds.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "resetting_timer",
+      "name": "Resetting timer",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "OFFER ENDS IN:"
+        },
+        {
+          "type": "text",
+          "id": "timer_duration",
+          "label": "Timer Duration",
+          "info": "Enter time in format: MM:SS, HH:MM:SS, or DD:HH:MM:SS (e.g., 15:00 for 15 minutes, 02:30:45 for 2 hours 30 minutes 45 seconds)",
+          "default": "15:00"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.global.header.parts_display_settings.content"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_timer_days",
+          "label": "t:sections.global.settings.timer.settings.show_timer_days.label",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_timer_hours",
+          "label": "t:sections.global.settings.timer.settings.show_timer_hours.label",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_timer_minutes",
+          "label": "t:sections.global.settings.timer.settings.show_timer_minutes.label",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_timer_seconds",
+          "label": "t:sections.global.settings.timer.settings.show_timer_seconds.label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "spacing",
+      "name": "Spacing",
+      "settings": [
+        {
+          "type": "range",
+          "id": "desktop_spacing",
+          "label": "Desktop spacing",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 15
+        },
+        {
+          "type": "range",
+          "id": "tablet_spacing",
+          "label": "Tablet spacing",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 15
+        },
+        {
+          "type": "range",
+          "id": "mobile_spacing",
+          "label": "Mobile spacing",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "px",
+          "default": 15
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promotional information",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "richtext"
+        },
+        {
+          "type": "button"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,250 @@
+{%- comment -%}
+  Collection Menu Bar
+  - Uses a link_list setting to render menu links
+  - Shows collection featured_image on mobile if the menu link references a collection
+  - Adds class "collection-menu__link--active" on desktop when link.active is truthy
+{%- endcomment -%}
+
+<link rel="stylesheet" href="{{ 'collection-menu-bar.css' | asset_url }}" fetchpriority="low" type="text/css" media="all">
+
+{%- liquid
+  assign show_on = section.settings.show_on | default: 'both'
+  assign visibility_class = ''
+  if show_on == 'mobile'
+    assign visibility_class = 'large-up-hide'
+  elsif show_on == 'desktop'
+    assign visibility_class = 'small-hide'
+  endif
+-%}
+{%- style -%}
+  #shopify-section-{{ section.id }} > div {
+    padding-block-start: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_top }});
+    padding-block-end: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_bottom }});
+  }
+{%- endstyle -%}
+<div class="collection-menu {{ visibility_class }} color-{{ section.settings.color_scheme }} gradient">
+  <div class="container {{ section.settings.section_width }}">
+    {%- if section.settings.heading != blank -%}
+      <div class="section__head text-center">
+        <div class="section__head-title">
+          <h2 class="section__heading {{ section.settings.heading_size }}">{{- section.settings.heading -}}</h2>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- assign menu_handle = section.settings.menu -%}
+    {%- assign menu = linklists[menu_handle] -%}
+
+    {%- if menu and menu.links and menu.links.size > 0 -%}
+      {%- if show_on == 'desktop' or show_on == 'both' -%}
+        <div class="collection-menu__desktop small-hide">
+          <ul class="collection-menu__list">
+            {%- for link in menu.links -%}
+              {%- assign active_class = '' -%}
+              {%- if link.active -%}
+                {%- assign active_class = ' collection-menu__link--active' -%}
+              {%- endif -%}
+              <li class="collection-menu__item">
+                <a href="{{ link.url }}" class="collection-menu__link{{ active_class }}" title="{{ link.title | escape }}">
+                  {{ link.title }}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {% endif %}
+
+      {%- if show_on == 'mobile' or show_on == 'both' -%}
+        <div class="collection-menu__mobile large-up-hide">
+          <div class="collection-menu__mobile-scroll">
+            {%- for link in menu.links -%}
+              {%- assign linked_object = null -%}
+              {%- if link.object -%}
+                {%- assign linked_object = link.object -%}
+              {%- else -%}
+                {%- assign parts = link.url | split: '/' -%}
+                {%- assign possible_handle = parts.last -%}
+                {%- if possible_handle != blank -%}
+                  {%- assign linked_object = collections[possible_handle] -%}
+                {%- endif -%}
+              {%- endif -%}
+
+              <a href="{{ link.url }}" class="collection-menu__mobile-item" title="{{ link.title | escape }}">
+                <span class="collection-menu__mobile-image">
+                  {%- comment -%}
+                    If the link points to a product and the product has a metafield
+                    custom.mega_menu_image use that. Otherwise use the collection featured_image.
+                  {%- endcomment -%}
+
+                  {%- assign mobile_image = null -%}
+                  {%- assign mobile_alt = link.title -%}
+
+                  {%- if linked_object and linked_object.metafields.custom.mega_menu_image != blank -%}
+                    {%- assign mobile_image = linked_object.metafields.custom.mega_menu_image -%}
+                    {%- assign mobile_alt = linked_object.title -%}
+                  {%- elsif linked_object and linked_object.featured_image != blank -%}
+                    {%- assign mobile_image = linked_object.featured_image -%}
+                    {%- assign mobile_alt = linked_object.title -%}
+                  {%- endif -%}
+
+                  {%- if mobile_image != null -%}
+                    {%- capture mobile_img -%}
+                        {%- render 'image', image: mobile_image, loading: 'eager', fetchpriority: 'low', preload: false, alt: mobile_alt | escape -%}
+                    {%- endcapture -%}
+                    {{ mobile_img }}
+                  {%- else -%}
+                    {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {%- endif -%}
+                </span>
+                <span class="collection-menu__mobile-title">{{ link.title }}</span>
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+      {% endif %}
+    {%- endif -%}
+  </div>
+</div>
+
+{%- schema -%}
+{
+  "name": "Collection menu bar",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h3", "label": "L" },
+        { "value": "h4", "label": "M" },
+        { "value": "h5", "label": "S" }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "select",
+      "id": "show_on",
+      "label": "t:sections.global.blocks.show_on.label",
+      "options": [
+        {
+          "value": "desktop",
+          "label": "t:sections.global.blocks.show_on.options.desktop.label"
+        },
+        {
+          "value": "mobile",
+          "label": "t:sections.global.blocks.show_on.options.mobile.label"
+        },
+        {
+          "value": "both",
+          "label": "t:sections.global.blocks.show_on.options.both.label"
+        }
+      ],
+      "default": "both"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.global.section_width.label",
+      "options": [
+        {
+          "value": "max-w-page",
+          "label": "t:sections.global.section_width.options.page.label"
+        },
+        {
+          "value": "max-w-fluid",
+          "label": "t:sections.global.section_width.options.fluid.label"
+        },
+        {
+          "value": "max-w-full",
+          "label": "t:sections.global.section_width.options.full.label"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ],
+      "default": "max-w-page"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.global.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.global.spacing.spacing_top.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "t:sections.global.spacing.options.none.label"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.global.spacing.spacing_bottom.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "t:sections.global.spacing.options.none.label"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection menu bar",
+      "category": "Collections"
+    }
+  ]
+}
+{%- endschema -%}

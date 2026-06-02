@@ -1,0 +1,132 @@
+.section-richtext .section__link-label {
+  font-size: 1.6rem;
+  color: rgb(var(--color-link));
+  margin-block-end: 4rem;
+  padding-block-start: 2rem;
+  text-align: left;
+}
+
+.section-richtext .section__heading {
+  line-height: 1.25;
+  letter-spacing: 0;
+  padding: 0;
+  margin-bottom: 1.6rem;
+}
+
+.section-richtext .section__heading.h2 {
+  font-size: 3.8rem;
+}
+
+.section-richtext .section__heading.h3 {
+  font-size: 3.5rem;
+}
+
+.section-richtext .section__heading.h4 {
+  font-size: 2.8rem;
+}
+
+.section-richtext .section__heading.h5 {
+  font-size: 2.4rem;
+}
+
+.section-richtext .section__heading.h6 {
+  font-size: 2.2rem;
+}
+
+.section-richtext .section__text {
+  font-size: 1.4rem;
+}
+
+.section-richtext .section__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 4rem;
+}
+
+.section-richtext .section__links:only-child {
+  margin-top: 0;
+}
+
+.section-richtext.text-center .section__links {
+  justify-content: center;
+}
+
+.section-richtext.text-end .section__links {
+  justify-content: flex-end;
+}
+
+.section-richtext .section__links a {
+  width: 100%;
+  font-weight: var(--font-weight-medium);
+  font-size: 1.6rem;
+  padding: 1rem 2rem;
+}
+
+.section-richtext .section__links a.style-2 {
+  font-weight: var(--font-weight-normal);
+  line-height: 1.65;
+  letter-spacing: 0;
+  padding-inline: 1rem;
+  border-radius: 5rem;
+  text-transform: none;
+}
+
+.section-richtext .section__button {
+  margin-top: 4rem;
+}
+
+.section-richtext .section__button .button {
+  font-weight: var(--font-weight-button-medium);
+  font-size: 1.5rem;
+  line-height: 2.6rem;
+  letter-spacing: 0;
+  padding: 1rem 4rem;
+  border-width: 2px;
+  border-radius: 10px;
+}
+
+@media screen and (max-width: 749px) {
+  .section-richtext {
+    --page-gutter: 2.4rem;
+  }
+
+  .section-richtext .section__text-xsmall {
+    font-size: 1rem;
+  }
+  
+  .section-richtext .section__text-small {
+    font-size: 1.2rem;
+  }
+  
+  .section-richtext .section__text-large {
+    font-size: 1.6rem;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .section-richtext .section__text {
+    font-size: 1.6rem;
+  }
+
+  .section-richtext .section__text-xsmall {
+    font-size: 1.2rem;
+  }
+  
+  .section-richtext .section__text-small {
+    font-size: 1.4rem;
+  }
+
+  .section-richtext .section__text-large {
+    font-size: 1.8rem;
+  }
+
+  .section-richtext .section__links {
+    gap: 2rem 2.4rem;
+  }
+
+  .section-richtext .section__links a {
+    width: calc(33.3333333% - 2.4rem * 2 / 3);
+  }
+}

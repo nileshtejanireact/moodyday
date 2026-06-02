@@ -1,0 +1,1422 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "full_width_banner_7aPLde": {
+      "type": "full-width-banner",
+      "blocks": {
+        "subheading_dftBNt": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "<h3><strong>PRIME DAY SALE</strong></h3>",
+            "link": "",
+            "color": "#2d82fe"
+          }
+        },
+        "highlighted_text_868fY7": {
+          "type": "highlighted_text",
+          "settings": {
+            "highlighted_text": "<h2>CLAIM YOUR <strong>$75+ WORTH</strong> OF <strong>FREE PRODUCTS</strong></h2>",
+            "background_color": "#2d82fe",
+            "text_color": "#ffffff",
+            "show_border": false,
+            "border_radius": 8
+          }
+        },
+        "heading_43Q7bM": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h3>(with your Nail Set Order)</h3><h3><br/><em>Each </em><em><strong>Free Pack</strong></em><em> includes: </em></h3>",
+            "heading_size": "h4",
+            "heading_color": ""
+          }
+        },
+        "spacing_jHjEHg": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 15,
+            "tablet_spacing": 15,
+            "mobile_spacing": 15
+          }
+        },
+        "bullet_list_BAqF4r": {
+          "type": "bullet_list",
+          "settings": {
+            "list_items": "<ul><li><strong>1 Unreleased Color</strong></li><li><strong>1 Mystery Shade</strong></li><li><strong>Up to 4 Additional Surprises</strong></li></ul>",
+            "item_color": "#2d82fe",
+            "item_bg": "#cde7f9"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_dftBNt",
+        "highlighted_text_868fY7",
+        "heading_43Q7bM",
+        "spacing_jHjEHg",
+        "bullet_list_BAqF4r"
+      ],
+      "disabled": true,
+      "name": "t:sections.full-width-banner.name",
+      "settings": {
+        "enable_transparent_header": false,
+        "banner_link": "#Colour-drawer-button",
+        "media_position": "background",
+        "overlay_opacity": 0,
+        "section_height": "auto",
+        "content_width": 100,
+        "content_position": "center",
+        "content_alignment": "center",
+        "video_external": "",
+        "show_controls_on_video": false,
+        "aspect_ratio": "auto",
+        "section_height_mobile": "auto",
+        "content_width_mobile": 100,
+        "content_position_mobile": "start",
+        "content_alignment_mobile": "center",
+        "stack_on_mobile": true,
+        "video_external_mobile": "",
+        "show_controls_on_video_mobile": false,
+        "aspect_ratio_mobile": "auto",
+        "section_width": "max-w-full",
+        "color_scheme": "",
+        "color_scheme_for_content": "",
+        "spacing_inner": "2",
+        "spacing_top": "0",
+        "spacing_bottom": "0"
+      }
+    },
+    "image_with_text_cx3TDq": {
+      "type": "image-with-text",
+      "blocks": {
+        "tip_text_iRUtRB": {
+          "type": "tip_text",
+          "settings": {
+            "tip_text": "<p>FROM SYDNEY TO <strong>YOUR DOORSTEP</strong></p>"
+          }
+        },
+        "heading_WcWiPE": {
+          "type": "heading",
+          "settings": {
+            "heading_large": "",
+            "heading_size_xl_desktop": 75,
+            "heading_size_xl_mobile": 75,
+            "heading": "<strong>AUSTRALIA'S EASIEST</strong> AT HOME NAIL SYSTEM",
+            "heading_size": "h1",
+            "heading_size_custom_desktop": 25,
+            "heading_size_custom_mobile": 25,
+            "heading_case": "none",
+            "show_above": "none"
+          }
+        },
+        "icon_richtext_NrfG3e": {
+          "type": "icon_richtext",
+          "settings": {
+            "text": "<p><strong>Hassle-free</strong> application & removal</p>",
+            "icon_size": "custom",
+            "custom_icon_width": 20
+          }
+        },
+        "icon_richtext_KPkdQm": {
+          "type": "icon_richtext",
+          "settings": {
+            "text": "<p>Quick dying & <strong>long lasting</strong></p>",
+            "icon_size": "custom",
+            "custom_icon_width": 20
+          }
+        },
+        "icon_richtext_a8yFeJ": {
+          "type": "icon_richtext",
+          "settings": {
+            "text": "<p>Certified <strong>non-toxic</strong></p>",
+            "icon_size": "custom",
+            "custom_icon_width": 20
+          }
+        },
+        "icon_richtext_h8AeQw": {
+          "type": "icon_richtext",
+          "settings": {
+            "text": "<p><strong>$2</strong> per mani/pedi</p>",
+            "icon_size": "custom",
+            "custom_icon_width": 20
+          }
+        },
+        "button_AKzrqX": {
+          "type": "button",
+          "settings": {
+            "button_label": "BUILD MY NAIL SYSTEM",
+            "button_link": "#Colour-drawer-button",
+            "button_style": "button--filled",
+            "border_radius": 50,
+            "button_classes": "button--large",
+            "button_attributes": "",
+            "show_below": false
+          }
+        }
+      },
+      "block_order": [
+        "tip_text_iRUtRB",
+        "heading_WcWiPE",
+        "icon_richtext_NrfG3e",
+        "icon_richtext_KPkdQm",
+        "icon_richtext_a8yFeJ",
+        "icon_richtext_h8AeQw",
+        "button_AKzrqX"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".tip_text {padding: var(--spacing-2); max-width: max-content;}",
+        "@media (max-width: 749px) {.tip_text {font-size: 14px; } h2.h1 {font-size: 16px; } .section__icon-richtext-text p {font-size: 11px; } .section__icon-richtext {margin: 0; }}"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "hide_media_on_mobile": false,
+        "hide_media_on_desktop": false,
+        "image_aspect_ratio": "auto",
+        "media_height": "full",
+        "desktop_media_position": "end",
+        "mobile_media_position": "start",
+        "grid_width": 50,
+        "media_corner_radius": 0,
+        "media_corner_radius_mobile": 0,
+        "content_position": "center",
+        "content_alignment": "start",
+        "content_alignment_mobile": "start",
+        "media_heading": "",
+        "media_text": "",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "max-w-full",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "small",
+        "color_scheme": "scheme-7",
+        "section_border": false,
+        "spacing_top": "0",
+        "spacing_bottom": "0",
+        "enable_custom_colors": true,
+        "color_background": "#b2fce3",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "image_banner_Wdqdn3": {
+      "type": "image-banner",
+      "name": "Image banner",
+      "settings": {
+        "image": "{{ product.metafields.custom.landing_page_hero_image_desktop.value }}",
+        "image_mobile": "{{ product.metafields.custom.landing_page_hero_image_mobile.value }}",
+        "image_height": "adapt",
+        "image_height_custom_desktop": 380,
+        "image_height_custom_mobile": 380,
+        "link": "#Colour-drawer-button",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "show_text_box": false,
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "spacing_top": "2",
+        "spacing_bottom": "2",
+        "color_scheme": "",
+        "color_background_overlay": "#000000",
+        "overlay_opacity": 0,
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": "",
+        "color_card_background": "",
+        "color_card_heading": "",
+        "color_card_foreground": "",
+        "color_card_secondary_text": ""
+      }
+    },
+    "multitile_TFLQrW": {
+      "type": "multitile",
+      "blocks": {
+        "tile_awpJ6W": {
+          "type": "tile",
+          "settings": {
+            "show_on": "both",
+            "column_factor": 2,
+            "row_factor": 1,
+            "color_scheme": "scheme-1",
+            "gradient_background_color": "",
+            "tile_aspect_ratio": "auto",
+            "content_position_vertical": "justify-center",
+            "content_alignment": "align-center text-center",
+            "content_alignment_for_mobile": "align-center--mobile text-center--mobile",
+            "media_position": "background",
+            "heading": "",
+            "heading_size": "h3",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "image": "shopify://shop_images/SMB-2025-APR-Banner-EOFY-POINTS-D-COPY.gif",
+            "video_external": "",
+            "show_controls_on_video": false,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "tile_pfpVjU": {
+          "type": "tile",
+          "settings": {
+            "show_on": "both",
+            "column_factor": 3,
+            "row_factor": 1,
+            "color_scheme": "scheme-1",
+            "gradient_background_color": "",
+            "tile_aspect_ratio": "auto",
+            "content_position_vertical": "justify-center",
+            "content_alignment": "align-center text-center",
+            "content_alignment_for_mobile": "align-center--mobile text-center--mobile",
+            "media_position": "bottom",
+            "heading": "<strong>Get ready for nonstop compliments -</strong><em> just like</em><strong> 300,000+ happy customers </strong>⭐⭐⭐⭐⭐",
+            "heading_size": "h2",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "video_external": "",
+            "show_controls_on_video": false,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        }
+      },
+      "block_order": [
+        "tile_awpJ6W",
+        "tile_pfpVjU"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.section-multitile__block:first-of-type {grid-column: span 2; } .section-multitile__block:last-of-type {grid-column: span 4; } .section-multitile .grid {gap: 0; } .section-multitile .h2 {font-size: 1.4rem; line-height: normal; padding-right: 8px; } .section-multitile {padding: 1rem 0; }}",
+        "@media (max-width: 390px) {.section-multitile .h2 {font-size: 1.2rem; line-height: normal; padding-right: 5px; }}"
+      ],
+      "name": "t:sections.multitile.name",
+      "settings": {
+        "block_order_mobile": false,
+        "heading": "",
+        "heading_size": "h3",
+        "heading_alignment": "start",
+        "color_scheme": "",
+        "section_width": "max-w-page",
+        "spacing_top": "0",
+        "spacing_bottom": "0"
+      }
+    },
+    "marquees_fy9GzP": {
+      "type": "marquees",
+      "blocks": {
+        "item_MGLk6N": {
+          "type": "item",
+          "settings": {
+            "icon": "",
+            "custom_icon": "shopify://shop_images/POINTS-04.svg",
+            "title": "QUICK & EASY TO<br>APPLY OR REMOVE",
+            "link": ""
+          }
+        },
+        "item_egRybh": {
+          "type": "item",
+          "settings": {
+            "icon": "",
+            "custom_icon": "shopify://shop_images/POINTS-02_1.svg",
+            "title": "DURABLE &<br>LONG LASTING",
+            "link": ""
+          }
+        },
+        "item_Y4NCrN": {
+          "type": "item",
+          "settings": {
+            "icon": "",
+            "custom_icon": "shopify://shop_images/POINTS-03.svg",
+            "title": "SAVES TIME<br>& MONEY",
+            "link": ""
+          }
+        },
+        "item_x9VWGR": {
+          "type": "item",
+          "settings": {
+            "icon": "",
+            "custom_icon": "shopify://shop_images/POINTS-01_1.svg",
+            "title": "CERTIFIED<br>NON-TOXIC",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_MGLk6N",
+        "item_egRybh",
+        "item_Y4NCrN",
+        "item_x9VWGR"
+      ],
+      "custom_css": [
+        "@media (min-width: 750px) {.marquee__content {font-size: 22px; }}"
+      ],
+      "name": "t:sections.marquees.name",
+      "settings": {
+        "enable_animation": true,
+        "marquee_duration_rate": 1,
+        "marquee_font_size": 2,
+        "marquee_items_spacing": 6,
+        "color_scheme": "",
+        "spacing_top": "0",
+        "spacing_bottom": "2"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "breadcrumbs_JRrp9d": {
+          "type": "breadcrumbs",
+          "settings": {}
+        },
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8": {
+          "type": "title",
+          "settings": {
+            "spacing_bottom": "1"
+          }
+        },
+        "judge_me_reviews_preview_badge_6XUWM3": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b": {
+          "type": "price",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_price_tax_info": false,
+            "show_price_shipping_info": false,
+            "show_price_custom_info": ""
+          }
+        },
+        "divider_HGwyhB": {
+          "type": "divider",
+          "settings": {
+            "spacing_bottom": "3"
+          }
+        },
+        "custom_liquid_NE6T66": {
+          "type": "custom_liquid",
+          "settings": {
+            "spacing_bottom": "1",
+            "custom_liquid": "<style>\n#benefits p:empty {\n  display: none;\n}\n#benefits ul {\n  column-count: 2;\n  text-align: left;\n  padding: 0;\n  margin: 0;\n}\n#benefits ul li {\n  list-style: none;\n}\n#benefits ul li:before {\n  color: #0f0;\n  content: \"✓\";\n  margin-right: 5px;\n}\n</style>"
+          }
+        },
+        "richtext_EwNgUL": {
+          "type": "richtext",
+          "settings": {
+            "spacing_bottom": "1",
+            "text": "<p><strong>{{ product.metafields.custom.benefits_title.value }}</strong></p>{{ product.metafields.custom.benefits | metafield_tag }}",
+            "custom_id": "benefits"
+          }
+        },
+        "1e939cd6-0955-4135-a9e5-c50faef01437": {
+          "type": "purchase_options",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_subscription_title": true,
+            "show_subscription_custom_info": "",
+            "show_subscription_policy": true
+          }
+        },
+        "variant_picker_sets_fGzAyT": {
+          "type": "variant_picker_sets",
+          "settings": {
+            "spacing_bottom": "3",
+            "select_colour_tip": "Click to Select Colour",
+            "upgrade_variant_content": "<strong>GET _COUNT_ MORE SHADES</strong> \\n& SAVE _SAVE_AMOUNT_",
+            "upgrade_button_label": "UPGRADE SET NOW",
+            "back_button_label": "Want 3 Colours Instead? <span style=\"text-decoration:underline\"><strong>Go Back.</strong></span>"
+          }
+        },
+        "buy_buttons_sets_mwyyp9": {
+          "type": "buy_buttons_sets",
+          "settings": {
+            "spacing_bottom": "3",
+            "show_quantity": false,
+            "layout": "inline",
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false,
+            "disabled_button_text": "Finish Selecting Colours"
+          }
+        },
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e": {
+          "type": "inventory_notice",
+          "settings": {
+            "spacing_bottom": "1",
+            "inventory_threshold": 15,
+            "notice_just_text": false
+          }
+        },
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27": {
+          "type": "pickup-availability",
+          "settings": {
+            "spacing_bottom": "2"
+          }
+        },
+        "payment_icons_riBFEG": {
+          "type": "payment_icons",
+          "settings": {
+            "installments_text": "<p>4 payments of __AMOUNT__</p>",
+            "klarna": true,
+            "afterpay": true,
+            "paypal": false,
+            "shop_pay": false,
+            "apple_pay": false,
+            "sezzle": false
+          }
+        },
+        "banner_image_cRcnJA": {
+          "type": "banner_image",
+          "settings": {
+            "banner_image": "shopify://shop_images/bf-product-page_copy-v2.jpg",
+            "banner_link": "shopify://products/nail-sets-kit",
+            "spacing_bottom": "1"
+          }
+        },
+        "whats_in_set_ca46Wn": {
+          "type": "whats_in_set",
+          "settings": {
+            "whats_in_the_set_heading": "What Comes In The Set",
+            "whats_in_set_metafield_source": "product"
+          }
+        },
+        "how_to_use_ajYNEz": {
+          "type": "how_to_use",
+          "settings": {
+            "how_to_use_heading": "How to Apply"
+          }
+        },
+        "how_to_remove_gdgD4d": {
+          "type": "how_to_remove",
+          "settings": {
+            "how_to_remove_heading": "How to Remove"
+          }
+        },
+        "content_block_PhRqan": {
+          "type": "content_block",
+          "disabled": true,
+          "settings": {
+            "spacing_bottom": "1",
+            "heading": "Ingredients",
+            "row_content": "<p>{{ product.metafields.Ingredients.Ingredients | metafield_tag }}</p>",
+            "row_content_secondary": "",
+            "icon": "",
+            "page": "",
+            "metafield_for_product_variant": "",
+            "show_block_content": true
+          }
+        },
+        "ingredients_gaXnPa": {
+          "type": "ingredients",
+          "settings": {
+            "heading": "Ingredients"
+          }
+        },
+        "faq_accordion_RPJ6Dc": {
+          "type": "faq_accordion",
+          "settings": {
+            "faq_heading": "FAQ",
+            "accordion_bg_color": "#ffefef"
+          }
+        },
+        "banner_image_LdMUcq": {
+          "type": "banner_image",
+          "settings": {
+            "banner_image": "shopify://shop_images/ALL.png",
+            "banner_link": "",
+            "spacing_bottom": "0"
+          }
+        },
+        "text_nWMMdk": {
+          "type": "text",
+          "settings": {
+            "spacing_bottom": "1",
+            "heading": "*Note: Cannot be combined with other offers",
+            "icon": "",
+            "link_to_resource": "none",
+            "text_before_link": false,
+            "heading_secondary": "",
+            "metafield_for_product_variant": "",
+            "show_block_content": true
+          }
+        },
+        "content_grid_W3Mqy6": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_247SUPPORT.svg"
+          }
+        },
+        "content_grid_iCJFCN": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-return",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_FREE_SHIPPING-_105.svg"
+          }
+        },
+        "content_grid_9JY4cX": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SECURECHECKOUT.svg"
+          }
+        },
+        "content_grid_8CpCeC": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SUPPORTING.svg"
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumbs_JRrp9d",
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8",
+        "judge_me_reviews_preview_badge_6XUWM3",
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b",
+        "divider_HGwyhB",
+        "custom_liquid_NE6T66",
+        "richtext_EwNgUL",
+        "1e939cd6-0955-4135-a9e5-c50faef01437",
+        "buy_buttons_sets_mwyyp9",
+        "variant_picker_sets_fGzAyT",
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e",
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27",
+        "payment_icons_riBFEG",
+        "banner_image_cRcnJA",
+        "whats_in_set_ca46Wn",
+        "how_to_use_ajYNEz",
+        "how_to_remove_gdgD4d",
+        "content_block_PhRqan",
+        "ingredients_gaXnPa",
+        "faq_accordion_RPJ6Dc",
+        "banner_image_LdMUcq",
+        "text_nWMMdk",
+        "content_grid_W3Mqy6",
+        "content_grid_iCJFCN",
+        "content_grid_9JY4cX",
+        "content_grid_8CpCeC"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "product-variant-selects {margin-bottom: var(--spacing-3); gap: var(--spacing-3);}"
+      ],
+      "settings": {
+        "section_id": "",
+        "product_media_layout": "product__media-layout--full",
+        "product_media_layout_mobile": "product__media-layout--full--sm",
+        "product_media_aspect_ratio": "1/1",
+        "product_media_object_fit": "contain",
+        "product_slider_auto_height": false,
+        "media_transparent_background": false,
+        "display_media_zoom": "none",
+        "product_media_with_thumbs": "desktop_and_mobile",
+        "product_media_thumbs_ratio": "1/1",
+        "product_media_thumbs_object_fit": "contain",
+        "gallery_arrows_show_on": "desktop",
+        "display_media_gallery_pagination": "none",
+        "media_gallery_info": "",
+        "metafield_as_seen_on": "",
+        "color_scheme_gallery": "scheme-1",
+        "enable_sticky_info": true,
+        "enable_actions_bar": true,
+        "media_grid_size": "large",
+        "media_grid_position": "start",
+        "grid_gap": "4",
+        "spacing_grid": 0.8,
+        "grid_content_alignment": "start",
+        "show_border": true,
+        "border_color": "#ba1830",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "1",
+        "spacing_bottom": "2"
+      }
+    },
+    "featured_product_DYgax9": {
+      "type": "featured-product",
+      "blocks": {
+        "breadcrumbs_eJQKex": {
+          "type": "breadcrumbs",
+          "settings": {}
+        },
+        "title_BenRBi": {
+          "type": "title",
+          "settings": {
+            "spacing_bottom": "1"
+          }
+        },
+        "price_9AGNN7": {
+          "type": "price",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_price_tax_info": false,
+            "show_price_shipping_info": false,
+            "show_price_custom_info": "",
+            "color_sale": "#d01633"
+          }
+        },
+        "custom_liquid_3WabNN": {
+          "type": "custom_liquid",
+          "settings": {
+            "spacing_bottom": "1",
+            "custom_liquid": "<style>\n#benefits p:empty {\n  display: none;\n}\n#benefits ul {\n  column-count: 2;\n  text-align: left;\n  padding: 0;\n  margin: 0;\n}\n#benefits ul li {\n  list-style: none;\n}\n#benefits ul li:before {\n  color: #0f0;\n  content: \"✓\";\n  margin-right: 5px;\n}\n</style>"
+          }
+        },
+        "richtext_qfMh8F": {
+          "type": "richtext",
+          "settings": {
+            "spacing_bottom": "1",
+            "text": "",
+            "custom_id": "benefits"
+          }
+        },
+        "purchase_options_Vh9jyT": {
+          "type": "purchase_options",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_subscription_title": true,
+            "show_subscription_custom_info": "",
+            "show_subscription_policy": true
+          }
+        },
+        "variant_picker_sets_PEcRQq": {
+          "type": "variant_picker_sets",
+          "settings": {
+            "spacing_bottom": "3",
+            "select_colour_tip": "Click to Select Colour",
+            "colour_selector_bg": "shopify://shop_images/colour-pots.png",
+            "upgrade_variant_content": "<strong>GET _COUNT_ MORE SHADES</strong> \\n& SAVE _SAVE_AMOUNT_",
+            "upgrade_button_label": "UPGRADE SET NOW",
+            "back_button_label": "Want 3 Colours Instead? <span style=\"text-decoration:underline\"><strong>Go Back.</strong></span>"
+          }
+        },
+        "buy_buttons_sets_gEKyx3": {
+          "type": "buy_buttons_sets",
+          "settings": {
+            "spacing_bottom": "3",
+            "show_quantity": false,
+            "layout": "inline",
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false,
+            "disabled_button_text": "Finish Selecting Colours"
+          }
+        },
+        "inventory_notice_n6dJRY": {
+          "type": "inventory_notice",
+          "settings": {
+            "spacing_bottom": "1",
+            "inventory_threshold": 15,
+            "notice_just_text": false
+          }
+        },
+        "pickup_availability_PqYWnR": {
+          "type": "pickup-availability",
+          "settings": {
+            "spacing_bottom": "2"
+          }
+        },
+        "description_tabs_CKRdwx": {
+          "type": "description_tabs",
+          "settings": {
+            "description_tab": "Description",
+            "description_tab_content": "<p><strong>Simply Brush On, Advanced Mineral Formulation</strong></p><ul><li>Quick &amp; easy application</li><li>Hassle-free removal</li><li>Quick drying</li><li>Certified Non-Toxic</li><li>Long lasting</li><li>Less than $2 per Mani</li></ul>",
+            "what_in_set_tab": "What Comes In The Set",
+            "what_in_set_tab_content": ""
+          }
+        },
+        "how_to_use_ncQkjT": {
+          "type": "how_to_use",
+          "settings": {
+            "how_to_use_heading": "How to Apply"
+          }
+        },
+        "how_to_remove_hLnfNj": {
+          "type": "how_to_remove",
+          "settings": {
+            "how_to_remove_heading": "How to Remove"
+          }
+        },
+        "ingredients_QXtgtn": {
+          "type": "ingredients",
+          "settings": {
+            "heading": "Ingredients"
+          }
+        },
+        "faq_accordion_eyLY9E": {
+          "type": "faq_accordion",
+          "settings": {
+            "faq_heading": "FAQ"
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumbs_eJQKex",
+        "title_BenRBi",
+        "price_9AGNN7",
+        "custom_liquid_3WabNN",
+        "richtext_qfMh8F",
+        "purchase_options_Vh9jyT",
+        "buy_buttons_sets_gEKyx3",
+        "variant_picker_sets_PEcRQq",
+        "inventory_notice_n6dJRY",
+        "pickup_availability_PqYWnR",
+        "description_tabs_CKRdwx",
+        "how_to_use_ncQkjT",
+        "how_to_remove_hLnfNj",
+        "ingredients_QXtgtn",
+        "faq_accordion_eyLY9E"
+      ],
+      "settings": {
+        "product": "{{ product }}",
+        "section_id": "featured-nail-sets-kit",
+        "heading": "",
+        "subheading": "",
+        "product_media_layout": "product__media-layout--full",
+        "product_media_layout_mobile": "product__media-layout--full--sm",
+        "product_media_aspect_ratio": "1/1",
+        "product_media_object_fit": "contain",
+        "product_slider_auto_height": false,
+        "media_transparent_background": false,
+        "display_media_zoom": "none",
+        "product_media_with_thumbs": "desktop_and_mobile",
+        "product_media_thumbs_ratio": "1/1",
+        "product_media_thumbs_object_fit": "contain",
+        "gallery_arrows_show_on": "both",
+        "display_media_gallery_pagination": "none",
+        "media_gallery_info": "",
+        "metafield_as_seen_on": "",
+        "color_scheme_gallery": "scheme-1",
+        "enable_sticky_info": true,
+        "enable_actions_bar": false,
+        "media_grid_size": "large",
+        "media_grid_position": "start",
+        "grid_gap": "4",
+        "spacing_grid": 0.8,
+        "grid_content_alignment": "start",
+        "show_border": true,
+        "border_color": "#ba1830",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "section_border": false,
+        "spacing_top": "2",
+        "spacing_bottom": "4",
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "transparent",
+        "color_secondary_background": "",
+        "color_heading": "#ba1830",
+        "color_foreground": "#000000",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "testimonial_grid_CFdpBM": {
+      "type": "testimonial-grid",
+      "blocks": {
+        "testimonial_Uqftj6": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/June_LP_Dana_Review.jpg",
+            "heading": "SISTACO HAS MY HEART!!",
+            "text": "<p>Love this kit and how easy it is to do at home and long lasting. Just past the two week mark on the first mani and still going strong.</p>",
+            "author": "Dana H.",
+            "star_ratings": 5
+          }
+        },
+        "testimonial_Vk3DBf": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/June_LP_Hot_Pink_Eggnog_and_Jacaranda-Marsha_copy.jpg",
+            "heading": "THANK YOU SISTACO",
+            "text": "<p>As a cancer survivor I'm always looking for more non-toxic choices in everything. I also was a nail biter for more than 30 years, and this product has been the best thing I have invested in. It does what it says it will.</p>",
+            "author": "Kimber L.",
+            "star_ratings": 5
+          }
+        },
+        "testimonial_Ccnzih": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/June_LP_karissaluvhagemeister_Review_2.jpg",
+            "heading": "THOSE COMPLIMENTS KEEP COMIN'",
+            "text": "<p>I find in restaurants or cafes the girls/ladies that serve me always compliment my nails. Seems random strangers can't resist!! They're always so impressed when I say I did them myself.</p>",
+            "author": "Vicky H.",
+            "star_ratings": 5
+          }
+        },
+        "testimonial_7wghje": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/June_LP_karissaluvhagemeister_Review.jpg",
+            "heading": "I’M LOVIN’ IT",
+            "text": "<p>Just as described, easy to put on and remove. They did not damage my nails at all on removal which was a huge plus!</p>",
+            "author": "Beryl",
+            "star_ratings": 5
+          }
+        },
+        "testimonial_DHHyxV": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/June_LP_Donna_Review.jpg",
+            "heading": "IS THIS SOME SORT OF MAGIC?!?",
+            "text": "<p>Love this kit and how easy it is to do at home and long lasting. Just past the two week mark on the first mani and still going strong.</p>",
+            "author": "Donna T.",
+            "star_ratings": 5
+          }
+        },
+        "testimonial_Wnrcmc": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/June_LP_Stephanie_Review.jpg",
+            "heading": "GOODBYE TO SALONS!",
+            "text": "<p>This is 1 week+ and going strong. This system is so easy, convenient. I'm in love with the time & money savings. Thank you Sistaco - 10 Stars ;)</p>",
+            "author": "Stephanie",
+            "star_ratings": 5
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_Uqftj6",
+        "testimonial_Vk3DBf",
+        "testimonial_Ccnzih",
+        "testimonial_7wghje",
+        "testimonial_DHHyxV",
+        "testimonial_Wnrcmc"
+      ],
+      "name": "Testimonials: Grid",
+      "settings": {
+        "heading": "REAL AUSTRALIANS, REAL RESULTS",
+        "flag_icon": "<svg width=\"32px\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 55.2 38.4\" style=\"enable-background:new 0 0 55.2 38.4\" xml:space=\"preserve\"><g><path fill=\"#00008B\" d=\"M52.17,0H3.03C1.36,0,0,1.36,0,3.03v32.33c0,1.67,1.36,3.03,3.03,3.03h49.13c1.67,0,3.03-1.37,3.03-3.03V3.03 C55.2,1.36,53.83,0,52.17,0L52.17,0z\"></path><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"16.07,22.94 17.08,26.1 20.19,24.92 18.35,27.7 21.21,29.39 17.9,29.68 18.36,32.98 16.07,30.56 13.77,32.98 14.23,29.68 10.92,29.39 13.78,27.7 11.94,24.92 15.05,26.1 16.07,22.94\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"43.16,28.64 43.64,30.14 45.12,29.58 44.25,30.9 45.61,31.71 44.03,31.85 44.25,33.42 43.16,32.27 42.07,33.42 42.28,31.85 40.71,31.71 42.07,30.9 41.19,29.58 42.67,30.14 43.16,28.64\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"43.16,5.17 43.64,6.67 45.12,6.11 44.25,7.43 45.61,8.24 44.03,8.38 44.25,9.95 43.16,8.8 42.07,9.95 42.28,8.38 40.71,8.24 42.07,7.43 41.19,6.11 42.67,6.67 43.16,5.17\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"36.25,14.7 36.74,16.21 38.22,15.65 37.34,16.97 38.7,17.78 37.13,17.91 37.34,19.48 36.25,18.33 35.16,19.48 35.38,17.91 33.8,17.78 35.16,16.97 34.29,15.65 35.77,16.21 36.25,14.7\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"50.98,12.35 51.47,13.86 52.95,13.3 52.07,14.62 53.43,15.43 51.86,15.57 52.07,17.13 50.98,15.99 49.89,17.13 50.11,15.57 48.53,15.43 49.89,14.62 49.02,13.3 50.5,13.86 50.98,12.35\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"46.68,19.42 47.06,20.36 48.07,20.43 47.3,21.08 47.54,22.07 46.68,21.54 45.82,22.07 46.06,21.08 45.28,20.43 46.3,20.36 46.68,19.42\"></polygon><path fill=\"#FFFFFF\" d=\"M0.23,1.87l27.62,13.81h3.51v-1.75L3.51,0H3.03C1.78,0,0.69,0.77,0.23,1.87L0.23,1.87z M31.36,0v1.75 L3.51,15.68H0v-1.75L27.85,0H31.36L31.36,0z\"></path><path fill=\"#FFFFFF\" d=\"M13.07,0v15.68h5.23V0H13.07L13.07,0z M0,5.23v5.23h31.36V5.23H0L0,5.23z\"></path><path fill=\"#FF0000\" d=\"M0,6.27v3.14h31.36V6.27H0L0,6.27z M14.11,0v15.68h3.14V0H14.11L14.11,0z\"></path><path fill=\"#FF0000\" d=\"M0,15.68l10.45-5.23h2.34L2.34,15.68H0L0,15.68z M0.48,1.41c0.2-0.31,0.45-0.58,0.74-0.8l9.24,4.62H8.12 L0.48,1.41L0.48,1.41z M18.57,5.23L29.02,0h2.34L20.9,5.23H18.57L18.57,5.23z M31.36,15.68L20.9,10.45h2.34l8.11,4.06V15.68 L31.36,15.68z\"></path></g></svg>",
+        "content_alignment": "center",
+        "ratings": 4.8,
+        "hide_ratings": false,
+        "rating_text": "Excellent",
+        "stars_count": 5,
+        "card_content_alignment": "start",
+        "enable_slider": true,
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": "",
+        "color_card_background": "",
+        "color_card_heading": "",
+        "color_card_foreground": "",
+        "color_card_secondary_text": ""
+      }
+    },
+    "image_with_logo_text_blocks_WYt4Lb": {
+      "type": "image-with-logo-text-blocks",
+      "blocks": {
+        "logo_8BqETD": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/June_LP_Easy_Apply.svg",
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 60,
+            "heading": "<strong>Easy To Apply, Easy To Remove</strong>",
+            "text": "<p>Achieve flawless nails in 10 minutes with our beginner-friendly system—application and removal have never been this easy!</p>"
+          }
+        },
+        "logo_fkBRdQ": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/June_LP_Easy_Non_Toxic.svg",
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 60,
+            "heading": "<strong>Non-Toxic</strong>",
+            "text": "<p>We go beyond non-toxic—our formula is 16-free, HEMA/Methacrylate-free, vegan, cruelty-free, and completely odourless!</p>"
+          }
+        },
+        "logo_erXM4D": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/June_LP_Mix.svg",
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 60,
+            "heading": "<strong>Mix Your Own Colours</strong>",
+            "text": "<p>200+ Colours, 1000+ possibilities—customize your colour for a truly unique look!</p>"
+          }
+        },
+        "logo_cXx3UP": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/June_LP_No_More_Hassles.svg",
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 60,
+            "heading": "<strong>No More Salon Hassles</strong>",
+            "text": "<p>No more endless salon bills or appointment anxiety—just beautiful, salon-quality nails from the comfort of home in no time.</p>"
+          }
+        },
+        "logo_NE74Y3": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/June_LP_Durable.svg",
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 60,
+            "heading": "<strong>Durable & Long Lasting</strong>",
+            "text": "<p>Our durable formula is built to last—flaunt flawless nails for 2+ weeks with confidence.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "logo_8BqETD",
+        "logo_fkBRdQ",
+        "logo_erXM4D",
+        "logo_cXx3UP",
+        "logo_NE74Y3"
+      ],
+      "custom_css": [],
+      "name": "Image With Logo Text Blocks",
+      "settings": {
+        "layout": "layout-2",
+        "image": "shopify://shop_images/Banner_IMG_1_1.png",
+        "aspect_ratio": "auto",
+        "media_position": "end",
+        "mobile_media_position": "end",
+        "subheading": "",
+        "heading": "<strong>5 REASONS WHY 300,000+ WOMEN DITCHED THE SALONS</strong>",
+        "heading_size": "h2",
+        "text": "",
+        "button_label": "I WANT TO SWITCH TO SISTACO",
+        "button_link": "#Colour-drawer-button",
+        "button_style": "button--filled",
+        "button_classes": "button--xlarge",
+        "button_attributes": "",
+        "column_alignment_mobile": false,
+        "column_alignment_desktop": false,
+        "content_direction_desktop": "row",
+        "heading_size_mobile": 14,
+        "heading_size_desktop": 18,
+        "text_size_mobile": 14,
+        "text_size_desktop": 15,
+        "section_width": "max-w-fluid",
+        "mobile_section_width_narrow": false,
+        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "spacing_top": "2",
+        "spacing_bottom": "4",
+        "enable_custom_colors": true,
+        "color_background": "#f9f7f6",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "#000000",
+        "color_foreground": "#000000",
+        "color_secondary_text": "#444444",
+        "color_border": "#d38c88",
+        "color_button_background": "#d38c88",
+        "color_button_text": "#5a2d2c",
+        "color_button_border": "#d38c88",
+        "color_button_hover_background": "#d59786",
+        "color_button_hover_text": "#5a2d2c",
+        "color_button_hover_border": "#d59786",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "full_width_banner_jhgkBd": {
+      "type": "full-width-banner",
+      "blocks": {
+        "heading_XVpFLn": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h2><strong>How Does Your Sistaco Nail Set Work</strong></h2>",
+            "heading_size": "h3",
+            "heading_color": ""
+          }
+        },
+        "subheading_iq8jyA": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "<h3><br/>(It’s as easy as 1-2-3)</h3>",
+            "link": "",
+            "color": "#000000"
+          }
+        },
+        "spacing_H3YPXH": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 15,
+            "tablet_spacing": 15,
+            "mobile_spacing": 15
+          }
+        }
+      },
+      "block_order": [
+        "heading_XVpFLn",
+        "subheading_iq8jyA",
+        "spacing_H3YPXH"
+      ],
+      "custom_css": [
+        ".container {padding-block-end: 25px;}"
+      ],
+      "name": "t:sections.full-width-banner.name",
+      "settings": {
+        "enable_transparent_header": true,
+        "banner_link": "",
+        "media_position": "bottom",
+        "overlay_opacity": 0,
+        "section_height": "auto",
+        "content_width": 100,
+        "content_position": "center",
+        "content_alignment": "center",
+        "video_external": "https://www.youtube.com/watch?v=-b3xOrIsJrA",
+        "show_controls_on_video": true,
+        "aspect_ratio": "16/9",
+        "section_height_mobile": "auto",
+        "content_width_mobile": 100,
+        "content_position_mobile": "center",
+        "content_alignment_mobile": "center",
+        "stack_on_mobile": false,
+        "video_external_mobile": "",
+        "show_controls_on_video_mobile": true,
+        "aspect_ratio_mobile": "16/9",
+        "section_width": "max-w-narrow",
+        "color_scheme": "scheme-1",
+        "color_scheme_for_content": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "spacing_inner": "2",
+        "spacing_top": "1",
+        "spacing_bottom": "0"
+      }
+    },
+    "rich_text_rtDPch": {
+      "type": "rich-text",
+      "custom_css": [
+        ".section__button {margin-top: 0;}",
+        ".section__button .button {line-height: 1; padding: 1.9rem 2.8rem; width: 200px;}"
+      ],
+      "name": "Richtext",
+      "settings": {
+        "link_label": "",
+        "heading": "",
+        "heading_size": "h2",
+        "text_alignment": "text-center",
+        "subheading": "",
+        "text": "",
+        "text_size": "large",
+        "button_label": "SHOP NOW",
+        "button_link": "#Colour-drawer-button",
+        "button_style": "button--filled",
+        "border_radius": 50,
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "scheme-1",
+        "spacing_top": "0",
+        "spacing_bottom": "4",
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "#d38c88",
+        "color_button_background": "#d38c88",
+        "color_button_text": "#000000",
+        "color_button_border": "#d38c88",
+        "color_button_hover_background": "#d38c88",
+        "color_button_hover_text": "#000000",
+        "color_button_hover_border": "#d38c88",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "reviews_tabs_TEdFcL": {
+      "type": "reviews-tabs",
+      "blocks": {
+        "video_eXayW9": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/June LP Video Review 1.mp4"
+          }
+        },
+        "video_9U6tB3": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/June LP Video Review 2.mp4"
+          }
+        },
+        "video_ahrKPd": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/June LP Video Review 3.mp4"
+          }
+        },
+        "video_6yDchr": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/June LP Video Review 4.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "video_eXayW9",
+        "video_9U6tB3",
+        "video_ahrKPd",
+        "video_6yDchr"
+      ],
+      "custom_css": [
+        ".section__tab-button.active {font-weight: bold;}",
+        "@media (max-width: 749px) {.section-review-tabs .section__button {margin-top: 4rem; margin-bottom: 1rem; }}"
+      ],
+      "name": "Reviews: Tab",
+      "settings": {
+        "subheading": "THIS NAIL SYSTEM SOLD OUT 7 TIMES!!",
+        "heading": "(See what everyone’s raving about)",
+        "button_label": "BUILD MY NAIL SYSTEM",
+        "button_link": "#Colour-drawer-button",
+        "button_style": "button--filled",
+        "content_alignment": "center",
+        "media_aspect_ratio": "9/16",
+        "button_classes": "",
+        "button_attributes": "",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "0",
+        "enable_custom_colors": true,
+        "color_background": "#ffefef",
+        "gradient_background": "",
+        "color_secondary_background": "#ffffff",
+        "color_heading": "#ba1830",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "#a15b62",
+        "color_button_text": "#ffffff",
+        "color_button_border": "#a15b62",
+        "color_button_hover_background": "#a15b62",
+        "color_button_hover_text": "#ffffff",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "image_with_text_t9iHxt": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_VTNaNe": {
+          "type": "heading",
+          "settings": {
+            "heading_large": "",
+            "heading_size_xl_desktop": 75,
+            "heading_size_xl_mobile": 75,
+            "heading": "LOVED BY\\n <em>300K</em>+\\n CUSTOMERS",
+            "heading_size": "h1",
+            "heading_size_custom_desktop": 25,
+            "heading_size_custom_mobile": 25,
+            "heading_case": "none",
+            "show_above": "none"
+          }
+        },
+        "logo_zyeRUk": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 160,
+            "svg": "<svg class=\"icon-stars\" width=\"101\" height=\"17\" viewbox=\"0 0 101 17\" fill=\"none\">\n        <path d=\"M8.55696 13.6975L12.707 16.2075C13.467 16.6675 14.397 15.9875 14.197 15.1275L13.097 10.4075L16.767 7.2275C17.437 6.6475 17.077 5.5475 16.197 5.4775L11.367 5.0675L9.47696 0.6075C9.13696 -0.2025 7.97696 -0.2025 7.63696 0.6075L5.74696 5.0575L0.916957 5.4675C0.0369575 5.5375 -0.323043 6.6375 0.346957 7.2175L4.01696 10.3975L2.91696 15.1175C2.71696 15.9775 3.64696 16.6575 4.40696 16.1975L8.55696 13.6975Z\" fill=\"#00B77B\"></path>\n        <path d=\"M29.1138 13.6975L33.2638 16.2075C34.0238 16.6675 34.9538 15.9875 34.7538 15.1275L33.6538 10.4075L37.3238 7.2275C37.9938 6.6475 37.6338 5.5475 36.7538 5.4775L31.9238 5.0675L30.0338 0.6075C29.6938 -0.2025 28.5338 -0.2025 28.1938 0.6075L26.3038 5.0575L21.4738 5.4675C20.5938 5.5375 20.2338 6.6375 20.9038 7.2175L24.5738 10.3975L23.4738 15.1175C23.2738 15.9775 24.2038 16.6575 24.9638 16.1975L29.1138 13.6975Z\" fill=\"#00B77B\"></path>\n        <path d=\"M50.1138 13.6975L54.2638 16.2075C55.0238 16.6675 55.9538 15.9875 55.7538 15.1275L54.6538 10.4075L58.3238 7.2275C58.9938 6.6475 58.6338 5.5475 57.7538 5.4775L52.9238 5.0675L51.0338 0.6075C50.6938 -0.2025 49.5338 -0.2025 49.1938 0.6075L47.3038 5.0575L42.4738 5.4675C41.5938 5.5375 41.2338 6.6375 41.9038 7.2175L45.5738 10.3975L44.4738 15.1175C44.2738 15.9775 45.2038 16.6575 45.9638 16.1975L50.1138 13.6975Z\" fill=\"#00B77B\"></path>\n        <path d=\"M71.1138 13.6975L75.2638 16.2075C76.0238 16.6675 76.9538 15.9875 76.7538 15.1275L75.6538 10.4075L79.3238 7.2275C79.9938 6.6475 79.6338 5.5475 78.7538 5.4775L73.9238 5.0675L72.0338 0.6075C71.6938 -0.2025 70.5338 -0.2025 70.1938 0.6075L68.3038 5.0575L63.4738 5.4675C62.5938 5.5375 62.2338 6.6375 62.9038 7.2175L66.5738 10.3975L65.4738 15.1175C65.2738 15.9775 66.2038 16.6575 66.9638 16.1975L71.1138 13.6975Z\" fill=\"#00B77B\"></path>\n        <path d=\"M92.1138 13.6975L96.2638 16.2075C97.0238 16.6675 97.9538 15.9875 97.7538 15.1275L96.6538 10.4075L100.324 7.2275C100.994 6.6475 100.634 5.5475 99.7538 5.4775L94.9238 5.0675L93.0338 0.6075C92.6938 -0.2025 91.5338 -0.2025 91.1938 0.6075L89.3038 5.0575L84.4738 5.4675C83.5938 5.5375 83.2338 6.6375 83.9038 7.2175L87.5738 10.3975L86.4738 15.1175C86.2738 15.9775 87.2038 16.6575 87.9638 16.1975L92.1138 13.6975Z\" fill=\"#00B77B\"></path>\n      </svg>"
+          }
+        },
+        "spacing_FzzftH": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 15,
+            "tablet_spacing": 15,
+            "mobile_spacing": 15
+          }
+        },
+        "button_pWekPk": {
+          "type": "button",
+          "settings": {
+            "button_label": "CLICK HERE TO BE A PART OF US",
+            "button_link": "#Colour-drawer-button",
+            "button_style": "button--filled",
+            "border_radius": 10,
+            "button_classes": "button--large",
+            "button_attributes": "",
+            "show_below": true
+          }
+        }
+      },
+      "block_order": [
+        "heading_VTNaNe",
+        "logo_zyeRUk",
+        "spacing_FzzftH",
+        "button_pWekPk"
+      ],
+      "custom_css": [
+        "@media (max-width: 749px) {.section__heading.h1 {font-size: 3rem; } .h1 em {font-size: 5rem; } .button {margin: auto; width: auto; }}",
+        "@media (min-width: 749px) {.section__heading.h1 {font-size: 4.5rem; } .h1 em {font-size: 6rem; }}",
+        ".h1,.button {font-weight: 500;}"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "image": "shopify://shop_images/June_LP_PART_7___FOOTER.webp",
+        "hide_media_on_mobile": false,
+        "hide_media_on_desktop": false,
+        "image_aspect_ratio": "auto",
+        "media_height": "full",
+        "desktop_media_position": "end",
+        "mobile_media_position": "end",
+        "grid_width": 30,
+        "media_corner_radius": 0,
+        "media_corner_radius_mobile": 0,
+        "content_position": "center",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "media_heading": "",
+        "media_text": "",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "max-w-full",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "small",
+        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "section_border": false,
+        "spacing_top": "0",
+        "spacing_bottom": "2",
+        "enable_custom_colors": true,
+        "color_background": "#ffefef",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "#d38c88",
+        "color_button_background": "#d38c88",
+        "color_button_text": "#000000",
+        "color_button_border": "#d38c88",
+        "color_button_hover_background": "#d38c88",
+        "color_button_hover_text": "#000000",
+        "color_button_hover_border": "#d38c88",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    }
+  },
+  "order": [
+    "full_width_banner_7aPLde",
+    "image_with_text_cx3TDq",
+    "image_banner_Wdqdn3",
+    "multitile_TFLQrW",
+    "marquees_fy9GzP",
+    "main",
+    "featured_product_DYgax9",
+    "testimonial_grid_CFdpBM",
+    "image_with_logo_text_blocks_WYt4Lb",
+    "full_width_banner_jhgkBd",
+    "rich_text_rtDPch",
+    "reviews_tabs_TEdFcL",
+    "image_with_text_t9iHxt"
+  ]
+}

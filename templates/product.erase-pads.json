@@ -1,0 +1,723 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "breadcrumbs_JRrp9d": {
+          "type": "breadcrumbs",
+          "settings": {}
+        },
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8": {
+          "type": "title",
+          "settings": {
+            "spacing_bottom": "1"
+          }
+        },
+        "judge_me_reviews_preview_badge_AwAVcA": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b": {
+          "type": "price",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_price_tax_info": false,
+            "show_price_shipping_info": false,
+            "show_price_custom_info": ""
+          }
+        },
+        "divider_HGwyhB": {
+          "type": "divider",
+          "settings": {
+            "spacing_bottom": "3"
+          }
+        },
+        "description_qA3HqH": {
+          "type": "description",
+          "settings": {
+            "spacing_bottom": "2",
+            "behaviour": "plain",
+            "heading": "",
+            "text_truncate": 3,
+            "icon": "theme-release",
+            "metafield_for_product_variant": "",
+            "show_block_content": true
+          }
+        },
+        "1e939cd6-0955-4135-a9e5-c50faef01437": {
+          "type": "purchase_options",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_subscription_title": true,
+            "show_subscription_custom_info": "",
+            "show_subscription_policy": true
+          }
+        },
+        "1e939cd6-0958-4135-a9e5-c50faef01437": {
+          "type": "variant_picker",
+          "settings": {
+            "spacing_bottom": "3",
+            "title": "Variant picker",
+            "picker_type": "swatch",
+            "variant_options_with_thumbnails": "Color",
+            "size_guide_page": "size-guide",
+            "sizes_option": "Size"
+          }
+        },
+        "8604a6ff-ad0b-44dd-8068-1de4e062f8e8": {
+          "type": "buy_buttons",
+          "settings": {
+            "spacing_bottom": "0",
+            "show_quantity": true,
+            "layout": "inline",
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e": {
+          "type": "inventory_notice",
+          "settings": {
+            "spacing_bottom": "1",
+            "inventory_threshold": 15,
+            "notice_just_text": false
+          }
+        },
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27": {
+          "type": "pickup-availability",
+          "settings": {
+            "spacing_bottom": "2"
+          }
+        },
+        "payment_icons_riBFEG": {
+          "type": "payment_icons",
+          "settings": {
+            "installments_text": "<p>4 payments of __AMOUNT__</p>",
+            "klarna": true,
+            "afterpay": true,
+            "paypal": false,
+            "shop_pay": false,
+            "apple_pay": false,
+            "sezzle": false
+          }
+        },
+        "banner_image_G6P4aA": {
+          "type": "banner_image",
+          "settings": {
+            "banner_image": "shopify://shop_images/bf-product-page_copy-v2.jpg",
+            "banner_link": "shopify://products/nail-sets-kit",
+            "spacing_bottom": "1"
+          }
+        },
+        "content_block_PhRqan": {
+          "type": "content_block",
+          "disabled": true,
+          "settings": {
+            "spacing_bottom": "1",
+            "heading": "Ingredients",
+            "row_content": "<p>{{ product.metafields.Ingredients.Ingredients | metafield_tag }}</p>",
+            "row_content_secondary": "",
+            "icon": "",
+            "page": "",
+            "metafield_for_product_variant": "",
+            "show_block_content": true
+          }
+        },
+        "ingredients_J6zL7T": {
+          "type": "ingredients",
+          "settings": {
+            "heading": "Ingredients"
+          }
+        },
+        "content_grid_W3Mqy6": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_247SUPPORT.svg"
+          }
+        },
+        "content_grid_iCJFCN": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-return",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_FREE_SHIPPING-_105.svg"
+          }
+        },
+        "content_grid_9JY4cX": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SECURECHECKOUT.svg"
+          }
+        },
+        "content_grid_8CpCeC": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SUPPORTING.svg"
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumbs_JRrp9d",
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8",
+        "judge_me_reviews_preview_badge_AwAVcA",
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b",
+        "divider_HGwyhB",
+        "description_qA3HqH",
+        "1e939cd6-0955-4135-a9e5-c50faef01437",
+        "1e939cd6-0958-4135-a9e5-c50faef01437",
+        "8604a6ff-ad0b-44dd-8068-1de4e062f8e8",
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e",
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27",
+        "payment_icons_riBFEG",
+        "banner_image_G6P4aA",
+        "content_block_PhRqan",
+        "ingredients_J6zL7T",
+        "content_grid_W3Mqy6",
+        "content_grid_iCJFCN",
+        "content_grid_9JY4cX",
+        "content_grid_8CpCeC"
+      ],
+      "settings": {
+        "section_id": "",
+        "product_media_layout": "product__media-layout--full",
+        "product_media_layout_mobile": "product__media-layout--full--sm",
+        "product_media_aspect_ratio": "1/1",
+        "product_media_object_fit": "contain",
+        "product_slider_auto_height": false,
+        "media_transparent_background": false,
+        "display_media_zoom": "none",
+        "product_media_with_thumbs": "desktop_and_mobile",
+        "product_media_thumbs_ratio": "1/1",
+        "product_media_thumbs_object_fit": "contain",
+        "gallery_arrows_show_on": "desktop",
+        "display_media_gallery_pagination": "none",
+        "media_gallery_info": "",
+        "metafield_as_seen_on": "",
+        "color_scheme_gallery": "scheme-1",
+        "enable_sticky_info": true,
+        "enable_actions_bar": true,
+        "media_grid_size": "large",
+        "media_grid_position": "start",
+        "grid_gap": "4",
+        "spacing_grid": 0.8,
+        "grid_content_alignment": "start",
+        "show_border": false,
+        "border_color": "",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "1",
+        "spacing_bottom": "2"
+      }
+    },
+    "dual_tiles_JNaKJk": {
+      "type": "dual-tiles",
+      "blocks": {
+        "tile_DYTf9i": {
+          "type": "tile",
+          "settings": {
+            "show_on": "both",
+            "color_scheme": "scheme-5",
+            "custom_background_color": "",
+            "heading": "<p>Say Goodbye to Stubborn Manicures—Effortlessly!</p>",
+            "heading_size": "h2",
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "product": "",
+            "product_width": 24,
+            "show_other_elements_with_product": true,
+            "aspect_ratio": "auto",
+            "vertical_position": "stretch",
+            "content_position": "justify-center",
+            "content_alignment": "text-center align-center",
+            "product_position": "0",
+            "video_external": "",
+            "show_controls_on_video": false,
+            "aspect_ratio_mobile": "auto",
+            "content_alignment_mobile": "text-center--mobile align-center--mobile",
+            "content_position_mobile": "justify-center--mobile",
+            "product_position_mobile": "0",
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        }
+      },
+      "block_order": [
+        "tile_DYTf9i"
+      ],
+      "name": "t:sections.dual-tiles.name",
+      "settings": {
+        "section_layout": "seperated",
+        "block_size": "full",
+        "block_order_mobile": false,
+        "heading": "",
+        "heading_size": "h3",
+        "heading_alignment": "start",
+        "color_scheme": "",
+        "section_width": "max-w-page",
+        "spacing_top": "0",
+        "spacing_bottom": "0"
+      }
+    },
+    "us_ps_TjVCTW": {
+      "type": "USPs",
+      "blocks": {
+        "usp_TrchQV": {
+          "type": "USP",
+          "settings": {
+            "author": "<p>🌿</p>",
+            "quote": "<p>Gentle on Nails</p>",
+            "usp_svg": "",
+            "color_scheme": "scheme-4"
+          }
+        },
+        "usp_BWUBUx": {
+          "type": "USP",
+          "settings": {
+            "author": "<p>✨</p>",
+            "quote": "<p>Mess-Free Design</p>",
+            "usp_svg": "",
+            "color_scheme": "scheme-4"
+          }
+        },
+        "usp_nmn7Wt": {
+          "type": "USP",
+          "settings": {
+            "author": "<p>⏱️</p>",
+            "quote": "<p>Time-Saving</p>",
+            "usp_svg": "",
+            "color_scheme": "scheme-4"
+          }
+        },
+        "usp_edX4rn": {
+          "type": "USP",
+          "settings": {
+            "author": "<p>🌍</p>",
+            "quote": "<p>Travel-Friendly</p>",
+            "usp_svg": "",
+            "color_scheme": "scheme-4"
+          }
+        }
+      },
+      "block_order": [
+        "usp_TrchQV",
+        "usp_BWUBUx",
+        "usp_nmn7Wt",
+        "usp_edX4rn"
+      ],
+      "custom_css": [
+        ".usp__author p {margin: 0; font-size: 3.5em;}",
+        "h2.h2 {font-weight: 600;}",
+        "span p {font-weight: 500; letter-spacing: -0.02em; text-transform: none;}",
+        "p {margin: 5px 0;}",
+        "h2 p,span p {margin: 0;}",
+        ".usps-flexbox {gap: 5px;}",
+        "@media (max-width: 749px) {.usp__author p {font-size: 2rem; } span p {font-size: 14px; }}",
+        "@media (min-width: 749px) {.usps__media {width: 40%; } .usps__content {width: 60%; } span p {font-size: 18px; }}"
+      ],
+      "name": "USPs",
+      "settings": {
+        "heading": "<p>Your Quick Removal Solution</p>",
+        "heading_size": "h2",
+        "subheading": "<p>Why Struggle When You Can Glide Through Your Removal</p>",
+        "layout": "horizontal-w-media",
+        "enable_slider": false,
+        "desktop_columns": "4",
+        "slider_autoplay": 3,
+        "image": "shopify://shop_images/SMB-2025-FEB-ERASEPADS4_1.webp",
+        "image_position": "image-start",
+        "mobile_image_position": "image-start",
+        "image_aspect_ratio": "4/3",
+        "media_show_on": "both",
+        "spacing_inner": "0",
+        "section_width": "max-w-page",
+        "color_scheme": "scheme-4",
+        "content_background": "rgba(0,0,0,0)",
+        "spacing_top": "1",
+        "spacing_bottom": "1"
+      }
+    },
+    "full_width_banner_jhgkBd": {
+      "type": "full-width-banner",
+      "blocks": {
+        "heading_LPHcHb": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>WATCH THE COMPLETE TUTORIAL</p>",
+            "heading_size": "h2",
+            "heading_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_LPHcHb"
+      ],
+      "custom_css": [
+        ".container {padding-block-end: 20px;}"
+      ],
+      "name": "t:sections.full-width-banner.name",
+      "settings": {
+        "enable_transparent_header": false,
+        "banner_link": "",
+        "media_position": "bottom",
+        "overlay_opacity": 0,
+        "section_height": "auto",
+        "content_width": 100,
+        "content_position": "center",
+        "content_alignment": "center",
+        "video": "shopify://files/videos/Erase Wipes_1x1.mp4",
+        "video_external": "",
+        "show_controls_on_video": true,
+        "aspect_ratio": "16/9",
+        "section_height_mobile": "auto",
+        "content_width_mobile": 100,
+        "content_position_mobile": "center",
+        "content_alignment_mobile": "center",
+        "stack_on_mobile": false,
+        "video_external_mobile": "",
+        "show_controls_on_video_mobile": true,
+        "aspect_ratio_mobile": "1/1",
+        "section_width": "max-w-narrow",
+        "color_scheme": "scheme-1",
+        "color_scheme_for_content": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "spacing_inner": "0",
+        "spacing_top": "4",
+        "spacing_bottom": "0"
+      }
+    },
+    "carousel_jBN4Fr": {
+      "type": "carousel",
+      "blocks": {
+        "card_LNRVin": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p><em>1 |</em> Use the <a href=\"/products/precision-crystal-file\" target=\"_blank\" title=\"Precision Crystal File\"><strong>Precision Crystal File</strong></a> or<a href=\"/products/precision-buffer-files-gentle-grit-refill-copy\" target=\"_blank\" title=\"Precision Buffer Files - Rough Grit 120 (Refill)\"> <strong>Precision Buffer</strong> </a>to gently file off the Top Coat.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "start",
+            "image": "shopify://shop_images/SMB-2025-FEB-ERASEPADS1.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "start",
+            "content_alignment_mobile": "start",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_HFMpwT": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p><em>2 |</em> Open the <strong>Erase Pad</strong> and slide it over your finger, ensuring it covers the entire nail. Secure the sides together for a snug fit.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "start",
+            "image": "shopify://shop_images/SMB-2025-FEB-ERASEPADS2.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "start",
+            "content_alignment_mobile": "start",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_cVDxgA": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p><em>3 |</em> Leave the pad on for approx. <strong>5 minutes</strong> to allow the formula to work effectively. Carefully remove the <strong>Erase Pad</strong> from the nail.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "start",
+            "image": "shopify://shop_images/SMB-2025-FEB-ERASEPADS3.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "start",
+            "content_alignment_mobile": "start",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_qpJfK3": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p><em>4 |</em> Using the <a href=\"/products/3-in-1-nail-tool\" target=\"_blank\" title=\"3-In-1 Nail Tool (For Removal & Nail Art)\"><strong>3-in-1 nail tool</strong></a> gently push off the softened manicure.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "start",
+            "image": "shopify://shop_images/SMB-2025-FEB-ERASEPADS4_1.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "start",
+            "content_alignment_mobile": "start",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_MbtDqX": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p><em>5 |</em> Finish by applying our <a href=\"/products/lavender-nail-elixir\" target=\"_blank\" title=\"Lavender Nail Elixir\"><strong>Nail Elixir</strong></a> for healthy, shiny, and clean nails.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "start",
+            "image": "shopify://shop_images/SMB-2025-FEB-ERASEPADS5_1.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "start",
+            "content_alignment_mobile": "start",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        }
+      },
+      "block_order": [
+        "card_LNRVin",
+        "card_HFMpwT",
+        "card_cVDxgA",
+        "card_qpJfK3",
+        "card_MbtDqX"
+      ],
+      "custom_css": [
+        ".swiper-slide > div {justify-content: flex-start;}",
+        "p em {font-weight: 500; font-style: normal;}",
+        ".swiper-pagination-horizontal {--swiper-pagination-bottom: -6px;}",
+        "@media (max-width: 749px) {.swiper-buttons {top: 40%; } p em {font-size: 24px; } h2 em {font-size: 22px; } .swiper-initialized {width: 90%; } .section-w-swiper .swiper {margin-inline: auto; overflow: hidden; padding-bottom: 10px; } .section-w-swiper .swiper-wrapper {max-width: 100%; }}",
+        "@media (min-width: 750px) {p em {font-size: 28px; }}"
+      ],
+      "name": "t:sections.carousel.name",
+      "settings": {
+        "section_id": "",
+        "show_navigation_arrows": true,
+        "show_dots": true,
+        "enable_slider": true,
+        "loop": false,
+        "center_slider": false,
+        "center_slider_offset": 50,
+        "slideshow_autoplay_interval": 0,
+        "slides_per_view": 3,
+        "layout": "layout-2",
+        "heading": "Removal Made Easy — <em><strong>In Just Five Steps</strong></em>",
+        "heading_size": "h2",
+        "svg_code_map": "",
+        "subheading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "card_layout": "layout-1",
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "scheme-1",
+        "spacing_top": "0",
+        "spacing_bottom": "0",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "accordions_q49gkK": {
+      "type": "accordions",
+      "blocks": {
+        "topic_mPegQW": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Are the pads reusable?",
+            "text": "<p>No, each pad is designed for single use to ensure hygiene and maximum effectiveness.</p>",
+            "page": ""
+          }
+        },
+        "topic_JJgaz9": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Do they work on all Sistaco finishes?",
+            "text": "<p>Absolutely! They’re compatible with classic, holographic, and metallic finishes.</p>",
+            "page": ""
+          }
+        },
+        "topic_rcJjkp": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "How long does it take to remove a manicure?",
+            "text": "<p>It typically takes just 3–5 minutes for the pads to work their magic.</p>",
+            "page": ""
+          }
+        },
+        "topic_hcqBHw": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Are they travel-friendly?",
+            "text": "<p>Absolutely! The individually wrapped design makes them perfect for on-the-go use.</p>",
+            "page": ""
+          }
+        },
+        "topic_xTw6gQ": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Will they damage my nails?",
+            "text": "<p>Not at all! Our gentle formula ensures your nails stay healthy and strong.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "topic_mPegQW",
+        "topic_JJgaz9",
+        "topic_rcJjkp",
+        "topic_hcqBHw",
+        "topic_xTw6gQ"
+      ],
+      "custom_css": [],
+      "name": "t:sections.accordions.name",
+      "settings": {
+        "section_id": "",
+        "layout": "layout-3",
+        "heading": "<strong>FAQs</strong>",
+        "subheading": "Our Frequently Asked Questions from our customers and community!",
+        "heading_size": "h2",
+        "section_width": "max-w-page",
+        "section_padding": "default",
+        "color_scheme": "",
+        "accordion_bg_color": "#ffefef",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    },
+    "166904322806a89075": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_4F3P9b": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_4F3P9b"
+      ],
+      "settings": {
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "dual_tiles_JNaKJk",
+    "us_ps_TjVCTW",
+    "full_width_banner_jhgkBd",
+    "carousel_jBN4Fr",
+    "accordions_q49gkK",
+    "166904322806a89075"
+  ]
+}

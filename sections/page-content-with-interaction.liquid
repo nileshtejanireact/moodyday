@@ -1,0 +1,357 @@
+{{- 'faq-individual.css' | asset_url | stylesheet_tag -}}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} > div {
+    padding-block-start: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_top }});
+    padding-block-end: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_bottom }});
+  }
+
+  {%- if section.settings.enable_custom_colors -%}
+    #shopify-section-{{ section.id }} .color-{{ section.settings.color_scheme }} {
+      {%- render 'section-variables', section: section -%}
+    }
+  {%- endif -%}
+{%- endstyle -%}
+
+{%- liquid
+  assign views_min = 200 
+  assign views_max = 500
+  assign views_diff = views_max | minus: views_min
+  assign views_random_number = "now" | date: "%N" | modulo: views_diff | plus: views_min
+
+  assign likes_min = 100
+  assign likes_max = 300
+  assign likes_diff = likes_max | minus: likes_min
+  assign likes_random_number = "now" | date: "%N" | modulo: likes_diff | plus: likes_min
+-%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="faq-individual section__padding--{{ section.settings.section_padding }}">
+    <div 
+      class="container {{ section.settings.section_width }}"
+      {% if section.settings.section_width == 'custom' %}
+        style="--page-width: {{ section.settings.section_width_custom }}px"
+      {% endif %}
+    >
+      {%- if section.settings.breadcrumbs -%}
+        {%- render 'breadcrumbs', alignment: 'center' -%}
+      {%- endif -%}
+
+      {%- if section.settings.show_page_title -%}
+        <h1 class="section__heading h1 {{ section.settings.page_title_alignment }}">{{- page.title -}}</h1>
+      {%- endif -%}
+
+      <social-interactions 
+        class="social-interactions"
+        data-handle="{{ page.handle }}"
+      >
+        <div>
+          <div class="verify-badge__wrapper">
+            <span>Answer</span>
+            <span class="verify-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 512 512"><path fill="currentColor" d="M256 0C115.39 0 0 115.39 0 256s115.39 256 256 256 256-115.39 256-256S396.61 0 256 0zm-30.981 372.44L112.914 260.336l42.422-42.422 71.646 71.646 143.833-130.752 40.371 44.385L225.019 372.44z"></path></svg> Verified
+            </span>
+          </div>
+          <div>
+            <span data-bookmark>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 511.958 511.958"><path fill="currentColor" d="M400.579 0h-289.2C85.892 0 64.246 20.556 64.246 47.133v427.63c.075 33.733 41.277 49.561 64.701 25.882l110.235-110.204c8.834-9.216 24.76-9.216 33.594 0l110.235 110.204c23.434 23.688 64.631 7.836 64.701-25.882V47.133C447.712 20.556 426.066 0 400.579 0z"></path></svg>
+            </span>
+          </div>
+        </div>
+        <div class="box">
+          <div>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 14" width="18" height="14"><path fill="currentColor" d="m9 4.1c-1.6 0-2.9 1.3-2.9 2.9 0 1.6 1.3 2.9 2.9 2.9 1.6 0 2.9-1.3 2.9-2.9 0-1.6-1.3-2.9-2.9-2.9zm-0.22 2.04c-0.36 0-0.66 0.3-0.66 0.66h-0.96c0.02-0.9 0.74-1.62 1.62-1.62z"/><path fill="currentColor" d="m17.79 6.4c-0.98-1.22-4.47-5.19-8.79-5.19-4.32 0-7.81 3.97-8.79 5.19-0.28 0.34-0.28 0.84 0 1.2 0.98 1.22 4.47 5.19 8.79 5.19 4.32 0 7.81-3.97 8.79-5.19 0.28-0.34 0.28-0.84 0-1.2zm-8.79 4.8c-2.32 0-4.2-1.88-4.2-4.2 0-2.32 1.88-4.2 4.2-4.2 2.32 0 4.2 1.88 4.2 4.2 0 2.32-1.88 4.2-4.2 4.2z"/></svg>
+            <span data-views>{{ views_random_number }}k+ Views</span>
+          </div>
+          <div>
+            <button class="button" data-like>
+              <span data-like-count>{{ likes_random_number }}</span>
+              &nbsp;likes&nbsp;&nbsp;
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 511.999 511.999"><path fill="#228d26" d="M15.34 224.948c-8.365 0-15.146 6.782-15.146 15.146v222.458c0 8.365 6.782 15.146 15.146 15.146h91.253v-252.75H15.34zM511.805 308.587c0-19.227-10.331-36.087-25.733-45.321a52.504 52.504 0 0 0 9.362-29.985c0-29.113-23.686-52.799-52.799-52.799H331.177c3.416-15.48 8.088-38.709 11.341-63.026 8.466-63.281 2.68-98.376-18.207-110.445-13.022-7.523-27.062-9.049-39.534-4.301-9.635 3.67-22.647 12.693-30.062 34.838l-29.294 76.701c-14.851 36.677-60.33 75.182-88.535 96.473V484.4C189.16 502.716 243.708 512 299.358 512h121.446c29.113 0 52.799-23.686 52.799-52.799a52.481 52.481 0 0 0-7.93-27.804c17.601-8.572 29.759-26.646 29.759-47.503a52.504 52.504 0 0 0-9.362-29.985c15.404-9.234 25.735-26.095 25.735-45.322z"></path></svg>
+            </button>
+            <button class="button" data-dislike>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 512 512"><path fill="#c40202" d="M0 21.94h120v316.72H0zM490.913 236.762c6.387-8.498 10.178-19.053 10.178-30.478 0-16.927-8.325-31.938-21.087-41.181 6.388-8.498 10.179-19.053 10.179-30.479 0-16.927-8.315-31.946-21.077-41.189a50.57 50.57 0 0 0 10.168-30.47c0-28.027-22.802-50.829-50.83-50.829H268.426a218.299 218.299 0 0 0-76.908 13.945L150 41.651v262.49c48.654 52.353 93.186 102.323 101.206 115.159v58.999c0 11.891 9.673 21.565 21.564 21.565 49.039 0 88.936-39.897 88.936-88.936v-26.613l-16.08-55.543H461.17c28.027 0 50.83-22.802 50.83-50.829 0-16.927-8.325-31.938-21.087-41.181z"></path></svg>
+            </button>
+          </div>
+        </div>
+      </social-interactions>
+
+      <div class="rte">
+        {{- page.content -}}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page content: Interaction",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "breadcrumbs",
+      "label": "t:sections.global.element.breadcrumbs.show_breadcrumbs.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_page_title",
+      "label": "t:sections.main-page.settings.show_page_title.label",
+      "info": "t:sections.main-page.settings.show_page_title.info",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "page_title_alignment",
+      "label": "t:sections.global.content.alignment.for__page_title.label",
+      "options": [
+        {
+          "value": "text-start",
+          "label": "t:sections.global.content.alignment.options.start.label"
+        },
+        {
+          "value": "text-center",
+          "label": "t:sections.global.content.alignment.options.center.label"
+        },
+        {
+          "value": "text-end",
+          "label": "t:sections.global.content.alignment.options.end.label"
+        }
+      ],
+      "default": "text-center"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.global.header.settings.content",
+      "info": "t:sections.global.header.settings.info"
+    },
+    {
+      "type": "select",
+      "id": "section_padding",
+      "label": "Section padding",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.global.section_width.label",
+      "options": [
+        {
+          "value": "max-w-page",
+          "label": "t:sections.global.section_width.options.page.label"
+        },
+        {
+          "value": "max-w-fluid",
+          "label": "t:sections.global.section_width.options.fluid.label"
+        },
+        {
+          "value": "max-w-full",
+          "label": "t:sections.global.section_width.options.full.label"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ],
+      "default": "max-w-page"
+    },
+    {
+      "type": "number",
+      "id": "section_width_custom",
+      "label": "Custom container width (in px)",
+      "default": 1200,
+      "visible_if": "{{ section.settings.section_width == 'custom' }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "t:sections.global.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.global.settings.spacing.settings.spacing_top.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "No"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.global.settings.spacing.settings.spacing_bottom.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "No"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Custom colors"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_custom_colors",
+      "label": "Use custom colors"
+    },
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "gradient_background",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_background",
+      "label": "Secondary background"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "color_foreground",
+      "label": "Primary text"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_text",
+      "label": "Secondary text"
+    },
+    {
+      "type": "color",
+      "id": "color_border",
+      "label": "Border"
+    },
+    {
+      "type": "color",
+      "id": "color_button_background",
+      "label": "Filled button background"
+    },
+    {
+      "type": "color",
+      "id": "color_button_text",
+      "label": "Filled button label"
+    },
+    {
+      "type": "color",
+      "id": "color_button_border",
+      "label": "Filled button border"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_background",
+      "label": "Filled button hover background"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_text",
+      "label": "Filled button hover label"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_border",
+      "label": "Filled button hover border"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_background",
+      "label": "Outlined button background"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_text",
+      "label": "Outlined button label"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_border",
+      "label": "Outlined button border"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_background",
+      "label": "Outlined button hover background"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_text",
+      "label": "Outlined button hover label"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_border",
+      "label": "Outlined button hover border"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page content: Interaction"
+    }
+  ]
+}
+{% endschema %}

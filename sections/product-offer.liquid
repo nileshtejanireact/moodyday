@@ -1,0 +1,420 @@
+{{ 'section-product-offer.css' | asset_url | stylesheet_tag }}
+<script src="{{- 'section-product-offer.js' | asset_url -}}" defer="defer"></script>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .product-offer-section {
+    padding-block-start: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_top }});
+    padding-block-end: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_bottom }});
+  }
+
+  {% if section.settings.enable_custom_colors %}
+    #shopify-section-{{ section.id }} .color-{{ section.settings.color_scheme }} {
+      {%- render 'section-variables', section: section -%}
+    }
+  {% endif %}
+{%- endstyle -%}
+
+{% if section.settings.collection != empty %}
+  {% assign collection = section.settings.collection %}
+  <product-offer 
+    class="product-offer-section color-{{ section.settings.color_scheme }} gradient" 
+    id="ProductOffer"
+    data-quantity="{{ section.settings.products_quantity | default: 3 }}"
+  >
+    {%- if section.settings.heading != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+      <div class="section__head text-center">
+        <div 
+          class="container {{ section.settings.section_width }}"
+          {% if section.settings.section_width == 'custom' %}
+            style="--page-width: {{ section.settings.section_width_custom }}px"
+          {% endif %}
+        >
+          <div class="section__head-title">
+            <h2 class="section__heading">{{- section.settings.heading -}}</h2>
+            {%- if section.settings.subheading != blank -%}
+              <h3 class="section__subheading rte">{{ section.settings.subheading }}</h3>
+            {%- endif -%}
+            {%- if section.settings.text != blank -%}
+              <div class="section__text rte">
+                {{ section.settings.text }}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="section__body">
+      <div 
+        class="container {{ section.settings.section_width }}"
+        {% if section.settings.section_width == 'custom' %}
+          style="--page-width: {{ section.settings.section_width_custom }}px"
+        {% endif %}
+      >
+        <div class="product-offer-section__wrapper">
+          <div class="product-offer-section__products-wrapper">
+            {%- if section.settings.select_products_text != blank -%}
+              <h5 class="product-offer-section__products-heading">
+                {{ section.settings.select_products_text }}
+              </h5>
+            {%- endif -%}
+            <div class="product-offer-section__products grid-{{ section.settings.columns_mobile }}-mobile grid-{{ section.settings.columns_desktop }}-desktop">
+              {% for product in collection.products %}
+                {%- if product.handle == 'exclusive-trio'
+                  or product.metafields.inventory.ShappifyHidden
+                  or product.tags contains 'not-for-sale'
+                  or product.tags contains 'special-day-offer'
+                  or product.tags contains 'not-for-sale'
+                  or product.tags contains 'not-for-sale'
+                  or product.tags contains 'hide_collection'
+                  or product.title contains 'Sustainable Nails Pack'
+                -%}
+                  {%- continue -%}
+                {%- endif -%}
+                {%- render 'offer-product', product: product, section: section -%}
+              {% endfor %}
+            </div>
+          </div>
+          <div class="product-offer-section__selected-products">
+            <div class="product-offer-section__selected-products-list hidden" data-selected-products-list>
+              <slot name="selected-products"> </slot>
+            </div>
+            <div class="product-offer-section__empty-message">
+              <div class="product-offer-section__empty-mainmessage">
+                {{ section.settings.empty_message | replace:'$count', '<span data-products-count>0</span>' }}
+              </div>
+              <div class="product-offer-section__empty-submessage">
+                {{ section.settings.empty_submessage }}
+              </div>
+            </div>
+            <div class="product-offer-section__add-to-cart hidden">
+              {%- if section.settings.free_message != blank -%}
+                <p class="product-offer-section__free-text hidden">{{ section.settings.free_message }}</p>
+              {%- endif -%}
+              <button class="button button--filled" id="add-offer-to-cart-button" data-action="add-offer-to-cart">
+                {{ section.settings.cta_bundle | default: 'Add to cart' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </product-offer>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product Offer",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product Offer",
+      "info": "This section uses a collection, it is ideal for discounts that apply after a specific number of items are added to the cart."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Offer Collection",
+      "info": "Select the collection that contains the products for this offer."
+    },
+    {
+      "type": "range",
+      "id": "products_quantity",
+      "label": "Minimum quantity",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "B.Y.O.B"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "FANTASTIC FOUR DEAL"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<h4>BUY 3 SUSTAINABLE NAILS SETS & GET 1 FREE*</h4><p>* To avail this offer, you must select more than three sets</p>"
+    },
+    {
+      "type": "header",
+      "content": "Grid settings"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Mobile columns",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "header",
+      "content": "Additional content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "select_products_text",
+      "label": "Select products message",
+      "default": "CHOOSE 3 SUSTAINABLE NAILS"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Call to Action Text for Products",
+      "default": "Add to cart"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "empty_message",
+      "label": "Empty Message Heading",
+      "default": "0 Products Selected"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "empty_submessage",
+      "label": "Empty Message Subheading",
+      "default": "Add at least 3 to build your bundle"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "free_message",
+      "label": "Free product message",
+      "default": "ADD Free Sustainable Nails Set Of Your Choice"
+    },
+    {
+      "type": "text",
+      "id": "cta_bundle",
+      "label": "Bundle Call to Action",
+      "default": "Add Bundle to Cart"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.global.header.settings.content",
+      "info": "t:sections.global.header.settings.info"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.global.section_width.label",
+      "options": [
+        {
+          "value": "max-w-page",
+          "label": "t:sections.global.section_width.options.page.label"
+        },
+        {
+          "value": "max-w-fluid",
+          "label": "t:sections.global.section_width.options.fluid.label"
+        },
+        {
+          "value": "max-w-full",
+          "label": "t:sections.global.section_width.options.full.label"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ],
+      "default": "max-w-page"
+    },
+    {
+      "type": "number",
+      "id": "section_width_custom",
+      "label": "Custom container width (in px)",
+      "default": 1200,
+      "visible_if": "{{ section.settings.section_width == 'custom' }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.global.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.global.spacing.spacing_top.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "t:sections.global.spacing.options.none.label"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.global.spacing.spacing_bottom.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "t:sections.global.spacing.options.none.label"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Custom colors"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_custom_colors",
+      "label": "Use custom colors"
+    },
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "gradient_background",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_background",
+      "label": "Secondary background"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "color_foreground",
+      "label": "Primary text"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_text",
+      "label": "Secondary text"
+    },
+    {
+      "type": "color",
+      "id": "color_border",
+      "label": "Border"
+    },
+    {
+      "type": "color",
+      "id": "color_button_background",
+      "label": "Filled button background"
+    },
+    {
+      "type": "color",
+      "id": "color_button_text",
+      "label": "Filled button label"
+    },
+    {
+      "type": "color",
+      "id": "color_button_border",
+      "label": "Filled button border"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_background",
+      "label": "Filled button hover background"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_text",
+      "label": "Filled button hover label"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_border",
+      "label": "Filled button hover border"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_background",
+      "label": "Outlined button background"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_text",
+      "label": "Outlined button label"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_border",
+      "label": "Outlined button border"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_background",
+      "label": "Outlined button hover background"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_text",
+      "label": "Outlined button hover label"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_border",
+      "label": "Outlined button hover border"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Offer",
+      "category": "Offers"
+    }
+  ]
+}
+{% endschema %}

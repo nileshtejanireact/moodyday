@@ -1,0 +1,1832 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "breadcrumbs": true,
+        "show_page_title": true,
+        "page_title_alignment": "text-center",
+        "info_title": "",
+        "info_content": "",
+        "section_width": "max-w-narrower",
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "4"
+      }
+    },
+    "rich_text_irUAf9": {
+      "type": "rich-text",
+      "name": "Richtext",
+      "settings": {
+        "link_label": "",
+        "heading": "THE NEW WAY OF DOING NAILS IN 2025 \\n <strong>WITH THE EASIEST, MOST CONVENIENT & AFFORDABLE AT-HOME NAIL SYSTEM</strong>",
+        "heading_size": "h4",
+        "text_alignment": "text-center",
+        "subheading": "",
+        "text": "",
+        "text_size": "large",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "border_radius": 50,
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "scheme-4",
+        "spacing_top": "2",
+        "spacing_bottom": "1",
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "#f0517a",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "rich_text_9FrQGi": {
+      "type": "rich-text",
+      "custom_css": [
+        "strong {color: #f17494;}"
+      ],
+      "name": "Richtext",
+      "settings": {
+        "link_label": "",
+        "heading": "",
+        "heading_size": "h2",
+        "text_alignment": "text-center",
+        "subheading": "",
+        "text": "<p>Specifically designed to give you <strong>salon-worthy nails at home in 10 minutes without the cost, hassle & anxiety of salon visits</strong> - no experience needed, no mess, certified non-toxic and lasts up to 2 weeks!</p>",
+        "text_size": "large",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "border_radius": 50,
+        "section_padding": "default",
+        "section_width": "custom",
+        "section_width_custom": 1000,
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "multiimage_with_text_W9eiyJ": {
+      "type": "multiimage-with-text",
+      "blocks": {
+        "slide_image_eGCtDi": {
+          "type": "slide_image",
+          "settings": {
+            "image": "shopify://shop_images/Deluxe_Set_NEW_with_Erase_Pad.png"
+          }
+        },
+        "slide_image_XeXDV3": {
+          "type": "slide_image",
+          "settings": {
+            "image": "shopify://shop_images/SMB-2025-LP-MultiStep-IMG-1-1.jpg"
+          }
+        },
+        "slide_image_gijrQQ": {
+          "type": "slide_image",
+          "settings": {
+            "image": "shopify://shop_images/SMB-2025-LP-MultiStep-IMG-4-1.jpg"
+          }
+        },
+        "slide_image_QeUFEE": {
+          "type": "slide_image",
+          "settings": {
+            "image": "shopify://shop_images/SMB-2025-LP-MultiStep-IMG-2-2_compressed.gif"
+          }
+        },
+        "slide_image_QRYffc": {
+          "type": "slide_image",
+          "settings": {
+            "image": "shopify://shop_images/5.gif"
+          }
+        },
+        "slide_image_MDmbmk": {
+          "type": "slide_image",
+          "settings": {
+            "image": "shopify://shop_images/6_cb1c363e-6dbd-48f5-a7d2-cafe7b6412b6.jpg"
+          }
+        },
+        "slide_image_rVJh6M": {
+          "type": "slide_image",
+          "settings": {
+            "image": "shopify://shop_images/SMB-2025-LP-MultiStep-IMG-6.jpg"
+          }
+        },
+        "slide_image_rVXV6M": {
+          "type": "slide_image",
+          "settings": {
+            "image": "shopify://shop_images/SMB-2025-LP-MultiStep-IMG-7-1.jpg"
+          }
+        },
+        "heading_Ck8bGP": {
+          "type": "heading",
+          "settings": {
+            "heading": "SISTACO MINERAL BOND NAIL SYSTEM &trade;",
+            "secondary_heading": "",
+            "heading_size": "h3",
+            "heading_case": "none"
+          }
+        },
+        "review_images_with_text_zNr6mt": {
+          "type": "review_images_with_text",
+          "settings": {
+            "image_1": "shopify://shop_images/review_image_1.png",
+            "image_2": "shopify://shop_images/review_image_2.jpg",
+            "image_3": "shopify://shop_images/review_image_3.jpg",
+            "image_4": "shopify://shop_images/review_image_4.jpg",
+            "review_count": 5,
+            "small_text": "300,000+ Happy Customers"
+          }
+        },
+        "divider_kTeNKV": {
+          "type": "divider",
+          "settings": {
+            "spacing_bottom": "1"
+          }
+        },
+        "richtext_Ukd7FF": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>✅ <strong>Quick and Easy Application:</strong> No experience needed – simply brush on (no dipping, no drilling), and nails are done effortlessly in under 10 minutes, so you can spend more time with family and friends and less time stressing over salon visits.</p><p>✅ <strong>Affordable Glamour:</strong> Achieve flawless nails for just under $2 per manicure, compared to salon costs of $60+ per session, making it the perfect solution in today’s rising cost of living.</p><p>✅ <strong>Non-Toxic:</strong> All of our products are 16-free, HEMA/methacrylate-free, cruelty-free, and vegan – with no harsh odours or toxic chemicals which are usually found in nail products. </p><p>✅ <strong>Long-Lasting Results:</strong> Enjoy up to 2-3 weeks of chip-free, salon-worthy nails – no need to worry about constant touch-ups.</p><p>✅ <strong>Hassle-Free Removal: </strong>Our Erase Pads make removal quick and simple – no damage, no mess, and gentle on your nails and skin.</p><p>✅ <strong>Get Tons of Compliments:</strong> People won't believe you did it yourself – expect jaws to drop when they find out these stunning nails were done at home!</p>",
+            "text_size": "medium",
+            "mobile_text_size": "medium",
+            "enable_text_alignment": false,
+            "text_alignment": "start"
+          }
+        },
+        "spacing_66nNJp": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 15,
+            "tablet_spacing": 15,
+            "mobile_spacing": 15
+          }
+        },
+        "button_QyeXMA": {
+          "type": "button",
+          "settings": {
+            "button_label": "BUILD MY NAIL SET",
+            "button_link": "",
+            "button_style": "button--filled",
+            "button_radius": 10,
+            "button_classes": "button--large",
+            "button_attributes": "is=\"bundle-products-modal-opener\" data-modal=\"multi-step-bundle-products\""
+          }
+        }
+      },
+      "block_order": [
+        "slide_image_eGCtDi",
+        "slide_image_XeXDV3",
+        "slide_image_gijrQQ",
+        "slide_image_QeUFEE",
+        "slide_image_QRYffc",
+        "slide_image_MDmbmk",
+        "slide_image_rVJh6M",
+        "slide_image_rVXV6M",
+        "heading_Ck8bGP",
+        "review_images_with_text_zNr6mt",
+        "divider_kTeNKV",
+        "richtext_Ukd7FF",
+        "spacing_66nNJp",
+        "button_QyeXMA"
+      ],
+      "custom_css": [
+        ".section__button {text-align: center;}"
+      ],
+      "name": "Multiimage with text",
+      "settings": {
+        "section_layout": "horizontal",
+        "image_aspect_ratio": "auto",
+        "media_height": "auto",
+        "desktop_media_position": "start",
+        "mobile_media_position": "start",
+        "media_corner_radius": 15,
+        "media_corner_radius_mobile": 15,
+        "content_alignment": "start",
+        "show_thumbs": true,
+        "number_of_thumbnails": 6,
+        "section_width": "custom",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "small",
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "4",
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "#66ceaa",
+        "color_button_text": "#ffffff",
+        "color_button_border": "#66ceaa",
+        "color_button_hover_background": "#66ceaa",
+        "color_button_hover_text": "#ffffff",
+        "color_button_hover_border": "#66ceaa",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "image_with_text_TAPygW": {
+      "type": "image-with-text",
+      "blocks": {
+        "richtext_AMUF97": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p><strong>The Sistaco Mineral Bond Nail System is a complete system with a year’s worth of manicures that helps women get flawless nails at home in under 10 minutes…</strong></p><p><strong>WITHOUT</strong></p><p>❌ Spending hours at costly salons with hassle and anxiety</p><p>❌ Damaging your nails with harsh drilling, filing, and chemicals</p><p>❌ Wasting time on messy, complicated nail systems</p><p>❌ Settling for nails that chip or peel after just a few days</p><p>❌ Inhaling toxic fumes or dealing with unpleasant odours</p><p><strong>We do NOT encourage spending hours on your nail routine…</strong></p><p>Instead, we’ll help you achieve flawless nails in no time that last up to 2-3 weeks, all at an affordable price...</p><p>And guide you to enjoy a stress-free, quick nail experience, so you can spend more time with friends and family and save money amidst the rising cost of living.</p>",
+            "text_size": "medium",
+            "text_size_custom_desktop": 14,
+            "mobile_text_size": "medium",
+            "text_size_custom_mobile": 12,
+            "rounded_number": false,
+            "enable_text_alignment": false,
+            "text_alignment": "start",
+            "custom_bullet_list": false,
+            "item_color": "#000000",
+            "item_bg": "#ffffff"
+          }
+        },
+        "spacing_XYmWgT": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 15,
+            "tablet_spacing": 15,
+            "mobile_spacing": 15
+          }
+        },
+        "button_fRkWKg": {
+          "type": "button",
+          "settings": {
+            "button_label": "GET FLAWLESS NAILS NOW",
+            "button_link": "",
+            "button_style": "button--filled",
+            "border_radius": 8,
+            "button_classes": "button--large",
+            "button_attributes": "is=\"bundle-products-modal-opener\" data-modal=\"multi-step-bundle-products\"",
+            "show_below": false
+          }
+        },
+        "heading_gYJKqH": {
+          "type": "heading",
+          "settings": {
+            "heading_large": "",
+            "heading_size_xl_desktop": 75,
+            "heading_size_xl_mobile": 75,
+            "heading": "<strong>WHAT’S THE REVOLUTIONARY NAIL SYSTEM ALL ABOUT?</strong>",
+            "heading_size": "h3",
+            "heading_size_custom_desktop": 25,
+            "heading_size_custom_mobile": 25,
+            "heading_case": "none",
+            "show_above": "both"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_AMUF97",
+        "spacing_XYmWgT",
+        "button_fRkWKg",
+        "heading_gYJKqH"
+      ],
+      "custom_css": [
+        ".section__button {text-align: center;}"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "image": "shopify://shop_images/Powder_Review.jpg",
+        "hide_media_on_mobile": false,
+        "hide_media_on_desktop": false,
+        "image_aspect_ratio": "1/1",
+        "media_height": "auto",
+        "desktop_media_position": "start",
+        "mobile_media_position": "start",
+        "grid_width": 50,
+        "media_corner_radius": 15,
+        "media_corner_radius_mobile": 15,
+        "content_position": "start",
+        "content_alignment": "start",
+        "content_alignment_mobile": "start",
+        "media_heading": "",
+        "media_text": "",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "custom",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "extra--small",
+        "color_scheme": "scheme-1",
+        "section_border": false,
+        "spacing_top": "0",
+        "spacing_bottom": "4",
+        "enable_custom_colors": true,
+        "color_background": "#fffdf5",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "#66ceaa",
+        "color_button_text": "#ffffff",
+        "color_button_border": "#66ceaa",
+        "color_button_hover_background": "#66ceaa",
+        "color_button_hover_text": "#ffffff",
+        "color_button_hover_border": "#66ceaa",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "image_with_text_769CCT": {
+      "type": "image-with-text",
+      "blocks": {
+        "richtext_Pd9yWR": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>Here’s exactly what makes the Sistaco Mineral Bond Nail System the most efficient way to achieve flawless nails at home in 2025:</p><p>1️⃣ <strong>Base Coat (Enough for a year’s worth of manicures):</strong> Specially formulated to provide the perfect foundation for long-lasting, chip-free nails…</p><p>2️⃣ <strong>Top Coat (Enough for a year’s worth of manicures):</strong> The finishing touch for a glossy, sleek, and ultra-durable manicure that won’t easily chip…</p><p>3️⃣ <strong>LED Lamp (36W with Side Lights):</strong> Designed for quick, efficient curing and drying, ensuring a flawless finish in no time — and unlike UV, it’s safer for your skin…</p><p>4️⃣ <strong>Mineral Based Nail Powders (Colours of your choice):</strong> Choose from a diverse range of 200+ shades to match any style, mood, or occasion — giving you a year’s worth of stunning manicures with endless options…</p><p>5️⃣ <strong>Mineral Bond Applicator:</strong> Designed for easy, mess-free application, gliding on smoothly with perfect control…</p><p>6️⃣ <strong>Colour-mixing Pots (set of 2):</strong> Empowering you to unleash your creativity by mixing colours for a custom, one-of-a-kind look…</p><p>7️⃣ <strong><em>[BONUS]</em> FREE Erase Pads:</strong> Soft, ready-to-use pads that remove your nail colour without damaging your nails — quick, easy, and gentle on your nails. </p>",
+            "text_size": "medium",
+            "text_size_custom_desktop": 14,
+            "mobile_text_size": "medium",
+            "text_size_custom_mobile": 12,
+            "rounded_number": false,
+            "enable_text_alignment": false,
+            "text_alignment": "start",
+            "custom_bullet_list": false,
+            "item_color": "#000000",
+            "item_bg": "#ffffff"
+          }
+        },
+        "spacing_yd3w9r": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 30,
+            "tablet_spacing": 15,
+            "mobile_spacing": 15
+          }
+        },
+        "button_TyLanM": {
+          "type": "button",
+          "settings": {
+            "button_label": "BUILD MY NAIL SYSTEM",
+            "button_link": "#",
+            "button_style": "button--filled",
+            "border_radius": 8,
+            "button_classes": "button--large",
+            "button_attributes": "is=\"bundle-products-modal-opener\" data-modal=\"multi-step-bundle-products\"",
+            "show_below": false
+          }
+        },
+        "heading_4V9eLF": {
+          "type": "heading",
+          "settings": {
+            "heading_large": "",
+            "heading_size_xl_desktop": 75,
+            "heading_size_xl_mobile": 75,
+            "heading": "<strong>WHAT ARE YOU GETTING IN THIS NAIL SYSTEM?</strong>",
+            "heading_size": "h3",
+            "heading_size_custom_desktop": 25,
+            "heading_size_custom_mobile": 25,
+            "heading_case": "none",
+            "show_above": "both"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_Pd9yWR",
+        "spacing_yd3w9r",
+        "button_TyLanM",
+        "heading_4V9eLF"
+      ],
+      "custom_css": [
+        ".section-image-with-text .button:not(.button--text) {max-width: 40.5rem;}",
+        ".section__button {text-align: center;}",
+        "em {color: #219653; font-style: normal;}"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "image": "shopify://shop_images/image_3_428ee8df-8315-407e-b6b1-dd3cb438dd26.png",
+        "hide_media_on_mobile": false,
+        "hide_media_on_desktop": false,
+        "image_aspect_ratio": "auto",
+        "media_height": "auto",
+        "desktop_media_position": "start",
+        "mobile_media_position": "start",
+        "grid_width": 50,
+        "media_corner_radius": 15,
+        "media_corner_radius_mobile": 15,
+        "content_position": "start",
+        "content_alignment": "start",
+        "content_alignment_mobile": "start",
+        "media_heading": "",
+        "media_text": "",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "custom",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "extra--small",
+        "color_scheme": "scheme-1",
+        "section_border": false,
+        "spacing_top": "0",
+        "spacing_bottom": "2",
+        "enable_custom_colors": true,
+        "color_background": "#ffffff",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "#66ceaa",
+        "color_button_text": "#ffffff",
+        "color_button_border": "#66ceaa",
+        "color_button_hover_background": "#66ceaa",
+        "color_button_hover_text": "#ffffff",
+        "color_button_hover_border": "#66ceaa",
+        "color_secondary_button_background": "#66ceaa",
+        "color_secondary_button_text": "#ffffff",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "image_with_text_LWJ9kB": {
+      "type": "image-with-text",
+      "blocks": {
+        "richtext_hxRtdd": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>Whether you’re at home, work, shopping, or out and about, people will keep asking: <em><strong>“Where did you get your nails done?” </strong></em>🔥🔥🔥<br/><br/>And they’ll be shocked when you say you did it yourself. It's the kind of attention you’ll love to receive, all from a hassle-free at-home manicure.</p><p>Plus, this isn’t just us saying it – it’s what our customers are experiencing every day…and they can’t stop talking about it.</p>",
+            "text_size": "medium",
+            "text_size_custom_desktop": 14,
+            "mobile_text_size": "medium",
+            "text_size_custom_mobile": 12,
+            "rounded_number": false,
+            "enable_text_alignment": false,
+            "text_alignment": "start",
+            "custom_bullet_list": false,
+            "item_color": "#000000",
+            "item_bg": "#ffffff"
+          }
+        },
+        "button_bmxM8p": {
+          "type": "button",
+          "settings": {
+            "button_label": "GET FLAWLESS NAILS NOW",
+            "button_link": "#",
+            "button_style": "button--filled",
+            "border_radius": 8,
+            "button_classes": "button--large",
+            "button_attributes": "is=\"bundle-products-modal-opener\" data-modal=\"multi-step-bundle-products\"",
+            "show_below": false
+          }
+        },
+        "heading_eYDb4G": {
+          "type": "heading",
+          "settings": {
+            "heading_large": "",
+            "heading_size_xl_desktop": 75,
+            "heading_size_xl_mobile": 75,
+            "heading": "<strong>⚠️ Disclaimer: As soon as you do your nails with our game-changing MINERAL BOND nail system, you’ll be flooded with compliments from everyone – friends, family, even strangers!</strong>",
+            "heading_size": "h3",
+            "heading_size_custom_desktop": 25,
+            "heading_size_custom_mobile": 25,
+            "heading_case": "none",
+            "show_above": "both"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_hxRtdd",
+        "button_bmxM8p",
+        "heading_eYDb4G"
+      ],
+      "custom_css": [
+        ".section__button {text-align: center;}"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "image": "shopify://shop_images/SMB-IMGS-Compliments_Violet_Sky_-_V2.jpg",
+        "hide_media_on_mobile": false,
+        "hide_media_on_desktop": false,
+        "image_aspect_ratio": "1/1",
+        "media_height": "auto",
+        "desktop_media_position": "start",
+        "mobile_media_position": "start",
+        "grid_width": 60,
+        "media_corner_radius": 15,
+        "media_corner_radius_mobile": 15,
+        "content_position": "start",
+        "content_alignment": "start",
+        "content_alignment_mobile": "start",
+        "media_heading": "",
+        "media_text": "",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "custom",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "extra--small",
+        "color_scheme": "scheme-1",
+        "section_border": false,
+        "spacing_top": "2",
+        "spacing_bottom": "2",
+        "enable_custom_colors": true,
+        "color_background": "#fffdf5",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "#66ceaa",
+        "color_button_text": "#ffffff",
+        "color_button_border": "#66ceaa",
+        "color_button_hover_background": "#66ceaa",
+        "color_button_hover_text": "#ffffff",
+        "color_button_hover_border": "#66ceaa",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "carousel_7RygXY": {
+      "type": "carousel",
+      "blocks": {
+        "card_cFVYgQ": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "background",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/SMB-IMGS-Before_and_After-1_Cofetti.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_CYkiPM": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "background",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/SMB-IMGS-Before_and_After-1_Petunia.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_awdXYL": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "background",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/SMB-IMGS-Before_and_After-1_Cranberry.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_NYBbJd": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "background",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/SMB-IMGS-Before_and_After-SC-1_Wine_Rose_Gold.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_Cf8ean": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "background",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/SMB-IMGS-Before_and_After-SC-2_Pink_Shatter.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        }
+      },
+      "block_order": [
+        "card_cFVYgQ",
+        "card_CYkiPM",
+        "card_awdXYL",
+        "card_NYBbJd",
+        "card_Cf8ean"
+      ],
+      "name": "t:sections.carousel.name",
+      "settings": {
+        "section_id": "",
+        "show_navigation_arrows": true,
+        "show_dots": false,
+        "enable_slider": true,
+        "loop": true,
+        "center_slider": true,
+        "center_slider_offset": 300,
+        "slideshow_autoplay_interval": 0,
+        "slides_per_view": 3,
+        "layout": "layout-2",
+        "heading": "<strong>REAL AUSTRALIANS, REAL RESULTS</strong> ",
+        "heading_size": "h2",
+        "svg_code_map": "<svg width=\"32px\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" x=\"0px\" y=\"0px\" viewbox=\"0 0 55.2 38.4\" style=\"enable-background:new 0 0 55.2 38.4\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"preserve\"><g><path fill=\"#00008B\" d=\"M52.17,0H3.03C1.36,0,0,1.36,0,3.03v32.33c0,1.67,1.36,3.03,3.03,3.03h49.13c1.67,0,3.03-1.37,3.03-3.03V3.03 C55.2,1.36,53.83,0,52.17,0L52.17,0z\"></path><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"16.07,22.94 17.08,26.1 20.19,24.92 18.35,27.7 21.21,29.39 17.9,29.68 18.36,32.98 16.07,30.56 13.77,32.98 14.23,29.68 10.92,29.39 13.78,27.7 11.94,24.92 15.05,26.1 16.07,22.94\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"43.16,28.64 43.64,30.14 45.12,29.58 44.25,30.9 45.61,31.71 44.03,31.85 44.25,33.42 43.16,32.27 42.07,33.42 42.28,31.85 40.71,31.71 42.07,30.9 41.19,29.58 42.67,30.14 43.16,28.64\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"43.16,5.17 43.64,6.67 45.12,6.11 44.25,7.43 45.61,8.24 44.03,8.38 44.25,9.95 43.16,8.8 42.07,9.95 42.28,8.38 40.71,8.24 42.07,7.43 41.19,6.11 42.67,6.67 43.16,5.17\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"36.25,14.7 36.74,16.21 38.22,15.65 37.34,16.97 38.7,17.78 37.13,17.91 37.34,19.48 36.25,18.33 35.16,19.48 35.38,17.91 33.8,17.78 35.16,16.97 34.29,15.65 35.77,16.21 36.25,14.7\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"50.98,12.35 51.47,13.86 52.95,13.3 52.07,14.62 53.43,15.43 51.86,15.57 52.07,17.13 50.98,15.99 49.89,17.13 50.11,15.57 48.53,15.43 49.89,14.62 49.02,13.3 50.5,13.86 50.98,12.35\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"46.68,19.42 47.06,20.36 48.07,20.43 47.3,21.08 47.54,22.07 46.68,21.54 45.82,22.07 46.06,21.08 45.28,20.43 46.3,20.36 46.68,19.42\"></polygon><path fill=\"#FFFFFF\" d=\"M0.23,1.87l27.62,13.81h3.51v-1.75L3.51,0H3.03C1.78,0,0.69,0.77,0.23,1.87L0.23,1.87z M31.36,0v1.75 L3.51,15.68H0v-1.75L27.85,0H31.36L31.36,0z\"></path><path fill=\"#FFFFFF\" d=\"M13.07,0v15.68h5.23V0H13.07L13.07,0z M0,5.23v5.23h31.36V5.23H0L0,5.23z\"></path><path fill=\"#FF0000\" d=\"M0,6.27v3.14h31.36V6.27H0L0,6.27z M14.11,0v15.68h3.14V0H14.11L14.11,0z\"></path><path fill=\"#FF0000\" d=\"M0,15.68l10.45-5.23h2.34L2.34,15.68H0L0,15.68z M0.48,1.41c0.2-0.31,0.45-0.58,0.74-0.8l9.24,4.62H8.12 L0.48,1.41L0.48,1.41z M18.57,5.23L29.02,0h2.34L20.9,5.23H18.57L18.57,5.23z M31.36,15.68L20.9,10.45h2.34l8.11,4.06V15.68 L31.36,15.68z\"></path></g></svg>",
+        "subheading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "card_layout": "layout-1",
+        "section_padding": "default",
+        "section_width": "custom",
+        "section_width_custom": 1200,
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "image_with_text_NVDfXU": {
+      "type": "image-with-text",
+      "blocks": {
+        "richtext_3VVVRK": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p><strong>You’re Getting the Easiest, Most Convenient, and Affordable Nail System — Backed by 300,000+ Happy Customers and 140,000+ Members in Our “Sistaco Collective” Facebook Group</strong><br/><br/>Unlike outdated nail solutions — dip powders, polish, traditional systems, or expensive salon visits — Sistaco is made for the way we live today.</p><p>It’s non-toxic. Beginner-friendly. Mess-free. And it gives you salon-quality results from the comfort of your home.</p><p>We’ve taken everything that makes at-home manicures frustrating — dry time, mess, skill level, cost — and flipped it on its head to give you:</p><p><strong>A quicker, easier, and actually fun way to do your nails in 2025.</strong></p><p>This isn’t another old-school kit that leaves your nails chipped — or your home smelling like a salon.</p><p>Sistaco uses our <strong>signature Mineral Bond Formula</strong>, designed to brush-on effortlessly, dry in just 60 seconds, and last up to two weeks. No smudges. No waiting. No harsh fumes.</p><p>You don’t need experience. You don’t need hours. And you definitely don’t need a $60 salon appointment every two weeks — plus the time, energy, traveling cost, and hassle that comes with it.</p><p>And when you join Sistaco, you’re not just getting a nail system — You’re becoming part of a <strong>family of 140,000+ members</strong> in our<strong> “Sistaco Collective”</strong> Facebook Group.</p><p><strong>It’s where strangers become best friends.</strong></p><p>Where you’ll get real tips, honest answers, and compliments that brighten your day every time you share your mani.</p><p><strong>It’s encouragement, support, and community — at your fingertips.</strong></p>",
+            "text_size": "medium",
+            "text_size_custom_desktop": 14,
+            "mobile_text_size": "medium",
+            "text_size_custom_mobile": 12,
+            "rounded_number": false,
+            "enable_text_alignment": false,
+            "text_alignment": "start",
+            "custom_bullet_list": false,
+            "item_color": "#000000",
+            "item_bg": "#ffffff"
+          }
+        },
+        "spacing_QXzN69": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 15,
+            "tablet_spacing": 15,
+            "mobile_spacing": 15
+          }
+        },
+        "button_NTM4tt": {
+          "type": "button",
+          "settings": {
+            "button_label": "I AM READY TO MAKE THE SWITCH!",
+            "button_link": "#",
+            "button_style": "button--filled",
+            "border_radius": 8,
+            "button_classes": "button--large",
+            "button_attributes": "is=\"bundle-products-modal-opener\" data-modal=\"multi-step-bundle-products\"",
+            "show_below": false
+          }
+        }
+      },
+      "block_order": [
+        "richtext_3VVVRK",
+        "spacing_QXzN69",
+        "button_NTM4tt"
+      ],
+      "custom_css": [
+        ".section-image-with-text .button:not(.button--text) {max-width: 40.5rem;}",
+        ".section__button {text-align: center;}"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "image": "shopify://shop_images/6_cb1c363e-6dbd-48f5-a7d2-cafe7b6412b6.jpg",
+        "hide_media_on_mobile": false,
+        "hide_media_on_desktop": false,
+        "image_aspect_ratio": "1/1",
+        "media_height": "auto",
+        "desktop_media_position": "start",
+        "mobile_media_position": "start",
+        "grid_width": 50,
+        "media_corner_radius": 15,
+        "media_corner_radius_mobile": 15,
+        "content_position": "start",
+        "content_alignment": "start",
+        "content_alignment_mobile": "start",
+        "media_heading": "",
+        "media_text": "",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "custom",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "extra--small",
+        "color_scheme": "scheme-1",
+        "section_border": false,
+        "spacing_top": "2",
+        "spacing_bottom": "2",
+        "enable_custom_colors": true,
+        "color_background": "#fffdf5",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "#66ceaa",
+        "color_button_text": "#ffffff",
+        "color_button_border": "#66ceaa",
+        "color_button_hover_background": "#66ceaa",
+        "color_button_hover_text": "#ffffff",
+        "color_button_hover_border": "#66ceaa",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "image_with_text_8JjYga": {
+      "type": "image-with-text",
+      "blocks": {
+        "richtext_gqwebp": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>Sistaco isn’t just about beautiful nails...</p><p><em><strong>it’s about making time for YOU again.</strong></em></p><p>Imagine doing your nails while <em><strong>watching Netflix in your favorite pajamas</strong></em>— no dry time, no smudges, no mess...<br/></p><p>Or simply finishing your nails in <em><strong>under 10 minutes </strong></em>and spending the rest of your time with <em><strong>your loved ones — or doing something that actually brings you joy.</strong></em></p><p>And with each manicure costing as little as $2...</p><p><em><strong>Sistaco helps you save thousands </strong></em>over time — especially meaningful in today’s rising cost of living.<br/></p><p><em><strong>Now, we want you to join over 300,000 women </strong></em>who’ve already made the switch and never looked back.</p><p>It’s time to make your life easier, more fun, and incredibly convenient.</p>",
+            "text_size": "medium",
+            "text_size_custom_desktop": 14,
+            "mobile_text_size": "medium",
+            "text_size_custom_mobile": 12,
+            "rounded_number": false,
+            "enable_text_alignment": false,
+            "text_alignment": "start",
+            "custom_bullet_list": false,
+            "item_color": "#000000",
+            "item_bg": "#ffffff"
+          }
+        },
+        "spacing_gFPGar": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 15,
+            "tablet_spacing": 15,
+            "mobile_spacing": 15
+          }
+        },
+        "button_U9zgKD": {
+          "type": "button",
+          "settings": {
+            "button_label": "I AM READY TO MAKE THE SWITCH!",
+            "button_link": "",
+            "button_style": "button--filled",
+            "border_radius": 8,
+            "button_classes": "button--xlarge",
+            "button_attributes": "is=\"bundle-products-modal-opener\" data-modal=\"multi-step-bundle-products\"",
+            "show_below": false
+          }
+        },
+        "heading_ETjnrd": {
+          "type": "heading",
+          "settings": {
+            "heading_large": "",
+            "heading_size_xl_desktop": 75,
+            "heading_size_xl_mobile": 75,
+            "heading": "<strong>It’s A New Nail Routine That Gives You Back More Than Beautiful Nails…</strong>",
+            "heading_size": "h3",
+            "heading_size_custom_desktop": 25,
+            "heading_size_custom_mobile": 25,
+            "heading_case": "none",
+            "show_above": "both"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_gqwebp",
+        "spacing_gFPGar",
+        "button_U9zgKD",
+        "heading_ETjnrd"
+      ],
+      "custom_css": [
+        ".section-image-with-text .button:not(.button--text) {max-width: 40.5rem;}",
+        ".section__button {text-align: center;}"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "image": "shopify://shop_images/SMB-IMGS-4.4_Serene-Arctic_Ombre_-1.jpg",
+        "hide_media_on_mobile": false,
+        "hide_media_on_desktop": false,
+        "image_aspect_ratio": "auto",
+        "media_height": "auto",
+        "desktop_media_position": "start",
+        "mobile_media_position": "start",
+        "grid_width": 50,
+        "media_corner_radius": 15,
+        "media_corner_radius_mobile": 15,
+        "content_position": "start",
+        "content_alignment": "start",
+        "content_alignment_mobile": "start",
+        "media_heading": "",
+        "media_text": "",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "custom",
+        "section_width_custom": 960,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "extra--small",
+        "color_scheme": "scheme-1",
+        "section_border": false,
+        "spacing_top": "0",
+        "spacing_bottom": "2",
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "#66ceaa",
+        "color_button_text": "#ffffff",
+        "color_button_border": "#66ceaa",
+        "color_button_hover_background": "#66ceaa",
+        "color_button_hover_text": "#ffffff",
+        "color_button_hover_border": "#66ceaa",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "testimonial_grid_fPWtig": {
+      "type": "testimonial-grid",
+      "blocks": {
+        "testimonial_DUa4dC": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Hot_Pink_Eggnog_and_Jacaranda-Marsha_copy.jpg",
+            "heading": "THANK YOU SISTACO",
+            "text": "<p>As a cancer survivor I'm always looking for more non-toxic choices in everything. I also was a nail biter for more than 30 years, and this product has been the best thing I have invested in. It does what it says it will.</p>",
+            "author": "Kimber L.",
+            "star_ratings": 5
+          }
+        },
+        "testimonial_AEbjdR": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/karissaluvhagemeister_after_1_1.png",
+            "heading": "THOSE COMPLIMENTS KEEP COMIN'",
+            "text": "<p>I find in restaurants or cafes the girls/ladies that serve me always compliment my nails. Seems random strangers can't resist!! They're always so impressed when I say I did them myself.</p>",
+            "author": "Vicky H.",
+            "star_ratings": 5
+          }
+        },
+        "testimonial_U8x9mP": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/karissaluvhagemeister_after_1_1_2.jpg",
+            "heading": "I’M LOVIN’ IT",
+            "text": "<p>Just as described, easy to put on and remove. They did not damage my nails at all on removal which was a huge plus!</p>",
+            "author": "Beryl",
+            "star_ratings": 5
+          }
+        },
+        "testimonial_VzXzAy": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/review4.png",
+            "heading": "IS THIS SOME SORT OF MAGIC?!?",
+            "text": "<p>Love this kit and how easy it is to do at home and long lasting. Just past the two week mark on the first mani and still going strong.</p>",
+            "author": "Donna T.",
+            "star_ratings": 5
+          }
+        },
+        "testimonial_DPjTX3": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/review5.png",
+            "heading": "GOODBYE TO SALONS!",
+            "text": "<p>This is 1 week+ and going strong. This system is so easy, convenient. I'm in love with the time & money savings. Thank you Sistaco - 10 Stars ;)</p>",
+            "author": "Stephanie",
+            "star_ratings": 5
+          }
+        },
+        "testimonial_9RBJMr": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/review6.png",
+            "heading": "SISTACO HAS MY HEART!!",
+            "text": "<p>Love this kit and how easy it is to do at home and long lasting. Just past the two week mark on the first mani and still going strong.</p>",
+            "author": "Dana H.",
+            "star_ratings": 5
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_DUa4dC",
+        "testimonial_AEbjdR",
+        "testimonial_U8x9mP",
+        "testimonial_VzXzAy",
+        "testimonial_DPjTX3",
+        "testimonial_9RBJMr"
+      ],
+      "custom_css": [
+        "strong {font-weight: bold;}"
+      ],
+      "name": "Testimonials: Grid",
+      "settings": {
+        "heading": "<strong>Trusted By Hundreds of Thousands of Women Who Won’t Look Back</strong>",
+        "flag_icon": "<svg width=\"32px\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" x=\"0px\" y=\"0px\" viewbox=\"0 0 55.2 38.4\" style=\"enable-background:new 0 0 55.2 38.4\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xml:space=\"preserve\"><g><path fill=\"#00008B\" d=\"M52.17,0H3.03C1.36,0,0,1.36,0,3.03v32.33c0,1.67,1.36,3.03,3.03,3.03h49.13c1.67,0,3.03-1.37,3.03-3.03V3.03 C55.2,1.36,53.83,0,52.17,0L52.17,0z\"></path><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"16.07,22.94 17.08,26.1 20.19,24.92 18.35,27.7 21.21,29.39 17.9,29.68 18.36,32.98 16.07,30.56 13.77,32.98 14.23,29.68 10.92,29.39 13.78,27.7 11.94,24.92 15.05,26.1 16.07,22.94\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"43.16,28.64 43.64,30.14 45.12,29.58 44.25,30.9 45.61,31.71 44.03,31.85 44.25,33.42 43.16,32.27 42.07,33.42 42.28,31.85 40.71,31.71 42.07,30.9 41.19,29.58 42.67,30.14 43.16,28.64\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"43.16,5.17 43.64,6.67 45.12,6.11 44.25,7.43 45.61,8.24 44.03,8.38 44.25,9.95 43.16,8.8 42.07,9.95 42.28,8.38 40.71,8.24 42.07,7.43 41.19,6.11 42.67,6.67 43.16,5.17\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"36.25,14.7 36.74,16.21 38.22,15.65 37.34,16.97 38.7,17.78 37.13,17.91 37.34,19.48 36.25,18.33 35.16,19.48 35.38,17.91 33.8,17.78 35.16,16.97 34.29,15.65 35.77,16.21 36.25,14.7\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"50.98,12.35 51.47,13.86 52.95,13.3 52.07,14.62 53.43,15.43 51.86,15.57 52.07,17.13 50.98,15.99 49.89,17.13 50.11,15.57 48.53,15.43 49.89,14.62 49.02,13.3 50.5,13.86 50.98,12.35\"></polygon><polygon fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#FFFFFF\" points=\"46.68,19.42 47.06,20.36 48.07,20.43 47.3,21.08 47.54,22.07 46.68,21.54 45.82,22.07 46.06,21.08 45.28,20.43 46.3,20.36 46.68,19.42\"></polygon><path fill=\"#FFFFFF\" d=\"M0.23,1.87l27.62,13.81h3.51v-1.75L3.51,0H3.03C1.78,0,0.69,0.77,0.23,1.87L0.23,1.87z M31.36,0v1.75 L3.51,15.68H0v-1.75L27.85,0H31.36L31.36,0z\"></path><path fill=\"#FFFFFF\" d=\"M13.07,0v15.68h5.23V0H13.07L13.07,0z M0,5.23v5.23h31.36V5.23H0L0,5.23z\"></path><path fill=\"#FF0000\" d=\"M0,6.27v3.14h31.36V6.27H0L0,6.27z M14.11,0v15.68h3.14V0H14.11L14.11,0z\"></path><path fill=\"#FF0000\" d=\"M0,15.68l10.45-5.23h2.34L2.34,15.68H0L0,15.68z M0.48,1.41c0.2-0.31,0.45-0.58,0.74-0.8l9.24,4.62H8.12 L0.48,1.41L0.48,1.41z M18.57,5.23L29.02,0h2.34L20.9,5.23H18.57L18.57,5.23z M31.36,15.68L20.9,10.45h2.34l8.11,4.06V15.68 L31.36,15.68z\"></path></g></svg>",
+        "content_alignment": "center",
+        "ratings": 4.8,
+        "hide_ratings": false,
+        "rating_text": "Excellent",
+        "stars_count": 5,
+        "card_content_alignment": "start",
+        "enable_slider": true,
+        "section_width": "max-w-fluid",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "color_scheme": "",
+        "spacing_top": "6",
+        "spacing_bottom": "6",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": "",
+        "color_card_background": "",
+        "color_card_heading": "",
+        "color_card_foreground": "",
+        "color_card_secondary_text": ""
+      }
+    },
+    "multicolumn_tabs_WH7Jr6": {
+      "type": "multicolumn-tabs",
+      "blocks": {
+        "tab_dVRMfa": {
+          "type": "tab",
+          "settings": {
+            "title": "Classic",
+            "active_default": true
+          }
+        },
+        "tab_yjqGTQ": {
+          "type": "tab",
+          "settings": {
+            "title": "Holographic",
+            "active_default": false
+          }
+        },
+        "tab_xUQwce": {
+          "type": "tab",
+          "settings": {
+            "title": "Matte",
+            "active_default": false
+          }
+        },
+        "tab_R6FF6b": {
+          "type": "tab",
+          "settings": {
+            "title": "Metallic",
+            "active_default": false
+          }
+        },
+        "column_eHaH7X": {
+          "type": "column",
+          "settings": {
+            "tab_title": "Classic",
+            "image": "shopify://shop_images/Step_2_-_Classic_1.jpg",
+            "heading": "Apply Base Coat & Set with LED Light",
+            "text": "<p>Apply a thin layer and set your nails under the lamp, pressing the button for 3 seconds, which times 2 minutes.</p>"
+          }
+        },
+        "column_zFXNw6": {
+          "type": "column",
+          "settings": {
+            "tab_title": "Classic",
+            "image": "shopify://shop_images/Step_3_-_Classic_1.png",
+            "heading": "Apply Nail Powder",
+            "text": "<p>Apply to the nail from base to tip in light strokes with your applicator softly touching your nail plate. Dust off any excess powder.</p>"
+          }
+        },
+        "column_TGrpBi": {
+          "type": "column",
+          "settings": {
+            "tab_title": "Classic",
+            "image": "shopify://shop_images/Step_4_-_Classic_2.jpg",
+            "heading": "Apply Top Coat & Set with LED Light",
+            "text": "<p>Apply a fine layer of Top Coat, setting your nails for a further 2 minutes to dry.</p>"
+          }
+        },
+        "column_DFE7CJ": {
+          "type": "column",
+          "settings": {
+            "tab_title": "Holographic",
+            "image": "shopify://shop_images/Step_2_-_Holo_1.jpg",
+            "heading": "Apply Base & Top Coat. Set with LED Light.",
+            "text": "<p>Apply a thin layer of Base Coat. Do not set. Immediately apply a thin layer of Top Coat over Base Coat and set your nails under the lamp.</p>"
+          }
+        },
+        "column_nVn3XW": {
+          "type": "column",
+          "settings": {
+            "tab_title": "Holographic",
+            "image": "shopify://shop_images/Step_3_-_Holo_1.jpg",
+            "heading": "Apply Nail Powder",
+            "text": "<p>Using your applicator, apply powder to the nail rubbing back and forth to create a Holo finish. Ensure even coverage and then dust off any excess powder.</p>"
+          }
+        },
+        "column_6pimHx": {
+          "type": "column",
+          "settings": {
+            "tab_title": "Holographic",
+            "image": "shopify://shop_images/Step_4_-_Holo_1.jpg",
+            "heading": "Apply Top Coat & Set with LED Light",
+            "text": "<p>Apply a fine layer of Top Coat, setting your nails for a further 2 minutes to dry.</p>"
+          }
+        },
+        "column_cxC4zt": {
+          "type": "column",
+          "settings": {
+            "tab_title": "Matte",
+            "image": "shopify://shop_images/Step_2_-_Matte_1.png",
+            "heading": "Apply Base Coat & Set with LED Light",
+            "text": "<p>Apply a fine layer of Top Coat, setting your nails for a further 2 minutes to dry.</p>"
+          }
+        },
+        "column_KehdFa": {
+          "type": "column",
+          "settings": {
+            "tab_title": "Matte",
+            "image": "shopify://shop_images/Step_3_-_Matte_1.png",
+            "heading": "Apply Nail Powder",
+            "text": "<p>Break up powder in pot. Ensuring plenty of powder is always on your Mineral Bond Applicator, dab gently onto nail. Once full coverage is obtained, brush off excess until no more white powder patches to be seen.</p>"
+          }
+        },
+        "column_ihC8cy": {
+          "type": "column",
+          "settings": {
+            "tab_title": "Matte",
+            "image": "shopify://shop_images/image_f8c22871-8fbf-4802-9410-ecda97d2a338.png",
+            "heading": "Apply Top Coat & Set with LED Light",
+            "text": "<p>Apply a fine layer of Top Coat, setting your nails for a further 2 minutes to dry.</p>"
+          }
+        },
+        "column_HJ9i6t": {
+          "type": "column",
+          "settings": {
+            "tab_title": "Metallic",
+            "image": "shopify://shop_images/Step_2_-_Holo_1.jpg",
+            "heading": "Apply Base & Top Coat. Set with LED Light.",
+            "text": "<p>Apply a thin layer of Base Coat. Do not set. Immediately apply a thin layer of Top Coat over Base Coat and set your nails under the lamp.</p>"
+          }
+        },
+        "column_4FekVB": {
+          "type": "column",
+          "settings": {
+            "tab_title": "Metallic",
+            "image": "shopify://shop_images/Step_3_-_Metallic_1.png",
+            "heading": "Apply Nail Powder",
+            "text": "<p>Using your applicator, apply powder to the nail rubbing back and forth to create a Metallic finish. Ensure even coverage and then dust off any excess powder.</p>"
+          }
+        },
+        "column_K3MNgM": {
+          "type": "column",
+          "settings": {
+            "tab_title": "Metallic",
+            "image": "shopify://shop_images/image_1.png",
+            "heading": "Apply Top Coat & Set with LED Light",
+            "text": "<p>Apply a fine layer of Top Coat, setting your nails for a further 2 minutes to dry.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "tab_dVRMfa",
+        "tab_yjqGTQ",
+        "tab_xUQwce",
+        "tab_R6FF6b",
+        "column_eHaH7X",
+        "column_zFXNw6",
+        "column_TGrpBi",
+        "column_DFE7CJ",
+        "column_nVn3XW",
+        "column_6pimHx",
+        "column_cxC4zt",
+        "column_KehdFa",
+        "column_ihC8cy",
+        "column_HJ9i6t",
+        "column_4FekVB",
+        "column_K3MNgM"
+      ],
+      "name": "Multicolumn: Tabs",
+      "settings": {
+        "heading": "YOUR SIMPLE STEP BY STEP GUIDE TO THIS UNIQUE WAY OF HAVING FABULOUS NAILS (QUICK, EASY & CREATIVE)",
+        "button_label": "LET’S BUILD MY SET",
+        "button_link": "",
+        "button_style": "button--filled",
+        "content_alignment": "center",
+        "text_size": "small",
+        "mobile_text_size": "medium",
+        "show_number": true,
+        "button_classes": "button--xlarge",
+        "button_attributes": "is=\"bundle-products-modal-opener\" data-modal=\"multi-step-bundle-products\"",
+        "section_width": "max-w-fluid",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "color_scheme": "scheme-1",
+        "spacing_top": "0",
+        "spacing_bottom": "6",
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "#db9490",
+        "color_foreground": "#000000",
+        "color_secondary_text": "",
+        "color_border": "#66ceaa",
+        "color_button_background": "#66ceaa",
+        "color_button_text": "#ffffff",
+        "color_button_border": "#66ceaa",
+        "color_button_hover_background": "#66ceaa",
+        "color_button_hover_text": "#ffffff",
+        "color_button_hover_border": "#ffffff",
+        "color_secondary_button_background": "#ffffff",
+        "color_secondary_button_text": "#606060",
+        "color_secondary_button_border": "#606060",
+        "color_secondary_button_hover_background": "#f6d4d4",
+        "color_secondary_button_hover_text": "#000000",
+        "color_secondary_button_hover_border": "#000000",
+        "color_card_background": "#f8eceb",
+        "color_card_heading": "#000000",
+        "color_card_foreground": "#000000",
+        "color_card_secondary_text": ""
+      }
+    },
+    "reviews_tabs_U7UmNb": {
+      "type": "reviews-tabs",
+      "blocks": {
+        "video_4APnKk": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/June LP Video Review 1.mp4"
+          }
+        },
+        "video_eLXKrR": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/June LP Video Review 8.mp4"
+          }
+        },
+        "video_hcCx3C": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/June LP Video Review 2.mp4"
+          }
+        },
+        "video_6NkYUt": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/June LP Video Review 4.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "video_4APnKk",
+        "video_eLXKrR",
+        "video_hcCx3C",
+        "video_6NkYUt"
+      ],
+      "name": "Reviews: Tab",
+      "settings": {
+        "subheading": "THIS NAIL SYSTEM SOLD OUT 7 TIMES!!",
+        "heading": "(See what everyone’s raving about)",
+        "button_label": "Build My Nail System",
+        "button_link": "",
+        "button_style": "button--filled",
+        "content_alignment": "center",
+        "media_aspect_ratio": "9/16",
+        "button_classes": "",
+        "button_attributes": "is=\"bundle-products-modal-opener\" data-modal=\"multi-step-bundle-products\"",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "color_scheme": "scheme-f8345205-f39b-48d4-b599-329ed1b21e7f",
+        "spacing_top": "4",
+        "spacing_bottom": "0",
+        "enable_custom_colors": true,
+        "color_background": "#f6d4d4",
+        "gradient_background": "",
+        "color_secondary_background": "#ffffff",
+        "color_heading": "#ba1830",
+        "color_foreground": "#000000",
+        "color_secondary_text": "",
+        "color_border": "#66ceaa",
+        "color_button_background": "#66ceaa",
+        "color_button_text": "#ffffff",
+        "color_button_border": "#a15b62",
+        "color_button_hover_background": "#a15b62",
+        "color_button_hover_text": "#ffffff",
+        "color_button_hover_border": "#a15b62",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "accordions_FmXxKP": {
+      "type": "accordions",
+      "blocks": {
+        "topic_6VPzUy": {
+          "type": "topic",
+          "settings": {
+            "is_open": true,
+            "title": "Do you need skills to use Sistaco Mineral Bond?",
+            "text": "<p>Absolutely not! Sistaco Mineral Bond is incredibly easy to use, requiring no specialized skills. Whether you're a pro or a beginner, our user-friendly system and instructions ensure flawless results every time. Say goodbye to complicated procedures – with Sistaco Mineral Bond, achieving stunning nails is effortless and hassle-free.</p>",
+            "page": ""
+          }
+        },
+        "topic_aRYrGG": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Is Sistaco easy to remove?",
+            "text": "<p>Sistaco Mineral Bond is designed to be easy to remove. Unlike some other products that can be difficult to take off or even worst you have to go BACK to the salon to remove… our innovative remover formula allows for effortless removal in minutes. You won't have to struggle with harsh chemicals or spend excessive time trying to remove it.</p>",
+            "page": ""
+          }
+        },
+        "topic_DVNTcf": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "How many manicures can I do with my set?",
+            "text": "<p>Each pot of Sistaco powder will last you rought 20-30 manicures. So if you look at our deluxe set which comes with 3 pots. So thats roughly 90 manicures, imagine you re do your nails every 2 weeks, your set will last you well over a year! Imagine how much money you’ll be saving on salon trips!</p>",
+            "page": ""
+          }
+        },
+        "topic_aPn8XJ": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Is Sistaco non-toxic?",
+            "text": "<p>Yes we are non-toxic! Our products are formulated with non-toxic ingredients, free from harmful chemicals. You can enjoy creating beautiful nails without worry.</p>",
+            "page": ""
+          }
+        },
+        "topic_WxxXYL": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Does Sistaco Dry quickly?",
+            "text": "<p>Sistaco Mineral Bond dries in a flash, setting it apart from other products that often smudge or require a tedious waiting period. With Sistaco Mineral Bond, you'll experience a quick-drying solution that saves you time and ensures a flawless finish.</p>",
+            "page": ""
+          }
+        },
+        "topic_Cj3Cbr": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Is Sistaco long-lasting?",
+            "text": "<p>Absolutely! Sistaco Mineral Bond is known for its exceptional durability, ensuring your manicure lasts a long time on your nails. Unlike some other products that may chip or wear off quickly, our high-quality formula provides a long-lasting bond that withstands daily activities and maintains its beauty for an extended period.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "topic_6VPzUy",
+        "topic_aRYrGG",
+        "topic_DVNTcf",
+        "topic_aPn8XJ",
+        "topic_WxxXYL",
+        "topic_Cj3Cbr"
+      ],
+      "custom_css": [
+        ".accordion__section {padding: 1.5rem 0; border: none; border-bottom: 2px solid #ef7998;}",
+        ".accordion__button {font-weight: bold; font-size: 1.6rem; padding: 0;}",
+        ".accordion__button svg {width: 1.5rem; height: 1.35em; aspect-ratio: auto; color: #ef7998;}",
+        ".accordion__body-inner {padding-block: 2.5rem 1rem;}",
+        ".accordion__body p {color: rgb(var(--color-foreground));}"
+      ],
+      "name": "t:sections.accordions.name",
+      "settings": {
+        "section_id": "",
+        "layout": "layout-2",
+        "heading": "<strong>FREQUENTLY ASKED QUESTIONS</strong>",
+        "subheading": "",
+        "heading_size": "h2",
+        "section_width": "max-w-narrower",
+        "section_padding": "default",
+        "color_scheme": "scheme-1",
+        "accordion_bg_color": "",
+        "spacing_top": "0",
+        "spacing_bottom": "6"
+      }
+    },
+    "image_with_text_t9iHxt": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_VTNaNe": {
+          "type": "heading",
+          "settings": {
+            "heading_large": "",
+            "heading_size_xl_desktop": 75,
+            "heading_size_xl_mobile": 75,
+            "heading": "LOVED BY\\n <em><strong>300K</strong></em><strong>+</strong>\\n CUSTOMERS",
+            "heading_size": "custom",
+            "heading_size_custom_desktop": 33,
+            "heading_size_custom_mobile": 33,
+            "heading_case": "none",
+            "show_above": "none"
+          }
+        },
+        "logo_zyeRUk": {
+          "type": "logo",
+          "settings": {
+            "logo_width": 160,
+            "svg": "<svg class=\"icon-stars\" width=\"101\" height=\"17\" viewbox=\"0 0 101 17\" fill=\"none\">\n        <path d=\"M8.55696 13.6975L12.707 16.2075C13.467 16.6675 14.397 15.9875 14.197 15.1275L13.097 10.4075L16.767 7.2275C17.437 6.6475 17.077 5.5475 16.197 5.4775L11.367 5.0675L9.47696 0.6075C9.13696 -0.2025 7.97696 -0.2025 7.63696 0.6075L5.74696 5.0575L0.916957 5.4675C0.0369575 5.5375 -0.323043 6.6375 0.346957 7.2175L4.01696 10.3975L2.91696 15.1175C2.71696 15.9775 3.64696 16.6575 4.40696 16.1975L8.55696 13.6975Z\" fill=\"#00B77B\"></path>\n        <path d=\"M29.1138 13.6975L33.2638 16.2075C34.0238 16.6675 34.9538 15.9875 34.7538 15.1275L33.6538 10.4075L37.3238 7.2275C37.9938 6.6475 37.6338 5.5475 36.7538 5.4775L31.9238 5.0675L30.0338 0.6075C29.6938 -0.2025 28.5338 -0.2025 28.1938 0.6075L26.3038 5.0575L21.4738 5.4675C20.5938 5.5375 20.2338 6.6375 20.9038 7.2175L24.5738 10.3975L23.4738 15.1175C23.2738 15.9775 24.2038 16.6575 24.9638 16.1975L29.1138 13.6975Z\" fill=\"#00B77B\"></path>\n        <path d=\"M50.1138 13.6975L54.2638 16.2075C55.0238 16.6675 55.9538 15.9875 55.7538 15.1275L54.6538 10.4075L58.3238 7.2275C58.9938 6.6475 58.6338 5.5475 57.7538 5.4775L52.9238 5.0675L51.0338 0.6075C50.6938 -0.2025 49.5338 -0.2025 49.1938 0.6075L47.3038 5.0575L42.4738 5.4675C41.5938 5.5375 41.2338 6.6375 41.9038 7.2175L45.5738 10.3975L44.4738 15.1175C44.2738 15.9775 45.2038 16.6575 45.9638 16.1975L50.1138 13.6975Z\" fill=\"#00B77B\"></path>\n        <path d=\"M71.1138 13.6975L75.2638 16.2075C76.0238 16.6675 76.9538 15.9875 76.7538 15.1275L75.6538 10.4075L79.3238 7.2275C79.9938 6.6475 79.6338 5.5475 78.7538 5.4775L73.9238 5.0675L72.0338 0.6075C71.6938 -0.2025 70.5338 -0.2025 70.1938 0.6075L68.3038 5.0575L63.4738 5.4675C62.5938 5.5375 62.2338 6.6375 62.9038 7.2175L66.5738 10.3975L65.4738 15.1175C65.2738 15.9775 66.2038 16.6575 66.9638 16.1975L71.1138 13.6975Z\" fill=\"#00B77B\"></path>\n        <path d=\"M92.1138 13.6975L96.2638 16.2075C97.0238 16.6675 97.9538 15.9875 97.7538 15.1275L96.6538 10.4075L100.324 7.2275C100.994 6.6475 100.634 5.5475 99.7538 5.4775L94.9238 5.0675L93.0338 0.6075C92.6938 -0.2025 91.5338 -0.2025 91.1938 0.6075L89.3038 5.0575L84.4738 5.4675C83.5938 5.5375 83.2338 6.6375 83.9038 7.2175L87.5738 10.3975L86.4738 15.1175C86.2738 15.9775 87.2038 16.6575 87.9638 16.1975L92.1138 13.6975Z\" fill=\"#00B77B\"></path>\n      </svg>"
+          }
+        },
+        "spacing_FzzftH": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 15,
+            "tablet_spacing": 15,
+            "mobile_spacing": 15
+          }
+        },
+        "button_pWekPk": {
+          "type": "button",
+          "settings": {
+            "button_label": "CLICK HERE TO BE A PART OF US",
+            "button_link": "",
+            "button_style": "button--filled",
+            "border_radius": 10,
+            "button_classes": "button--large",
+            "button_attributes": "is=\"bundle-products-modal-opener\" data-modal=\"multi-step-bundle-products\"",
+            "show_below": true
+          }
+        }
+      },
+      "block_order": [
+        "heading_VTNaNe",
+        "logo_zyeRUk",
+        "spacing_FzzftH",
+        "button_pWekPk"
+      ],
+      "custom_css": [
+        "@media (max-width: 749px) {.section__heading.h1 {font-size: 3rem; } .h1 em {font-size: 5rem; } .button {margin: auto; width: auto; }}",
+        "@media (min-width: 749px) {.section__heading.h1 {font-size: 4.5rem; } .h1 em {font-size: 6rem; }}",
+        ".h1,.button {font-weight: 500;}",
+        "h2 em {font-family: \"Poppins\";}"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "image": "shopify://shop_images/PART_7___FOOTER.webp",
+        "hide_media_on_mobile": false,
+        "hide_media_on_desktop": false,
+        "image_aspect_ratio": "auto",
+        "media_height": "full",
+        "desktop_media_position": "end",
+        "mobile_media_position": "end",
+        "grid_width": 30,
+        "media_corner_radius": 0,
+        "media_corner_radius_mobile": 0,
+        "content_position": "center",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "media_heading": "",
+        "media_text": "",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "max-w-full",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "small",
+        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "section_border": false,
+        "spacing_top": "0",
+        "spacing_bottom": "2",
+        "enable_custom_colors": true,
+        "color_background": "#ffefef",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "#d38c88",
+        "color_button_background": "#d38c88",
+        "color_button_text": "#000000",
+        "color_button_border": "#d38c88",
+        "color_button_hover_background": "#d38c88",
+        "color_button_hover_text": "#000000",
+        "color_button_hover_border": "#d38c88",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "bundle_products_modal_PVxXjA": {
+      "type": "bundle-products-modal",
+      "blocks": {
+        "step_1_RYXVh4": {
+          "type": "step_1",
+          "settings": {
+            "step_name": "Pick Your Set",
+            "step_name_color": "#000000",
+            "show_party_poppers": false,
+            "heading": "Pick Your Number of Colours",
+            "bundle1_product": "nail-sets-kit",
+            "bundle1_variant": "40363910922319",
+            "bundle1_quantity": 3,
+            "bundle1_free_gifts": [
+              "suprise-sachet-1"
+            ],
+            "bundle1_image": "shopify://shop_images/Group_215_2.png",
+            "bundle1_image_width": 150,
+            "bundle1_title": "3 COLOURS",
+            "bundle1_text": "(Free Shipping)",
+            "bundle1_badge": "",
+            "bundle1_badge_mystery": "GET 2 FREE MYSTERY COLOURS",
+            "bundle1_heading": "CONGRATULATIONS! YOU'VE UNLOCKED <strong>2 FREE MYSTERY </strong>COLOURS",
+            "bundle2_product": "nail-sets-kit",
+            "bundle2_variant": "40363910955087",
+            "bundle2_quantity": 6,
+            "bundle2_free_gifts": [
+              "suprise-sachet-1"
+            ],
+            "bundle2_image": "shopify://shop_images/6color.png",
+            "bundle2_image_width": 250,
+            "bundle2_title": "6 COLOURS",
+            "bundle2_text": "(FREE Shipping + HUGE Savings)",
+            "bundle2_badge": "",
+            "bundle2_badge_mystery": "GET 3 FREE MYSTERY COLOURS",
+            "bundle2_heading": "CONGRATULATIONS! YOU'VE UNLOCKED <strong>3 FREE MYSTERY </strong>COLOUR"
+          }
+        },
+        "step_2_zHXDFJ": {
+          "type": "step_2",
+          "settings": {
+            "step_name": "Choose Your Colours",
+            "step_name_color": "#000000",
+            "show_party_poppers": true,
+            "heading": "Choose Your Colours",
+            "bundle_collection": "nail-powders",
+            "exclude_products": [],
+            "custom_colors": ""
+          }
+        },
+        "step_3_jQTq8H": {
+          "type": "step_3",
+          "disabled": true,
+          "settings": {
+            "step_name": "Get Extras",
+            "step_name_color": "#000000",
+            "show_party_poppers": false,
+            "heading": "UNLOCK THE FULL POTENTIAL OF YOUR MANI (10% OFF - Only on this page)",
+            "upsell_collection": "all-discount"
+          }
+        },
+        "step_5_jfYGtB": {
+          "type": "step_5",
+          "settings": {
+            "step_name": "CHOOSE YOUR FREE MYSTERY COLOURS",
+            "heading": "<p>CONGRATULATIONS! YOU'VE UNLOCKED <strong>2 FREE MYSTERY COLOURS </strong></p>",
+            "step_name_color": "#ff1d1d",
+            "show_party_poppers": false,
+            "subheading": "",
+            "button_text": "REVIEW YOUR SET",
+            "heading_1": "<p><strong>Choose your free shade</strong><br/>Each letter represents a mystery shade.</p>",
+            "reward_threshold_1": 75,
+            "reward_products_1": [
+              "free-unreleased-colour-a",
+              "free-unreleased-colour-b",
+              "free-unreleased-colour-c",
+              "free-unreleased-colour-d",
+              "free-unreleased-colour-e"
+            ],
+            "heading_2": "<p><strong>Choose your free shade</strong><br/>Each letter represents a mystery shade.</p>",
+            "reward_threshold_2": 125,
+            "reward_products_2": [
+              "free-unreleased-colour-f",
+              "free-unreleased-colour-g",
+              "free-unreleased-colour-h",
+              "free-unreleased-colour-i",
+              "free-unreleased-colour-j"
+            ],
+            "heading_3": "<p><strong>Choose your free shade</strong><br/>Each letter represents a mystery shade.</p>",
+            "reward_threshold_3": 165,
+            "reward_products_3": [
+              "free-unreleased-colour-k",
+              "free-unreleased-colour-l",
+              "free-unreleased-colour-m",
+              "free-unreleased-colour-n",
+              "free-unreleased-colour-o"
+            ],
+            "heading_4": "<p><strong>Choose your free shade</strong><br/>Each letter represents a mystery shade.</p>",
+            "reward_threshold_4": 199,
+            "reward_products_4": [
+              "free-unreleased-colour-p",
+              "free-unreleased-colour-q",
+              "free-unreleased-colour-r",
+              "free-unreleased-colour-s",
+              "free-unreleased-colour-t"
+            ],
+            "heading_5": "",
+            "reward_threshold_5": 0,
+            "reward_products_5": []
+          }
+        },
+        "step_4_K6TnAV": {
+          "type": "step_4",
+          "settings": {
+            "cart_reserve_text": "Your cart is reserved — checkout within  $time minutes before stock runs out!",
+            "step_name": "Review",
+            "step_name_color": "#000000",
+            "show_party_poppers": false,
+            "heading": "Review Your Set",
+            "enable_reviews": true,
+            "review_image": "shopify://shop_images/image_10.png",
+            "review1_title": "If you were thinking about it, read this...",
+            "review1_text": "<p>It took me six months to make the decision to invest in a Sistaco Mineral Bond Nail System. I read the reviews and diligently spent my time going through all the Facebook posts. What I noticed was - apart from the amazing product itself - there was a strong support network to help you along the way. I took the plunge, and have never looked back. Go ahead. Give it a go. Enjoy!    - Letty -</p>",
+            "review2_title": "Works just as advertised, & the customer service is great!",
+            "review2_text": "<p>Amazing customer service, gorgeous products and reasonable prices. Best, easiest system to use. Quick and easy! no time or money wasted on salons. The product arrived in great condition & worked just as advertised. I love the colours I chose & can’t wait to try more on my next manicure!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_1_RYXVh4",
+        "step_2_zHXDFJ",
+        "step_3_jQTq8H",
+        "step_5_jfYGtB",
+        "step_4_K6TnAV"
+      ],
+      "name": "Bundle products: Modal",
+      "settings": {
+        "modal_custom_id": "multi-step-bundle-products",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "4",
+        "enable_custom_colors": true,
+        "color_background": "#ffffff",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "#d38c88",
+        "color_foreground": "#000000",
+        "color_secondary_text": "#000000",
+        "color_border": "#606060",
+        "color_button_background": "#d38c88",
+        "color_button_text": "#000000",
+        "color_button_border": "#d38c88",
+        "color_button_hover_background": "#d38c88",
+        "color_button_hover_text": "#000000",
+        "color_button_hover_border": "#d38c88",
+        "color_secondary_button_background": "#a15b62",
+        "color_secondary_button_text": "#ffffff",
+        "color_secondary_button_border": "#a15b62",
+        "color_secondary_button_hover_background": "#18ce09",
+        "color_secondary_button_hover_text": "#ffffff",
+        "color_secondary_button_hover_border": "#18ce09",
+        "color_card_background": "",
+        "color_card_heading": "",
+        "color_card_foreground": "",
+        "color_card_secondary_text": "",
+        "color_step_active": "#f6d4d4",
+        "color_step_complete": "#4caf50"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_irUAf9",
+    "rich_text_9FrQGi",
+    "multiimage_with_text_W9eiyJ",
+    "image_with_text_TAPygW",
+    "image_with_text_769CCT",
+    "image_with_text_LWJ9kB",
+    "carousel_7RygXY",
+    "image_with_text_NVDfXU",
+    "image_with_text_8JjYga",
+    "testimonial_grid_fPWtig",
+    "multicolumn_tabs_WH7Jr6",
+    "reviews_tabs_U7UmNb",
+    "accordions_FmXxKP",
+    "image_with_text_t9iHxt",
+    "bundle_products_modal_PVxXjA"
+  ]
+}

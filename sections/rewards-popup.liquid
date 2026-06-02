@@ -1,0 +1,163 @@
+{% unless page.metafields.custom.hide_reward_popup == true %}
+{% render 'css', css: 'section-rewards-popup.css' %}
+<script {% unless template contains 'index' or template contains 'product' or template contains 'collection' %}type="noscript-s" data-{% endunless %}src="{{- 'rewards-popup.js' | asset_url -}}" defer="defer"></script>
+<script>
+  window.excludedProducts = [
+    {% for product in section.settings.excluded_products %}
+      {{ product.id }}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ];
+</script>
+
+<rewards-popup id="rewards-popup-{{- section.id -}}" class="rewards-popup">
+  <div
+    class="rewards-popup__wrapper"
+    aria-modal="true"
+    role="dialog"
+    aria-labelledby="Rewards Popup"
+    tabindex="-1"
+  >
+    <button
+      id="ModalClose-{{- section.id -}}"
+      type="button"
+      class="rewards-popup__close-button js-button-close"
+    >
+      {% render 'icon', icon_name: 'rewards-close' %}
+    </button>
+    <div class="rewards-popup__header">
+      <div class="rewards-popup__content">
+        {% render 'icon', icon_name: 'rewards-lock' %}
+        <div>
+          {%- if section.settings.heading != blank -%}
+            <h2 class="h3 rewards-popup__heading">
+              {{- section.settings.heading -}}
+            </h2>
+          {%- endif -%}
+  
+          {%- if section.settings.subheading != blank -%}
+            <div class="rewards-popup__subheading">
+              {{- section.settings.subheading -}}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+    <div class="rewards-popup__rewards rewards-popup__inner">
+      {% for block in section.blocks %}
+        {% if block.settings.reward_products.count > 0 %}
+          <div
+            class="accordion__section rewards-popup__rewards-block"
+            id="Details-{{- block.id -}}"
+            {{- block.shopify_attributes -}}
+            data-rewards-threshold="{{ block.settings.reward_threshold }}"
+          >
+            <div class="accordion__button h5 js-btn" id="Details-Summary-{{- block.id -}}">
+              <h3 class="rewards-popup__block-heading h4">{{ block.settings.heading }}</h3>
+            </div>
+            
+            <div class="rewards-popup__products" id="Details-Content-{{- block.id -}}">
+              {% for product in block.settings.reward_products %}
+                {% assign is_product_in_cart = false %}
+                {% for item in cart.items %}
+                  {% if item.product_id == product.id and item.properties['_Reward Threshold'] contains block.settings.reward_threshold %}
+                    {% assign is_product_in_cart = true %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+                <div class="rewards-popup__product">
+                  <label class="rewards-popup__product-link" for="reward-product-{{ block.id }}-{{ forloop.index }}">
+                    {{
+                      product.featured_image
+                      | image_url: width: 100, height: 100
+                      | image_tag: alt: product.title, class: 'reward-popup__block-image'
+                    }}
+                    <input
+                      type="radio"
+                      id="reward-product-{{ block.id }}-{{ forloop.index }}"
+                      name="reward-product-{{ block.settings.reward_threshold }}"
+                      value="{{ product.selected_or_first_available_variant.id }}"
+                      class="rewards-popup__product-input hidden"
+                      data-reward-threshold="{{ block.settings.reward_threshold }}"
+                      {% if is_product_in_cart %}
+                        checked
+                      {% endif %}
+                    >
+                  </label>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if section.settings.button_text != empty %}
+      <div class="rewards-popup__cta">
+        <button class="button button--filled">
+          <span>{{- section.settings.button_text -}}</span>
+          <div class="loading__spinner hidden">
+            {%- render 'loading-spinner' -%}
+          </div>
+        </button>
+      </div>
+    {% endif %}
+  </div>
+</rewards-popup>
+{% endunless %}
+{% schema %}
+{
+  "name": "Rewards Popup",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Popup Heading",
+      "default": "<p>UNLOCK UPTO<br><strong>5 FREE MYSTERY SHADES</strong></p>"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Popup Subheading",
+      "default": "<p>WITH YOUR SET</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "SAVE"
+    },
+    {
+      "type": "product_list",
+      "id": "excluded_products",
+      "label": "Excluded Products",
+      "info": "Select products that will not count towards the reward thresholds."
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Rewards Block",
+      "type": "rewards_block",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "heading",
+          "label": "Block Title",
+          "default": "<p><strong>Choose your free shade</strong><br>Each letter represents a mystery shade.</p>"
+        },
+        {
+          "type": "number",
+          "id": "reward_threshold",
+          "label": "Reward Threshold",
+          "default": 100
+        },
+        {
+          "type": "product_list",
+          "id": "reward_products",
+          "label": "Reward Products",
+          "limit": 20
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

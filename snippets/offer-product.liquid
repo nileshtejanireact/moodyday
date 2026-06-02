@@ -1,0 +1,41 @@
+{% comment %}
+  Renders a product
+  Accepts:
+  - product_ref: {Object} Product Liquid object
+  Usage:
+  {%- render 'offer-product', product_ref: product -%}
+{% endcomment %}
+
+{%- liquid 
+  assign current_variant = product.selected_or_first_available_variant
+  assign hidden = hidden | default: false
+-%}
+
+<div class="offer-product__wrapper" data-product-id="{{ product.selected_or_first_available_variant.id }}">
+  <div class="offer-product__image media media--square">
+    {{ product.featured_image | image_url: width: 120 | image_tag: alt: product.title }}
+  </div>
+  {%- render 'product-labels', product: product, show_labels: true -%}
+  <div class="offer-product__details">
+    <h3 class="offer-product__title">{{ product.title }}</h3>
+    <div class="offer-product__price">
+      {%- if current_variant.compare_at_price > current_variant.price -%}
+        <span class="offer-product__price--compare">{{ product.compare_at_price | money }}</span>
+        <span>&gt; </span>
+      {%- endif -%}
+      <span class="offer-product__price--current">{{ current_variant.price | money }}</span>
+    </div>
+    <div style='{{ jm_style }}' class='jdgm-widget jdgm-preview-badge' data-id="{{ product.id }}"
+      data-template="{% if concierge_install == true or concierge_install == nil %}{{ template }}{% else %}manual-installation{% endif %}"
+      data-auto-install="{% if auto_install != nil %}{{ auto_install }}{% else %}false{% endif %}">
+      {{ product.metafields.judgeme.badge }}
+    </div>
+    <button
+      class="offer-product__add-button button button--outlined"
+      data-action="add-to-offer"
+      data-product-id="{{ product.selected_or_first_available_variant.id }}"
+    >
+      {{ section.settings.cta_text }}
+    </button>
+  </div>
+</div>

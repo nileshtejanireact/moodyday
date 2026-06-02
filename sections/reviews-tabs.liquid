@@ -1,0 +1,463 @@
+<link rel="stylesheet" href="{{ 'section-review-tabs.css' | asset_url }}" fetchpriority="low" type="text/css" media="all">
+
+{%- style -%}
+  #shopify-section-{{ section.id }} > div {
+    padding-block-start: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_top }});
+    padding-block-end: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_bottom }});
+  }
+
+  {%- if section.settings.enable_custom_colors -%}
+    #shopify-section-{{ section.id }} .color-{{ section.settings.color_scheme }} {
+      {%- render 'section-variables', section: section -%}
+    }
+  {%- endif -%}
+
+  #shopify-section-{{ section.id }} video {
+    aspect-ratio: {{ section.settings.media_aspect_ratio }};
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <section-tabs class="section-review-tabs js-animation-fade-in"> 
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="section__head color-{{ section.settings.color_scheme }} gradient text-{{ section.settings.content_alignment }}">
+        <div 
+          class="container {{ section.settings.section_width }}{% if section.settings.mobile_section_width_narrow %} container--narrow{% endif %}"
+          {% if section.settings.section_width == 'custom' %}
+            style="--page-width: {{ section.settings.section_width_custom }}px"
+          {% endif %}
+        >
+          <div class="section__head-title">
+            <h3 class="section__subheading">{{- section.settings.subheading -}}</h3>
+            <h2 class="section__heading">{{- section.settings.heading -}}</h2>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+    
+    <div class="section__tabs justify-{{ section.settings.content_alignment }}">
+      {%- if section.blocks.size > 0 -%}
+        <button type="button" class="section__tab-button button active" data-id="Tab1-{{ section.id }}">
+          <span>Video Reviews</span>
+        </button>
+      {%- endif -%}
+      <button type="button" class="section__tab-button button {% unless section.blocks.size > 0 %} active{%- endunless -%}" data-id="Tab2-{{ section.id }}">
+        <span>Written Reviews</span>
+      </button>
+    </div>
+
+    <div class="section__body">
+      <div 
+        class="container {{ section.settings.section_width }}{% if section.settings.mobile_section_width_narrow %} container--narrow{% endif %}"
+        {% if section.settings.section_width == 'custom' %}
+          style="--page-width: {{ section.settings.section_width_custom }}px"
+        {% endif %}
+      >
+        <div class="section__tabs-content-wrapper">
+          {%- if section.blocks.size > 0 -%}
+            <div class="section__tabs-content show" id="Tab1-{{ section.id }}">
+              <div class="grid">
+                {%- for block in section.blocks -%}
+                  <div class="grid-item">
+                    <video
+                      class="lazy-video"
+                      {%- if block.settings.cover_image != blank -%}
+                        poster="{{ block.settings.cover_image | image_url: width: 400 }}"
+                      {%- elsif block.settings.video.preview_image -%}
+                        poster="{{ block.settings.video.preview_image | image_url: width: 400 }}"
+                      {%- endif -%}
+                      loop
+                      controls
+                      playsinline
+                    >
+                      {%- for source in block.settings.video.sources -%}
+                        <source data-src="{{ source.url }}" type="{{ source.mime_type }}">
+                      {%- endfor -%}
+                    </video>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+          <div class="section__tabs-content" id="Tab2-{{ section.id }}">
+            <!-- Start of Judge.me code --> 
+            <article class='jdgm-widget jdgm-all-reviews-widget'> 
+              <style class='jdgm-temp-hiding-style'>.jdgm-all-reviews-widget{ display: none }</style> 
+              {{ shop.metafields.judgeme.all_reviews_header }} 
+              <div class='jdgm-all-reviews__body'> 
+                {% assign prefix = 'all_reviews_' %} 
+                {% for count in (0..65535) %} 
+                  {% assign metafield_key = prefix | append: count %} 
+                  {% assign current_metafield = shop.metafields.judgeme[metafield_key] %} 
+                  {% unless current_metafield %} {% break %} {% endunless %} 
+                  {{ current_metafield }} 
+                {% endfor %} 
+              </div> 
+            </article> 
+            <!-- End of Judge.me code -->
+          </div>
+        </div>
+
+        {%- if section.settings.button_label != blank -%}
+          <div class="section__button text-{{ section.settings.content_alignment }}">
+            {%- liquid
+            assign button_type = 'link'
+            
+            if section.settings.button_attributes contains 'bundle-products-modal-opener'
+              assign button_type = 'button'
+            endif 
+          -%}
+          
+          {%- render 'button',
+            type: button_type,
+            class: 'button',
+            attr: section.settings.button_attributes,
+            custom_classes: section.settings.button_classes,
+            button_style: section.settings.button_style,
+            value: section.settings.button_label,
+            href: section.settings.button_link
+          -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section-tabs>
+</div>
+
+{%- schema -%}
+{
+  "name": "Reviews: Tab",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "t:sections.global.element.subheading.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.global.element.heading.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button Style",
+      "options": [
+        { "value": "button--filled", "label": "Filled" },
+        { "value": "button--outlined", "label": "Outlined" },
+        { "value": "button--text", "label": "Text" }
+      ],
+      "default": "button--filled"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "t:sections.global.content.alignment.label",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.global.content.alignment.options.start.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.global.content.alignment.options.center.label"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.global.content.alignment.options.end.label"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "media_aspect_ratio",
+      "label": "t:sections.global.aspect_ratio.for__media.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:sections.global.aspect_ratio.options.auto.label"
+        },
+        {
+          "value": "1/1",
+          "label": "1:1"
+        },
+        {
+          "value": "3/4",
+          "label": "3:4"
+        },
+        {
+          "value": "4/3",
+          "label": "4:3"
+        },
+        {
+          "value": "9/16",
+          "label": "9:16"
+        },
+        {
+          "value": "16/9",
+          "label": "16:9"
+        },
+      ],
+      "default": "9/16"
+    },
+    {
+      "type": "header",
+      "content": "Button Styling & Behavior"
+    },
+    {
+      "type": "text",
+      "id": "button_classes",
+      "label": "CSS Classes",
+      "info": "Add custom CSS classes for styling (separate multiple classes with spaces). Example: 'btn btn-primary button--large"
+    },
+    {
+      "type": "text",
+      "id": "button_attributes",
+      "label": "Custom Attributes",
+      "info": "Add additional HTML attributes (e.g., 'data-tracking=\"bundle-button\" aria-label=\"Create bundle\"'). Separate multiple attributes with spaces."
+    },
+    {
+      "type": "header",
+      "content": "t:sections.global.header.settings.content",
+      "info": "t:sections.global.header.settings.info"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.global.section_width.label",
+      "options": [
+        {
+          "value": "max-w-page",
+          "label": "t:sections.global.section_width.options.page.label"
+        },
+        {
+          "value": "max-w-fluid",
+          "label": "t:sections.global.section_width.options.fluid.label"
+        },
+        {
+          "value": "max-w-full",
+          "label": "t:sections.global.section_width.options.full.label"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ],
+      "default": "max-w-page"
+    },
+    {
+      "type": "number",
+      "id": "section_width_custom",
+      "label": "Custom container width (in px)",
+      "default": 1200,
+      "visible_if": "{{ section.settings.section_width == 'custom' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_section_width_narrow",
+      "label": "Make container width smaller for mobile",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.global.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.global.spacing.spacing_top.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "t:sections.global.spacing.options.none.label"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.global.spacing.spacing_bottom.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "t:sections.global.spacing.options.none.label"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Custom colors"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_custom_colors",
+      "label": "Use custom colors"
+    },
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "gradient_background",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_background",
+      "label": "Secondary background"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "color_foreground",
+      "label": "Primary text"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_text",
+      "label": "Secondary text"
+    },
+    {
+      "type": "color",
+      "id": "color_border",
+      "label": "Border"
+    },
+    {
+      "type": "color",
+      "id": "color_button_background",
+      "label": "Filled button background"
+    },
+    {
+      "type": "color",
+      "id": "color_button_text",
+      "label": "Filled button label"
+    },
+    {
+      "type": "color",
+      "id": "color_button_border",
+      "label": "Filled button border"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_background",
+      "label": "Filled button hover background"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_text",
+      "label": "Filled button hover label"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_border",
+      "label": "Filled button hover border"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_background",
+      "label": "Outlined button background"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_text",
+      "label": "Outlined button label"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_border",
+      "label": "Outlined button border"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_background",
+      "label": "Outlined button hover background"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_text",
+      "label": "Outlined button hover label"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_border",
+      "label": "Outlined button hover border"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "image_picker",
+          "id": "cover_image",
+          "label": "Video poster"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews: Tab"
+    }
+  ]
+}
+{%- endschema -%}

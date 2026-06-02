@@ -1,0 +1,248 @@
+{{- 'section-tutorial-with-steps.css' | asset_url | stylesheet_tag -}}
+
+
+{%- assign video_id = section.settings.video.id | default: section.settings.video_url.id -%}
+
+{% style %}
+  #shopify-section-{{ section.id }} > div {
+    padding-block-start: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_top }});
+    padding-block-end: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_bottom }});
+  }
+
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+  }
+
+  #shopify-section-{{ section.id }} .tutorial-with-steps__heading, #shopify-section-{{ section.id }} .tutorial-with-steps__step-title {
+    color: {{ section.settings.heading_color }};
+  }
+{% endstyle %}
+
+<div
+  class="tutorial-with-steps__wrapper container"
+  id="{{ section.settings.heading | handleize }}"
+>
+  <h2 class="tutorial-with-steps__heading section__heading">
+    {{- section.settings.heading -}}
+  </h2>
+  <div class="tutorial-with-steps__steps-wrapper">
+    {%- for block in section.blocks -%}
+      <div class="tutorial-with-steps__step">
+        {%- if block.settings.icon -%}
+          {{-
+            block.settings.icon
+            | image_url: width: 110
+            | image_tag: class: 'tutorial-with-steps__step-icon', alt: block.settings.title, loading: 'lazy', fetchpriority: 'low'
+          -}}
+        {%- endif -%}
+        <div class="tutorial-with-steps__step-content">
+          {%- if block.settings.title != blank -%}
+            <h3 class="tutorial-with-steps__step-title">
+              {{- block.settings.title -}}
+            </h3>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <div class="tutorial-with-steps__step-text">
+              {{- block.settings.text -}}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="tutorial-with-steps__video-wrapper">
+    {%- if section.settings.video == null and section.settings.video_url != null -%}
+      {%- if section.settings.video_url.type == 'youtube' -%}
+        <iframe loading="lazy"
+          data-src="https://www.youtube.com/embed/{{ video_id }}"
+          class="js-youtube section__media lazyload-iframe"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          frameborder="0"
+          title="{{ section.settings.heading | escape }}"
+        ></iframe>
+      {%- else -%}
+        <iframe loading="lazy"
+          data-src="https://player.vimeo.com/video/{{ video_id }}"
+          class="js-vimeo section__media lazyload-iframe"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          title="{{ section.settings.heading | escape }}"
+        ></iframe>
+      {%- endif -%}
+    {%- else -%}
+      {{-
+        section.settings.video
+        | video_tag:
+          class: 'section__media',
+          image_size: '1100x',
+          autoplay: true,
+          loop: section.settings.enable_video_looping,
+          controls: true,
+          muted: false
+      -}}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Tutorial with Steps",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How it works"
+    },
+    {
+      "type": "header",
+      "content": "Shopify-hosted video"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    },
+    {
+      "type": "header",
+      "content": "Or embed video from URL"
+    },
+    {
+      "type": "paragraph",
+      "content": "Shows when no Shopify-hosted video is selected"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "accept": ["youtube", "vimeo"],
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+      "label": "Use a YouTube or Vimeo URL",
+      "info": "Use a YouTube or Vimeo URL"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color",
+      "label": "Background color"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.global.header.settings.content",
+      "info": "t:sections.global.header.settings.info"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.global.spacing.spacing_top.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "t:sections.global.spacing.options.none.label"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.global.spacing.spacing_bottom.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "t:sections.global.spacing.options.none.label"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Step title"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Step details"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Step Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tutorial with Steps",
+      "category": "Tutorials",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Step 1",
+            "text": "<p>Add your step details here.<\/p>"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Step 2",
+            "text": "<p>Add your step details here.<\/p>"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Step 3",
+            "text": "<p>Add your step details here.<\/p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

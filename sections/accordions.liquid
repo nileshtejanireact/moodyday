@@ -1,0 +1,327 @@
+{%- if section.blocks.size > 0 -%}
+  <link rel="stylesheet" href="{{ 'section-accordions.css' | asset_url }}" fetchpriority="low" type="text/css" media="all">
+
+  {%- style -%}
+    #shopify-section-{{ section.id }} > div {
+      padding-block-start: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_top }});
+      padding-block-end: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_bottom }});
+    }
+  {%- endstyle -%}
+
+  <div 
+    class="accordions color-{{ section.settings.color_scheme }} gradient js-animation-fade-in section-{{ section.settings.layout }} section__padding--{{ section.settings.section_padding }}" 
+    id="{{ section.settings.section_id }}"
+  >
+    <div class="container {{ section.settings.section_width }}">
+      {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+        <div class="section__head">
+          <div class="section__head-title">
+            {%- if section.settings.heading != blank -%}
+              <h2 class="section__heading {{ section.settings.heading_size }}">{{- section.settings.heading -}}</h2>
+            {%- endif -%}
+            {%- if section.settings.subheading != blank -%}
+              <span class="text--label accordions_subheading">{{- section.settings.subheading -}}</span>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      <accordion-default class="accordion" data-hide-multiple {% if section.settings.layout == 'layout-3' %}style="--faq-background-color: {{ section.settings.accordion_bg_color }}"{% endif %}>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            if block.settings.title == blank
+              continue
+            elsif block.settings.text == blank and block.settings.page == blank
+              continue
+            endif
+
+            if block.settings.is_open
+              assign details_class = ' is-active default-active'
+              assign details_attr = 'open'
+            else
+              assign details_class = blank
+              assign details_attr = blank
+            endif
+          -%}
+
+          <details class="accordion__section{{ details_class }}" id="Details-{{- block.id -}}" {{ details_attr }} {{- block.shopify_attributes -}}>
+            <summary class="accordion__button h6 js-btn" id="Details-Summary-{{- block.id -}}">
+              <div class="accordion__button-text">
+                {{- block.settings.title | escape -}}
+              </div>
+              <div class="accordion__icon">
+                {% render 'icon', icon_name: 'theme-chevron-down' %}
+              </div>
+            </summary>
+
+            <div class="accordion__body" id="Details-Content-{{- block.id -}}">
+              <div class="accordion__body-inner">
+                {%- if block.settings.page != blank and block.settings.page.content != blank -%}
+                  {{- block.settings.page.content -}}
+                {%- elsif block.settings.text != blank -%}
+                  {{- block.settings.text -}}
+                {%- endif -%}
+              </div>
+            </div>
+          </details>
+        {%- endfor -%}
+      </accordion-default>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.accordions.name",
+  "tag": "section",
+  "class": "section-accordions",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID",
+      "info": "Add a unique ID (e.g., 'contact-form') to link directly to this section with a #anchor"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.global.header.layout.content"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.global.settings.layout.label",
+      "options": [
+        {
+          "value": "layout-1",
+          "label": "t:sections.global.settings.layout.options.layout_1.label"
+        },
+        {
+          "value": "layout-2",
+          "label": "t:sections.global.settings.layout.options.layout_2.label"
+        },
+        {
+          "value": "layout-3",
+          "label": "t:sections.global.settings.layout.options.layout_3.label"
+        }
+      ],
+      "default": "layout-1"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.global.element.heading.label",
+      "default": "Frequently asked questions"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "t:sections.global.element.subheading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.global.element.heading_size.label",
+      "options": [
+        {
+          "value": "h6",
+          "label": "XS"
+        },
+        {
+          "value": "h5",
+          "label": "S"
+        },
+        {
+          "value": "h4",
+          "label": "M"
+        },
+        {
+          "value": "h3",
+          "label": "L"
+        },
+        {
+          "value": "h2",
+          "label": "XL"
+        }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.global.header.settings.content",
+      "info": "t:sections.global.header.settings.info"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.global.section_width.label",
+      "options": [
+        {
+          "value": "max-w-page",
+          "label": "t:sections.global.section_width.options.page.label"
+        },
+        {
+          "value": "max-w-narrower",
+          "label": "t:sections.global.section_width.options.narrower.label"
+        },
+        {
+          "value": "max-w-fluid",
+          "label": "t:sections.global.section_width.options.fluid.label"
+        }
+      ],
+      "default": "max-w-narrower"
+    },
+    {
+      "type": "select",
+      "id": "section_padding",
+      "label": "Section padding",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.global.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color",
+      "id": "accordion_bg_color",
+      "label": "Accordion Background color",
+      "visible_if": "{{ section.settings.layout == 'layout-3' }}"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.global.spacing.spacing_top.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "No"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.global.spacing.spacing_bottom.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "No"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "topic",
+      "name": "t:sections.accordions.blocks.topic.name",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "is_open",
+          "label": "t:sections.accordions.blocks.topic.settings.is_open.label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.global.element.heading.label",
+          "default": "Topic heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.global.element.text.label",
+          "default": "<p>Descriptive topic content body text</p>"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:sections.accordions.blocks.topic.settings.page.label",
+          "info": "t:sections.accordions.blocks.topic.settings.page.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.accordions.name",
+      "blocks": [
+        {
+          "type": "topic",
+          "settings": {
+            "is_open": true,
+            "title": "Shipping details",
+            "text": "<p>Add additional information about shipping policy.</p>"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "title": "Delivery details",
+            "text": "<p>Add additional information about delivery policy.</p>"
+          }
+        },
+        {
+          "type": "topic",
+          "settings": {
+            "title": "Refund details",
+            "text": "<p>Add additional information about refund policy.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

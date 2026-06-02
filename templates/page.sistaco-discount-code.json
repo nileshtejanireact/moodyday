@@ -1,0 +1,573 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "breadcrumbs": true,
+        "show_page_title": true,
+        "page_title_alignment": "text-center",
+        "info_title": "",
+        "info_content": "",
+        "section_width": "max-w-narrower",
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    },
+    "rich_text_xT7Ary": {
+      "type": "rich-text",
+      "custom_css": [
+        ".section-richtext {padding-block: 2rem;}",
+        ".section__heading {line-height: normal; margin-block-end: 2rem;}",
+        "@media screen and (max-width: 749px) {.container {padding-inline: 2rem; } .section__heading.h2 {font-size: 2.4rem; }}",
+        "@media screen and (min-width: 990px) {.section__text-large {font-size: 2.2rem; }}"
+      ],
+      "name": "Richtext",
+      "settings": {
+        "link_label": "",
+        "heading": "Sistaco Promo & Discount Codes",
+        "heading_size": "h2",
+        "text_alignment": "text-center",
+        "subheading": "",
+        "text": "<p>Find all the latest Sistaco vouchers, discounts, and promotions. Enjoy amazing savings without compromising beautiful, healthy nails!</p>",
+        "text_size": "large",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "border_radius": 0,
+        "section_padding": "default",
+        "section_width": "custom",
+        "section_width_custom": 844,
+        "color_scheme": "scheme-4",
+        "spacing_top": "6",
+        "spacing_bottom": "6",
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "#d38c88",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "#fdeae2",
+        "color_button_text": "#707070",
+        "color_button_border": "#e8b9b2",
+        "color_button_hover_background": "#e8b9b2",
+        "color_button_hover_text": "#707070",
+        "color_button_hover_border": "#e8b9b2",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "comparison_table_KPgDHp": {
+      "type": "comparison-table",
+      "blocks": {
+        "comparison_f8Y9Xd": {
+          "type": "comparison",
+          "settings": {
+            "column_1": "<p>A FREE MYSTERY NAIL POWDER</p>",
+            "column_2": "<p>FREEGIFT</p>",
+            "column_3": "<p>VALID ON YOUR FIRST NAIL SET PURCHASE</p>"
+          }
+        },
+        "comparison_McaLpG": {
+          "type": "comparison",
+          "settings": {
+            "column_1": "<p>$20 OFF NAIL SETS</p>",
+            "column_2": "<p>NAILS20</p>",
+            "column_3": "<p>VALID ON YOUR FIRST NAIL SET PURCHASE</p>"
+          }
+        },
+        "comparison_XiAC7P": {
+          "type": "comparison",
+          "settings": {
+            "column_1": "<p>10% OFF ANY NAIL SET</p>",
+            "column_2": "<p>WELCOME10</p>",
+            "column_3": "<p>VALID ON YOUR FIRST ORDER</p>"
+          }
+        },
+        "comparison_DiAC8P": {
+          "type": "comparison",
+          "settings": {
+            "column_1": "<p>FREE SHIPPING</p>",
+            "column_2": "<p>[NO CODE NEEDED]</p>",
+            "column_3": "<p>FREE STANDARD SHIPPING WITH EVERY ORDER OVER $105</p>"
+          }
+        }
+      },
+      "block_order": [
+        "comparison_f8Y9Xd",
+        "comparison_McaLpG",
+        "comparison_XiAC7P",
+        "comparison_DiAC8P"
+      ],
+      "name": "Discount codes",
+      "settings": {
+        "layout": "layout-2",
+        "title": "Coupon Codes",
+        "title_alignment": "left",
+        "title_spacing": 30,
+        "show_headers": true,
+        "header_1": "DISCOUNT",
+        "header_2": "CODE",
+        "header_3": "VALIDITY",
+        "header_bg_color": "#db9490",
+        "header_text_color": "#000000",
+        "table_width": 1200,
+        "table_radius": 0,
+        "table_bg_color": "#ffffff",
+        "cell_padding": 8,
+        "text_alignment": "center",
+        "enable_borders": true,
+        "border_color": "#b9b9b9",
+        "enable_shadow": false,
+        "enable_hover": false,
+        "column_bg_color": "#ffffff",
+        "alt_column_bg_color": "#ffffff",
+        "row_separator_color": "#b9b9b9",
+        "section_padding": "large",
+        "section_width": "custom",
+        "section_width_custom": 2000,
+        "color_scheme": "",
+        "section_border": false,
+        "spacing_top": "6",
+        "spacing_bottom": "6",
+        "enable_custom_colors": true,
+        "color_background": "#ffffff",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "#d38c88",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "multicolumn_slider_gDnmmm": {
+      "type": "multicolumn-slider",
+      "blocks": {
+        "column_rXxrXE": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5_Reasons_Quick_Easy_Application.png",
+            "heading": "Quick & Easy Application",
+            "text": "<p>Our system is so simple and produces a perfect salon-quality finish every time - This is the system for all ages and experience levels. No dipping or drilling; just simply brush it on and remove easily whenever you want!</p>"
+          }
+        },
+        "column_PJ3ixM": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5_Reasons_Hassle_Free_Removal.jpg",
+            "heading": "Hassle Free Removal",
+            "text": "<p>We’ve made the removal process hassle free, we know it might be the scariest part when choosing a new nail system. With Sistaco you can do that in 5 minutes using express remover or use our Rapid Removal Hub for much quicker results.</p>"
+          }
+        },
+        "column_48wwpn": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5_Reasons_Non_Toxic.png",
+            "heading": "Non Toxic",
+            "text": "<p>All of our products are non-toxic! They are also odour free so say goodbye to salon headaches or smelly dip kits. Sistaco is unique, which is why we have hundreds of thousands of customers worldwide.</p>"
+          }
+        },
+        "column_7dn6Gi": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5_Reasons_Long_Lasting.jpg",
+            "heading": "Long Lasting",
+            "text": "<p>Your application will last you up to 2 weeks, often longer, protecting your nails and keeping them strong. As we’re the only nail system where you can mix your own colours, you’ll be getting creative and wanting to change sooner!</p>"
+          }
+        },
+        "column_ipNFe4": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5_Reasons_Money_Saving.png",
+            "heading": "Money Saving",
+            "text": "<p>In the deluxe set you get 3 colours, each colour does 20-30 full manicures - that's 90 manicures per set, you only need to do your nails every 2 weeks or more so that's over 2 years worth of nails in1 set for only a little more than the cost of 1 trip to the salon! The average manicure is $65 x 90 = $5850 you've just saved $5.7k!!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_rXxrXE",
+        "column_PJ3ixM",
+        "column_48wwpn",
+        "column_7dn6Gi",
+        "column_ipNFe4"
+      ],
+      "name": "Multicolumn: Slider",
+      "settings": {
+        "section_layout": "layout-2",
+        "image_background": "shopify://shop_images/5_Reasons_Background.png",
+        "enable_multistep_heading": true,
+        "multistep_heading_1": "5",
+        "multistep_heading_2": "Reasons",
+        "multistep_heading_3": "Why People Love Sistaco",
+        "heading": "5 Reasons Why People Love Sistaco",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "content_alignment": "start",
+        "button_classes": "button--large",
+        "button_attributes": "",
+        "card_layout": "standard2",
+        "card_content_alignment": "center",
+        "section_width": "custom",
+        "section_width_custom": 2000,
+        "color_scheme": "",
+        "spacing_top": "4",
+        "spacing_bottom": "4",
+        "enable_custom_colors": true,
+        "color_background": "#ffffff",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "#d38c88",
+        "color_foreground": "#000000",
+        "color_secondary_text": "#a15b62",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": "",
+        "color_card_background": "#ffffff",
+        "color_card_heading": "#a15b62",
+        "color_card_foreground": "#000000",
+        "color_card_secondary_text": ""
+      }
+    },
+    "review_slider_EdaRy3": {
+      "type": "review-slider",
+      "blocks": {
+        "review_mWE3tm": {
+          "type": "review",
+          "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/June LP Video Review 3.mp4",
+            "heading": "",
+            "text": "",
+            "user_name": ""
+          }
+        },
+        "review_qpkmTY": {
+          "type": "review",
+          "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/June LP Video Review 5.mp4",
+            "heading": "",
+            "text": "",
+            "user_name": ""
+          }
+        },
+        "review_emLNdA": {
+          "type": "review",
+          "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/June LP Video Review 6.mp4",
+            "heading": "",
+            "text": "",
+            "user_name": ""
+          }
+        },
+        "review_dy8gQB": {
+          "type": "review",
+          "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/June LP Video Review 7.mp4",
+            "heading": "",
+            "text": "",
+            "user_name": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_mWE3tm",
+        "review_qpkmTY",
+        "review_emLNdA",
+        "review_dy8gQB"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 576px) {.section-reviews-slider {padding-block: 4rem; }}"
+      ],
+      "name": "Reviews: Slider",
+      "settings": {
+        "subheading": "",
+        "heading": "See what’s everyone raving about:",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "content_alignment": "center",
+        "card_layout": "standard",
+        "card_media_width": 269,
+        "card_media_aspect_ratio": "9/15",
+        "card_content_alignment": "center",
+        "button_classes": "button--large",
+        "button_attributes": "",
+        "section_width": "custom",
+        "section_width_custom": 2000,
+        "spacing_top": "6",
+        "spacing_bottom": "6",
+        "color_scheme": "",
+        "color_overlay": "#000000",
+        "color_overlay_opacity": 0.2,
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "linear-gradient(180deg, rgba(246, 212, 212, 0.40) 0%, rgba(246, 212, 212, 0.00) 100%)",
+        "color_secondary_background": "",
+        "color_heading": "#d38c88",
+        "color_foreground": "#000000",
+        "color_secondary_text": "#a15b62",
+        "color_border": "#d38c88",
+        "color_stars": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": "",
+        "color_card_background": "",
+        "color_card_heading": "",
+        "color_card_foreground": "",
+        "color_card_secondary_text": ""
+      }
+    },
+    "rich_text_mhAcdt": {
+      "type": "rich-text",
+      "custom_css": [
+        ".section__text p {margin-block: 2em 1em;}",
+        "@media screen and (max-width: 749px) {.container {padding-inline: 2rem; } .section__heading.h2 {font-size: 2.4rem; }}",
+        "@media screen and (min-width: 990px) {.section__text-large {font-size: 2rem; }}"
+      ],
+      "name": "Richtext",
+      "settings": {
+        "link_label": "",
+        "heading": "<strong>How To Redeem:</strong>",
+        "heading_size": "h5",
+        "text_alignment": "text-center",
+        "subheading": "",
+        "text": "<p><strong>1.Browse:</strong> Explore our website and add your desired items to cart.</p><p><strong>2.Apply Code:</strong> At checkout, enter the code at the discount box.</p><p><strong>3.Enjoy Savings:</strong> Watch the prices drop and enjoy your new nails!</p><p>*Not applicable during promotional periods.</p>",
+        "text_size": "large",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "border_radius": 0,
+        "section_padding": "large",
+        "section_width": "custom",
+        "section_width_custom": 2000,
+        "color_scheme": "scheme-1",
+        "spacing_top": "0",
+        "spacing_bottom": "6",
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "#d38c88",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "rich_text_amNisd": {
+      "type": "rich-text",
+      "blocks": {
+        "link_gW6xqL": {
+          "type": "link",
+          "settings": {
+            "link_title": "Nail Sets",
+            "link": "shopify://products/nail-sets-kit",
+            "link_style": "1"
+          }
+        },
+        "link_HRYxnY": {
+          "type": "link",
+          "settings": {
+            "link_title": "Nail Powders",
+            "link": "shopify://collections/nail-powders",
+            "link_style": "1"
+          }
+        },
+        "link_UPPCDk": {
+          "type": "link",
+          "settings": {
+            "link_title": "Sustainables Nails",
+            "link": "shopify://collections/press-on-nails",
+            "link_style": "1"
+          }
+        },
+        "link_jJKyji": {
+          "type": "link",
+          "settings": {
+            "link_title": "Nail Art",
+            "link": "shopify://collections/sistaco-embellishments",
+            "link_style": "1"
+          }
+        }
+      },
+      "block_order": [
+        "link_gW6xqL",
+        "link_HRYxnY",
+        "link_UPPCDk",
+        "link_jJKyji"
+      ],
+      "custom_css": [
+        ".section__links {gap: 1rem; margin-top: 2.4rem;}",
+        ".section__links a {width: calc(50% - 0.5rem); font-weight: 400; font-size: 1.4rem; line-height: 1.5; letter-spacing: 0; padding: 1.4rem; border-radius: 0.8rem; text-decoration: underline; text-underline-position: under; text-transform: none;}",
+        "@media screen and (min-width: 750px) {.section__links {gap: 1.6rem; } .section__links a {width: calc(25% - 1.6rem * 3 / 4); font-size: 1.6rem; }}",
+        "@media screen and (min-width: 990px) {.section__text-large {font-size: 2rem; } .section__links a {font-size: 2rem; }}"
+      ],
+      "name": "Richtext",
+      "settings": {
+        "link_label": "",
+        "heading": "<strong>Find Your Nail Solution:</strong>",
+        "heading_size": "h5",
+        "text_alignment": "text-center",
+        "subheading": "",
+        "text": "",
+        "text_size": "large",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "border_radius": 0,
+        "section_padding": "large",
+        "section_width": "custom",
+        "section_width_custom": 2000,
+        "color_scheme": "scheme-1",
+        "spacing_top": "0",
+        "spacing_bottom": "6",
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "#d38c88",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "#f6d4d4",
+        "color_button_text": "#000000",
+        "color_button_border": "#f6d4d4",
+        "color_button_hover_background": "#f6d4d4",
+        "color_button_hover_text": "#000000",
+        "color_button_hover_border": "#f6d4d4",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "accordions_X8nNFx": {
+      "type": "accordions",
+      "blocks": {
+        "topic_pqwH7b": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Are they reusable? Can they be removed, stored and applied again with tabs?",
+            "text": "<p>The Sustainable nails are re-useable!</p>",
+            "page": ""
+          }
+        },
+        "topic_FLWMWW": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "I have very small/large nail beds, will your nails fit?",
+            "text": "<p>There is a range of sizes in the pack to cater to all nail types and the nails can also be shaped to your size using the file. For further information, refer to our size guide.</p>",
+            "page": ""
+          }
+        },
+        "topic_R67k3w": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Can we apply nail powders, top coats, base coats on these nails?​ If yes, can we remove in the same way using express remover or hub?",
+            "text": "<p>You can apply the Sistaco Mineral Bond system to the nails, but you cannot remove the powder from the sustainable nails, In saying that, you can layer and use another colour over the top.</p>",
+            "page": ""
+          }
+        },
+        "topic_R68M3w": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Can I do everyday chores wearing these nails?",
+            "text": "<p>Absolutely, our Sustainable nails are very durable for everyday chores like washing, typing, opening cans, scrolling etc.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "topic_pqwH7b",
+        "topic_FLWMWW",
+        "topic_R67k3w",
+        "topic_R68M3w"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.container {padding-inline: 2.4rem;}}"
+      ],
+      "name": "t:sections.accordions.name",
+      "settings": {
+        "layout": "layout-3",
+        "heading": "<strong>FAQs</strong>",
+        "subheading": "Our Frequently Asked Questions from our customers and community!",
+        "heading_size": "h2",
+        "section_width": "max-w-page",
+        "section_padding": "large",
+        "color_scheme": "",
+        "accordion_bg_color": "#ffe9e9",
+        "spacing_top": "0",
+        "spacing_bottom": "4"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_xT7Ary",
+    "comparison_table_KPgDHp",
+    "multicolumn_slider_gDnmmm",
+    "review_slider_EdaRy3",
+    "rich_text_mhAcdt",
+    "rich_text_amNisd",
+    "accordions_X8nNFx"
+  ]
+}

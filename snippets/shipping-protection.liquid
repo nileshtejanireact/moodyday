@@ -1,0 +1,39 @@
+{% if settings.enable_shipping_protection == false %}
+  {% liquid
+    assign shipping_protection_product = settings.shipping_protection_product
+    for line_item in cart.items
+      if line_item.id == shipping_protection_product.selected_or_first_available_variant.id
+        assign has_shipping_protection = true
+        break
+      else
+        assign has_shipping_protection = false
+      endif
+    endfor
+  %}
+  {% if has_shipping_protection == true %}
+    <shipping-protection class="shipping-protection__wrapper">
+      {{
+        shipping_protection_product.featured_image
+        | image_url: width: 30, height: 30
+        | image_tag: class: 'shipping-protection__image'
+      }}
+      <div class="shipping-protection__title">
+        {{ shipping_protection_product.title }}
+      </div>
+      <div class="shipping-protection__actions-wrapper">
+        <div class="shipping-protection__remove">
+          <a
+            class="text--link"
+            aria-label="{{ 'cart.remove' | t }}"
+          >
+            {{ 'cart.remove' | t }}
+          </a>
+
+        </div>
+        <div class="shipping-protection__price">
+          {{ shipping_protection_product.selected_or_first_available_variant.price | money }}
+        </div>
+      </div>
+    </shipping-protection>
+  {% endif %}
+{% endif %}

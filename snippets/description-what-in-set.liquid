@@ -1,0 +1,66 @@
+<script src="{{- 'main-product__tabs.js' | asset_url -}}" defer="defer"></script>
+
+<product-tabs class="{{ product_block_class }}" id="product__tabs-wrapper--{{- block.id -}}" {{ block.shopify_attributes }}>
+  <div class="product__tabs tabs-pills">
+    {%- if block.settings.description_tab_content != blank -%}
+      <button
+        class="product__tab product__tab--trigger active"
+        data-tab="tab-description-{{ block.id }}"
+        data-default-open="tab-description-{{ block.id }}"
+      >
+        {%- if block.settings.description_tab != blank -%}
+          <span>{{- block.settings.description_tab -}}</span>
+        {%- else -%}
+          <span>{{ 'product.description' | t }}</span>
+        {%- endif -%}
+      </button>
+    {%- endif -%}
+
+    {%- liquid
+      assign current_variant = product.selected_or_first_available_variant
+
+      if product.has_only_default_variant
+        assign what_in_set_tab_metacontent = product.metafields.custom.what_comes_in_the_set | split: ','
+      else
+        assign what_in_set_tab_metacontent = current_variant.metafields.custom.what_comes_in_the_set | split: ','
+      endif
+    -%}
+
+    {%- if block.settings.what_in_set_tab_content != blank or what_in_set_tab_metacontent != blank -%}
+      <button
+        class="product__tab product__tab--trigger"
+        data-tab="what-in-set-{{ block.id }}"
+        {% if block.settings.description_tab_content != blank %}
+          data-default-open="what-in-set-{{ block.id }}"
+        {% endif %}
+      >
+        <span>{{- block.settings.what_in_set_tab | default: 'What comes in the set' -}}</span>
+      </button>
+    {%- endif -%}
+  </div>
+      
+  {%- if block.settings.description_tab_content != blank -%}
+    <div id="tab-description-{{ block.id }}" class="product__tab-content rte description__content">
+      {{ block.settings.description_tab_content }}
+    </div>
+  {%- endif -%}
+
+  {%- if block.settings.what_in_set_tab_content != blank or what_in_set_tab_metacontent != blank -%}
+    <div id="what-in-set-{{ block.id }}" class="product__tab-content rte what-in-set__content">
+      {{- block.settings.what_in_set_tab_content -}}
+
+      <ul>
+        {% for content in what_in_set_tab_metacontent  %}
+          <li>
+            {% if content contains '+' %}
+              <svg style="fill: #008000;" width="14px" height="14px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M256 512c141.4 0 256-114.6 256-256S397.4 0 256 0S0 114.6 0 256S114.6 512 256 512zM232 344V280H168c-13.3 0-24-10.7-24-24s10.7-24 24-24h64V168c0-13.3 10.7-24 24-24s24 10.7 24 24v64h64c13.3 0 24 10.7 24 24s-10.7 24-24 24H280v64c0 13.3-10.7 24-24 24s-24-10.7-24-24z"></path></svg>
+            {% else %}  
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="30px" height="30px"><path fill="#de948f" d="M20,38.5C9.8,38.5,1.5,30.2,1.5,20S9.8,1.5,20,1.5S38.5,9.8,38.5,20S30.2,38.5,20,38.5z"></path><path fill="#de948f" d="M20,2c9.9,0,18,8.1,18,18s-8.1,18-18,18S2,29.9,2,20S10.1,2,20,2 M20,1C9.5,1,1,9.5,1,20s8.5,19,19,19	s19-8.5,19-19S30.5,1,20,1L20,1z"></path><path fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="3" d="M11.2,20.1l5.8,5.8l13.2-13.2"></path></svg>
+            {% endif %}
+            <span {% if content contains '+' %}class="free_product"{% endif %}>{{ content | replace: '+', '' }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {%- endif -%}
+</product-tabs>

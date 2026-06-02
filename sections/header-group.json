@@ -1,0 +1,307 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "text_slide_4paPgj": {
+          "type": "text-slide",
+          "name": "LC",
+          "settings": {
+            "content": "<p>BLACK FRIDAY SALE 🎁 30% OFF SITEWIDE</p>",
+            "icon": ""
+          }
+        },
+        "5e0cad2e-d931-416e-ac29-51a4a683ade2": {
+          "type": "text-slide",
+          "settings": {
+            "content": "<p>🚚 FREE SHIPPING FROM SYDNEY over $105</p>",
+            "icon": ""
+          }
+        },
+        "text_slide_nD6hdP": {
+          "type": "text-slide",
+          "name": "LC",
+          "disabled": true,
+          "settings": {
+            "content": "<p>LAST CHANCE - EARLY BLACK FRIDAY</p>",
+            "icon": ""
+          }
+        },
+        "timer_Pexgwq": {
+          "type": "timer",
+          "disabled": true,
+          "settings": {
+            "show_on": "both",
+            "timer_year": 2025,
+            "timer_month": "10",
+            "timer_day": 31,
+            "timer_hour": 23,
+            "timer_minute": 59,
+            "timer_end_message": "Sale has ended",
+            "timer_pretext": "EARLY BLACK FRIDAY - ENDS IN",
+            "show_timer_days": true,
+            "show_timer_hours": true,
+            "show_timer_minutes": true,
+            "show_timer_seconds": true
+          }
+        },
+        "localization_FXcM4j": {
+          "type": "localization",
+          "settings": {
+            "show_on": "desktop"
+          }
+        }
+      },
+      "block_order": [
+        "text_slide_4paPgj",
+        "5e0cad2e-d931-416e-ac29-51a4a683ade2",
+        "text_slide_nD6hdP",
+        "timer_Pexgwq",
+        "localization_FXcM4j"
+      ],
+      "settings": {
+        "text_block_behaviour": "slider",
+        "slider_autoplay_interval": 5,
+        "font_weight": "500",
+        "section_width": "max-w-fluid",
+        "color_scheme": "scheme-3cc5809e-d440-472c-9ff1-136dfa8d02d2",
+        "background": "#000000",
+        "text_color": "#ffffff"
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "image_link_text_BxVbj8": {
+          "type": "image-link-text",
+          "disabled": true,
+          "settings": {
+            "show_on": "both",
+            "menu_link_title": "Nail Care & Essentials",
+            "color_scheme": "scheme-1",
+            "image": "shopify://shop_images/SMB-2023-IMAGE-SustainableNails-Almond_Long_Fawn.jpg",
+            "card_aspect_ratio": "same_as_section",
+            "content_position_horizontal": "align-start text-start",
+            "content_position_vertical": "justify-end",
+            "title": "",
+            "subtitle": "",
+            "link": ""
+          }
+        },
+        "image_for_sub_links_G4CAxq": {
+          "type": "image-for-sub-links",
+          "settings": {
+            "menu_link_title": "Liquids",
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/Base_and_Top_Coat.jpg"
+          }
+        },
+        "image_for_sub_links_3nFQb3": {
+          "type": "image-for-sub-links",
+          "settings": {
+            "menu_link_title": "Removal",
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/IMG-RAPIDREMOVER.jpg"
+          }
+        },
+        "image_for_sub_links_dt7pf4": {
+          "type": "image-for-sub-links",
+          "settings": {
+            "menu_link_title": "Essentials",
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/Essentials_1.jpg"
+          }
+        },
+        "image_for_sub_links_AGk6Xx": {
+          "type": "image-for-sub-links",
+          "settings": {
+            "menu_link_title": "Nail Care",
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/Nail_Care_1.jpg"
+          }
+        },
+        "image_for_sub_links_Cz8C9B": {
+          "type": "image-for-sub-links",
+          "settings": {
+            "menu_link_title": "Storage",
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/Storage_471c1cfd-67ac-4224-aaca-fdaa0cb882b1.jpg"
+          }
+        },
+        "image_for_sub_links_J6NYc9": {
+          "type": "image-for-sub-links",
+          "settings": {
+            "menu_link_title": "Tools & Accessories",
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/Nail_Tool_Accessories.jpg"
+          }
+        },
+        "image_for_sub_links_xN9hPN": {
+          "type": "image-for-sub-links",
+          "settings": {
+            "menu_link_title": "Nail Art & Design",
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/Nail_Art.jpg"
+          }
+        },
+        "image_for_sub_links_jKxrVj": {
+          "type": "image-for-sub-links",
+          "settings": {
+            "menu_link_title": "Value Packs",
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/Value_Pack.jpg"
+          }
+        },
+        "image_for_sub_links_Hc4EqE": {
+          "type": "image-for-sub-links",
+          "settings": {
+            "menu_link_title": "Gift Card",
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/Gift_Card.jpg"
+          }
+        },
+        "image_for_sub_links_YQmHT4": {
+          "type": "image-for-sub-links",
+          "settings": {
+            "menu_link_title": "Hair Curler",
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/IMG-CURLER.jpg"
+          }
+        },
+        "image_link_text_LFVi6M": {
+          "type": "image-for-sub-links",
+          "settings": {
+            "menu_link_title": "The Mineral Bond Nail System",
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/Mineral_Bond_Set_Cover_Image.jpg"
+          }
+        },
+        "image_link_text_zLjiRb": {
+          "type": "image-for-sub-links",
+          "settings": {
+            "menu_link_title": "The Sustainable Press-On Nails",
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/Sustainable_Nails.jpg"
+          }
+        },
+        "image_link_text_L46XXP": {
+          "type": "image-for-sub-links",
+          "settings": {
+            "menu_link_title": "Nail Arts & Tutorials",
+            "color_scheme": "scheme-2",
+            "image": "shopify://shop_images/Nail_Art_cc7dc43e-51df-495f-82cf-797d022ad3a8.jpg"
+          }
+        },
+        "additional_link_mobile_zjNqBX": {
+          "type": "additional-link-mobile",
+          "settings": {
+            "title": "",
+            "image": "shopify://shop_images/mobile-banner-v3.png",
+            "link": "shopify://products/nail-sets-kit"
+          }
+        },
+        "additional_link_mobile_bwRcN4": {
+          "type": "additional-link-mobile",
+          "settings": {
+            "title": "POWDERS",
+            "image": "shopify://shop_images/SMB-2025-BF-Mobile-Menu-NAV-Powders.png",
+            "link": "shopify://collections/nail-powders"
+          }
+        },
+        "additional_link_mobile_rBrG8A": {
+          "type": "additional-link-mobile",
+          "settings": {
+            "title": "ESSENTIALS",
+            "image": "shopify://shop_images/SMB-2025-BF-Mobile-Menu-NAV-Essentials.png",
+            "link": "shopify://collections/nail-care-essentials"
+          }
+        },
+        "additional_link_mobile_TwC9bB": {
+          "type": "additional-link-mobile",
+          "settings": {
+            "title": "VALUE PACKS",
+            "image": "shopify://shop_images/SMB-2025-BF-Mobile-Menu-NAV-Value-Packs.png",
+            "link": "shopify://collections/value-packs"
+          }
+        }
+      },
+      "block_order": [
+        "image_link_text_BxVbj8",
+        "image_for_sub_links_G4CAxq",
+        "image_for_sub_links_3nFQb3",
+        "image_for_sub_links_dt7pf4",
+        "image_for_sub_links_AGk6Xx",
+        "image_for_sub_links_Cz8C9B",
+        "image_for_sub_links_J6NYc9",
+        "image_for_sub_links_xN9hPN",
+        "image_for_sub_links_jKxrVj",
+        "image_for_sub_links_Hc4EqE",
+        "image_for_sub_links_YQmHT4",
+        "image_link_text_LFVi6M",
+        "image_link_text_zLjiRb",
+        "image_link_text_L46XXP",
+        "additional_link_mobile_zjNqBX",
+        "additional_link_mobile_bwRcN4",
+        "additional_link_mobile_rBrG8A",
+        "additional_link_mobile_TwC9bB"
+      ],
+      "custom_css": [
+        ".country-drawer {border: 1px solid #ccc; padding: 10px 8px 12px;}",
+        ".country-drawer .text--link:hover:before {opacity: 0;}",
+        ".country-drawer .text--link:before {transition: none;}",
+        ".country-drawer .text--link {font-size: 14px; padding: 0;}"
+      ],
+      "settings": {
+        "layout": "header--logo-nav-aligned-start",
+        "show_panels_mobile": false,
+        "sticky": true,
+        "nav_items_border": false,
+        "drawer_layer": false,
+        "logo": "shopify://shop_images/Sistaco-Branding-master-WithFlag-AU.png",
+        "mobile_menu_logo": "shopify://shop_images/sistaco-logo-_1.png",
+        "logo_svg_code": "",
+        "logo_width": 200,
+        "logo_width_mobile": 146,
+        "logo_font_size": 1,
+        "transparent_header_bottom_border": true,
+        "country_drawer_header": false,
+        "country_drawer_navigation_menu": false,
+        "utils_link_display": "icon_with_text",
+        "show_wishlist": true,
+        "wishlist_page_url": "shopify://pages/wishlist",
+        "first_additional_link_title": "",
+        "first_additional_link_url": "shopify://products/nail-sets-kit",
+        "second_additional_link_title": "",
+        "second_additional_link_url": "",
+        "menu": "new-design-menu-1",
+        "menu_mobile": "",
+        "submenu": "",
+        "menu_mobile_card_column_count": "2",
+        "parent_link_size": "lg",
+        "parent_without_submenu_size": "lg",
+        "spacing_between_cards": "2",
+        "card_aspect_ratio": "3/4",
+        "card_aspect_ratio_mobile": "3/4",
+        "section_width": "max-w-page",
+        "color_scheme": "scheme-1",
+        "color_scheme_for_dropdown": "scheme-1",
+        "color_scheme_for_drawer": "scheme-3"
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

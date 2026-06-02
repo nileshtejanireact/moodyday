@@ -1,0 +1,1012 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "breadcrumbs": true,
+        "show_page_title": true,
+        "page_title_alignment": "text-center",
+        "info_title": "",
+        "info_content": "",
+        "section_width": "max-w-narrower",
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    },
+    "hero_banner_jjYFj4": {
+      "type": "hero-banner",
+      "blocks": {
+        "slide_WgydTK": {
+          "type": "slide",
+          "settings": {
+            "banner_layout": "hero-banner--full",
+            "color_scheme": "scheme-1",
+            "header_menu_text_color": "#ffffff",
+            "heading": "",
+            "subheading": "",
+            "subheading_link": "",
+            "text": "",
+            "bullet_text": "",
+            "ratings_text": "",
+            "button_link_1": "#ProductOffer",
+            "button_link_1_type": "card",
+            "button_label_1": "",
+            "button_style_1": "button--filled",
+            "button_link_2": "",
+            "button_label_2": "",
+            "button_style_2": "button--outlined",
+            "button_classes": "button--large",
+            "content_width_desktop": 100,
+            "content_position": "center",
+            "content_alignment": "start",
+            "image": "shopify://shop_images/Sustainable_Nails_Banner_Desktop.gif",
+            "video_external": "",
+            "show_controls_on_video": false,
+            "enable_media_overlay_desktop": true,
+            "content_width_mobile": 100,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "image_mobile": "shopify://shop_images/Sustainable_Nails_Banner_Mobile.gif",
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "enable_media_overlay_mobile": true,
+            "enable_custom_font_size": true,
+            "heading_size_desktop": 45,
+            "heading_size_mobile": 30,
+            "subheading_size_desktop": 15,
+            "subheading_size_mobile": 16,
+            "text_size_desktop": 15,
+            "text_size_mobile": 16,
+            "enable_custom_colors": true,
+            "color_background": "#f5f6f7",
+            "gradient_background": "",
+            "color_secondary_background": "",
+            "color_heading": "#a15b62",
+            "color_foreground": "#393a3b",
+            "color_secondary_text": "#000000",
+            "color_border": "",
+            "color_stars": "#d38c88",
+            "color_button_background": "#a15b62",
+            "color_button_text": "#ffffff",
+            "color_button_border": "#a15b62",
+            "color_button_hover_background": "#a15b62",
+            "color_button_hover_text": "#ffffff",
+            "color_button_hover_border": "#a15b62",
+            "color_secondary_button_background": "",
+            "color_secondary_button_text": "",
+            "color_secondary_button_border": "",
+            "color_secondary_button_hover_background": "",
+            "color_secondary_button_hover_text": "",
+            "color_secondary_button_hover_border": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_WgydTK"
+      ],
+      "name": "t:sections.hero-banner.name",
+      "settings": {
+        "enable_transparent_header": false,
+        "slider_adaptive_height": true,
+        "slider_height": 100,
+        "slideshow_autoplay_interval": 6,
+        "show_slideshow_navigation": true,
+        "slideshow_navigation_position": "hero__swiper-buttons--start",
+        "color_scheme_arrows": "",
+        "show_slideshow_pagination": true,
+        "slideshow_pagination_style": "style-1",
+        "floating_bar": false
+      }
+    },
+    "review_slider_EdaRy3": {
+      "type": "review-slider",
+      "blocks": {
+        "review_mWE3tm": {
+          "type": "review",
+          "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/Durable (1).mp4",
+            "heading": "Durability",
+            "text": "",
+            "user_name": ""
+          }
+        },
+        "review_qpkmTY": {
+          "type": "review",
+          "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/Easy Application (1).mp4",
+            "heading": "Easy To Apply",
+            "text": "",
+            "user_name": ""
+          }
+        },
+        "review_emLNdA": {
+          "type": "review",
+          "settings": {
+            "media_type": "video",
+            "video": "shopify://files/videos/Nail Flex (1).mp4",
+            "heading": "Find Your Perfect Style",
+            "text": "",
+            "user_name": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_mWE3tm",
+        "review_qpkmTY",
+        "review_emLNdA"
+      ],
+      "custom_css": [
+        ".review-card__info {display: none;}",
+        ".section__heading {font-size: 1.8rem;}",
+        "@media screen and (min-width: 750px) {.section__heading {font-size: 2.7rem;}}"
+      ],
+      "name": "Reviews: Slider",
+      "settings": {
+        "subheading": "",
+        "heading": "<strong>People Can't Stop Talking About These Press-Ons<em> </em>That Have Helped Thousands Leave Salons Behind!</strong>",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "content_alignment": "center",
+        "card_layout": "standard",
+        "card_media_width": 269,
+        "card_media_aspect_ratio": "9/15",
+        "card_content_alignment": "center",
+        "button_classes": "button--large",
+        "button_attributes": "",
+        "section_width": "custom",
+        "section_width_custom": 2000,
+        "spacing_top": "4",
+        "spacing_bottom": "2",
+        "color_scheme": "",
+        "color_overlay": "#000000",
+        "color_overlay_opacity": 0.2,
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "linear-gradient(180deg, rgba(246, 212, 212, 0.40) 0%, rgba(246, 212, 212, 0.00) 100%)",
+        "color_secondary_background": "",
+        "color_heading": "#d38c88",
+        "color_foreground": "#000000",
+        "color_secondary_text": "#a15b62",
+        "color_border": "#d38c88",
+        "color_stars": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": "",
+        "color_card_background": "",
+        "color_card_heading": "#a15b62",
+        "color_card_foreground": "",
+        "color_card_secondary_text": ""
+      }
+    },
+    "image_with_logo_text_blocks_UfVjTE": {
+      "type": "image-with-logo-text-blocks",
+      "blocks": {
+        "logo_zfUPAB": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Quick_and_Easy.svg",
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 64,
+            "heading": "<strong>QUICK & EASY APPLICATION</strong>",
+            "text": "<p>Achieve flawless nails in 2 minutes with Sistaco’s Press-On Nails – no mess, no glue and no smell!</p>"
+          }
+        },
+        "logo_3McAJU": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Reusable_and_Sustainable.svg",
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 64,
+            "heading": "<strong>REUSABLE & SUSTAINABLE</strong>",
+            "text": "<p>Made from plant based materials such as sugar cane and corn. We want you to look good and feel good!</p>"
+          }
+        },
+        "logo_QzQrVc": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Salon_Quality.svg",
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 64,
+            "heading": "<strong>SALON QUALITY</strong>",
+            "text": "<p>Elevate your nails to salon-perfection in seconds! Enjoy the strength, length and impeccable quality of a professional manicure at home.</p>"
+          }
+        },
+        "logo_amDJiJ": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/last_up_to_2_weeks_-_2_1.png",
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 64,
+            "heading": "<strong>LASTS UP TO 2 WEEKS</strong>",
+            "text": "<p>Flaunt flawless nails that stay fabulous for up to 2 weeks - it’s time to make a lasting impression!</p>"
+          }
+        },
+        "logo_TPG9KF": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Non_Damaging.svg",
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 64,
+            "heading": "<strong>STRONG AND ENDURING</strong>",
+            "text": "<p>Plant based, but durable. Natural looking nails that won't break or chip!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "logo_zfUPAB",
+        "logo_3McAJU",
+        "logo_QzQrVc",
+        "logo_amDJiJ",
+        "logo_TPG9KF"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.container {padding: 0 2.4rem}.section-image-logo-with-text__content {padding-inline: 0;}.section__heading {font-size: 2rem;line-height: 1.5;letter-spacing: 0;text-align: center;}}",
+        "@media screen and (min-width: 750px) {.section-image-logo-with-text__inner {gap: 0;}.section-image-logo-with-text__media {align-self: flex-start;}.h2.section__heading {font-size: 3.8rem;line-height: 1.5;}}",
+        "@media screen and (min-width: 1280px) {.container:not(.max-w-full) {max-width: 2000px;padding-inline: 8rem;}}"
+      ],
+      "name": "Image With Logo Text Blocks",
+      "settings": {
+        "layout": "layout-1",
+        "image": "shopify://shop_images/BRAG-WORTHY_BANNER_-_M_copy.webp",
+        "image_background": "shopify://shop_images/5_Reasons_To_Make_Switch_Pattern.png",
+        "aspect_ratio": "auto",
+        "media_position": "start",
+        "mobile_media_position": "end",
+        "subheading": "",
+        "heading": "<strong>5 REASONS TO MAKE THE SWITCH</strong>",
+        "heading_size": "h2",
+        "text": "",
+        "button_label": "BUILD MY BUNDLE & GET MY FREE SET NOW!",
+        "button_link": "#ProductOffer",
+        "button_style": "button--filled",
+        "button_classes": "button--full button--medium button--rounded-0",
+        "button_attributes": "",
+        "section_width": "max-w-fluid",
+        "color_scheme": "scheme-3cc5809e-d440-472c-9ff1-136dfa8d02d2",
+        "spacing_top": "0",
+        "spacing_bottom": "0",
+        "enable_custom_colors": true,
+        "color_background": "#ffe9e9",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "#000000",
+        "color_foreground": "#000000",
+        "color_secondary_text": "#444444",
+        "color_border": "#d38c88",
+        "color_button_background": "#b6637b",
+        "color_button_text": "#ffffff",
+        "color_button_border": "#b6637b",
+        "color_button_hover_background": "#b6637b",
+        "color_button_hover_text": "#ffffff",
+        "color_button_hover_border": "#b6637b",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "mixed_text_KdgyQB": {
+      "type": "mixed-text",
+      "blocks": {
+        "tile_yPteTC": {
+          "type": "tile",
+          "settings": {
+            "text": "<h3><strong>’’I love how the sustainable nails come in different shapes and lengths, so I can apply easily for everyday work wear and a night out!”</strong></h3>"
+          }
+        },
+        "icons_34haME": {
+          "type": "icons",
+          "settings": {
+            "icon": "<svg width=\"20px\" height=\"20px\" viewbox=\"0 -0.5 33 33\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#000000\" stroke=\"#000000\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g><g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></g><g id=\"SVGRepo_iconCarrier\"> <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <title>star</title> <desc>Created with Sketch.</desc> <defs> </defs> <g id=\"Vivid.JS\" stroke=\"none\" stroke-width=\"1\" fill=\"none\" fill-rule=\"evenodd\"> <g id=\"Vivid-Icons\" transform=\"translate(-903.000000, -411.000000)\" fill=\"#FFCB34\"> <g id=\"Icons\" transform=\"translate(37.000000, 169.000000)\"> <g id=\"star\" transform=\"translate(858.000000, 234.000000)\"> <g transform=\"translate(7.000000, 8.000000)\" id=\"Shape\"> <polygon points=\"27.865 31.83 17.615 26.209 7.462 32.009 9.553 20.362 0.99 12.335 12.532 10.758 17.394 0 22.436 10.672 34 12.047 25.574 20.22\"> </polygon> </g> </g> </g> </g> </g> </g></svg>",
+            "number_of_icons": 5
+          }
+        }
+      },
+      "block_order": [
+        "tile_yPteTC",
+        "icons_34haME"
+      ],
+      "name": "t:sections.mixed-text.name",
+      "settings": {
+        "content_width": 90,
+        "content_alignment": "align-center text-center justify-center",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--outlined",
+        "section_width": "max-w-fluid",
+        "color_scheme": "scheme-1",
+        "spacing_top": "4",
+        "spacing_bottom": "0"
+      },
+      "custom_css": [
+        ".container {padding-inline: 4.4rem;}",
+        ".section-mixed-text h3 {font-size: 1.8rem;}",
+        ".section-mixed-text__icons svg {width: 2.4rem;height: 2.4rem;}",
+        "@media screen and (min-width: 750px) {.section-mixed-text h3 {font-size: 2.7rem}}",
+        "@media screen and (min-width: 1280px) {.container {padding-inline: 8rem}}"
+      ]
+    },
+    "carousel_CWYyVn": {
+      "type": "carousel",
+      "blocks": {
+        "card_UNFGdL": {
+          "type": "card",
+          "settings": {
+            "heading": "<strong>OVAL</strong>",
+            "heading_size": "h4",
+            "text": "<p>Medium</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/OVAL_MEDIUM_-_Old_Mauve_selected.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "image_mobile": "",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_EnYQVq": {
+          "type": "card",
+          "settings": {
+            "heading": "<strong>SQUARE</strong>",
+            "heading_size": "h4",
+            "text": "<p>Medium</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/SQUARE_MEDIUM_-_Indigo_selected.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "image_mobile": "",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_c97m8j": {
+          "type": "card",
+          "settings": {
+            "heading": "<strong>ALMOND</strong>",
+            "heading_size": "h4",
+            "text": "<p>Long</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/ALMOND_LONG_-_Merlot_selected.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "image_mobile": "",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_8AY8yi": {
+          "type": "card",
+          "settings": {
+            "heading": "<strong>COFFIN</strong>",
+            "heading_size": "h4",
+            "text": "<p>Long</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/COFFIN_LONG_-_Ebony_selected.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        }
+      },
+      "block_order": [
+        "card_UNFGdL",
+        "card_EnYQVq",
+        "card_c97m8j",
+        "card_8AY8yi"
+      ],
+      "name": "t:sections.carousel.name",
+      "settings": {
+        "show_navigation_arrows": false,
+        "show_dots": false,
+        "enable_slider": false,
+        "loop": false,
+        "slideshow_autoplay_interval": 0,
+        "slides_per_view": 4,
+        "layout": "layout-1",
+        "heading": "",
+        "heading_size": "h3",
+        "subheading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "0",
+        "spacing_bottom": "0"
+      },
+      "custom_css": [
+        ".container {padding-inline: 2.4rem;}",
+        ".media {border-radius: 0;}",
+        ".content {margin-block-start: 2rem;padding: 0;}",
+        ".content .h4 {font-size: 1.8rem;}",
+        "@media screen and (min-width: 750px) {.content .h4 {font-size: 2rem;}}",
+        "@media screen and (min-width: 990px) {.section-carousel .no-slider{gap: 7rem;} .section-carousel .no-slider > * {flex: 0 0 calc(25% - 7rem * 3 / 4);}}",
+        "@media screen and (min-width: 1280px) {.container {padding-inline: 8rem}}"
+      ]
+    },
+    "mixed_text_KdhzQB": {
+      "type": "mixed-text",
+      "blocks": {
+        "tile_yUteTC": {
+          "type": "tile",
+          "settings": {
+            "text": "<h3><strong>HOW IT WORKS</strong></h3>"
+          }
+        },
+        "text_yUteTC": {
+          "type": "tile",
+          "disabled": true,
+          "settings": {
+            "text": "<p>3 simple steps</p>"
+          }
+        },
+      },
+      "block_order": [
+        "tile_yUteTC",
+        "text_yUteTC"
+      ],
+      "name": "t:sections.mixed-text.name",
+      "settings": {
+        "content_width": 90,
+        "content_alignment": "align-center text-center justify-center",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--outlined",
+        "section_width": "max-w-fluid",
+        "color_scheme": "scheme-1",
+        "spacing_top": "2",
+        "spacing_bottom": "0"
+      },
+      "custom_css": [
+        ".container {padding-inline: 4.4rem}",
+        ".section-mixed-text__content {flex-direction: column}",
+        ".section-mixed-text h3 {font-size: 2rem}",
+        ".section-mixed-text__content p {font-size: 1.6rem;margin: 0;}",
+        "@media screen and (min-width: 750px) {.section-mixed-text h3 {font-size: 2.7rem}.section-mixed-text__content p {font-size: 1.8rem;}}",
+        "@media screen and (min-width: 1280px) {.container {padding-inline: 8rem}}"
+      ]
+    },
+    "carousel_CWYxVn": {
+      "type": "carousel",
+      "disabled": true,
+      "blocks": {
+        "card_UNFHdL": {
+          "type": "card",
+          "settings": {
+            "number": "1.",
+            "heading": "<strong>Prep</strong>",
+            "heading_size": "h4",
+            "text": "<p>Start by thoroughly cleaning your natural nails using the alcohol pad provided. Afterward, gently file your nails to create a suitable surface for strong adhesion.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/Step_1_Prep_3_Press.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "image_mobile": "",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_EnYZVq": {
+          "type": "card",
+          "settings": {
+            "number": "2.",
+            "heading": "<strong>Apply Nail Tabs</strong>",
+            "heading_size": "h4",
+            "text": "<p>Choose a 'Nail Tab' that matches the size of each of your nails. Carefully peel a 'Nail Tab' from its protective sheet and place it on your nail, ensuring there's a small gap near the cuticle.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/Step_2_Apply_Nail_Tabs.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "image_mobile": "",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_c97m7j": {
+          "type": "card",
+          "settings": {
+            "number": "3.",
+            "heading": "<strong>Press</strong>",
+            "heading_size": "h4",
+            "text": "<p>Remove the top protective film from the Nail Tab. Apply the 'Sistaco Sustainable Nail' at an angle, starting near the cuticle, and firmly press the center to secure it in place.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/Step_1_Prep_3_Press.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "image_mobile": "",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        }
+      },
+      "block_order": [
+        "card_UNFHdL",
+        "card_EnYZVq",
+        "card_c97m7j"
+      ],
+      "name": "t:sections.carousel.name",
+      "settings": {
+        "show_navigation_arrows": false,
+        "show_dots": false,
+        "enable_slider": false,
+        "loop": false,
+        "slideshow_autoplay_interval": 0,
+        "slides_per_view": 4,
+        "layout": "layout-1",
+        "heading": "",
+        "heading_size": "h3",
+        "subheading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "0",
+        "spacing_bottom": "4"
+      },
+      "custom_css": [
+        ".container {padding-inline: 2.4rem;}",
+        ".media {border-radius: 0;}",
+        ".content {margin-block-start: 2rem;padding: 0;}",
+        ".content .h4 {font-size: 1.8rem;}",
+        "@media screen and (min-width: 750px) {.content .h4 {font-size: 2rem;}}",
+        "@media screen and (min-width: 990px) {.section-carousel .no-slider{gap: 7rem;} .section-carousel .no-slider > * {flex: 0 0 calc(25% - 7rem * 3 / 4);}}",
+        "@media screen and (min-width: 1280px) {.container {padding-inline: 8rem}}"
+      ]
+    },
+    "steps_slider_with_heading_x9gjLj": {
+      "type": "steps-slider-with-heading",
+      "blocks": {
+        "step_YHCU8C": {
+          "type": "step",
+          "settings": {
+            "step_title": "<h3><strong>1. Prep</strong></h3>",
+            "step_description": "<p>Start by thoroughly cleaning your natural nails using the alcohol pad provided. Afterward, gently file your nails to create a suitable surface for strong adhesion.</p>",
+            "step_image": "shopify://shop_images/Step_1_Prep_Your_Nails.jpg"
+          }
+        },
+        "step_Wd8L7p": {
+          "type": "step",
+          "settings": {
+            "step_title": "<h3><strong>2. Apply Nail Tabs</strong></h3>",
+            "step_description": "<p>Choose a 'Nail Tab' that matches the size of each of your nails. Carefully peel a 'Nail Tab' from its protective sheet and place it on your nail, ensuring there's a small gap near the cuticle.</p>",
+            "step_image": "shopify://shop_images/Step_2_Apply_Perfect_Adhesion_Tab.jpg"
+          }
+        },
+        "step_L6NrYx": {
+          "type": "step",
+          "settings": {
+            "step_title": "<h3><strong>3. Press</strong></h3>",
+            "step_description": "<p>Remove the top protective film from the Nail Tab. Apply the 'Sistaco Sustainable Nail' at an angle, starting near the cuticle, and firmly press the center to secure it in place.</p>",
+            "step_image": "shopify://shop_images/Step_3_Press_On_Perfect.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "step_YHCU8C",
+        "step_Wd8L7p",
+        "step_L6NrYx"
+      ],
+      "name": "Steps Slider with Heading",
+      "settings": {
+        "heading_desktop": "<span>3</span><br>Simple Steps",
+        "heading_mobile": "<b>3 Simple Steps</b>",
+        "background_color": "#ffe9e9",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "0",
+        "spacing_bottom": "2"
+      },
+      "custom_css": [
+        ".steps-slider__wrapper {margin-block-end: 0;}"
+      ]
+    },
+    "product_offer_rwmRNL": {
+      "type": "product-offer",
+      "name": "Product Offer",
+      "settings": {
+        "collection": "press-on-nails",
+        "columns_desktop": 4,
+        "columns_mobile": 3,
+        "empty_message": "$count Products Selected",
+        "cta_bundle": "Add to cart",
+        "section_width": "custom",
+        "section_width_custom": 1354,
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "#ffe9e9",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "#a9a4a0",
+        "color_button_background": "#b6637b",
+        "color_button_text": "#ffffff",
+        "color_button_border": "#b6637b",
+        "color_button_hover_background": "#b6637b",
+        "color_button_hover_text": "#ffffff",
+        "color_button_hover_border": "#b6637b",
+        "color_secondary_button_background": "#d9938f",
+        "color_secondary_button_text": "#000000",
+        "color_secondary_button_border": "#d9938f",
+        "color_secondary_button_hover_background": "#ffffff",
+        "color_secondary_button_hover_text": "#b0666d",
+        "color_secondary_button_hover_border": "#b0666d"
+      }
+    },
+    "accordions_X8nNFx": {
+      "type": "accordions",
+      "blocks": {
+        "topic_pqwH7b": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Are they reusable? Can they be removed, stored and applied again with tabs?",
+            "text": "<p>The Sustainable nails are re-useable!</p>",
+            "page": ""
+          }
+        },
+        "topic_FLWMWW": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "I have very small/large nail beds, will your nails fit?",
+            "text": "<p>There is a range of sizes in the pack to cater to all nail types and the nails can also be shaped to your size using the file. For further information, refer to our size guide.</p>",
+            "page": ""
+          }
+        },
+        "topic_R67k3w": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Can we apply nail powders, top coats, base coats on these nails?​ If yes, can we remove in the same way using express remover or hub?",
+            "text": "<p>You can apply the Sistaco Mineral Bond system to the nails, but you cannot remove the powder from the sustainable nails, In saying that, you can layer and use another colour over the top.</p>",
+            "page": ""
+          }
+        },
+        "topic_R68M3w": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Can I do everyday chores wearing these nails?",
+            "text": "<p>Absolutely, our Sustainable nails are very durable for everyday chores like washing, typing, opening cans, scrolling etc.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "topic_pqwH7b",
+        "topic_FLWMWW",
+        "topic_R67k3w",
+        "topic_R68M3w"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.container {padding-inline: 2.4rem;}}"
+      ],
+      "name": "t:sections.accordions.name",
+      "settings": {
+        "layout": "layout-3",
+        "heading": "<strong>FAQs</strong>",
+        "subheading": "Our Frequently Asked Questions from our customers and community!",
+        "heading_size": "h2",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "accordion_bg_color": "#ffe9e9",
+        "spacing_top": "4",
+        "spacing_bottom": "6"
+      }
+    },
+    "faqs_J9zA4d": {
+      "type": "faqs",
+      "disabled": true,
+      "blocks": {
+        "faq_YfQ83Q": {
+          "type": "faq",
+          "settings": {
+            "title": "What is the size difference between the medium and large storage solution?",
+            "text": "<p>The medium storage solution weighs 670g. Dimensions: 26cm x 23cm x 9cm.</p><p>The large storage solution weighs 1.56kg. Dimensions: 37cm x 26cm x 13cm. </p>",
+            "page": "",
+            "is_open": false
+          }
+        },
+        "faq_jTtXiC": {
+          "type": "faq",
+          "settings": {
+            "title": "What happens when my storage solution gets dirty?",
+            "text": "<p>The internal casing of the storage solution is constructed from water-resistant material, allowing you to easily remove the inserts for a thorough cleaning with a damp cloth. Be sure to allow it to dry completely. The external case is made of a plush, water-repellent material and can also be wiped down in a similar fashion.</p>",
+            "page": "",
+            "is_open": false
+          }
+        },
+        "faq_FXCR9t": {
+          "type": "faq",
+          "settings": {
+            "title": "What happens when my storage solution gets dirty?",
+            "text": "<p>No! It's perfectly padded to support any of your Sistaco products and other items too. The customisable inserts mean you can store anything unique to your own configuration.</p>",
+            "page": "",
+            "is_open": false
+          }
+        }
+      },
+      "block_order": [
+        "faq_YfQ83Q",
+        "faq_jTtXiC",
+        "faq_FXCR9t"
+      ],
+      "name": "Faqs",
+      "settings": {
+        "layout": "layout-2",
+        "show_sidebar": false,
+        "heading": "<strong>Frequently Asked Questions</strong>",
+        "heading_size": "h2",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "content_alignment": "center",
+        "section_width": "custom",
+        "section_width_custom": 1054,
+        "color_scheme": "",
+        "spacing_top": "4",
+        "spacing_bottom": "4",
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "#863f5e",
+        "color_foreground": "#000000",
+        "color_secondary_text": "#000000",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": "",
+        "color_card_background": "",
+        "color_card_heading": "",
+        "color_card_foreground": "",
+        "color_card_secondary_text": ""
+      },
+      "custom_css": [
+        ".section__heading {font-size: 2rem;}",
+        "@media screen and (max-width: 749px) {.accordion__button.text--large {font-size: 1.6rem;}}",
+        "@media screen and (min-width: 750px) {.section__heading {font-size: 2.7rem;}}"
+      ]
+    },
+    "hero_banner_hhjYFj4": {
+      "type": "hero-banner",
+      "blocks": {
+        "slide_WgydTK": {
+          "type": "slide",
+          "settings": {
+            "banner_layout": "hero-banner--full",
+            "color_scheme": "scheme-1",
+            "header_menu_text_color": "#ffffff",
+            "heading": "",
+            "subheading": "",
+            "subheading_link": "",
+            "text": "",
+            "bullet_text": "",
+            "ratings_text": "",
+            "button_link_1": "#ProductOffer",
+            "button_link_1_type": "card",
+            "button_label_1": "",
+            "button_style_1": "button--filled",
+            "button_link_2": "",
+            "button_label_2": "",
+            "button_style_2": "button--outlined",
+            "button_classes": "button--large",
+            "content_width_desktop": 100,
+            "content_position": "center",
+            "content_alignment": "start",
+            "image": "shopify://shop_images/Sustainable_Nails_Bottom_Banner_Desktop.jpg",
+            "video_external": "",
+            "show_controls_on_video": false,
+            "enable_media_overlay_desktop": true,
+            "content_width_mobile": 100,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "image_mobile": "shopify://shop_images/Sustainable_Nails_Bottom_Banner_Mobile.jpg",
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "enable_media_overlay_mobile": true,
+            "enable_custom_font_size": true,
+            "heading_size_desktop": 45,
+            "heading_size_mobile": 30,
+            "subheading_size_desktop": 15,
+            "subheading_size_mobile": 16,
+            "text_size_desktop": 15,
+            "text_size_mobile": 16,
+            "enable_custom_colors": true,
+            "color_background": "#f5f6f7",
+            "gradient_background": "",
+            "color_secondary_background": "",
+            "color_heading": "#a15b62",
+            "color_foreground": "#393a3b",
+            "color_secondary_text": "#000000",
+            "color_border": "",
+            "color_stars": "#d38c88",
+            "color_button_background": "#a15b62",
+            "color_button_text": "#ffffff",
+            "color_button_border": "#a15b62",
+            "color_button_hover_background": "#a15b62",
+            "color_button_hover_text": "#ffffff",
+            "color_button_hover_border": "#a15b62",
+            "color_secondary_button_background": "",
+            "color_secondary_button_text": "",
+            "color_secondary_button_border": "",
+            "color_secondary_button_hover_background": "",
+            "color_secondary_button_hover_text": "",
+            "color_secondary_button_hover_border": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_WgydTK"
+      ],
+      "name": "t:sections.hero-banner.name",
+      "settings": {
+        "enable_transparent_header": false,
+        "slider_adaptive_height": true,
+        "slider_height": 100,
+        "slideshow_autoplay_interval": 6,
+        "show_slideshow_navigation": true,
+        "slideshow_navigation_position": "hero__swiper-buttons--start",
+        "color_scheme_arrows": "",
+        "show_slideshow_pagination": true,
+        "slideshow_pagination_style": "style-1",
+        "floating_bar": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "hero_banner_jjYFj4",
+    "review_slider_EdaRy3",
+    "image_with_logo_text_blocks_UfVjTE",
+    "mixed_text_KdgyQB",
+    "carousel_CWYyVn",
+    "mixed_text_KdhzQB",
+    "carousel_CWYxVn",
+    "steps_slider_with_heading_x9gjLj",
+    "product_offer_rwmRNL",
+    "accordions_X8nNFx",
+    "faqs_J9zA4d",
+    "hero_banner_hhjYFj4"
+  ]
+}

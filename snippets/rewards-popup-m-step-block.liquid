@@ -1,0 +1,97 @@
+<div class="rewards-popup__inner">
+      <div class="rewards-popup__content">
+        {% render 'icon', icon_name: 'rewards-lock' %}
+        <div>
+          {%- if block.settings.heading != blank -%}
+            <h2 class="h3 rewards-popup__heading">
+              {{- block.settings.heading -}}
+            </h2>
+          {%- endif -%}
+
+          {%- if block.settings.subheading != blank -%}
+            <div class="rewards-popup__subheading">
+              {{- block.settings.subheading -}}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+       
+      <div class="rewards-popup__rewards">
+        <accordion-default class="accordion accordion__nested">
+         {%- for i in (1..4)-%}
+          {%- capture heading -%}heading_{{i}}{%- endcapture -%}
+          {%- capture reward_threshold -%}reward_threshold_{{i}}{%- endcapture -%}
+          {%- capture reward_products -%}reward_products_{{i}}{%- endcapture -%}
+            <details
+              class="accordion__section rewards-popup__rewards-block"
+              id="Details-{{- block.settings[heading]  | handleize -}}"
+              {{- block.shopify_attributes -}}
+              data-rewards-threshold="{{ block.settings[reward_threshold] }}"
+              open
+            >
+              <summary class="accordion__button h5 js-btn" id="Details-Summary-{{- block.settings[heading]  | handleize -}}">
+                <h3 class="rewards-popup__block-heading h4">{{ block.settings[heading] }}</h3>
+              </summary>
+              
+              <div class="accordion__body rewards-popup__products" id="Details-Content-{{- block.settings[heading]  | handleize -}}">
+                {% for product in block.settings[reward_products] %}
+                  {% assign is_product_in_cart = cart.items | has: 'product_id', product.id %}
+                  <div class="rewards-popup__product">
+                    <label class="rewards-popup__product-link" for="reward-product-{{ block.settings[heading]  | handleize }}-{{ forloop.index }}-{{ i }}">
+                      {{
+                        product.featured_image
+                        | image_url: width: 100, height: 100
+                        | image_tag: alt: product.title, class: 'reward-popup__block-image', fetchpriority: 'low', loading: 'lazy'
+                      }}
+                      <input
+                        type="radio"
+                        id="reward-product-{{ block.settings[heading]  | handleize }}-{{ forloop.index }}-{{ i }}"
+                        name="reward-product-{{ block.settings[reward_threshold] }}"
+                        value="{{ product.selected_or_first_available_variant.id }}"
+                        class="rewards-popup__product-input hidden"
+                        data-reward-threshold="{{ block.settings[reward_threshold] }}"
+                        data-image-url="{{ product.featured_image | image_url: width: 100, height: 100 }}"
+                        data-product-title="{{ product.title }}"
+                        {% if is_product_in_cart %}
+                          checked
+                        {% endif %}
+                      >
+                    </label>
+                  </div>
+                {% endfor %}
+              </div>
+            </details>
+          {% endfor %}
+        </accordion-default>
+      </div>
+    </div>
+      <div class="rewards-popup__footer">
+      <div class="bundle-products__step-navigation">
+           <button 
+                type="button" 
+                class="button button--icon" 
+                data-step="{{ index | minus: 1 }}"
+                data-step-navigation-button
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M14,17a1,1,0,0,1-.707-.293l-4-4a1,1,0,0,1,0-1.414l4-4a1,1,0,1,1,1.414,1.414L11.414,12l3.293,3.293A1,1,0,0,1,14,17Z"></path>
+                </svg>
+              </button>
+                <button 
+                  type="button" 
+                  class="button button--filled"
+                  style="display: none;" 
+                  data-step="{{  index | plus: 1 }}"
+                  data-showPartyPoppers="{{ block.settings.show_party_poppers }}"
+                  data-step-navigation-button                  
+              >
+                  <span>Continue</span>
+                </button>
+
+        </div>      
+    <div class="rewards-popup__cta">
+      <button class="button button--filled">
+        {{- block.settings.button_text -}}
+      </button>
+    </div>
+    </div>

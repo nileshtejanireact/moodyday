@@ -1,0 +1,582 @@
+{%- if section.blocks.size > 0 -%}
+  <link rel="stylesheet" href="{{ 'component-card-slider-usps.css' | asset_url }}" fetchpriority="low" type="text/css" media="all">
+  <link rel="stylesheet" href="{{ 'section-usps.css' | asset_url }}" fetchpriority="low" type="text/css" media="all">
+
+  {% if section.settings.enable_slider %}
+    <script src="{{- 'card-slider.js' | asset_url -}}" defer="defer"></script>
+  {% endif %}
+
+  {%- style -%}
+    #shopify-section-{{ section.id }} > div {
+      padding-block-start: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_top }});
+      padding-block-end: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_bottom }});
+      --media-aspect-ratio: {{ section.settings.image_aspect_ratio }};
+      --block-padding: calc(var(--spacing-unit-size) * {{ section.settings.spacing_inner }});
+      --usps-desktop-columns: {{ section.settings.desktop_columns | default: 4 }};
+    }
+  {%- endstyle -%}
+
+  {%- assign rating_icon = section.settings.rating_icon -%}
+  {%- if section.settings.heading != blank or section.settings.subheading != blank or rating_icon != 'none' -%}
+    {%- capture section_title -%}
+      <div class="text-center">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="section__heading {{ section.settings.heading_size }}">
+            {{- section.settings.heading -}}
+          </h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <span class="section-usps__subheading section-usps__subheading-custom-css">{{- section.settings.subheading -}}</span>
+        {%- endif -%}
+      </div>
+    {%- endcapture -%}
+  {%- endif -%}
+
+  <div class="color-{{ section.settings.color_scheme }} gradient text-center">
+    <div class="container {{ section.settings.section_width }} js-animation-fade-in section-usps--{{ section.settings.layout }} position--{{ section.settings.image_position }} position--{{ section.settings.mobile_image_position }}-mobile overflow-hidden">
+      {%- liquid
+        if section.settings.media_show_on == 'mobile'
+          assign media_classes = 'large-up-hide'
+        elsif section.settings.media_show_on == 'desktop'
+          assign media_classes = 'small-hide'
+        elsif section.settings.media_show_on == 'none'
+          assign media_classes = 'small-hide large-up-hide'
+        endif
+      -%}
+      <div class="usps__media media {{ media_classes }}">
+        {%- if section.settings.image != blank -%}
+          {%- if section.settings.image_mobile != blank -%}
+            <div class="media small-up-hide">
+              {%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt | escape -%}
+            </div>
+          {%- endif -%}
+          <div class="media {% if section.settings.image_mobile != blank %}small-hide{% endif %}">
+            {%- render 'image', image: section.settings.image, alt: section.settings.image.alt | escape -%}
+          </div>
+        {%- else -%}
+          <div class="media">
+            {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="usps__content" style="background-color: {{ section.settings.content_background }};">
+        <div class="usps__content-in {% unless section.settings.enable_slider %}no-slider{% endunless %}">
+          {{ section_title }}
+
+          {%- liquid
+            assign slideshow_spacing_desktop = settings.spacing_desktop | times: 10 | round: 0
+            assign slideshow_spacing_mobile = settings.spacing_mobile | times: 10 | round: 0
+
+            assign slideshow_autoplay = section.settings.slider_autoplay
+
+            if section.settings.layout == 'horizontal-w-media'
+              assign slideshow_loop = true
+              assign slideshow_pagination = '"progressbar"'
+              assign slideshow_navigation = '{ "prevEl": ".swiper-button--prev-' | append: section.id | append: '", "nextEl": ".swiper-button--next-' | append: section.id | append: '" }'
+              assign slideshow_section_layout = '"usps__horizontal-w-media"'
+            elsif section.settings.layout == 'vertical-w-media'
+              assign slideshow_loop = false
+              assign slideshow_pagination = '"render_bullet"'
+              assign slideshow_navigation = '{ "nextEl": ".swiper-button--next-' | append: section.id | append: '" }'
+              assign slideshow_section_layout = '"usps__vertical-w-media"'
+            elsif section.settings.layout == 'carousel-none-media'
+              assign slideshow_loop = true
+              assign slideshow_pagination = '"progressbar"'
+              assign slideshow_navigation = 'false'
+              assign slideshow_section_layout = '"usps__carousel-none-media"'
+            endif
+
+            if section.blocks.size == 1
+              assign slideshow_loop = false
+            endif
+          -%}
+          {% if section.settings.enable_slider %}
+            <card-slider
+              class="swiper card-slider card-slider--usps js-usps {{ section.settings.layout }}"
+              data-swiper-options='{
+                "slidesPerView": 2,
+                "rewind": true,
+                "followFinger": false,
+                "spaceBetweenMobile": {{ slideshow_spacing_mobile }},
+                "spaceBetweenDesktop": {{ slideshow_spacing_desktop }},
+                {%- if slideshow_autoplay > 0 -%}
+                "autoplay": {
+                  "delay": {{ slideshow_autoplay | times: 1000 }}
+                  },
+                {%- endif -%}
+                "loop": {{ slideshow_loop }},
+                "pagination": {{ slideshow_pagination }},
+                "navigation": {{ slideshow_navigation }},
+                "sectionLayout": {{ slideshow_section_layout }},
+                "slideCount": {{ section.blocks.size }},
+                "sectionId": "{{ section.id }}"
+              }'
+            >
+              <div class="swiper-wrapper card-slider__wrapper">
+                {%- for block in section.blocks -%}
+                  <div class="{% if section.blocks.size > 1 %}swiper-slide {% endif %}card-slider__slide usps__block">
+                    <div class="usp__box color-{{ block.settings.color_scheme }}">
+                      <div class="usp__body">
+                        <div class="usp__content">
+                          {% if block.settings.usp_svg %}
+                            <div class="usp__usp-svg">
+                              {{ block.settings.usp_svg }}
+                            </div>
+                          {% endif %}
+                          {%- if block.settings.author != blank -%}
+                            <div class="usp__author">
+                              {{- block.settings.author -}}
+                            </div>
+                          {%- endif -%}
+                          {%- if block.settings.quote != blank -%}
+                            <div class="usp__quote">
+                              {{- block.settings.quote -}}
+                            </div>
+                          {%- endif -%}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                {%- endfor -%}
+              </div>
+              <div class="section-usps__footer usps__footer">
+                <div class="autoplay-progress autoplay-progress--{{ section.id }} autoplay-progress--line">
+                  <svg viewBox="0 0 100 2" width="10rem" height="1rem"><line x1="0" y1="2" x2="100" y2="2"></line></svg><span></span>
+                </div>
+                {%- if section.settings.layout == 'vertical-w-media' and section.blocks.size > 3 -%}
+                  <div class="swiper-pagination"></div>
+                  <button class="swiper-button text-current swiper-button--next-{{ section.id }} section-usps__footer--arrow-button" aria-label="{{- 'theme.actions.next' | t -}}">
+                    {%- render 'icon', icon_name: 'theme-arrow', class: 'icon' -%}
+                  </button>
+                {%- endif -%}
+                {%- if section.settings.layout !=  'vertical-w-media' and section.blocks.size > 1 -%}
+                  <div class="swiper-buttons card-slider__buttons no-js-hidden">
+                    <div class="card-slider__buttons-inner">
+                      <button class="swiper-button text-current swiper-button--prev-{{ section.id }}" aria-label="{{- 'theme.actions.previous' | t -}}">
+                        {%- render 'icon', icon_name: 'theme-chevron', class: 'icon' -%}
+                      </button>
+                      <button class="swiper-button text-current swiper-button--next-{{ section.id }}" aria-label="{{- 'theme.actions.next' | t -}}">
+                        {%- render 'icon', icon_name: 'theme-chevron', class: 'icon' -%}
+                      </button>
+                    </div>
+                  </div>
+                {%- endif -%}
+              </div>
+            </card-slider>
+          {% else %}
+            <div class="usps-flexbox">
+              {%- for block in section.blocks -%}
+                <div class="usps__block usps__block--static">
+                  <div class="usp__box">
+                    <div class="usp__body color-{{ block.settings.color_scheme }}">
+                      <div class="usp__content">
+                        {% if block.settings.usp_svg %}
+                          <div class="usp__usp-svg">
+                            {{ block.settings.usp_svg }}
+                          </div>
+                        {% endif %}
+                        {%- if block.settings.author != blank -%}
+                          <div class="usp__author">
+                            {{- block.settings.author -}}
+                          </div>
+                        {%- endif -%}
+                        {%- if block.settings.quote != blank -%}
+                          <div class="usp__quote">
+                            {{- block.settings.quote -}}
+                          </div>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "USPs",
+  "tag": "section",
+  "class": "section-usps",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "t:sections.global.element.heading.label",
+      "default": "<p>usps</p>"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "t:sections.global.element.heading_size.label",
+      "options": [
+        {
+          "value": "h6",
+          "label": "XS"
+        },
+        {
+          "value": "h5",
+          "label": "S"
+        },
+        {
+          "value": "h4",
+          "label": "M"
+        },
+        {
+          "value": "h3",
+          "label": "L"
+        },
+        {
+          "value": "h2",
+          "label": "XL"
+        }
+      ],
+      "default": "h3"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "t:sections.global.element.subheading.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.global.header.general.content"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.testimonials.settings.layout.label",
+      "info": "t:sections.testimonials.settings.layout.info",
+      "options": [
+        {
+          "value": "horizontal-w-media",
+          "label": "t:sections.testimonials.settings.layout.options.single.label"
+        },
+        {
+          "value": "vertical-w-media",
+          "label": "t:sections.testimonials.settings.layout.options.multi.label"
+        },
+        {
+          "value": "carousel-none-media",
+          "label": "t:sections.testimonials.settings.layout.options.carousel.label"
+        }
+      ],
+      "default": "horizontal-w-media"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_slider",
+      "label": "Enable Slider",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "desktop_columns",
+      "label": "Desktop columns",
+      "info": "Choose how many USP blocks display per row on desktop",
+      "visible_if": "{{ section.settings.enable_slider == false }}",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "range",
+      "id": "slider_autoplay",
+      "label": "t:sections.global.slideshow.autoplay_interval.label",
+      "info": "t:sections.global.slideshow.autoplay_interval.info",
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "unit": "sec",
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "t:sections.global.header.media.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.global.element.image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:sections.global.element.image.for__mobile.label",
+      "info": "t:sections.global.element.image.for__mobile.info"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:sections.global.element.image.position.label",
+      "options": [
+        {
+          "value": "image-start",
+          "label": "t:sections.global.element.image.position.options.start.label"
+        },
+        {
+          "value": "image-end",
+          "label": "t:sections.global.element.image.position.options.end.label"
+        }
+      ],
+      "default": "image-start"
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_position",
+      "label": "Mobile image position",
+      "options": [
+        {
+          "value": "image-start",
+          "label": "t:sections.global.element.image.position.options.start.label"
+        },
+        {
+          "value": "image-end",
+          "label": "t:sections.global.element.image.position.options.end.label"
+        }
+      ],
+      "default": "image-start"
+    },
+    {
+      "type": "select",
+      "id": "image_aspect_ratio",
+      "label": "t:sections.global.aspect_ratio.for__image.label",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:sections.global.aspect_ratio.options.auto.label"
+        },
+        {
+          "value": "1/1",
+          "label": "1:1"
+        },
+        {
+          "value": "4/3",
+          "label": "4:3"
+        },
+        {
+          "value": "3/4",
+          "label": "3:4"
+        },
+        {
+          "value": "9/16",
+          "label": "9:16"
+        }
+      ],
+      "default": "1/1"
+    },
+    {
+      "type": "select",
+      "id": "media_show_on",
+      "label": "t:sections.global.settings.show_on.label",
+      "options": [
+        {
+          "value": "desktop",
+          "label": "t:sections.global.settings.show_on.options.desktop.label"
+        },
+        {
+          "value": "mobile",
+          "label": "t:sections.global.settings.show_on.options.mobile.label"
+        },
+        {
+          "value": "both",
+          "label": "t:sections.global.settings.show_on.options.both.label"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.global.settings.show_on.options.none.label"
+        }
+      ],
+      "default": "desktop"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.global.header.settings.for__blocks.content",
+      "info": "t:sections.global.header.settings.for__blocks.info"
+    },
+    {
+      "type": "select",
+      "id": "spacing_inner",
+      "label": "t:sections.global.spacing.inner.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "t:sections.global.spacing.options.none.label"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.global.header.settings.content",
+      "info": "t:sections.global.header.settings.info"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "options": [
+        {
+          "value": "max-w-page",
+          "label": "t:sections.global.settings.section_width.options__1.label"
+        },
+        {
+          "value": "max-w-fluid",
+          "label": "t:sections.global.settings.section_width.options__2.label"
+        },
+        {
+          "value": "max-w-full",
+          "label": "t:sections.global.settings.section_width.options__3.label"
+        }
+      ],
+      "default": "max-w-page",
+      "label": "t:sections.global.settings.section_width.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "t:sections.global.color_scheme.label"
+    },
+    {
+      "type": "color",
+      "id": "content_background",
+      "label": "Content Background Color",
+      "default": "#FBFBFB",
+      "info": "This is the background color of the content area. It is different from the section background color in the color scheme picker that covers the entire section."
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.global.settings.spacing.settings.spacing_top.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "No"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.global.settings.spacing.settings.spacing_bottom.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "No"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "USP",
+      "name": "USP",
+      "settings": [
+        {
+          "type": "header",
+          "content": "t:sections.global.header.text.content"
+        },
+        {
+          "type": "richtext",
+          "id": "author",
+          "label": "USP Heading",
+          "default": "<p>Jane Doe</p>"
+        },
+        {
+          "type": "richtext",
+          "id": "quote",
+          "label": "USP Text",
+          "default": "<p>“I absolutely love the quality of my Leo Bikini Bottoms.”</p>"
+        },
+        {
+          "type": "textarea",
+          "id": "usp_svg",
+          "label": "Enter SVG Code"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.global.header.settings.content",
+          "info": "t:sections.global.header.settings.info"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "default": "scheme-1",
+          "label": "t:sections.global.color_scheme.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "USPs",
+      "blocks": [
+        {
+          "type": "USP"
+        },
+        {
+          "type": "USP"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

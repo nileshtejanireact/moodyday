@@ -1,0 +1,6 @@
+{%- layout none -%}
+{%- if product.tags contains 'SplitVariants' and product.variants.size > 1 -%}
+  {%- render 'card-product', product_ref: product, variant_ref: product.first_available_variant, section_id: 'Recently-Viewed', is_variant_split: true -%}
+{%- else -%}
+  {%- render 'card-product', product_ref: product, section_id: 'Recently-Viewed' -%}
+{%- endif -%}

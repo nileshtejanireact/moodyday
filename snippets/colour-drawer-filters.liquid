@@ -1,0 +1,64 @@
+{%- if settings.filter_type == 'dropdown' %}
+  <div class="custom-select-wrapper">
+    <select name="colour-filter-select" class="custom-select js-colour-filter-select" aria-label="Colour filter">
+      <option value="" disabled selected>{{ settings.filter_title }}</option>
+      <option value="all_items">All</option>
+      {%- assign groups = '' -%}
+      {%- for tag in collection.all_tags -%}
+        {%- assign tag_parts = tag | split: '_' -%}
+        {%- if tag_parts.size != 2 -%}
+          {%- continue -%}
+        {%- endif -%}
+        {%- assign groups = groups | append: tag_parts.first | append: ',' -%}
+      {% endfor %}
+      {%- assign groups = groups | split: ',' | compact | uniq -%}
+      {%- for group in groups -%}
+        {% unless group == 'hide' %}
+          {%- for tag in collection.all_tags -%}
+            {%- assign tag_parts = tag | split: '_' -%}
+            {%- if tag_parts.size != 2 or tag_parts.first != group or tag contains 'Monochrome' -%}
+              {%- continue -%}
+            {%- endif -%}
+            <option value="{{ tag | handle }}">{{ tag_parts.last }}</option>
+          {%- endfor -%}
+        {% endunless %}
+      {%- endfor -%}
+    </select>
+  </div>
+{%- else %}
+  {%- assign groups = '' -%}
+  {%- for tag in collection.all_tags -%}
+    {%- assign tag_parts = tag | split: '_' -%}
+    {%- if tag_parts.size != 2 -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign groups = groups | append: tag_parts.first | append: ',' -%}
+  {% endfor %}
+  <div class="colour__drawer-filter" data-colour-filter="all_items">
+    <a
+      type="button"
+      class=""
+      href="#">
+      All
+    </a>
+  </div>
+  {%- assign groups = groups | split: ',' | compact | uniq -%}
+  {%- for group in groups -%}
+    {% unless group == 'hide' %}
+      {%- for tag in collection.all_tags -%}
+        {%- assign tag_parts = tag | split: '_' -%}
+        {%- if tag_parts.size != 2 or tag_parts.first != group or tag contains 'Monochrome' -%}
+          {%- continue -%}
+        {%- endif -%}
+        <div class="colour__drawer-filter" data-colour-filter="{{tag | handle}}">
+          <a
+            type="button"
+            class=""
+            href="#">
+            {{- tag_parts.last -}}
+          </a>
+        </div>
+      {%- endfor -%}
+    {% endunless %}
+  {%- endfor -%}
+{% endif %}

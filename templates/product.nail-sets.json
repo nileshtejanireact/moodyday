@@ -1,0 +1,766 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "breadcrumbs_JRrp9d": {
+          "type": "breadcrumbs",
+          "settings": {}
+        },
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8": {
+          "type": "title",
+          "settings": {
+            "spacing_bottom": "1"
+          }
+        },
+        "judge_me_reviews_preview_badge_6XUWM3": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b": {
+          "type": "price",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_price_tax_info": false,
+            "show_price_shipping_info": false,
+            "show_price_custom_info": ""
+          }
+        },
+        "divider_HGwyhB": {
+          "type": "divider",
+          "settings": {
+            "spacing_bottom": "3"
+          }
+        },
+        "custom_liquid_NE6T66": {
+          "type": "custom_liquid",
+          "settings": {
+            "spacing_bottom": "1",
+            "custom_liquid": "<style>\n#benefits p:empty {\n  display: none;\n}\n#benefits ul {\n  column-count: 2;\n  text-align: left;\n  padding: 0;\n  margin: 0;\n}\n#benefits ul li {\n  list-style: none;\n}\n#benefits ul li:before {\n  color: #0f0;\n  content: \"✓\";\n  margin-right: 5px;\n}\n</style>"
+          }
+        },
+        "1e939cd6-0955-4135-a9e5-c50faef01437": {
+          "type": "purchase_options",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_subscription_title": true,
+            "show_subscription_custom_info": "",
+            "show_subscription_policy": true
+          }
+        },
+        "variant_picker_sets_fGzAyT": {
+          "type": "variant_picker_sets",
+          "settings": {
+            "spacing_bottom": "3",
+            "select_colour_tip": "Click to select colour",
+            "select_colour_tip_drawer": "Click your colour below",
+            "colour_selector_bg": "shopify://shop_images/colour-pots.png",
+            "upgrade_variant_content": "<strong>GET _COUNT_ MORE SHADES</strong> \\n& SAVE _SAVE_AMOUNT_",
+            "upgrade_button_label": "UPGRADE SET NOW",
+            "back_button_label": "Want 3 Colours Instead? <span style=\"text-decoration:underline\"><strong>Go Back.</strong></span>",
+            "hide_colour_thumbnails": true,
+            "variant_options_with_thumbnails": "Choose Set Size"
+          }
+        },
+        "buy_buttons_sets_mwyyp9": {
+          "type": "buy_buttons_sets",
+          "settings": {
+            "spacing_bottom": "3",
+            "show_quantity": false,
+            "layout": "inline",
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false,
+            "disabled_button_text": "Choose Your Colours",
+            "disable_free_add_ons": true
+          }
+        },
+        "richtext_EwNgUL": {
+          "type": "richtext",
+          "settings": {
+            "spacing_bottom": "1",
+            "text": "<p><strong>{{ product.metafields.custom.benefits_title.value }}</strong></p><p>{{ product.metafields.custom.benefits | metafield_tag }}</p>",
+            "custom_id": "benefits"
+          }
+        },
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e": {
+          "type": "inventory_notice",
+          "settings": {
+            "spacing_bottom": "1",
+            "inventory_threshold": 15,
+            "notice_just_text": false
+          }
+        },
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27": {
+          "type": "pickup-availability",
+          "settings": {
+            "spacing_bottom": "2"
+          }
+        },
+        "payment_icons_riBFEG": {
+          "type": "payment_icons",
+          "settings": {
+            "installments_text": "<p>4 payments of __AMOUNT__</p>",
+            "klarna": true,
+            "afterpay": true,
+            "paypal": false,
+            "shop_pay": false,
+            "apple_pay": false,
+            "sezzle": false
+          }
+        },
+        "banner_image_cRcnJA": {
+          "type": "banner_image",
+          "settings": {
+            "banner_image": "shopify://shop_images/bf-product-page_copy-v2.jpg",
+            "banner_link": "shopify://products/nail-sets-kit",
+            "button_attributes": "data-choose-colour=\"true\"",
+            "spacing_bottom": "1"
+          }
+        },
+        "pdp_stories_CX3RiR": {
+          "type": "pdp_stories",
+          "settings": {}
+        },
+        "whats_in_set_ca46Wn": {
+          "type": "whats_in_set",
+          "settings": {
+            "whats_in_the_set_heading": "What Comes In The Set",
+            "whats_in_set_metafield_source": "variant"
+          }
+        },
+        "how_to_use_ajYNEz": {
+          "type": "how_to_use",
+          "settings": {
+            "how_to_use_heading": "How to Apply"
+          }
+        },
+        "how_to_remove_gdgD4d": {
+          "type": "how_to_remove",
+          "settings": {
+            "how_to_remove_heading": "How to Remove"
+          }
+        },
+        "ingredients_QYnU6a": {
+          "type": "ingredients",
+          "settings": {
+            "heading": "Ingredients"
+          }
+        },
+        "faq_accordion_RPJ6Dc": {
+          "type": "faq_accordion",
+          "settings": {
+            "faq_heading": "FAQ",
+            "accordion_bg_color": "#ffefef"
+          }
+        },
+        "content_grid_W3Mqy6": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_247SUPPORT.svg"
+          }
+        },
+        "content_grid_iCJFCN": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-return",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_FREE_SHIPPING-_105.svg"
+          }
+        },
+        "content_grid_9JY4cX": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SECURECHECKOUT.svg"
+          }
+        },
+        "content_grid_8CpCeC": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SUPPORTING.svg"
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumbs_JRrp9d",
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8",
+        "judge_me_reviews_preview_badge_6XUWM3",
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b",
+        "divider_HGwyhB",
+        "custom_liquid_NE6T66",
+        "1e939cd6-0955-4135-a9e5-c50faef01437",
+        "variant_picker_sets_fGzAyT",
+        "buy_buttons_sets_mwyyp9",
+        "richtext_EwNgUL",
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e",
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27",
+        "payment_icons_riBFEG",
+        "banner_image_cRcnJA",
+        "pdp_stories_CX3RiR",
+        "whats_in_set_ca46Wn",
+        "how_to_use_ajYNEz",
+        "how_to_remove_gdgD4d",
+        "ingredients_QYnU6a",
+        "faq_accordion_RPJ6Dc",
+        "content_grid_W3Mqy6",
+        "content_grid_iCJFCN",
+        "content_grid_9JY4cX",
+        "content_grid_8CpCeC"
+      ],
+      "custom_css": [
+        "product-variant-selects {margin-bottom: var(--spacing-3); gap: var(--spacing-3);}"
+      ],
+      "settings": {
+        "section_id": "",
+        "product_media_layout": "product__media-layout--full",
+        "product_media_layout_mobile": "product__media-layout--full--sm",
+        "product_media_aspect_ratio": "1/1",
+        "product_media_object_fit": "contain",
+        "product_slider_auto_height": false,
+        "media_transparent_background": false,
+        "display_media_zoom": "none",
+        "product_media_with_thumbs": "desktop_and_mobile",
+        "product_media_thumbs_ratio": "1/1",
+        "product_media_thumbs_object_fit": "contain",
+        "gallery_arrows_show_on": "desktop",
+        "display_media_gallery_pagination": "none",
+        "media_gallery_info": "",
+        "metafield_as_seen_on": "",
+        "color_scheme_gallery": "scheme-1",
+        "enable_sticky_info": true,
+        "enable_actions_bar": true,
+        "media_grid_size": "large",
+        "media_grid_position": "start",
+        "grid_gap": "4",
+        "spacing_grid": 0.8,
+        "grid_content_alignment": "start",
+        "show_border": false,
+        "border_color": "",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "1",
+        "spacing_bottom": "2"
+      }
+    },
+    "image_with_text_jyMtKE": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_3xV9RH": {
+          "type": "heading",
+          "settings": {
+            "heading_large": "",
+            "heading_size_xl_desktop": 75,
+            "heading_size_xl_mobile": 75,
+            "heading": "<strong>❝Finally I have strong nails that get compliments. Sistaco is the system that I have been searching for; something quick and requires no skills to apply.❞</strong>",
+            "heading_size": "h4",
+            "heading_size_custom_desktop": 25,
+            "heading_size_custom_mobile": 25,
+            "heading_case": "none",
+            "show_above": "none"
+          }
+        },
+        "logo_VgFPcA": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/five-5-star-rank-sign-illustration-free-vector.webp",
+            "logo_width": 200,
+            "svg": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_3xV9RH",
+        "logo_VgFPcA"
+      ],
+      "custom_css": [
+        ".section__heading {line-height: 1.25;}"
+      ],
+      "name": "t:sections.image-with-text.name",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "hide_media_on_mobile": true,
+        "hide_media_on_desktop": true,
+        "image_aspect_ratio": "auto",
+        "media_height": "auto",
+        "desktop_media_position": "start",
+        "mobile_media_position": "start",
+        "grid_width": 50,
+        "media_corner_radius": 10,
+        "media_corner_radius_mobile": 10,
+        "content_position": "center",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "media_heading": "",
+        "media_text": "",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "small",
+        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "section_border": false,
+        "spacing_top": "2",
+        "spacing_bottom": "2",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "carousel_HetgAd": {
+      "type": "carousel",
+      "blocks": {
+        "card_ENaWTH": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "<strong>Quick and Easy to Use</strong>",
+            "heading_size": "h3",
+            "card_color_heading": "",
+            "show_above": false,
+            "text": "<p>Simple, perfect salon-quality finish every time - The system for all ages and experience levels. Just simply brush on and remove easily whenever you want!</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "1/1",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "start",
+            "image": "shopify://shop_images/Rose_Gold_-_New.webp",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "start",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_cDfAMr": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "<strong>Long-lasting</strong>",
+            "heading_size": "h3",
+            "card_color_heading": "",
+            "show_above": false,
+            "text": "<p>Our innovative formula ensures a long lasting finish up to 2+ weeks. Lasting through morning walks, Dropping the kids at school, work or even an evening event!</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "1/1",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "start",
+            "image": "shopify://shop_images/Long_Lasting_colour_changin_powder.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "start",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_mqU43R": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "<strong>Non-Toxic</strong>",
+            "heading_size": "h3",
+            "card_color_heading": "",
+            "show_above": false,
+            "text": "<p>All of our products are non-toxic - loved by hundreds of thousands worldwide!</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "1/1",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "start",
+            "image": "shopify://shop_images/non-toxic-powder.webp",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "start",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_6KC7CA": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "<strong>Money Saving</strong>",
+            "heading_size": "h3",
+            "card_color_heading": "",
+            "show_above": false,
+            "text": "<p>Let’s face it, it’s tough finding the time + the money to go to a salon continually. We’ll save you thousands over the year, 30+ manis in one pot! That’s one every 2 weeks for a YEAR!</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "1/1",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "start",
+            "image": "shopify://shop_images/SMB-2025-JUL-Website-Image-MoneySaving-AUD_2.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "start",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        }
+      },
+      "block_order": [
+        "card_ENaWTH",
+        "card_cDfAMr",
+        "card_mqU43R",
+        "card_6KC7CA"
+      ],
+      "custom_css": [],
+      "name": "4 Reasons Why",
+      "settings": {
+        "section_id": "",
+        "show_navigation_arrows": true,
+        "show_dots": false,
+        "enable_slider": false,
+        "loop": false,
+        "center_slider": false,
+        "center_slider_offset": 50,
+        "slideshow_autoplay_interval": 6,
+        "slides_per_view": 4,
+        "layout": "layout-2",
+        "heading": "",
+        "heading_size": "h3",
+        "svg_code_map": "",
+        "subheading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "card_layout": "layout-1",
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "spacing_top": "0",
+        "spacing_bottom": "0",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "full_width_banner_jhgkBd": {
+      "type": "full-width-banner",
+      "blocks": {
+        "heading_XVpFLn": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p><strong>How Does Sistaco Nail Set Work?</strong></p>",
+            "heading_size": "h2",
+            "heading_color": ""
+          }
+        },
+        "subheading_iq8jyA": {
+          "type": "subheading",
+          "settings": {
+            "subheading": "<h3>(It’s as easy as 1-2-3)</h3>",
+            "link": "",
+            "color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "heading_XVpFLn",
+        "subheading_iq8jyA"
+      ],
+      "custom_css": [
+        ".max-w-sm {max-width: unset;}"
+      ],
+      "name": "t:sections.full-width-banner.name",
+      "settings": {
+        "enable_transparent_header": true,
+        "banner_link": "",
+        "media_position": "bottom",
+        "overlay_opacity": 0,
+        "section_height": "auto",
+        "content_width": 100,
+        "content_position": "center",
+        "content_alignment": "center",
+        "video_external": "",
+        "show_controls_on_video": true,
+        "aspect_ratio": "16/9",
+        "section_height_mobile": "auto",
+        "content_width_mobile": 100,
+        "content_position_mobile": "center",
+        "content_alignment_mobile": "center",
+        "stack_on_mobile": false,
+        "video_external_mobile": "",
+        "show_controls_on_video_mobile": true,
+        "aspect_ratio_mobile": "16/9",
+        "section_width": "max-w-fluid",
+        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "color_scheme_for_content": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "spacing_inner": "2",
+        "spacing_top": "0",
+        "spacing_bottom": "0"
+      }
+    },
+    "video_6Ar883": {
+      "type": "video",
+      "custom_css": [
+        "@media (max-width: 749px) {.section-video .section__media {width: 100%; height: 100%; aspect-ratio: 16 / 9; }}"
+      ],
+      "name": "Video",
+      "settings": {
+        "video_url": "https://www.youtube.com/watch?v=-b3xOrIsJrA",
+        "subheading": "",
+        "heading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "content_alignment": "center",
+        "button_classes": "",
+        "button_attributes": "",
+        "section_width": "max-w-page",
+        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "spacing_top": "0",
+        "spacing_bottom": "2",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "166904322806a89075": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_4F3P9b": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_4F3P9b"
+      ],
+      "settings": {
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "0",
+        "spacing_bottom": "0"
+      }
+    },
+    "accordions_EmjN4C": {
+      "type": "accordions",
+      "blocks": {
+        "topic_jaj9QN": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "What is included in my Mineral Bond Nail Set?",
+            "text": "<p>Each set is tailored depending on how many colours you want (You’ll always come back for more!). The sets includes either 3 or 6 colors, respectively, along with top and base coats, erase pads, an LED lamp, and a mineral bond applicator.</p>",
+            "page": ""
+          }
+        },
+        "topic_rrzNH9": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Do you need skills to use Sistaco Mineral Bond?",
+            "text": "<p>Absolutely not! Sistaco Mineral Bond is incredibly easy to use, requiring no specialized skills. Whether you're a pro or a beginner, our user-friendly system and instructions ensure flawless results every time. Say goodbye to complicated procedures - with Sistaco Mineral Bond, achieving stunning nails is effortless and hassle-free.</p>",
+            "page": ""
+          }
+        },
+        "topic_3ba886": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": " Is Sistaco easy to remove?",
+            "text": "<p>Sistaco Mineral Bond is designed to be easy to remove. Unlike some other products that can be difficult to take off or even worse you have to go BACK to the salon to remove ... our innovative remover formula allows for effortless removal in minutes.</p>",
+            "page": ""
+          }
+        },
+        "topic_WwWBCi": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "How many manicures can I do with my set?",
+            "text": "<p>Each pot of Sistaco powder will last you roughly 20-30 manicures. So if you look at our deluxe set which comes with 3 pots. So that's roughly 90 manicures, imagine you re do your nails every 2 weeks, your set will last you well over a year! Imagine how much money you'll be saving on salon trips!</p>",
+            "page": ""
+          }
+        },
+        "topic_czB3eL": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": " Is Sistaco non-toxic?",
+            "text": "<p>Yes we are non-toxic!. You can enjoy creating beautiful nails without worry.</p>",
+            "page": ""
+          }
+        },
+        "topic_ePTYbh": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": " Does Sistaco Dry quickly?",
+            "text": "<p>Sistaco Mineral Bond dries in a flash, setting it apart from other products that often smudge or require a tedious waiting period. With Sistaco Mineral Bond, you'll experience a quick-drying solution that saves you time and ensures a flawless finish.</p>",
+            "page": ""
+          }
+        },
+        "topic_aD4QLV": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Is Sistaco long-lasting?",
+            "text": "<p>Absolutely! Sistaco Mineral Bond is known for its exceptional durability, ensuring your manicure lasts a long time on your nails. Unlike some other products that may chip or wear off quickly, our high-quality formula provides a long-lasting bond that withstands daily activities and maintains its beauty for an extended period.</p>",
+            "page": ""
+          }
+        },
+        "topic_cTLhNp": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Are your products Vegan and Cruelty Free?",
+            "text": "<p>As a brand we would never advocate the use of any animal in testing of any product that we produce. So the simple answer is 'We sure are'!</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "topic_jaj9QN",
+        "topic_rrzNH9",
+        "topic_3ba886",
+        "topic_WwWBCi",
+        "topic_czB3eL",
+        "topic_ePTYbh",
+        "topic_aD4QLV",
+        "topic_cTLhNp"
+      ],
+      "custom_css": [
+        ".accordion__section {padding: 1.5rem 0; border: none; border-bottom: 2px solid #ef7998;}",
+        ".accordion__button {font-weight: bold; font-size: 1.6rem; padding: 0;}",
+        ".accordion__button svg {width: 1.5rem; height: 1.35em; aspect-ratio: auto; color: #ef7998;}",
+        ".accordion__body-inner {padding-block: 2.5rem 1rem;}",
+        ".accordion__body p {color: rgb(var(--color-foreground));}"
+      ],
+      "name": "t:sections.accordions.name",
+      "settings": {
+        "section_id": "",
+        "layout": "layout-2",
+        "heading": "<strong>FREQUENTLY ASKED QUESTIONS</strong>",
+        "subheading": "",
+        "heading_size": "h2",
+        "section_width": "max-w-narrower",
+        "section_padding": "default",
+        "color_scheme": "",
+        "accordion_bg_color": "#ffefef",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_jyMtKE",
+    "carousel_HetgAd",
+    "full_width_banner_jhgkBd",
+    "video_6Ar883",
+    "166904322806a89075",
+    "accordions_EmjN4C"
+  ]
+}

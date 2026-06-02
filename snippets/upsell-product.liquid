@@ -1,0 +1,20 @@
+{% if block.settings.upsell_product != empty %}
+  <a href="{{ block.settings.upsell_product.url }}" target="_blank" style="background-color: {{ block.settings.upsell_product_background_color }};">
+    <div class="upsell-product-image">
+      {% if block.settings.upsell_product_custom_image != blank %}
+        {%- render 'image', image: block.settings.upsell_product_custom_image, image_url_width: 120, alt: section.settings.image.alt | escape, section_index: section.index -%}
+      {% else %}
+        {%- render 'image', image: block.settings.upsell_product.featured_media, image_url_width: 120, alt: section.settings.image.alt | escape, section_index: section.index -%}
+      {% endif %}
+    </div>
+    <div class="upsell-product-content">
+      <div class="upsell-product-text">
+        {{ block.settings.upsell_product_text }}
+      </div>
+      <div class="upsell-product-cta">
+        {{ block.settings.upsell_product_cta_text }}
+        {% render 'icon', icon_name: 'theme-paper-plane' %}
+      </div>
+    </div>
+  </a>
+{% endif %}

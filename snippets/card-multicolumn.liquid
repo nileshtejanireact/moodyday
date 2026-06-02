@@ -1,0 +1,22 @@
+<div class="multicolumn{% if card_style %} multicolumn--{{ card_style }}{% endif %}">
+  {% if block.settings.image != blank %}
+    <div class="multicolumn-image media">
+      {{
+        block.settings.image
+        | image_url: width: 3200
+        | image_tag:
+          widths: '50, 75, 100, 150, 200, 300, 400, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3200',
+          sizes: '(min-width: 750px) 50vw, 100vw',
+          class: 'multicolumn-card__image', loading: 'lazy', fetchpriority: 'low'
+      }}
+    </div>
+  {% endif %}
+  <div class="multicolumn-information text-{{ card_alignment | default: 'start' }}">
+    <h2 class="multicolumn-heading">
+      {{- block.settings.heading -}}
+    </h2>
+    <div class="multicolumn-text rte{% if section.settings.mobile_text_size != blank %} mobile-text--{{ section.settings.mobile_text_size }}{% endif %}{% if section.settings.text_size != blank %} desktop-text--{{ section.settings.text_size }}{% endif %}">
+      {{ block.settings.text }}
+    </div>
+  </div>
+</div>

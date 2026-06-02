@@ -1,0 +1,566 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "breadcrumbs_JRrp9d": {
+          "type": "breadcrumbs",
+          "settings": {}
+        },
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8": {
+          "type": "title",
+          "settings": {
+            "spacing_bottom": "1"
+          }
+        },
+        "judge_me_reviews_preview_badge_AwAVcA": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b": {
+          "type": "price",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_price_tax_info": false,
+            "show_price_shipping_info": false,
+            "show_price_custom_info": ""
+          }
+        },
+        "divider_HGwyhB": {
+          "type": "divider",
+          "settings": {
+            "spacing_bottom": "3"
+          }
+        },
+        "description_qA3HqH": {
+          "type": "description",
+          "settings": {
+            "spacing_bottom": "2",
+            "behaviour": "plain",
+            "heading": "",
+            "text_truncate": 3,
+            "icon": "theme-release",
+            "metafield_for_product_variant": "",
+            "show_block_content": true
+          }
+        },
+        "1e939cd6-0955-4135-a9e5-c50faef01437": {
+          "type": "purchase_options",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_subscription_title": true,
+            "show_subscription_custom_info": "",
+            "show_subscription_policy": true
+          }
+        },
+        "1e939cd6-0958-4135-a9e5-c50faef01437": {
+          "type": "variant_picker",
+          "settings": {
+            "spacing_bottom": "3",
+            "title": "Variant picker",
+            "picker_type": "swatch",
+            "variant_options_with_thumbnails": "Color",
+            "size_guide_page": "size-guide",
+            "sizes_option": "Size"
+          }
+        },
+        "8604a6ff-ad0b-44dd-8068-1de4e062f8e8": {
+          "type": "buy_buttons",
+          "settings": {
+            "spacing_bottom": "0",
+            "show_quantity": true,
+            "layout": "inline",
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e": {
+          "type": "inventory_notice",
+          "settings": {
+            "spacing_bottom": "1",
+            "inventory_threshold": 15,
+            "notice_just_text": false
+          }
+        },
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27": {
+          "type": "pickup-availability",
+          "settings": {
+            "spacing_bottom": "2"
+          }
+        },
+        "payment_icons_riBFEG": {
+          "type": "payment_icons",
+          "settings": {
+            "installments_text": "<p>4 payments of __AMOUNT__</p>",
+            "klarna": true,
+            "afterpay": true,
+            "paypal": false,
+            "shop_pay": false,
+            "apple_pay": false,
+            "sezzle": false
+          }
+        },
+        "banner_image_cRcnJA": {
+          "type": "banner_image",
+          "settings": {
+            "banner_image": "shopify://shop_images/bf-product-page_copy-v2.jpg",
+            "banner_link": "shopify://products/nail-sets-kit",
+            "spacing_bottom": "1"
+          }
+        },
+        "pdp_stories_3G4A8w": {
+          "type": "pdp_stories",
+          "settings": {}
+        },
+        "ingredients_QYnU6a": {
+          "type": "ingredients",
+          "settings": {
+            "heading": "Ingredients"
+          }
+        },
+        "faq_accordion_8N8XMQ": {
+          "type": "faq_accordion",
+          "disabled": true,
+          "settings": {
+            "faq_heading": "FAQ",
+            "accordion_bg_color": "#f9f4f7"
+          }
+        },
+        "content_grid_W3Mqy6": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_247SUPPORT.svg"
+          }
+        },
+        "content_grid_iCJFCN": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-return",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_FREE_SHIPPING-_105.svg"
+          }
+        },
+        "content_grid_9JY4cX": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SECURECHECKOUT.svg"
+          }
+        },
+        "content_grid_8CpCeC": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SUPPORTING.svg"
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumbs_JRrp9d",
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8",
+        "judge_me_reviews_preview_badge_AwAVcA",
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b",
+        "divider_HGwyhB",
+        "description_qA3HqH",
+        "1e939cd6-0955-4135-a9e5-c50faef01437",
+        "1e939cd6-0958-4135-a9e5-c50faef01437",
+        "8604a6ff-ad0b-44dd-8068-1de4e062f8e8",
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e",
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27",
+        "payment_icons_riBFEG",
+        "banner_image_cRcnJA",
+        "pdp_stories_3G4A8w",
+        "ingredients_QYnU6a",
+        "faq_accordion_8N8XMQ",
+        "content_grid_W3Mqy6",
+        "content_grid_iCJFCN",
+        "content_grid_9JY4cX",
+        "content_grid_8CpCeC"
+      ],
+      "settings": {
+        "product_media_layout": "product__media-layout--full",
+        "product_media_layout_mobile": "product__media-layout--full--sm",
+        "product_media_aspect_ratio": "1/1",
+        "product_media_object_fit": "contain",
+        "product_slider_auto_height": false,
+        "media_transparent_background": false,
+        "display_media_zoom": "none",
+        "product_media_with_thumbs": "desktop_and_mobile",
+        "product_media_thumbs_ratio": "1/1",
+        "product_media_thumbs_object_fit": "contain",
+        "gallery_arrows_show_on": "desktop",
+        "display_media_gallery_pagination": "none",
+        "media_gallery_info": "",
+        "metafield_as_seen_on": "",
+        "color_scheme_gallery": "scheme-1",
+        "enable_sticky_info": true,
+        "enable_actions_bar": true,
+        "media_grid_size": "large",
+        "media_grid_position": "start",
+        "grid_gap": "4",
+        "spacing_grid": 0.8,
+        "grid_content_alignment": "start",
+        "show_border": false,
+        "border_color": "",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "1",
+        "spacing_bottom": "6"
+      }
+    },
+    "image_with_text_WFCAn3": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_mqMUfG": {
+          "type": "heading",
+          "settings": {
+            "heading_large": "",
+            "heading_size_xl_desktop": 75,
+            "heading_size_xl_mobile": 75,
+            "heading": "Lock In Colour. \\n Extend the Wear.",
+            "heading_size": "h1",
+            "heading_size_custom_desktop": 25,
+            "heading_size_custom_mobile": 25,
+            "heading_case": "none",
+            "show_above": "none"
+          }
+        },
+        "spacing_Jz7grD": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 30,
+            "tablet_spacing": 20,
+            "mobile_spacing": 15
+          }
+        },
+        "richtext_bGBxUP": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>The Top Coat Stylus Pen delivers just the right amount of product for smooth, streak-free shine. </p><p></p><p>The result? Long-lasting colour protection and a high-gloss finish that looks fresh for days.</p>",
+            "text_size": "medium",
+            "text_size_custom_desktop": 14,
+            "mobile_text_size": "medium",
+            "text_size_custom_mobile": 12,
+            "rounded_number": false,
+            "enable_text_alignment": false,
+            "text_alignment": "start",
+            "custom_bullet_list": false,
+            "item_color": "#000000",
+            "item_bg": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "heading_mqMUfG",
+        "spacing_Jz7grD",
+        "richtext_bGBxUP"
+      ],
+      "custom_css": [
+        "@media screen and (min-width: 1440px) {.section__content-inner {width: 70%; }}",
+        "@media screen and (min-width: 750px) {.section-image-with-text .button {max-width: 20rem; }}"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "image": "shopify://shop_images/top-coat-stylus_banner.png",
+        "hide_media_on_mobile": false,
+        "hide_media_on_desktop": false,
+        "image_aspect_ratio": "auto",
+        "media_height": "auto",
+        "desktop_media_position": "end",
+        "mobile_media_position": "start",
+        "grid_width": 50,
+        "media_corner_radius": 0,
+        "media_corner_radius_mobile": 0,
+        "content_position": "center",
+        "content_alignment": "start",
+        "content_alignment_mobile": "center",
+        "media_heading": "",
+        "media_text": "",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "small",
+        "color_scheme": "scheme-7",
+        "section_border": false,
+        "spacing_top": "0",
+        "spacing_bottom": "0",
+        "enable_custom_colors": false,
+        "color_background": "#f9f4f7",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "#c7a2a6",
+        "color_button_text": "#000000",
+        "color_button_border": "#c7a2a6",
+        "color_button_hover_background": "#c7a2a6",
+        "color_button_hover_text": "#000000",
+        "color_button_hover_border": "#c7a2a6",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "image_with_text_EPjHy9": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_dDRzp9": {
+          "type": "heading",
+          "settings": {
+            "heading_large": "",
+            "heading_size_xl_desktop": 75,
+            "heading_size_xl_mobile": 75,
+            "heading": "<strong>The Perfect Finish, \\n One Click Away</strong>",
+            "heading_size": "h1",
+            "heading_size_custom_desktop": 25,
+            "heading_size_custom_mobile": 25,
+            "heading_case": "none",
+            "show_above": "none"
+          }
+        },
+        "spacing_FHXVVP": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 30,
+            "tablet_spacing": 20,
+            "mobile_spacing": 15
+          }
+        },
+        "richtext_pD7QAE": {
+          "type": "richtext",
+          "settings": {
+            "text": "<h2><strong>Spot-On Precision</strong> </h2><p>Shine exactly where you need it.</p><h2><strong>Smooth, Even Coats </strong></h2><p>Seals colour without streaks. </p><h2><strong>Mineral-Based Formula </strong></h2><p>Safe and gentle on nails.</p>",
+            "text_size": "medium",
+            "text_size_custom_desktop": 14,
+            "mobile_text_size": "medium",
+            "text_size_custom_mobile": 12,
+            "rounded_number": false,
+            "enable_text_alignment": false,
+            "text_alignment": "start",
+            "custom_bullet_list": false,
+            "item_color": "#000000",
+            "item_bg": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "heading_dDRzp9",
+        "spacing_FHXVVP",
+        "richtext_pD7QAE"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "image": "shopify://shop_images/top-coat-stylus_banner_2_D.png",
+        "image_mobile": "shopify://shop_images/top-coat-stylus_banner_2.png",
+        "hide_media_on_mobile": false,
+        "hide_media_on_desktop": false,
+        "image_aspect_ratio": "auto",
+        "media_height": "auto",
+        "desktop_media_position": "start",
+        "mobile_media_position": "start",
+        "grid_width": 50,
+        "media_corner_radius": 0,
+        "media_corner_radius_mobile": 0,
+        "content_position": "center",
+        "content_alignment": "start",
+        "content_alignment_mobile": "start",
+        "media_heading": "",
+        "media_text": "",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "small",
+        "color_scheme": "scheme-7",
+        "section_border": false,
+        "spacing_top": "2",
+        "spacing_bottom": "2",
+        "enable_custom_colors": false,
+        "color_background": "#f9f4f7",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "#c7a2a6",
+        "color_button_text": "#000000",
+        "color_button_border": "#c7a2a6",
+        "color_button_hover_background": "#c7a2a6",
+        "color_button_hover_text": "#000000",
+        "color_button_hover_border": "#c7a2a6",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "steps_slider_with_heading": {
+      "type": "steps-slider-with-heading",
+      "blocks": {
+        "step_YHCU8C": {
+          "type": "step",
+          "settings": {
+            "step_title": "<h3><strong>STEP 1</strong></h3>",
+            "step_description": "<p>Click to release a small amount of top coat.</p>",
+            "step_image": "shopify://shop_images/top-coat-stylus_step_1.png"
+          }
+        },
+        "step_Wd8L7p": {
+          "type": "step",
+          "settings": {
+            "step_title": "<h3><strong>STEP 2</strong></h3>",
+            "step_description": "<p>Glide over your set mineral bond colour, covering the entire nail.</p>",
+            "step_image": "shopify://shop_images/top-coat-stylus_step_2.png"
+          }
+        },
+        "step_L6NrYx": {
+          "type": "step",
+          "settings": {
+            "step_title": "<h3><strong>STEP 3</strong></h3>",
+            "step_description": "<p>Set under your LED lamp for long-lasting shine..</p>",
+            "step_image": "shopify://shop_images/top-coat-stylus_step_3.png"
+          }
+        }
+      },
+      "block_order": [
+        "step_YHCU8C",
+        "step_Wd8L7p",
+        "step_L6NrYx"
+      ],
+      "name": "Steps Slider with Heading",
+      "settings": {
+        "section_id": "",
+        "heading_desktop": "<span>Click.</span><br>\n<span>Glide.</span><br>\n<span>Prep.</span>",
+        "heading_mobile": "<b>Click. Glide. Prep.</b>",
+        "background_color": "#F9F4F7",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "0",
+        "spacing_bottom": "2"
+      }
+    },
+    "accordions_X8nNFx": {
+      "type": "accordions",
+      "blocks": {
+        "topic_pqwH7b": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "What are the three brush types used for?",
+            "text": "<p>The dusting brush removes excess powder, the domed sponge helps with application, and the smaller angled brush is perfect for precision touch-ups or nail art.</p>",
+            "page": ""
+          }
+        },
+        "topic_FLWMWW": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "How do I clean the synthetic bristles and sponge?",
+            "text": "<p>Rinse the bristles and sponge with warm water, then let them air dry completely before storing and next use.</p>",
+            "page": ""
+          }
+        },
+        "topic_V83mwh": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Is it compact enough for travel or on-the-go touch-ups?",
+            "text": "<p>Yes, its slim design makes it easy to carry in your bag for travel or quick touch-ups.</p>",
+            "page": ""
+          }
+        },
+        "topic_R67k3w": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Does the smaller angled brush work well for intricate nail designs?",
+            "text": "<p>Yes, it’s perfect for precise work like intricate designs or cleaning small areas around the nails.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "topic_pqwH7b",
+        "topic_FLWMWW",
+        "topic_V83mwh",
+        "topic_R67k3w"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "name": "t:sections.accordions.name",
+      "settings": {
+        "section_id": "",
+        "layout": "layout-3",
+        "heading": "<strong>FAQs</strong>",
+        "subheading": "Our Frequently Asked Questions from our customers and community!",
+        "heading_size": "h2",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "accordion_bg_color": "#f9f4f7",
+        "spacing_top": "0",
+        "spacing_bottom": "6"
+      }
+    },
+    "17557621423d080013": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_bRnJD4": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_bRnJD4"
+      ],
+      "settings": {
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_WFCAn3",
+    "image_with_text_EPjHy9",
+    "steps_slider_with_heading",
+    "accordions_X8nNFx",
+    "17557621423d080013"
+  ]
+}

@@ -1,0 +1,1455 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rich_text_hkBT63": {
+      "type": "rich-text",
+      "custom_css": [
+        "@media (max-width: 749px) {.section__heading {font-size: 14px; }}",
+        ".section__heading {line-height: 1.65;}"
+      ],
+      "name": "Richtext",
+      "settings": {
+        "link_label": "",
+        "heading": "Sistaco is proud to collaborate with our Sister brand, Wylera Hair together with a special deal on the Dreamwave Ultra",
+        "heading_size": "h6",
+        "text_alignment": "text-center",
+        "subheading": "",
+        "text": "",
+        "text_size": "large",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "border_radius": 50,
+        "section_padding": "default",
+        "section_width": "custom",
+        "section_width_custom": 800,
+        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "spacing_top": "2",
+        "spacing_bottom": "2",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "us_ps_iYJYfD": {
+      "type": "USPs",
+      "blocks": {
+        "usp_VyTAGq": {
+          "type": "USP",
+          "settings": {
+            "author": "<h4><strong>Easy to Use (Skills NOT Required)</strong></h4>",
+            "quote": "<p>The Dreamwave was easy to use, fast and effective, especially for a <strong>novice like me</strong>!\" -  Helen K.</p>",
+            "usp_svg": "",
+            "color_scheme": "scheme-d79322e8-73cd-43a6-90f2-6051ff439691"
+          }
+        },
+        "usp_NV7HiJ": {
+          "type": "USP",
+          "settings": {
+            "author": "<h4><strong>Adds Volume to Fine or Flat Hair</strong></h4>",
+            "quote": "<p>I’ve used it daily since I received it to give my <strong>fine limp hair</strong> some perfect bouncy waves\" - Allison</p>",
+            "usp_svg": "",
+            "color_scheme": "scheme-d79322e8-73cd-43a6-90f2-6051ff439691"
+          }
+        },
+        "usp_TtGckh": {
+          "type": "USP",
+          "settings": {
+            "author": "<h4><strong>Smooth Long-Lasting Curls</strong></h4>",
+            "quote": "<p>This is quick easy can use it anywhere and the <strong>curls last all day</strong>!” - Jenna K.</p>",
+            "usp_svg": "",
+            "color_scheme": "scheme-d79322e8-73cd-43a6-90f2-6051ff439691"
+          }
+        },
+        "usp_t3gVpP": {
+          "type": "USP",
+          "settings": {
+            "author": "<h4><strong>Quick Curls in Minutes</strong></h4>",
+            "quote": "<p>I have <strong>thick hair</strong> and I finished styling my hair in <strong>10 minutes</strong>\" - Olga</p>",
+            "usp_svg": "",
+            "color_scheme": "scheme-d79322e8-73cd-43a6-90f2-6051ff439691"
+          }
+        }
+      },
+      "block_order": [
+        "usp_VyTAGq",
+        "usp_NV7HiJ",
+        "usp_TtGckh",
+        "usp_t3gVpP"
+      ],
+      "custom_css": [
+        ".usp__body {min-height: 15px;}",
+        ".section__heading p {margin: 0;}",
+        ".subheading {font-size: 14px; letter-spacing: normal; text-transform: none;}",
+        "@media (max-width: 749px) {.usp__author h4 {font-size: 18px; }}",
+        "@media (min-width: 750px) {.section__heading {font-size: 24px; } .usp__author h4 {font-size: 18px; } .usps__content-in {max-width: unset; padding: 2.7rem; }}"
+      ],
+      "name": "USPs",
+      "settings": {
+        "heading": "<p><strong>The Dreamwave Ultra - Easy Curls in Minutes.</strong></p>",
+        "heading_size": "h3",
+        "subheading": "<div class=\"review_star flex justify-center align-center\" style=\"gap: var(--spacing-1);\">\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewbox=\"0 0 57 54\" fill=\"none\">\n<path d=\"M28.5 43.3989L46.113 54L41.439 34.02L57 20.5768L36.5085 18.8432L28.5 0L20.4915 18.8432L0 20.5768L15.561 34.02L10.887 54L28.5 43.3989Z\" fill=\"#F5E12F\"></path>\n</svg>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewbox=\"0 0 57 54\" fill=\"none\">\n<path d=\"M28.5 43.3989L46.113 54L41.439 34.02L57 20.5768L36.5085 18.8432L28.5 0L20.4915 18.8432L0 20.5768L15.561 34.02L10.887 54L28.5 43.3989Z\" fill=\"#F5E12F\"></path>\n</svg>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewbox=\"0 0 57 54\" fill=\"none\">\n<path d=\"M28.5 43.3989L46.113 54L41.439 34.02L57 20.5768L36.5085 18.8432L28.5 0L20.4915 18.8432L0 20.5768L15.561 34.02L10.887 54L28.5 43.3989Z\" fill=\"#F5E12F\"></path>\n</svg>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewbox=\"0 0 57 54\" fill=\"none\">\n<path d=\"M28.5 43.3989L46.113 54L41.439 34.02L57 20.5768L36.5085 18.8432L28.5 0L20.4915 18.8432L0 20.5768L15.561 34.02L10.887 54L28.5 43.3989Z\" fill=\"#F5E12F\"></path>\n</svg>\n <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewbox=\"0 0 57 54\" fill=\"none\">\n<path d=\"M28.5 43.3989L46.113 54L41.439 34.02L57 20.5768L36.5085 18.8432L28.5 0L20.4915 18.8432L0 20.5768L15.561 34.02L10.887 54L28.5 43.3989Z\" fill=\"#F5E12F\"></path>\n</svg>\n<span class=\"subheading\"> 4.9 stars | Based on 3,892 reviews</span>\n</div>",
+        "layout": "horizontal-w-media",
+        "enable_slider": true,
+        "desktop_columns": "4",
+        "slider_autoplay": 5,
+        "image": "shopify://shop_images/A23B4B21-0D71-4754-98CC-AACEB954D008_1_201_a.jpg",
+        "image_position": "image-start",
+        "mobile_image_position": "image-start",
+        "image_aspect_ratio": "auto",
+        "media_show_on": "both",
+        "spacing_inner": "2",
+        "section_width": "max-w-full",
+        "color_scheme": "",
+        "content_background": "rgba(0,0,0,0)",
+        "spacing_top": "0",
+        "spacing_bottom": "0"
+      }
+    },
+    "rich_text_JJ9fCe": {
+      "type": "rich-text",
+      "custom_css": [
+        "@media (max-width: 750px) {.section__heading {font-size: 20px; }}",
+        "@media (min-width: 750px) {.section__heading {font-size: 24px; }}"
+      ],
+      "name": "Richtext",
+      "settings": {
+        "link_label": "",
+        "heading": "WHY IT IS THE EASIEST HAIR CURLER",
+        "heading_size": "h3",
+        "text_alignment": "text-center",
+        "subheading": "",
+        "text": "<p>Quick and easy professionally styled curls packed in an automated hair curler.</p>",
+        "text_size": "medium",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "border_radius": 50,
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "",
+        "spacing_top": "6",
+        "spacing_bottom": "1",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "carousel_WntT3M": {
+      "type": "carousel",
+      "blocks": {
+        "card_fTFkaV": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h4",
+            "show_above": false,
+            "text": "<h3><strong>Quick Curls in Minutes</strong></h3><p>Instant curls with a press of a single button.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/Ultra_Icon_eaa88f89-a366-4233-875c-caab24853efc.png",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_ph73Vp": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h4",
+            "show_above": false,
+            "text": "<h3><strong>Easy to use</strong></h3><p>Professional styling skills NOT required.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/WH-2023-May-ICONS-NEW_WH-2023-May-ICONS-NEW-Safest_copy_2.png",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_jnhbaH": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h4",
+            "show_above": false,
+            "text": "<h3><strong>Long Lasting Salon curls</strong></h3><p>Removes frizz and add shine to hair.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/WH-2023-May-ICONS-NEW_WH-2023-May-ICONS-NEW-Redesigned_barrel_1.png",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_pJ8AGz": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h4",
+            "show_above": false,
+            "text": "<h3><strong>Adds volume to fine or flat hair</strong></h3><p>Enjoy salon waves anytime, anywhere.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/WH-2023-May-ICONS-NEW_WH-2023-May-ICONS-NEW-InstantlyLifts_2.png",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        }
+      },
+      "block_order": [
+        "card_fTFkaV",
+        "card_ph73Vp",
+        "card_jnhbaH",
+        "card_pJ8AGz"
+      ],
+      "custom_css": [
+        ".media {width: 100px;}",
+        ".rte h3 {font-size: 16px;}",
+        "@media (max-width: 750px) {.section__heading {font-size: 20px; }}",
+        "@media (min-width: 750px) {.section__heading {font-size: 24px; }}"
+      ],
+      "name": "t:sections.carousel.name",
+      "settings": {
+        "section_id": "",
+        "show_navigation_arrows": true,
+        "show_dots": true,
+        "enable_slider": false,
+        "loop": true,
+        "center_slider": false,
+        "center_slider_offset": 50,
+        "slideshow_autoplay_interval": 0,
+        "slides_per_view": 4,
+        "layout": "layout-2",
+        "heading": "",
+        "heading_size": "h2",
+        "svg_code_map": "",
+        "subheading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "card_layout": "layout-1",
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "",
+        "spacing_top": "0",
+        "spacing_bottom": "0",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "breadcrumbs_JRrp9d": {
+          "type": "breadcrumbs",
+          "settings": {}
+        },
+        "text_zCmRtB": {
+          "type": "text",
+          "settings": {
+            "spacing_bottom": "1",
+            "heading": "",
+            "icon": "",
+            "link_to_resource": "vendor",
+            "text_before_link": false,
+            "heading_secondary": "",
+            "metafield_for_product_variant": "",
+            "show_block_content": false
+          }
+        },
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8": {
+          "type": "title",
+          "settings": {
+            "spacing_bottom": "1"
+          }
+        },
+        "judge_me_reviews_preview_badge_AwAVcA": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b": {
+          "type": "price",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_price_tax_info": false,
+            "show_price_shipping_info": false,
+            "show_price_custom_info": ""
+          }
+        },
+        "divider_HGwyhB": {
+          "type": "divider",
+          "settings": {
+            "spacing_bottom": "3"
+          }
+        },
+        "description_qA3HqH": {
+          "type": "description",
+          "settings": {
+            "spacing_bottom": "2",
+            "behaviour": "plain",
+            "heading": "",
+            "text_truncate": 3,
+            "icon": "theme-release",
+            "metafield_for_product_variant": "",
+            "show_block_content": true
+          }
+        },
+        "1e939cd6-0955-4135-a9e5-c50faef01437": {
+          "type": "purchase_options",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_subscription_title": true,
+            "show_subscription_custom_info": "",
+            "show_subscription_policy": true
+          }
+        },
+        "1e939cd6-0958-4135-a9e5-c50faef01437": {
+          "type": "variant_picker",
+          "settings": {
+            "spacing_bottom": "3",
+            "title": "Variant picker",
+            "picker_type": "swatch",
+            "variant_options_with_thumbnails": "Color",
+            "size_guide_page": "size-guide",
+            "sizes_option": "Size"
+          }
+        },
+        "color_variant_LHzpiL": {
+          "type": "color_variant",
+          "settings": {
+            "spacing_bottom": "1"
+          }
+        },
+        "8604a6ff-ad0b-44dd-8068-1de4e062f8e8": {
+          "type": "buy_buttons",
+          "settings": {
+            "spacing_bottom": "0",
+            "show_quantity": true,
+            "layout": "inline",
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e": {
+          "type": "inventory_notice",
+          "settings": {
+            "spacing_bottom": "1",
+            "inventory_threshold": 15,
+            "notice_just_text": false
+          }
+        },
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27": {
+          "type": "pickup-availability",
+          "settings": {
+            "spacing_bottom": "2"
+          }
+        },
+        "payment_icons_riBFEG": {
+          "type": "payment_icons",
+          "settings": {
+            "installments_text": "<p>4 payments of __AMOUNT__</p>",
+            "klarna": true,
+            "afterpay": true,
+            "paypal": false,
+            "shop_pay": false,
+            "apple_pay": false,
+            "sezzle": false
+          }
+        },
+        "banner_image_cRcnJA": {
+          "type": "banner_image",
+          "settings": {
+            "banner_image": "shopify://shop_images/bf-product-page_copy-v2.jpg",
+            "banner_link": "shopify://products/nail-sets-kit",
+            "spacing_bottom": "1"
+          }
+        },
+        "how_to_use_ajYNEz": {
+          "type": "how_to_use",
+          "settings": {
+            "how_to_use_heading": "How to Use"
+          }
+        },
+        "content_grid_W3Mqy6": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_247SUPPORT.svg"
+          }
+        },
+        "content_grid_iCJFCN": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-return",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_FREE_SHIPPING-_105.svg"
+          }
+        },
+        "content_grid_9JY4cX": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SECURECHECKOUT.svg"
+          }
+        },
+        "content_grid_8CpCeC": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SUPPORTING.svg"
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumbs_JRrp9d",
+        "text_zCmRtB",
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8",
+        "judge_me_reviews_preview_badge_AwAVcA",
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b",
+        "divider_HGwyhB",
+        "description_qA3HqH",
+        "1e939cd6-0955-4135-a9e5-c50faef01437",
+        "1e939cd6-0958-4135-a9e5-c50faef01437",
+        "color_variant_LHzpiL",
+        "8604a6ff-ad0b-44dd-8068-1de4e062f8e8",
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e",
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27",
+        "payment_icons_riBFEG",
+        "banner_image_cRcnJA",
+        "how_to_use_ajYNEz",
+        "content_grid_W3Mqy6",
+        "content_grid_iCJFCN",
+        "content_grid_9JY4cX",
+        "content_grid_8CpCeC"
+      ],
+      "settings": {
+        "section_id": "",
+        "product_media_layout": "product__media-layout--full",
+        "product_media_layout_mobile": "product__media-layout--full--sm",
+        "product_media_aspect_ratio": "1/1",
+        "product_media_object_fit": "contain",
+        "product_slider_auto_height": false,
+        "media_transparent_background": false,
+        "display_media_zoom": "none",
+        "product_media_with_thumbs": "desktop_and_mobile",
+        "product_media_thumbs_ratio": "1/1",
+        "product_media_thumbs_object_fit": "contain",
+        "gallery_arrows_show_on": "desktop",
+        "display_media_gallery_pagination": "none",
+        "media_gallery_info": "",
+        "metafield_as_seen_on": "",
+        "color_scheme_gallery": "scheme-1",
+        "enable_sticky_info": true,
+        "enable_actions_bar": true,
+        "media_grid_size": "large",
+        "media_grid_position": "start",
+        "grid_gap": "4",
+        "spacing_grid": 0.8,
+        "grid_content_alignment": "start",
+        "show_border": false,
+        "border_color": "",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "1",
+        "spacing_bottom": "2"
+      }
+    },
+    "carousel_GKA4E8": {
+      "type": "carousel",
+      "blocks": {
+        "card_EQwHDg": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p><strong>Glamorous Curls</strong></p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "1/1",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/318329480_10159602047463173_3335509475585182848_n_2.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_kVBg3F": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p><strong>Soft Bouncy Curls</strong></p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/3B89E22A-DD33-400C-9D79-2C99EC9C5C35_1_201_a_2.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_zhFXLb": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p><strong>Big Effortless Waves</strong></p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/C71FB668-B273-43BA-948A-095C395424BE_1_201_a_1_43e0bf30-42a0-44ea-a89d-47c0a6ff40d8.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_NdALWp": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p><strong>Tight Waves</strong></p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/141C7F85-07D4-45E8-B024-B943DD9B94EA_1_201_a.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_Kcgahg": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p><strong>Soft Effortless Waves</strong></p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/C1FCF16F-F457-4A2B-9318-8FA008C2F8D3_1_201_a_1.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_fPRmnY": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p><strong>Bouncy Waves</strong></p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/301106011_10160086748998209_8299591225213912543_n_1_1.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        }
+      },
+      "block_order": [
+        "card_EQwHDg",
+        "card_kVBg3F",
+        "card_zhFXLb",
+        "card_NdALWp",
+        "card_Kcgahg",
+        "card_fPRmnY"
+      ],
+      "custom_css": [
+        "@media (max-width: 750px) {.section__heading {font-size: 20px; }}",
+        "@media (min-width: 750px) {.section__heading {font-size: 24px; }}"
+      ],
+      "name": "t:sections.carousel.name",
+      "settings": {
+        "section_id": "",
+        "show_navigation_arrows": true,
+        "show_dots": false,
+        "enable_slider": true,
+        "loop": true,
+        "center_slider": false,
+        "center_slider_offset": 50,
+        "slideshow_autoplay_interval": 0,
+        "slides_per_view": 4,
+        "layout": "layout-2",
+        "heading": "<strong>UNLOCK VARIOUS STYLES WITH ONE DEVICE</strong>",
+        "heading_size": "h2",
+        "svg_code_map": "",
+        "subheading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "card_layout": "layout-1",
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "",
+        "spacing_top": "0",
+        "spacing_bottom": "0",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "carousel_HXkxpn": {
+      "type": "carousel",
+      "blocks": {
+        "card_9q8JEN": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "svg": "",
+            "svg_width": 200,
+            "video": "shopify://files/videos/DEZ_Short_9x16.mp4",
+            "video_external": "",
+            "show_controls_on_video": true,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_zr7qRB": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "svg": "",
+            "svg_width": 200,
+            "video": "shopify://files/videos/Andy Bernard Ultra 9x16 24.2.mp4",
+            "video_external": "",
+            "show_controls_on_video": true,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_dgpMdt": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "svg": "",
+            "svg_width": 200,
+            "video": "shopify://files/videos/Wylera_Chantelle_1.mp4",
+            "video_external": "",
+            "show_controls_on_video": true,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_QHzfdc": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "svg": "",
+            "svg_width": 200,
+            "video": "shopify://files/videos/Elena Savu - Video in Video 9x16 25.4.mp4",
+            "video_external": "",
+            "show_controls_on_video": true,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_iE73Fi": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "svg": "",
+            "svg_width": 200,
+            "video": "shopify://files/videos/dreamwave-ultra-review-one.mp4",
+            "video_external": "",
+            "show_controls_on_video": true,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        }
+      },
+      "block_order": [
+        "card_9q8JEN",
+        "card_zr7qRB",
+        "card_dgpMdt",
+        "card_QHzfdc",
+        "card_iE73Fi"
+      ],
+      "custom_css": [
+        "@media (max-width: 750px) {.section__heading {font-size: 20px; }}",
+        "@media (min-width: 750px) {.section__heading {font-size: 24px; }}"
+      ],
+      "name": "Videos Carousel",
+      "settings": {
+        "section_id": "",
+        "show_navigation_arrows": true,
+        "show_dots": false,
+        "enable_slider": true,
+        "loop": true,
+        "center_slider": false,
+        "center_slider_offset": 50,
+        "slideshow_autoplay_interval": 0,
+        "slides_per_view": 4,
+        "layout": "layout-2",
+        "heading": "<strong>Watch These Results</strong>",
+        "heading_size": "h2",
+        "svg_code_map": "",
+        "subheading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "card_layout": "layout-1",
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "",
+        "spacing_top": "0",
+        "spacing_bottom": "0",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "customer_reviews_carousel_RmhXXN": {
+      "type": "customer-reviews-carousel",
+      "blocks": {
+        "review_mmr8BX": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/review5.png",
+            "name": "Neethi S",
+            "location": "(Wembley, GB)",
+            "title": "<h3>I have really thick hair and it used to take 2hrs to curl my hair...</h3>",
+            "text": "<p>With the Dreamwave it took me 30 mins to curl from start to finish!! I stopped trying with curlers because of the reasons I mentioned.</p>"
+          }
+        },
+        "review_yt6cRK": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/C4D24C58-7A91-4073-81B6-623408E13E73_1_201_a_x300_1727c143-9edb-4eb2-964a-975cbf8d613d.png",
+            "name": "Lucie Bird",
+            "location": "(Calne, GB)",
+            "title": "<h3>The only device I've been able to curl my hair with.</h3>",
+            "text": "<p>I always struggled with tongs, suffering numerous burns along the way. The Dreamwave is foolproof and gives me the curls I’ve always wanted!</p>"
+          }
+        },
+        "review_Kwiq9f": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/09517183-1E54-4031-89A9-0D7C180F89DF_1_105_c_x300_aaa28ecf-909a-4c54-99d5-3ba1c157d1aa.png",
+            "name": "Claire B",
+            "location": "(Vic, AU)",
+            "title": "<h3>I easily create bouncing curls that will last three days.</h3>",
+            "text": "<p>I’m one very happy customer! I have really straight hair. I’ve never been able to curl my hair with either straighteners or curling tongs.</p>"
+          }
+        },
+        "review_q9YafG": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/review3.png",
+            "name": "Claire B.",
+            "location": "(Colchester, GB)",
+            "title": "<h3>This actually works even on a short bob!</h3>",
+            "text": "<p>I have bobbed hair, mid neck length. Even though I thought my hair might be too short. It worked! Nice curl, good easy to use, and light weight!</p>"
+          }
+        },
+        "review_A63bRn": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/3F0E7163-802E-4F36-91C3-9B44FEC4D1F0_1_105_c.jpg",
+            "name": "Stacey G.",
+            "location": "(Croydon, GB)",
+            "title": "<h3>Lightweight and easy to curl the back of my head!</h3>",
+            "text": "<p>Love the new barrel. No need to press a button to release the hair. No tangles!</p>"
+          }
+        }
+      },
+      "block_order": [
+        "review_mmr8BX",
+        "review_yt6cRK",
+        "review_Kwiq9f",
+        "review_q9YafG",
+        "review_A63bRn"
+      ],
+      "custom_css": [
+        ".section__head h2 {font-size: 24px;}",
+        "@media (max-width: 749px) {.section__head h2 {font-size: 20px; }}"
+      ],
+      "name": "Customer Reviews Carousel",
+      "settings": {
+        "show_arrows": true,
+        "show_dots": false,
+        "loop": true,
+        "slides_per_view": 3,
+        "heading": "<strong>Loved By 150,000 Customers</strong>",
+        "heading_size": "h2",
+        "summary": "From 19,037 Reviews",
+        "text_alignment": "center",
+        "section_width": "max-w-page",
+        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "reviews_color_scheme": "scheme-26ade68b-6a4e-4adf-ad94-e037ecef9b82",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    },
+    "comparison_table_KPgDHp": {
+      "type": "comparison-table",
+      "blocks": {
+        "comparison_8Hrtrk": {
+          "type": "comparison",
+          "settings": {
+            "column_1": "",
+            "column_2": "",
+            "column_2_image": "shopify://shop_images/WH-2023-IMG-Ultra-R-1_91afdbb7-7d2b-46b7-b068-7e20ecb174a3.jpg",
+            "column_3": "",
+            "column_3_image": "shopify://shop_images/image_139.png"
+          }
+        },
+        "comparison_f8Y9Xd": {
+          "type": "comparison",
+          "settings": {
+            "column_1": "<p><strong>Curls In Minutes</strong></p>",
+            "column_2": "",
+            "column_2_svg": "shopify://shop_images/accept.webp",
+            "column_3": "",
+            "column_3_svg": "shopify://shop_images/dreamwave_cross.png"
+          }
+        },
+        "comparison_McaLpG": {
+          "type": "comparison",
+          "settings": {
+            "column_1": "<p><strong>No Skills Required</strong></p>",
+            "column_2": "",
+            "column_2_svg": "shopify://shop_images/accept.webp",
+            "column_3": "",
+            "column_3_svg": "shopify://shop_images/dreamwave_cross.png"
+          }
+        },
+        "comparison_4FRn8U": {
+          "type": "comparison",
+          "settings": {
+            "column_1": "<p><strong>Long-lasting Curls</strong></p>",
+            "column_2": "",
+            "column_2_svg": "shopify://shop_images/accept.webp",
+            "column_3": "",
+            "column_3_svg": "shopify://shop_images/dreamwave_cross.png"
+          }
+        },
+        "comparison_DiAC8P": {
+          "type": "comparison",
+          "settings": {
+            "column_1": "<p><strong>Shiny & Frizz-Free Curls</strong></p>",
+            "column_2": "",
+            "column_2_svg": "shopify://shop_images/accept.webp",
+            "column_3": "",
+            "column_3_svg": "shopify://shop_images/dreamwave_cross.png"
+          }
+        },
+        "comparison_N7RJUa": {
+          "type": "comparison",
+          "settings": {
+            "column_1": "<p><strong>Easily curl the back of your head</strong></p>",
+            "column_2": "",
+            "column_2_svg": "shopify://shop_images/accept.webp",
+            "column_3": "",
+            "column_3_svg": "shopify://shop_images/dreamwave_cross.png"
+          }
+        },
+        "comparison_PetCHd": {
+          "type": "comparison",
+          "settings": {
+            "column_1": "<p><strong>Enclosed burn-free barrel</strong></p>",
+            "column_2": "",
+            "column_2_svg": "shopify://shop_images/accept.webp",
+            "column_3": "",
+            "column_3_svg": "shopify://shop_images/dreamwave_cross.png"
+          }
+        },
+        "comparison_V4tW4k": {
+          "type": "comparison",
+          "settings": {
+            "column_1": "<p><strong>Temperature adjustable</strong></p>",
+            "column_2": "",
+            "column_2_svg": "shopify://shop_images/accept.webp",
+            "column_3": "",
+            "column_3_svg": "shopify://shop_images/dreamwave_cross.png"
+          }
+        },
+        "comparison_kq9WyT": {
+          "type": "comparison",
+          "settings": {
+            "column_1": "<p><strong>Cordless and lightweight</strong></p>",
+            "column_2": "",
+            "column_2_svg": "shopify://shop_images/accept.webp",
+            "column_3": "",
+            "column_3_svg": "shopify://shop_images/dreamwave_cross.png"
+          }
+        }
+      },
+      "block_order": [
+        "comparison_8Hrtrk",
+        "comparison_f8Y9Xd",
+        "comparison_McaLpG",
+        "comparison_4FRn8U",
+        "comparison_DiAC8P",
+        "comparison_N7RJUa",
+        "comparison_PetCHd",
+        "comparison_V4tW4k",
+        "comparison_kq9WyT"
+      ],
+      "custom_css": [
+        ".table-image {height: auto;}",
+        ".comparison-table {box-shadow: none;}",
+        "td:not(:first-of-type) {line-height: 1; padding: 8px; vertical-align: middle;}",
+        "@media (max-width: 749px) {.comparison-table td, .comparison-table th {padding: 8px; } .section-title {font-size: 20px; } .table-image {max-width: 100px; }}",
+        "@media (min-width: 750px) {.section-title {font-size: 24px; } .table-image {max-width: 140px; }}"
+      ],
+      "name": "Comparison Table",
+      "settings": {
+        "layout": "layout-1",
+        "title": "We've Made Curling Your Hair So Much Easier",
+        "title_alignment": "center",
+        "title_spacing": 30,
+        "show_headers": true,
+        "header_1": "",
+        "header_2": "The Dreamwave® Ultra",
+        "header_3": "Traditional Curling Wand",
+        "header_bg_color": "#f0f0f0",
+        "header_text_color": "#333333",
+        "table_width": 1000,
+        "table_radius": 20,
+        "table_bg_color": "#ffffff",
+        "cell_padding": 8,
+        "text_alignment": "center",
+        "enable_borders": false,
+        "border_color": "#e0e0e0",
+        "enable_shadow": true,
+        "enable_hover": true,
+        "column_bg_color": "#ffffff",
+        "alt_column_bg_color": "#fae7ea",
+        "row_separator_color": "#fae7ea",
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "",
+        "section_border": false,
+        "spacing_top": "4",
+        "spacing_bottom": "4",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "carousel_hmVDFW": {
+      "type": "carousel",
+      "blocks": {
+        "card_aAQab8": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h4",
+            "show_above": false,
+            "text": "<h3><strong>SUPER CHARGED 6700MAH BATTERY</strong></h3><p>The best battery life to fuel incredible performance.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/Plugin_icon_-_4_023e7339-fa4e-4917-b089-39c4143e17e3.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_6DbVra": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h4",
+            "show_above": false,
+            "text": "<h3><strong>OPEN DESIGNED CURLING BARREL</strong></h3><p>Enjoy a smooth effortless frizz-free experience.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/Plugin_icon_-_2_ce3da181-d1bd-4b36-ae80-49917ab676a5.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_zVJbiW": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h4",
+            "show_above": false,
+            "text": "<h3><strong>Smart temperature control</strong></h3><p>Use less heat without compromising beautiful professional results.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/smart.jpg",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        }
+      },
+      "block_order": [
+        "card_aAQab8",
+        "card_6DbVra",
+        "card_zVJbiW"
+      ],
+      "custom_css": [
+        ".media {width: 200px;}",
+        ".rte h3 {font-size: 16px;}",
+        "@media (max-width: 749px) {.card-wrapper {flex: 0 0 100%; } .section__heading {font-size: 20px; }}",
+        "@media (min-width: 749px) {.card-wrapper {flex: 0 0 calc(33.333% - 15px); } .section__heading {font-size: 24px; }}"
+      ],
+      "name": "t:sections.carousel.name",
+      "settings": {
+        "section_id": "",
+        "show_navigation_arrows": true,
+        "show_dots": true,
+        "enable_slider": false,
+        "loop": true,
+        "center_slider": false,
+        "center_slider_offset": 50,
+        "slideshow_autoplay_interval": 0,
+        "slides_per_view": 3,
+        "layout": "layout-2",
+        "heading": "<strong>ENGINEERED WITH THE LATEST TECHNOLOGY</strong>",
+        "heading_size": "h2",
+        "svg_code_map": "",
+        "subheading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "card_layout": "layout-1",
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "",
+        "spacing_top": "0",
+        "spacing_bottom": "0",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    }
+  },
+  "order": [
+    "rich_text_hkBT63",
+    "us_ps_iYJYfD",
+    "rich_text_JJ9fCe",
+    "carousel_WntT3M",
+    "main",
+    "carousel_GKA4E8",
+    "carousel_HXkxpn",
+    "customer_reviews_carousel_RmhXXN",
+    "comparison_table_KPgDHp",
+    "carousel_hmVDFW"
+  ]
+}

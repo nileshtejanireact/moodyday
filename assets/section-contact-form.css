@@ -1,0 +1,135 @@
+.section-contact-form {
+  display: block;
+}
+
+.section-contact-form .section__head {
+  margin-bottom: 3rem;
+}
+
+.section-contact-form .section__heading.h4 {
+  font-size: 1.8rem;
+}
+
+.section-contact-form .section__heading.h5 {
+  font-size: 1.6rem;
+}
+
+.section-contact-form .section__heading.h6 {
+  font-size: 1.4rem;
+}
+
+@media screen and (max-width: 749px) {
+  .section-contact-form {
+    --page-gutter: 2.4rem;
+  }
+
+  .section-contact-form .section__heading.h2 {
+    font-size: 2.4rem;
+  }
+
+  .section-contact-form .section__heading.h3 {
+    font-size: 2rem;
+  }
+}
+
+.section-contact-form.form-success .section__head,
+.section-contact-form.form-success .freshdesk-form {
+  display: none;
+}
+
+.freshdesk-form-result {
+  font-size: 20px;
+  color: #4bb543;
+}
+
+.freshdesk-form-result svg {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+}
+
+.freshdesk-form {
+  padding: 2rem;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+}
+
+.freshdesk-form .Form__Item {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.freshdesk-form .Form__Item.error small {
+  color: red;
+}
+
+.freshdesk-form .Form__FloatingLabel {
+  position: absolute;
+  bottom: calc(100% - 0.8rem);
+  left: 1rem;
+  font-size: 1.2rem;
+  line-height: normal;
+  color: var(--body-light-text);
+  padding: 0 0.5rem;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: all .3s ease-in-out;
+  pointer-events: none;
+}
+
+.freshdesk-form .Form__Input:not(:placeholder-shown) ~ .Form__FloatingLabel {
+  background: #FFF;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.freshdesk-form .Form__Input, 
+.freshdesk-form .Form__Select select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  color: inherit;
+  padding: 1.2rem 1.4rem;
+  display: block;
+  border: 2px solid #262a35;
+  border-radius: 0.8rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.freshdesk-form .Form__Input::placeholder {
+  color: currentColor;
+  opacity: 1;
+}
+
+.freshdesk-form .Form__Select {
+  position: relative;
+}
+
+.freshdesk-form .Form__Select select {
+  padding-right: 3.2rem;
+}
+
+.freshdesk-form .Form__Select svg {
+  position: absolute;
+  top: 50%;
+  right: 1.6rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: -0.6rem;
+}
+
+.freshdesk-submit {
+  font-weight: var(--font-weight-medium);
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+}
+
+@media screen and (min-width: 750px) {
+  .freshdesk-form .Form__Group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+  }
+}

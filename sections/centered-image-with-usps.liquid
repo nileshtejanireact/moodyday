@@ -1,0 +1,372 @@
+<link rel="stylesheet" href="{{ 'section-centered-image-with-usps.css' | asset_url }}" fetchpriority="low" type="text/css" media="all">
+
+{%- style -%}
+  #shopify-section-{{ section.id }} > div {
+    padding-block-start: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_top }});
+    padding-block-end: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_bottom }});
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="centered-image-with-usps section__padding--{{ section.settings.section_padding }} js-animation-fade-in">
+    <div 
+      class="container {{ section.settings.section_width }}{% if section.settings.mobile_section_width_narrow %} container--narrow{% endif %}"
+      {% if section.settings.section_width == 'custom' %}
+        style="--page-width: {{ section.settings.section_width_custom }}px"
+      {% endif %}
+    >
+      {%- if section.settings.usps_heading != blank -%}
+        <div class="section__head">
+          <div class="section__head-title">
+            <h2 class="section__heading">
+              {{- section.settings.usps_heading | replace: '\n', '<br>' -}}
+            </h2>
+          </div>
+        </div>
+      {%- endif -%}
+      <div class="centered-image-with-usps__wrapper">
+        <div class="centered-image-with-usps__image-container">
+          {% if section.settings.desktop_image != blank %}
+            {{ section.settings.desktop_image | image_url: width: 500 | image_tag: class: 'centered-image-with-usps__desktop-image small-hide', loading: 'lazy', fetchpriority: 'low' }}
+          {% endif %}
+
+          {% if section.settings.mobile_image != blank %}
+            {{ section.settings.mobile_image | image_url: width: 430 | image_tag: class: 'centered-image-with-usps__mobile-image small-up-hide', loading: 'lazy', fetchpriority: 'low' }}
+          {% endif %}
+        </div>
+        <div class="usps-list usps-list-first">
+          {% for block in section.blocks %}
+            {% if forloop.index == 4 %}
+              {% break %}
+            {% endif %}
+            <div class="usp-item">
+              <div class="usp-icon">
+                {{ block.settings.usp_icon }}
+              </div>
+              <div class="usp-text rte">
+                {{ block.settings.usp_text }}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="usps-list usps-list-second">
+          {% for block in section.blocks offset: 3 %}
+            <div class="usp-item">
+              <div class="usp-icon">
+                {{ block.settings.usp_icon }}
+              </div>
+              <div class="usp-text rte">
+                {{ block.settings.usp_text }}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Centered Image with USPS",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop Image",
+      "info": "Image displayed on desktop devices"
+    }, {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image",
+      "info": "Image displayed on mobile devices"
+    }, {
+      "type": "inline_richtext",
+      "id": "usps_heading",
+      "label": "USPS Heading",
+      "default": "Designed with Nail Health First"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.global.header.settings.content",
+      "info": "t:sections.global.header.settings.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "boxed_layout",
+      "label": "Use boxed container layout",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "section_padding",
+      "label": "Section padding",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.global.section_width.label",
+      "options": [
+        {
+          "value": "max-w-page",
+          "label": "t:sections.global.section_width.options.page.label"
+        },
+        {
+          "value": "max-w-fluid",
+          "label": "t:sections.global.section_width.options.fluid.label"
+        },
+        {
+          "value": "max-w-full",
+          "label": "t:sections.global.section_width.options.full.label"
+        },
+        {
+          "value": "custom",
+          "label": "Custom"
+        }
+      ],
+      "default": "max-w-page"
+    },
+    {
+      "type": "number",
+      "id": "section_width_custom",
+      "label": "Custom container width (in px)",
+      "default": 1200,
+      "visible_if": "{{ section.settings.section_width == 'custom' }}"
+    },
+    {
+      "type": "select",
+      "id": "grid_spacing",
+      "label": "Grid spacing",
+      "options": [
+        {
+          "value": "extra--small",
+          "label": "Extra small"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "small"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.global.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.global.spacing.spacing_top.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "t:sections.global.spacing.options.none.label"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.global.spacing.spacing_bottom.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "t:sections.global.spacing.options.none.label"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Custom colors"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_custom_colors",
+      "label": "Use custom colors"
+    },
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "gradient_background",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_background",
+      "label": "Secondary background"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "color_foreground",
+      "label": "Primary text"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_text",
+      "label": "Secondary text"
+    },
+    {
+      "type": "color",
+      "id": "color_border",
+      "label": "Border"
+    },
+    {
+      "type": "color",
+      "id": "color_button_background",
+      "label": "Filled button background"
+    },
+    {
+      "type": "color",
+      "id": "color_button_text",
+      "label": "Filled button label"
+    },
+    {
+      "type": "color",
+      "id": "color_button_border",
+      "label": "Filled button border"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_background",
+      "label": "Filled button hover background"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_text",
+      "label": "Filled button hover label"
+    },
+    {
+      "type": "color",
+      "id": "color_button_hover_border",
+      "label": "Filled button hover border"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_background",
+      "label": "Outlined button background"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_text",
+      "label": "Outlined button label"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_border",
+      "label": "Outlined button border"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_background",
+      "label": "Outlined button hover background"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_text",
+      "label": "Outlined button hover label"
+    },
+    {
+      "type": "color",
+      "id": "color_secondary_button_hover_border",
+      "label": "Outlined button hover border"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "usp",
+      "name": "USP",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "usp_text",
+          "label": "USP Text",
+          "default": "<p>Unique Selling Point</p>"
+        }, {
+          "type": "html",
+          "id": "usp_icon",
+          "label": "USP Icon"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Centered Image with USPS",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

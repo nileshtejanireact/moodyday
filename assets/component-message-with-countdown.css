@@ -1,0 +1,23 @@
+ .countdown-banner {
+    background-color: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+    text-align: center;
+    padding: 15px 10px;
+    font-size: 18px;
+    font-weight: 500;
+    border-bottom:2px solid;
+    border-top:2px solid;
+  }
+  .Link--underline:before{display:none}
+  .countdown-message strong {
+    color: {{ section.settings.highlight_color }};
+  }
+
+  custom-countdown-timer {
+    font-weight: bold;
+    margin-left: 5px;
+    color:#BA1830;
+  }
+  @media only screen and (max-width: 600px) {
+  transform: translatey(-10px);
+  }

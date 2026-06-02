@@ -1,0 +1,196 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "breadcrumbs": true,
+        "show_page_title": true,
+        "page_title_alignment": "text-center",
+        "info_title": "",
+        "info_content": "",
+        "section_width": "max-w-narrower",
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    },
+    "video_mPpiBm": {
+      "type": "video",
+      "disabled": true,
+      "name": "Video",
+      "settings": {
+        "video_url": "https://www.youtube.com/watch?v=e9hAh0rCaKc",
+        "subheading": "",
+        "heading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "content_alignment": "center",
+        "button_classes": "",
+        "button_attributes": "",
+        "section_width": "max-w-fluid",
+        "color_scheme": "",
+        "spacing_top": "4",
+        "spacing_bottom": "4",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "multilinks_VzNY6Y": {
+      "type": "multilinks",
+      "blocks": {
+        "link_UCXAFi": {
+          "type": "link",
+          "name": "How to Apply Classic Powders",
+          "settings": {
+            "link_title": "How to Apply Classic Powders",
+            "link": "#how-to-apply-classic-powders"
+          }
+        },
+        "link_edxUTN": {
+          "type": "link",
+          "name": "How to Apply Holographic Powders",
+          "settings": {
+            "link_title": "How to Apply Holographic Powders",
+            "link": "#how-to-apply-holographic-and-metallic-powders"
+          }
+        },
+        "link_LfpBHQ": {
+          "type": "link",
+          "name": "How to Apply Metallic Powders",
+          "settings": {
+            "link_title": "How to Apply Metallic Powders",
+            "link": "#how-to-apply-holographic-and-metallic-powders"
+          }
+        },
+        "link_aTJMdP": {
+          "type": "link",
+          "name": "How to Apply Matte Powders",
+          "settings": {
+            "link_title": "How to Apply Matte Powders",
+            "link": "#how-to-apply-matte-powders"
+          }
+        }
+      },
+      "block_order": [
+        "link_UCXAFi",
+        "link_edxUTN",
+        "link_LfpBHQ",
+        "link_aTJMdP"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "a.button.button--outlined {border-radius: 50px; padding: 1rem 4rem;}",
+        "h2.section__heading {margin-block-end: 0; font-weight: 500;}",
+        "@media screen and (max-width: 530px) {.section-multilinks .section__text {max-width: none; } a.button.button--outlined {width: calc(100% - 0.25rem); }}"
+      ],
+      "name": "Multilinks",
+      "settings": {
+        "heading": "How To Apply Your Sistaco Colour",
+        "text": "<p>To apply your Sistaco colour correctly, identify the type of powder you are using first, and apply it using the correct method for your chosen powder. You can find the powder type written on the bottom of the powder pot</p>",
+        "subheading": "",
+        "content_alignment": "center",
+        "section_width": "custom",
+        "section_width_custom": 1024,
+        "color_scheme": "scheme-3cc5809e-d440-472c-9ff1-136dfa8d02d2",
+        "spacing_top": "6",
+        "spacing_bottom": "2"
+      }
+    },
+    "tutorial_with_steps_VLqdKb": {
+      "type": "tutorial-with-steps",
+      "blocks": {
+        "step_J9yByH": {
+          "type": "step",
+          "settings": {
+            "title": "Step 1",
+            "text": "<p>Apply a fine coating of Base Coat.</p>",
+            "icon": "shopify://shop_images/STEP_1_418e8e0f-f99a-4813-834e-97ea96c458cc.png"
+          }
+        },
+        "step_FfzRWb": {
+          "type": "step",
+          "settings": {
+            "title": "Step 2",
+            "text": "<p>Set under an LED lamp for 2 minutes.</p>",
+            "icon": "shopify://shop_images/STEP_3_17a3b4c8-d5f7-4d40-ae7f-ecdcb67835cb.png"
+          }
+        },
+        "step_aqLqNF": {
+          "type": "step",
+          "settings": {
+            "title": "Step 3",
+            "text": "<p>Use the Mineral Bond Applicator, dab it into the powder, and apply by pressing down onto the nail. (Do not rub; just tap up and down over the surface of the base coat.) Continue to apply powder by dabbing until full coverage is obtained.</p>",
+            "icon": "shopify://shop_images/STEP_2_53963b4e-2f34-4cd6-8297-3731036b64f9.png"
+          }
+        },
+        "step_3AEKhj": {
+          "type": "step",
+          "settings": {
+            "title": "Step 4",
+            "text": "<p>Remove excess powder by brushing lightly. Then apply a thin layer of Top Coat.</p>",
+            "icon": "shopify://shop_images/STEP_4_eb4d30ab-4d84-4341-bb80-c582c905786d.png"
+          }
+        },
+        "step_iYkCcU": {
+          "type": "step",
+          "settings": {
+            "title": "Step 5",
+            "text": "<p>Set it under an LED lamp for 2 minutes until completely dry.</p>",
+            "icon": "shopify://shop_images/STEP_5_97b8134f-7f70-47c8-9549-a258926c3c85.png"
+          }
+        }
+      },
+      "block_order": [
+        "step_J9yByH",
+        "step_FfzRWb",
+        "step_aqLqNF",
+        "step_3AEKhj",
+        "step_iYkCcU"
+      ],
+      "name": "Tutorial with Steps",
+      "settings": {
+        "heading": "How To Apply Matte Powders",
+        "video_url": "https://www.youtube.com/watch?v=bYGKYCb9Z6o",
+        "background_color": "#fff6f2",
+        "heading_color": "#db9490",
+        "spacing_top": "4",
+        "spacing_bottom": "4"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "video_mPpiBm",
+    "multilinks_VzNY6Y",
+    "tutorial_with_steps_VLqdKb"
+  ]
+}

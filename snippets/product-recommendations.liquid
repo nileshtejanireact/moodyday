@@ -1,0 +1,91 @@
+{%- liquid
+  assign product_id = product_id | default: product.id
+  assign product_recommendations_icon = icon | default: 'theme-package'
+  assign product_recommendations_title = title | default: settings.cart_upsell_title | default: ''
+  assign product_recommendations_limit = limit | default: 8
+  assign cart_upsell_collection = settings.cart_upsell_collection
+  if cart_upsell_collection != blank
+    assign recommendations = cart_upsell_collection
+  else
+    assign recommendations = product.recommendations
+  endif
+-%}
+
+<product-recommendations
+  class="product-recommendations {{ class }} color-{{ settings.color_scheme_for_upsell }}"
+  data-url="{{- routes.product_recommendations_url -}}?section_id={{- section.id -}}&product_id={{- product_id -}}&limit={{- product_recommendations_limit -}}&intent=complementary"
+  data-recommendation-area="{{- area -}}"
+>
+  {%- if product_recommendations_title != blank -%}
+    <h3 class="product-recommendations__title{% if template.name == 'cart' %} heading-static{% endif %}">
+      {%- if icon -%}
+        {% render 'icon', icon_name: product_recommendations_icon %}
+      {%- endif -%}
+      {{- product_recommendations_title | escape -}}
+    </h3>
+  {%- endif -%}
+
+  <div class="swiper product-recommendations__body">
+    <div class="product-recommendations__items swiper-wrapper" {% if settings.cart_upsell_collection != blank %}data-cart-upsell{% else %} data-recommendations{% endif %}>
+      {%- if recommendations.products_count > 0 -%}
+        {%- for recommendation in recommendations.products limit: product_recommendations_limit -%}
+          <div class="product-recommendations__item swiper-slide">
+            {%- if recommendation.featured_image -%}
+              <a href="{{- recommendation.url -}}" class="media product-recommendations__item-media">
+                {%- render 'image', image: recommendation.featured_image, alt: recommendation.featured_image.alt | escape -%}
+              </a>
+            {%- endif -%}
+
+            <div class="product-recommendations__item-details">
+              <a href="{{- recommendation.url -}}" class="product-recommendations__item-link">
+                <h6 class="product-recommendations__item-title">
+                  {{- recommendation.title | escape -}}
+                </h6>
+
+                <p class="product-recommendations__item-price">
+                  {%- if recommendation.compare_at_price_min > recommendation.price_min -%}
+                    <span class="visually-hidden">{{- 'product.price_sale' | t -}}</span>
+                    <ins>{{- recommendation.price_min | money -}}</ins>
+                    <span class="visually-hidden">{{- 'product.price_regular' | t -}}</span>
+                    <del class="color-red">{{- recommendation.compare_at_price_min | money -}}</del>
+                  {%- else -%}
+                    <span class="visually-hidden">{{- 'product.price_regular' | t -}}</span>
+                    {{- recommendation.price_min | money -}}
+                  {%- endif -%}
+                </p>
+              </a>
+
+              <button
+                type="button"
+                class="button button--filled product-card__add-to-cart--button quick-cart-drawer__trigger--recommendations"
+                aria-expanded="false"
+                aria-controls="quick-cart-drawer"
+                data-product-url="{{- recommendation.handle | prepend: '/products/'  -}}"
+                data-product-id="{{- recommendation.selected_or_first_available_variant.id -}}"
+              >
+                <span>{{- 'theme.actions.add_to_cart' | t -}}</span>
+                <div class="quick-cart-drawer__trigger--loading">
+                  {%- render 'loading-spinner' -%}
+                </div>
+              </button>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="swiper-buttons card-slider__buttons no-js-hidden">
+    <button
+      class="swiper-button swiper-button--prev"
+      aria-label="{{- 'theme.actions.previous' | t -}}"
+    >
+      {%- render 'icon', icon_name: 'select-arrow-right' -%}
+    </button>
+    <button
+      class="swiper-button swiper-button--next"
+      aria-label="{{- 'theme.actions.next' | t -}}"
+    >
+      {%- render 'icon', icon_name: 'select-arrow-right' -%}
+    </button>
+  </div>
+</product-recommendations>

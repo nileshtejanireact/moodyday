@@ -1,0 +1,50 @@
+{% comment %} This is to ensure the correct parent product is passed into the colour drawer snippet {% endcomment %}
+{% liquid
+  assign colour_variant = line_item.variant
+  assign colour_product = line_item.product
+  assign line_item_data = line_item
+  if line_item.properties._item_type contains 'subitem'
+    for item in cart.items
+      if item.properties._item_type == 'main' and item.properties._group_id == line_item.properties._group_id and item.properties._qtyId == line_item.properties._qtyId
+        assign colour_variant = item.variant
+        assign colour_product = item.product
+        assign line_item_data = item
+      endif
+    endfor
+  endif
+  assign colours_count = colour_variant.metafields['kit-product-count']['kit-product-count']
+  assign free_colours = colour_product.metafields.custom.list_of_free_colour.value
+  unless colours_count
+    assign colours_limit = colour_product.metafields.custom.limit_dropdown_color
+    if free_colours != blank
+      assign colours_count = colours_limit | plus: free_colours
+    else
+      assign colours_count = colours_limit
+    endif
+  endunless
+%}
+{% if colours_count %}
+  <line-colour-changer
+    data-parent-line-id="{{ line_item_data.key }}"
+    data-product-title="{{ line_item.product.title }}"
+  >
+    <a
+      class="cart-colour-drawer-opener"
+      type="button"
+      data-color-changer
+    >
+      {% render 'icon', icon_name: 'theme-edit' %}
+    </a>
+    {% render 'colour-drawer',
+      variant: colour_variant,
+      product: colour_product,
+      class: 'product-page-drawer',
+      hide_variant_picker: true,
+      line_item_data: line_item_data,
+      colours_count: colours_count,
+      free_colours: free_colours,
+      colours_limit: colours_limit,
+      colour_drawer_thumbnail_bg_text: colour_drawer_thumbnail_bg_text
+    %}
+  </line-colour-changer>
+{% endif %}

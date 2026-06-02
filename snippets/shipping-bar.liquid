@@ -1,0 +1,78 @@
+{% comment %}
+    Renders shipping bar
+    Accepts:
+    - class {String} Additional classes
+    Usage:
+    {%- render 'shipping-bar', class: 'additional_classes', section: section -%}
+{% endcomment %}
+
+{%- liquid
+  assign threshold = settings.shipping_notification_threshold | times: 100
+  assign threshold_percentage = cart.total_price | times: 100.0 | divided_by: threshold
+
+  if threshold_percentage < 0
+    assign threshold_percentage = 0
+  elsif threshold_percentage > 100
+    assign threshold_percentage = 100
+  endif
+-%}
+
+
+
+{%- style -%}
+  {%- if cart == empty -%}
+    .shipping-bar {
+      display: none;
+    }
+  {%- endif -%}
+{%- endstyle -%}
+
+{%- if settings.enable_shipping_notification and threshold > 0 -%}
+  <shipping-bar
+    data-cart-total="{{ cart.total_price }}"
+    data-shipping-threshold="{{ threshold }}"
+    data-progress="calc({{ threshold_percentage }}% + 2px)"
+    class="shipping-bar progress-bar {{ class }}"
+    id="shipping-bar"
+  >
+    <div class="progress-bar__progress">
+      <span data-progress-line class="progress-bar__progress-inner" style="width: 0%"></span>
+    </div>
+    <div class="progress-bar__blocks">
+      {% for block in section.blocks %}
+        {% if block.type == 'progress-bar-block' %}
+          <div class="progress-bar__block-wrapper" data-block-threshold="{{ block.settings.progress_value | times: 100 }}" data-block-index="{{ forloop.index0 }}" {% if block.settings.product != empty %}data-block-product="{{ block.settings.product.selected_or_first_available_variant.id }}"{% endif %}>
+            <div class="progress-bar__block-top-title">{{ block.settings.top_title }}</div>
+            {{ block.settings.after_image | image_url: height: 40 | image_tag: alt: block.settings.title, class: 'progress-bar__block-image progress-bar__block-image--after hidden', loading: 'lazy', fetchpriority: 'low' }}
+            {{ block.settings.before_image | image_url: height: 40 | image_tag: alt: block.settings.title, class: 'progress-bar__block-image progress-bar__block-image--before', loading: 'lazy', fetchpriority: 'low' }}
+            <div class="progress-bar__block-bottom-title">{{ block.settings.bottom_title }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="progress-bar__bottom">
+      {% for block in section.blocks %}
+        {% if block.type == 'progress-bar-block' %}
+          {% style %}
+            shipping-bar .progress-bar__bottom .progress-bar__block-message[data-block-index="{{ forloop.index0 }}"] {
+              background: {{ block.settings.block_message_background }};
+              color: {{ block.settings.block_message_text_color }};
+            }
+          {% endstyle %}
+          <div class="progress-bar__block-message hidden" data-block-index="{{ forloop.index0 }}">
+            <span class="progress-bar__block-bottom-text-inner">{{ block.settings.block_message | replace: "__AMOUNT__", "<span class='block-remaining-amount'></span>" }}</span>
+          </div>
+        {% endif %}
+      {% endfor %}
+      {% style %}
+        shipping-bar .progress-bar__bottom .progress-bar__block-message.success-message {
+          background: {{ section.settings.success_message_background }};
+          color: {{ section.settings.success_message_text_color }};
+        }
+      {% endstyle %}
+      <div class="progress-bar__block-message success-message hidden" data-block-index="{{ section.blocks.size }}">
+        <span class="progress-bar__block-bottom-text-inner">{{ section.settings.success_message }}</span>
+      </div>
+    </div>
+  </shipping-bar>
+{%- endif -%}

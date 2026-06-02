@@ -1,0 +1,697 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "breadcrumbs": true,
+        "show_page_title": true,
+        "page_title_alignment": "text-center",
+        "info_title": "",
+        "info_content": "",
+        "section_width": "max-w-narrower",
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    },
+    "image_with_text_IDNAyv": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_zBViJW": {
+          "type": "heading",
+          "settings": {
+            "heading_large": "",
+            "heading_size_xl_desktop": 75,
+            "heading_size_xl_mobile": 75,
+            "heading": "What Does \\n Non-Toxic Really Mean?",
+            "heading_size": "h1",
+            "heading_size_custom_desktop": 38,
+            "heading_size_custom_mobile": 20,
+            "heading_case": "uppercase",
+            "show_above": "none"
+          }
+        },
+        "spacing_AAFXnx": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 44,
+            "tablet_spacing": 20,
+            "mobile_spacing": 12
+          }
+        },
+        "richtext_gNdzAj": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>Non-toxic nail care isn’t just a buzzword—it’s a revolution in how we approach beauty and health. In traditional nail systems, many products contain harmful chemicals that can negatively affect your health, your nails, and even the environment.</p>",
+            "text_size": "large",
+            "text_size_custom_desktop": 14,
+            "mobile_text_size": "custom",
+            "text_size_custom_mobile": 15,
+            "rounded_number": false,
+            "enable_text_alignment": true,
+            "text_alignment": "start",
+            "custom_bullet_list": false,
+            "item_color": "#000000",
+            "item_bg": "#ffffff"
+          }
+        },
+        "spacing_Nqi49R": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 44,
+            "tablet_spacing": 20,
+            "mobile_spacing": 12
+          }
+        },
+        "button_q3wznw": {
+          "type": "button",
+          "settings": {
+            "button_label": "LEARN MORE BELOW",
+            "button_link": "#non-toxic-information",
+            "button_style": "button--text",
+            "border_radius": 8,
+            "button_classes": "button--large",
+            "button_attributes": "",
+            "show_below": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_zBViJW",
+        "spacing_AAFXnx",
+        "richtext_gNdzAj",
+        "spacing_Nqi49R",
+        "button_q3wznw"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.section--full .section__content-inner {padding-inline: 4.3rem; }}",
+        "@media screen and (max-width: 359px) {.section--full .section__content-inner {padding-inline: 2.4rem; }}",
+        "@media screen and (min-width: 1280px) {.section--full .section__content-inner {max-width: 62.5rem; } .section__text.text--large {font-size: 2.1rem; }}"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "image": "shopify://shop_images/Non_Toxic_Hero.webp",
+        "hide_media_on_mobile": false,
+        "hide_media_on_desktop": false,
+        "image_aspect_ratio": "auto",
+        "media_height": "full",
+        "desktop_media_position": "start",
+        "mobile_media_position": "start",
+        "grid_width": 50,
+        "media_corner_radius": 0,
+        "media_corner_radius_mobile": 0,
+        "content_position": "center",
+        "content_alignment": "start",
+        "content_alignment_mobile": "start",
+        "media_heading": "",
+        "media_text": "",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "max-w-full",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": true,
+        "grid_spacing": "small",
+        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "section_border": false,
+        "spacing_top": "0",
+        "spacing_bottom": "0",
+        "enable_custom_colors": true,
+        "color_background": "#f9f4f7",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "#000000",
+        "color_foreground": "#000000",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "image_with_text_blocks_xh7yXn": {
+      "type": "image-with-text-blocks",
+      "blocks": {
+        "text_tJz6aQ": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>WHAT’S HIDING IN TRADITIONAL NAIL PRODUCTS?</h2><p>Many nail polishes and artificial nail systems contain chemicals that have been linked to health issues ranging from skin irritation to hormone disruption.</p>",
+            "text_alignment": "start",
+            "full_width": false
+          }
+        },
+        "text_7XLEzq": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>WHAT ARE THE 16 TOXIC INGREDIENTS IN TRADITIONAL NAIL PRODUCTS?</h2><p>Many nail polishes and artificial nail systems contain chemicals that have been linked to health issues ranging from skin irritation to hormone disruption. Sistaco is <strong>proudly free from 16 harmful ingredients, ensuring a cleaner, healthier manicure for all.</strong></p>",
+            "text_alignment": "start",
+            "full_width": false
+          }
+        },
+        "text_zXVnql": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>OUR POSITION ON TPO</h2><p>You might have heard about the ingredient TPO (Triphenylphosphine Oxide), which has recently been banned in the EU. We want you to know that Sistaco Mineral Bond has never used TPO in any of our products.</p><p>We choose to follow UK and EU cosmetic standards, some of the strictest in the world, to make sure our formulations are safe and reliable. We also work closely with global compliance experts who keep us updated on any new concerns, so we’re always ahead when it comes to protecting your health.</p><p>Your wellbeing is always our priority, and you can feel confident that TPO has never been a part of Sistaco.</p>",
+            "text_alignment": "start",
+            "full_width": true
+          }
+        }
+      },
+      "block_order": [
+        "text_tJz6aQ",
+        "text_7XLEzq",
+        "text_zXVnql"
+      ],
+      "custom_css": [
+        ".section__text {line-height: 1.6;}",
+        "@media screen and (max-width: 749px) {.container--narrow {padding-inline: 4.3rem; } .section__grid {gap: 5.2rem; }}",
+        "@media screen and (max-width: 359px) {.container--narrow {padding-inline: 2.4rem; }}"
+      ],
+      "name": "Image with text blocks",
+      "settings": {
+        "section_id": "non-toxic-information",
+        "heading": "",
+        "content_alignment": "start",
+        "text_size": "large",
+        "mobile_text_size": "medium",
+        "section_width": "custom",
+        "section_width_custom": 1194,
+        "mobile_section_width_narrow": true,
+        "color_scheme": "scheme-7",
+        "spacing_top": "6",
+        "spacing_bottom": "4"
+      }
+    },
+    "carousel_ZWXyny": {
+      "type": "carousel",
+      "blocks": {
+        "card_UNFHdL": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h4",
+            "card_color_heading": "",
+            "show_above": false,
+            "text": "<h4>Toluene</h4><p>can cause dizziness, headaches, and reproductive harm.</p><h4>Dibutyl Phthalate (DBP)</h4><p>is linked to hormone disruption and birth defects.</p><h4>Camphor</h4><p>can cause nausea and headaches.</p><h4>Formaldehyde Resin</h4><p>is a potential allergen that can cause skin irritation.</p><h4>Xylene</h4><p>is a solvent that can cause dizziness and irritation.</p><h4>HEMA</h4><p><br/>is a monomer that can cause allergic skin reactions and irritation upon contact</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-7",
+            "media_position": "top",
+            "content_position": "top",
+            "content_alignment": "start",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "top",
+            "content_alignment_mobile": "start",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_EnYZVq": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h4",
+            "card_color_heading": "",
+            "show_above": false,
+            "text": "<h4>Ethyl Tosylamide</h4><p>is an antibiotic that can contribute to antibiotic resistance.</p><h4>Parabens</h4><p>are preservatives linked to hormone disruption.</p><h4>Triphenyl Phosphate (TPHP)</h4><p>are known to affect hormones and reproductive health.</p><h4>Benzophenone 1 & 3</h4><p>are UV filters linked to endocrine disruption.</p><h4>Animal-Derived</h4><p>Sistaco is 100% vegan & cruelty-free.</p><h4>TPO</h4><p>(Trimethylbenzoyl Diphenylphosphine Oxide) is a photoinitiator that may cause skin sensitization and allergic responses.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-7",
+            "media_position": "top",
+            "content_position": "top",
+            "content_alignment": "start",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "top",
+            "content_alignment_mobile": "start",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_c97m7j": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h4",
+            "card_color_heading": "",
+            "show_above": false,
+            "text": "<h4>Gluten</h4><p>is a allergen that may cause skin-sensitivities or other reactions.</p><h4>Sulfates</h4><p>may cause skin irritation and dryness.</p><h4>Phthalates</h4><p>are linked to developmental and reproductive toxicity.</p><h4>Formaldehyde</h4><p>is used to harden nails but is a known carcinogen.</p><h4>Heavy Metals</h4><p>like lead and cadmium can be harmful if absorbed by the skin.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-7",
+            "media_position": "top",
+            "content_position": "top",
+            "content_alignment": "start",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "top",
+            "content_alignment_mobile": "start",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        }
+      },
+      "block_order": [
+        "card_UNFHdL",
+        "card_EnYZVq",
+        "card_c97m7j"
+      ],
+      "name": "t:sections.carousel.name",
+      "settings": {
+        "section_id": "",
+        "show_navigation_arrows": false,
+        "show_dots": false,
+        "enable_slider": true,
+        "loop": false,
+        "center_slider": false,
+        "center_slider_offset": 50,
+        "slideshow_autoplay_interval": 0,
+        "slides_per_view": 3,
+        "layout": "layout-2",
+        "heading": "",
+        "heading_size": "h2",
+        "svg_code_map": "",
+        "subheading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "card_layout": "layout-2",
+        "section_padding": "default",
+        "section_width": "custom",
+        "section_width_custom": 1232,
+        "color_scheme": "",
+        "spacing_top": "0",
+        "spacing_bottom": "4",
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "#000000",
+        "color_foreground": "#000000",
+        "color_secondary_text": "",
+        "color_border": "#000000",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "banner_image_Z8kancX": {
+      "type": "banner-image",
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.container {padding-inline: 4.3rem; }}",
+        "@media screen and (max-width: 359px) {.container {padding-inline: 2.4rem; }}"
+      ],
+      "name": "Single image",
+      "settings": {
+        "heading": "",
+        "image": "shopify://shop_images/Healthier_way_of_hair_nail_care_desktop.png",
+        "image_mobile": "shopify://shop_images/Healthier_way_of_hair_nail_care_mobile.png",
+        "link": "",
+        "link_attributes": "",
+        "media_corner_radius": 15,
+        "media_corner_radius_mobile": 15,
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "button_classes": "button--large",
+        "button_attributes": "",
+        "section_padding": "default",
+        "section_width": "custom",
+        "section_width_custom": 1232,
+        "color_scheme": "",
+        "spacing_top": "0",
+        "spacing_bottom": "0",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "image_with_text_blocks_nt9zNy": {
+      "type": "image-with-text-blocks",
+      "blocks": {
+        "text_tJz6aQ": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>WHAT MAKES SISTACO \\n NON-TOXIC?</h2>",
+            "text_alignment": "start",
+            "full_width": false
+          }
+        },
+        "text_7XLEzq": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Our Mineral Bond System was designed with your health in mind. Here’s how Sistaco redefines nail care.</p>",
+            "text_alignment": "start",
+            "full_width": false
+          }
+        }
+      },
+      "block_order": [
+        "text_tJz6aQ",
+        "text_7XLEzq"
+      ],
+      "custom_css": [
+        ".section__text {line-height: 1.6;}",
+        "@media screen and (max-width: 749px) {.container--narrow {padding-inline: 4.3rem; } .section__grid {gap: 1rem; }}",
+        "@media screen and (max-width: 359px) {.container--narrow {padding-inline: 2.4rem; }}"
+      ],
+      "name": "Image with text blocks",
+      "settings": {
+        "section_id": "",
+        "heading": "",
+        "content_alignment": "start",
+        "text_size": "large",
+        "mobile_text_size": "medium",
+        "section_width": "custom",
+        "section_width_custom": 1194,
+        "mobile_section_width_narrow": true,
+        "color_scheme": "scheme-7",
+        "spacing_top": "4",
+        "spacing_bottom": "4"
+      }
+    },
+    "icon_with_text_blocks_Yxcr8n": {
+      "type": "icon-with-text-blocks",
+      "blocks": {
+        "block_qpczwa": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/non-toxic-1.svg",
+            "heading": "FREE FROM HARSH CHEMICALS",
+            "text": "<p>Our formula is completely free of the \"Toxic Trio\" and other harmful substances.</p>",
+            "button_label": "",
+            "button_link": "",
+            "trigger_chatbox": false
+          }
+        },
+        "block_tJejJh": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/Feather.svg",
+            "heading": "GENTLE ON NAILS AND SKIN",
+            "text": "<p>Preventing breakage and irritation</p>",
+            "button_label": "",
+            "button_link": "",
+            "trigger_chatbox": false
+          }
+        },
+        "block_P6YNx7": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/heart-2.svg",
+            "heading": "ECO-FRIENDLY AND CRUELTY-FREE",
+            "text": "<p>Clean beauty that’s kind to the planet and animals.</p>",
+            "button_label": "",
+            "button_link": "",
+            "trigger_chatbox": false
+          }
+        }
+      },
+      "block_order": [
+        "block_qpczwa",
+        "block_tJejJh",
+        "block_P6YNx7"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.container--narrow {padding-inline: 3.8rem; }}",
+        "@media screen and (max-width: 359px) {.container--narrow {padding-inline: 2.4rem; }}"
+      ],
+      "name": "Icon with text blocks",
+      "settings": {
+        "section_id": "",
+        "layout": "icon-text",
+        "heading": "",
+        "heading_size": "h3",
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "card_heading_size": "extra-small",
+        "mobile_card_heading_size": "small",
+        "card_text_size": "extra-small",
+        "mobile_card_text_size": "small",
+        "content_alignment": "start",
+        "section_width": "custom",
+        "section_width_custom": 1194,
+        "mobile_section_width_narrow": true,
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-f8345205-f39b-48d4-b599-329ed1b21e7f",
+        "spacing_top": "0",
+        "spacing_bottom": "4"
+      }
+    },
+    "image_with_text_jjkYjgj": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_tNTktT": {
+          "type": "heading",
+          "settings": {
+            "heading_large": "",
+            "heading_size_xl_desktop": 75,
+            "heading_size_xl_mobile": 75,
+            "heading": "Ready to Make the Switch?",
+            "heading_size": "custom",
+            "heading_size_custom_desktop": 25,
+            "heading_size_custom_mobile": 20,
+            "heading_case": "uppercase",
+            "show_above": "none"
+          }
+        },
+        "spacing_ajdeeW": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 56,
+            "tablet_spacing": 30,
+            "mobile_spacing": 30
+          }
+        },
+        "richtext_X7ByXw": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>Healthy, beautiful nails are just a step away. Discover the Sistaco Mineral Bond System today and join the non-toxic nail revolution.</p>",
+            "text_size": "custom",
+            "text_size_custom_desktop": 20,
+            "mobile_text_size": "custom",
+            "text_size_custom_mobile": 15,
+            "rounded_number": false,
+            "enable_text_alignment": false,
+            "text_alignment": "start",
+            "custom_bullet_list": false,
+            "item_color": "#000000",
+            "item_bg": "#ffffff"
+          }
+        },
+        "spacing_ajdeeX": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 67,
+            "tablet_spacing": 30,
+            "mobile_spacing": 30
+          }
+        },
+        "button_ajdeeW": {
+          "type": "button",
+          "settings": {
+            "button_label": "I WANT HEALTHY NAILS",
+            "button_link": "shopify://products/nail-sets-kit",
+            "button_style": "button--filled",
+            "border_radius": 8,
+            "button_classes": "button--large",
+            "button_attributes": "",
+            "show_below": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_tNTktT",
+        "spacing_ajdeeW",
+        "richtext_X7ByXw",
+        "spacing_ajdeeX",
+        "button_ajdeeW"
+      ],
+      "custom_css": [
+        ".section__heading {font-weight: 600;}",
+        "@media screen and (max-width: 749px) {.container {padding-inline: 4.3rem; } .section__grid {row-gap: 3.2rem; }}",
+        "@media screen and (max-width: 359px) {.container {padding-inline: 2.4rem; }}"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "image": "shopify://shop_images/SMB-2024-IMGs-LPDesign-Quick_Easy_Application_1.png",
+        "hide_media_on_mobile": false,
+        "hide_media_on_desktop": false,
+        "image_aspect_ratio": "auto",
+        "media_width": 450,
+        "media_height": "auto",
+        "desktop_media_position": "start",
+        "mobile_media_position": "start",
+        "grid_width": 50,
+        "media_corner_radius": 0,
+        "media_corner_radius_mobile": 0,
+        "content_position": "center",
+        "content_alignment": "start",
+        "content_alignment_mobile": "start",
+        "media_heading": "See the Difference for Yourself",
+        "media_text": "<p>Thousands of women have already experienced the Sistaco difference. Check out real customer stories and see how they transformed their nail routines with our non-toxic system.</p>",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "custom",
+        "section_width_custom": 1194,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "large",
+        "color_scheme": "",
+        "section_border": false,
+        "spacing_top": "1",
+        "spacing_bottom": "6",
+        "enable_custom_colors": true,
+        "color_background": "",
+        "gradient_background": "transparent",
+        "color_secondary_background": "#f9f4f7",
+        "color_heading": "#000000",
+        "color_foreground": "#000000",
+        "color_secondary_text": "#da9390",
+        "color_border": "",
+        "color_button_background": "#dfa19e",
+        "color_button_text": "#000000",
+        "color_button_border": "#dfa19e",
+        "color_button_hover_background": "#ffffff",
+        "color_button_hover_text": "#dfa19e",
+        "color_button_hover_border": "#dfa19e",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "multicolumn_icon_text_DLZjKr": {
+      "type": "multicolumn-icon-text",
+      "blocks": {
+        "icon_text_wCLFxH": {
+          "type": "icon_text",
+          "settings": {
+            "icon": "shopify://shop_images/Arrow_up-right.svg",
+            "text": "About the Sistaco \nMineral Bond Nail Set",
+            "link": "shopify://pages/about-sistaco-mineral-bond"
+          }
+        },
+        "icon_text_MtjMdK": {
+          "type": "icon_text",
+          "settings": {
+            "icon": "shopify://shop_images/Arrow_up-right.svg",
+            "text": "About the Sistaco\nSustainable Press-On Nails",
+            "link": "shopify://pages/about-sustainable-nails"
+          }
+        },
+        "icon_text_kRPj37": {
+          "type": "icon_text",
+          "settings": {
+            "icon": "shopify://shop_images/Arrow_up-right.svg",
+            "text": "How to use the Sistaco\nRapid Remover Hub",
+            "link": "/pages/how-to-remove#how-to-remove-using-the-rapid-removal-hub"
+          }
+        }
+      },
+      "block_order": [
+        "icon_text_wCLFxH",
+        "icon_text_MtjMdK",
+        "icon_text_kRPj37"
+      ],
+      "name": "Multicolumn: Icon & text",
+      "settings": {
+        "section_width": "custom",
+        "section_width_custom": 1080,
+        "mobile_section_width_narrow": true,
+        "color_scheme": "",
+        "spacing_top": "0",
+        "spacing_bottom": "4"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_IDNAyv",
+    "image_with_text_blocks_xh7yXn",
+    "carousel_ZWXyny",
+    "banner_image_Z8kancX",
+    "image_with_text_blocks_nt9zNy",
+    "icon_with_text_blocks_Yxcr8n",
+    "image_with_text_jjkYjgj",
+    "multicolumn_icon_text_DLZjKr"
+  ]
+}

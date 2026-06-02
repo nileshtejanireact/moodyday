@@ -1,0 +1,146 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "show_page_title": true,
+        "breadcrumbs": true,
+        "info_title": "",
+        "info_content": ""
+      }
+    },
+    "banner_image_X7indR": {
+      "type": "banner-image",
+      "name": "Single image",
+      "settings": {
+        "heading": "",
+        "image": "shopify://shop_images/Reviews_Banner_Desktop.jpg",
+        "image_mobile": "shopify://shop_images/Reviews_Banner_Mobile.jpg",
+        "link": "#reviews-widget",
+        "link_attributes": "",
+        "media_corner_radius": 0,
+        "media_corner_radius_mobile": 0,
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "button_classes": "",
+        "button_attributes": "",
+        "section_width": "custom",
+        "section_width_custom": 1960,
+        "color_scheme": "",
+        "spacing_top": "0",
+        "spacing_bottom": "0"
+      }
+    },
+    "mixed_text_KdhzQB": {
+      "type": "mixed-text",
+      "blocks": {
+        "tile_yUteTC": {
+          "type": "tile",
+          "settings": {
+            "text": "<h1><strong>WHAT CUSTOMERS SAY ABOUT SISTACO – HONEST REVIEWS:</strong></h1><p>Explore Sistaco authentically through honest reviews - real stories from real customers.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "tile_yUteTC"
+      ],
+      "name": "t:sections.mixed-text.name",
+      "settings": {
+        "content_width": 90,
+        "content_alignment": "align-center text-center justify-center",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--outlined",
+        "section_width": "max-w-page",
+        "color_scheme": "scheme-1",
+        "spacing_top": "4",
+        "spacing_bottom": "0"
+      },
+      "custom_css": [
+        ".section-mixed-text h1 {font-size: 2rem}",
+        ".section-mixed-text__content p {font-size: 1.4rem;margin: 0;}",
+        "@media screen and (max-width: 749px) {.container {padding-inline: 2.4rem;}}",
+        "@media screen and (min-width: 750px) {.section-mixed-text h1 {font-size: 2.7rem}}",
+        "@media screen and (min-width: 1280px) {.container {padding-inline: 8rem}}"
+      ]
+    },
+    "custom_liquid_reviews": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<article class='jdgm-widget jdgm-all-reviews-widget' id='reviews-widget'><style class='jdgm-temp-hiding-style'>.jdgm-all-reviews-widget{ display: none }</style>{{ shop.metafields.judgeme.all_reviews_header }} <div class='jdgm-all-reviews__body'> {% assign prefix = 'all_reviews_' %} {% for count in (0..65535) %} {% assign metafield_key = prefix | append: count %} {% assign current_metafield = shop.metafields.judgeme[metafield_key] %} {% unless current_metafield %} {% break %} {% endunless %} {{ current_metafield }} {% endfor %} </div> </article>",
+        "section_width": "custom",
+        "section_width_custom": 1450,
+        "spacing_top": "4",
+        "spacing_bottom": "0"
+      },
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.container {padding-inline: 2.4rem;}}"
+      ]
+    },
+    "featured_products_kkjRYx": {
+      "type": "featured-products",
+      "blocks": {
+        "collection_8QEMYK": {
+          "type": "collection",
+          "settings": {
+            "title": "Powders",
+            "collection": "best-sellers",
+            "products": [],
+            "vendor": "",
+            "collection_of_products": "",
+            "show_unavailable_products": false,
+            "card_text_heading": "",
+            "card_text_button_label": "",
+            "card_text_button_style": "button--filled",
+            "card_text_button_link": "",
+            "content_position": "center",
+            "content_alignment": "center"
+          }
+        }
+      },
+      "block_order": [
+        "collection_8QEMYK"
+      ],
+      "settings": {
+        "layout": "layout-2",
+        "heading": "Shop Best Sellers",
+        "heading_size": "h3",
+        "subheading": "",
+        "button_label": "View All",
+        "button_link": "shopify://collections/best-sellers",
+        "button_style": "button--filled",
+        "max_products": 8,
+        "enable_slideshow_overflow": false,
+        "show_navigation_arrows": true,
+        "slideshow_autoplay_interval": 0,
+        "tab_button_style": "button--text",
+        "section_width": "max-w-page",
+        "color_scheme": "scheme-1",
+        "spacing_top": "2",
+        "spacing_bottom": "4"
+      },
+      "custom_css": [
+        ".section__head--buttons .button {font-weight: 500;font-size: 16px;line-height: 1.5;letter-spacing: 0;background: transparent;color: #000;padding: 10px 40px;border: solid 2px #e8b9b2;border-radius: 0;text-transform: none;}",
+        "@media screen and (max-width: 749px) {.section__heading.h3 {font-size: 2rem}}"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "banner_image_X7indR",
+    "mixed_text_KdhzQB",
+    "custom_liquid_reviews",
+    "featured_products_kkjRYx"
+  ]
+}

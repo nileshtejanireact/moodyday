@@ -1,0 +1,583 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "breadcrumbs_JRrp9d": {
+          "type": "breadcrumbs",
+          "settings": {}
+        },
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8": {
+          "type": "title",
+          "settings": {
+            "spacing_bottom": "1"
+          }
+        },
+        "judge_me_reviews_preview_badge_AwAVcA": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b": {
+          "type": "price",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_price_tax_info": false,
+            "show_price_shipping_info": false,
+            "show_price_custom_info": ""
+          }
+        },
+        "divider_HGwyhB": {
+          "type": "divider",
+          "settings": {
+            "spacing_bottom": "3"
+          }
+        },
+        "description_qA3HqH": {
+          "type": "description",
+          "settings": {
+            "spacing_bottom": "2",
+            "behaviour": "plain",
+            "heading": "",
+            "text_truncate": 3,
+            "icon": "theme-release",
+            "metafield_for_product_variant": "",
+            "show_block_content": true
+          }
+        },
+        "1e939cd6-0955-4135-a9e5-c50faef01437": {
+          "type": "purchase_options",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_subscription_title": true,
+            "show_subscription_custom_info": "",
+            "show_subscription_policy": true
+          }
+        },
+        "1e939cd6-0958-4135-a9e5-c50faef01437": {
+          "type": "variant_picker",
+          "settings": {
+            "spacing_bottom": "3",
+            "title": "Variant picker",
+            "picker_type": "swatch",
+            "variant_options_with_thumbnails": "Color",
+            "size_guide_page": "size-guide",
+            "sizes_option": "Size"
+          }
+        },
+        "preorder_EQfn3W": {
+          "type": "preorder",
+          "settings": {
+            "spacing_bottom": "1"
+          }
+        },
+        "8604a6ff-ad0b-44dd-8068-1de4e062f8e8": {
+          "type": "buy_buttons",
+          "settings": {
+            "spacing_bottom": "0",
+            "show_quantity": true,
+            "layout": "inline",
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e": {
+          "type": "inventory_notice",
+          "settings": {
+            "spacing_bottom": "1",
+            "inventory_threshold": 15,
+            "notice_just_text": false
+          }
+        },
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27": {
+          "type": "pickup-availability",
+          "settings": {
+            "spacing_bottom": "2"
+          }
+        },
+        "payment_icons_riBFEG": {
+          "type": "payment_icons",
+          "settings": {
+            "installments_text": "<p>4 payments of __AMOUNT__</p>",
+            "klarna": true,
+            "afterpay": true,
+            "paypal": false,
+            "shop_pay": false,
+            "apple_pay": false,
+            "sezzle": false
+          }
+        },
+        "banner_image_cRcnJA": {
+          "type": "banner_image",
+          "settings": {
+            "banner_image": "shopify://shop_images/bf-product-page_copy-v2.jpg",
+            "banner_link": "shopify://products/nail-sets-kit",
+            "button_attributes": "data-choose-colour=\"true\"",
+            "spacing_bottom": "1"
+          }
+        },
+        "how_to_use_zCme6f": {
+          "type": "how_to_use",
+          "settings": {
+            "how_to_use_heading": "How to Use"
+          }
+        },
+        "faq_accordion_KckhJb": {
+          "type": "faq_accordion",
+          "settings": {
+            "faq_heading": "FAQ",
+            "accordion_bg_color": "#f9f4f7"
+          }
+        },
+        "content_grid_W3Mqy6": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_247SUPPORT.svg"
+          }
+        },
+        "content_grid_iCJFCN": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-return",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_FREE_SHIPPING-_105.svg"
+          }
+        },
+        "content_grid_9JY4cX": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SECURECHECKOUT.svg"
+          }
+        },
+        "content_grid_8CpCeC": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SUPPORTING.svg"
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumbs_JRrp9d",
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8",
+        "judge_me_reviews_preview_badge_AwAVcA",
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b",
+        "divider_HGwyhB",
+        "description_qA3HqH",
+        "1e939cd6-0955-4135-a9e5-c50faef01437",
+        "1e939cd6-0958-4135-a9e5-c50faef01437",
+        "preorder_EQfn3W",
+        "8604a6ff-ad0b-44dd-8068-1de4e062f8e8",
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e",
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27",
+        "payment_icons_riBFEG",
+        "banner_image_cRcnJA",
+        "how_to_use_zCme6f",
+        "faq_accordion_KckhJb",
+        "content_grid_W3Mqy6",
+        "content_grid_iCJFCN",
+        "content_grid_9JY4cX",
+        "content_grid_8CpCeC"
+      ],
+      "settings": {
+        "section_id": "",
+        "product_media_layout": "product__media-layout--full",
+        "product_media_layout_mobile": "product__media-layout--full--sm",
+        "product_media_aspect_ratio": "1/1",
+        "product_media_object_fit": "contain",
+        "product_slider_auto_height": false,
+        "media_transparent_background": false,
+        "display_media_zoom": "none",
+        "product_media_with_thumbs": "desktop_and_mobile",
+        "product_media_thumbs_ratio": "1/1",
+        "product_media_thumbs_object_fit": "contain",
+        "gallery_arrows_show_on": "desktop",
+        "display_media_gallery_pagination": "none",
+        "media_gallery_info": "",
+        "metafield_as_seen_on": "",
+        "color_scheme_gallery": "scheme-1",
+        "enable_sticky_info": true,
+        "enable_actions_bar": true,
+        "media_grid_size": "large",
+        "media_grid_position": "start",
+        "grid_gap": "4",
+        "spacing_grid": 0.8,
+        "grid_content_alignment": "start",
+        "show_border": false,
+        "border_color": "",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "1",
+        "spacing_bottom": "2"
+      }
+    },
+    "image_with_text_WFCAn3": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_mqMUfG": {
+          "type": "heading",
+          "settings": {
+            "heading_large": "",
+            "heading_size_xl_desktop": 75,
+            "heading_size_xl_mobile": 75,
+            "heading": "<strong>From Simple to Spectacular in One Click</strong>",
+            "heading_size": "custom",
+            "heading_size_custom_desktop": 30,
+            "heading_size_custom_mobile": 25,
+            "heading_case": "none",
+            "show_above": "none"
+          }
+        },
+        "spacing_zVqrctc": {
+          "type": "spacing",
+          "settings": {
+            "desktop_spacing": 29,
+            "tablet_spacing": 18,
+            "mobile_spacing": 18
+          }
+        },
+        "richtext_bGBxUP": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>From subtle accents to statement details, the Art Bead Pen adds dimension, detail, and decadence to your nails with a single click making every manicure feel like couture.</p>",
+            "text_size": "medium",
+            "text_size_custom_desktop": 14,
+            "mobile_text_size": "medium",
+            "text_size_custom_mobile": 12,
+            "rounded_number": false,
+            "enable_text_alignment": false,
+            "text_alignment": "start",
+            "custom_bullet_list": false,
+            "item_color": "#000000",
+            "item_bg": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "heading_mqMUfG",
+        "spacing_zVqrctc",
+        "richtext_bGBxUP"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.section__heading {font-size: 2rem; }}",
+        "@media screen and (min-width: 750px) {.section__content-inner {max-width: 80rem; }}",
+        "@media screen and (min-width: 1280px) {.section__content-inner {padding-inline: 8rem; }}"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "image": "shopify://shop_images/Art_Bead_Pen_Banner_Desktop.png",
+        "image_mobile": "shopify://shop_images/Art_Bead_Pen_Banner_Mobile.png",
+        "hide_media_on_mobile": false,
+        "hide_media_on_desktop": false,
+        "image_aspect_ratio": "auto",
+        "media_height": "full",
+        "desktop_media_position": "start",
+        "mobile_media_position": "start",
+        "grid_width": 47,
+        "media_corner_radius": 15,
+        "media_corner_radius_mobile": 0,
+        "content_position": "center",
+        "content_alignment": "start",
+        "content_alignment_mobile": "center",
+        "media_heading": "",
+        "media_text": "",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "small",
+        "color_scheme": "scheme-d79322e8-73cd-43a6-90f2-6051ff439691",
+        "section_border": false,
+        "spacing_top": "2",
+        "spacing_bottom": "0",
+        "enable_custom_colors": true,
+        "color_background": "#ffffff",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "icon_with_text_blocks_qyHGNB": {
+      "type": "icon-with-text-blocks",
+      "blocks": {
+        "block_ANWMYx": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/Art_Bead_Pen_Star.svg",
+            "heading": "One Tool,  Endless Designs",
+            "text": "<p>From minimal accents to bold patterns.</p>",
+            "button_label": "",
+            "button_link": "",
+            "trigger_chatbox": false
+          }
+        },
+        "block_xmRLai": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/Art_Bead_Pen_Smile.svg",
+            "heading": "No Skill Required",
+            "text": "<p>Easy enough for beginners, refined enough for pros.<br/><br/></p>",
+            "button_label": "",
+            "button_link": "",
+            "trigger_chatbox": false
+          }
+        },
+        "block_tbbE6w": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/Art_Bead_Pen_Heart.svg",
+            "heading": "Effortless Beauty",
+            "text": "<p>Create intricate designs without tweezers or glue.</p>",
+            "button_label": "",
+            "button_link": "",
+            "trigger_chatbox": false
+          }
+        },
+        "block_Kiaibk": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/Art_Bead_Pen_Check_Circle.svg",
+            "heading": "Flawless Precision",
+            "text": "<p>Precision pen tip for flawless placement.</p>",
+            "button_label": "",
+            "button_link": "",
+            "trigger_chatbox": false
+          }
+        }
+      },
+      "block_order": [
+        "block_ANWMYx",
+        "block_xmRLai",
+        "block_tbbE6w",
+        "block_Kiaibk"
+      ],
+      "name": "Icon with text blocks",
+      "settings": {
+        "section_id": "",
+        "layout": "boxed",
+        "heading": "<strong>Why You'll Love It</strong>",
+        "heading_size": "h2",
+        "columns_desktop": 2,
+        "columns_mobile": "1",
+        "card_heading_size": "large",
+        "mobile_card_heading_size": "medium",
+        "card_text_size": "small",
+        "mobile_card_text_size": "small",
+        "content_alignment": "center",
+        "section_width": "custom",
+        "section_width_custom": 1194,
+        "mobile_section_width_narrow": true,
+        "color_scheme": "",
+        "card_color_scheme": "",
+        "spacing_top": "6",
+        "spacing_bottom": "6"
+      }
+    },
+    "steps_slider_with_heading_x9gjLj": {
+      "type": "steps-slider-with-heading",
+      "blocks": {
+        "step_YHCU8C": {
+          "type": "step",
+          "settings": {
+            "step_title": "<h3><strong>STEP 1</strong></h3>",
+            "step_description": "<p><strong>Prep</strong> – Apply your Sistaco Base Coat (do not set yet).</p>",
+            "step_image": "shopify://shop_images/Art_Bead_Pen_step1.jpg"
+          }
+        },
+        "step_Wd8L7p": {
+          "type": "step",
+          "settings": {
+            "step_title": "<h3><strong>STEP 2</strong></h3>",
+            "step_description": "<p><strong>Place</strong> – Gently click the Art Bead Pen to release a single bead.</p>",
+            "step_image": "shopify://shop_images/Art_Bead_Pen_step2.png"
+          }
+        },
+        "step_L6NrYx": {
+          "type": "step",
+          "settings": {
+            "step_title": "<h3><strong>STEP 3</strong></h3>",
+            "step_description": "<p><strong>Design</strong> – Position the bead exactly where you want it on the nail.</p>",
+            "step_image": "shopify://shop_images/Art_Bead_Pen_step3.png"
+          }
+        },
+        "step_CQbL6y": {
+          "type": "step",
+          "settings": {
+            "step_title": "<h3><strong>STEP 4</strong></h3>",
+            "step_description": "<p><strong>Seal</strong> – Apply Top Coat, then set under your LED lamp for lasting brilliance.</p>",
+            "step_image": "shopify://shop_images/Art_Bead_Pen_step4.png"
+          }
+        }
+      },
+      "block_order": [
+        "step_YHCU8C",
+        "step_Wd8L7p",
+        "step_L6NrYx",
+        "step_CQbL6y"
+      ],
+      "custom_css": [
+        ".steps-slider__heading-desktop,.steps-slider__heading-mobile {font-weight: 400; font-size: 2.7rem;}",
+        ".steps-slider__heading-desktop strong,.steps-slider__heading-mobile strong {font-weight: 600;}",
+        "@media screen and (max-width: 749px) {.steps-slider__heading-mobile {font-size: 2rem; }}",
+        "@media screen and (min-width: 1301px) {.steps-slider__heading-desktop {max-width: 34.5rem; aspect-ratio: auto; padding: 2.4rem; }}"
+      ],
+      "name": "Steps Slider with Heading",
+      "settings": {
+        "section_id": "",
+        "heading_desktop": "<strong class=\"caption--small\">HOW TO USE</strong> <br><strong>From Pen to Perfection</strong>",
+        "heading_mobile": "<strong class=\"caption--small\">HOW TO USE</strong> <br><strong>From Pen to Perfection</strong>",
+        "background_color": "#F9F4F7",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    },
+    "accordions_X8nNFx": {
+      "type": "accordions",
+      "blocks": {
+        "topic_pqwH7b": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Do I need special glue?",
+            "text": "<p>Our Art Beads attach to your Sistaco Top Coat prior to setting under your LED lamp, whilst it is still tacky. After setting your Top Coat, you seal with a further Top Coat and set again.</p>",
+            "page": ""
+          }
+        },
+        "topic_FLWMWW": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Can I refill it? Will there be beads available in future?",
+            "text": "<p>No it cannot be refilled as the beads are so fine.</p>",
+            "page": ""
+          }
+        },
+        "topic_V83mwh": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Can I reuse the beads?",
+            "text": "<p>The beads are designed for single use, giving you a fresh, flawless look each time.</p>",
+            "page": ""
+          }
+        },
+        "topic_R68k3w": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Can I combine the Art Bead Pen with Sistaco powders?",
+            "text": "<p>Absolutely. The beads are designed to complement every Sistaco powder finish—whether Classic, Metallic, Holographic, or Matte.</p>",
+            "page": ""
+          }
+        },
+        "topic_R69k3w": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Can I use the Art Bead Pen on press-on nails?",
+            "text": "<p>Yes. The beads can be applied to both natural nails and Sistaco Sustainable Press-On Nails before sealing with Top Coat.</p>",
+            "page": ""
+          }
+        },
+        "topic_R70k3w": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "How do I ensure the beads last longer?",
+            "text": "<p>Make sure the beads are pressed gently into the Top Coat prior to setting for 2 min.  Once set, reapply your Top Coat for a second time and set for 2 min.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "topic_pqwH7b",
+        "topic_FLWMWW",
+        "topic_V83mwh",
+        "topic_R68k3w",
+        "topic_R69k3w",
+        "topic_R70k3w"
+      ],
+      "custom_css": [],
+      "name": "t:sections.accordions.name",
+      "settings": {
+        "section_id": "",
+        "layout": "layout-3",
+        "heading": "<strong>FAQs</strong>",
+        "subheading": "Our Frequently Asked Questions from our customers and community!",
+        "heading_size": "h2",
+        "section_width": "max-w-page",
+        "section_padding": "default",
+        "color_scheme": "",
+        "accordion_bg_color": "#f9f4f7",
+        "spacing_top": "6",
+        "spacing_bottom": "2"
+      }
+    },
+    "1755762110b02e9abf": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_Ugdf6H": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget",
+            "max_width": 1200
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_Ugdf6H"
+      ],
+      "settings": {
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_WFCAn3",
+    "icon_with_text_blocks_qyHGNB",
+    "steps_slider_with_heading_x9gjLj",
+    "accordions_X8nNFx",
+    "1755762110b02e9abf"
+  ]
+}

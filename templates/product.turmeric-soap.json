@@ -1,0 +1,602 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "breadcrumbs_JRrp9d": {
+          "type": "breadcrumbs",
+          "settings": {}
+        },
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8": {
+          "type": "title",
+          "settings": {
+            "spacing_bottom": "1"
+          }
+        },
+        "judge_me_reviews_preview_badge_AwAVcA": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b": {
+          "type": "price",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_price_tax_info": false,
+            "show_price_shipping_info": false,
+            "show_price_custom_info": ""
+          }
+        },
+        "divider_HGwyhB": {
+          "type": "divider",
+          "settings": {
+            "spacing_bottom": "3"
+          }
+        },
+        "description_qA3HqH": {
+          "type": "description",
+          "settings": {
+            "spacing_bottom": "2",
+            "behaviour": "plain",
+            "heading": "",
+            "text_truncate": 3,
+            "icon": "theme-release",
+            "metafield_for_product_variant": "",
+            "show_block_content": true
+          }
+        },
+        "1e939cd6-0955-4135-a9e5-c50faef01437": {
+          "type": "purchase_options",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_subscription_title": true,
+            "show_subscription_custom_info": "",
+            "show_subscription_policy": true
+          }
+        },
+        "1e939cd6-0958-4135-a9e5-c50faef01437": {
+          "type": "variant_picker",
+          "settings": {
+            "spacing_bottom": "3",
+            "title": "Variant picker",
+            "picker_type": "swatch",
+            "variant_options_with_thumbnails": "Color",
+            "size_guide_page": "size-guide",
+            "sizes_option": "Size"
+          }
+        },
+        "8604a6ff-ad0b-44dd-8068-1de4e062f8e8": {
+          "type": "buy_buttons",
+          "settings": {
+            "spacing_bottom": "0",
+            "show_quantity": true,
+            "layout": "inline",
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e": {
+          "type": "inventory_notice",
+          "settings": {
+            "spacing_bottom": "1",
+            "inventory_threshold": 15,
+            "notice_just_text": false
+          }
+        },
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27": {
+          "type": "pickup-availability",
+          "settings": {
+            "spacing_bottom": "2"
+          }
+        },
+        "payment_icons_riBFEG": {
+          "type": "payment_icons",
+          "settings": {
+            "installments_text": "<p>4 payments of __AMOUNT__</p>",
+            "klarna": true,
+            "afterpay": true,
+            "paypal": false,
+            "shop_pay": false,
+            "apple_pay": false,
+            "sezzle": false
+          }
+        },
+        "banner_image_cRcnJA": {
+          "type": "banner_image",
+          "settings": {
+            "banner_image": "shopify://shop_images/bf-product-page_copy-v2.jpg",
+            "banner_link": "shopify://products/nail-sets-kit",
+            "spacing_bottom": "1"
+          }
+        },
+        "ingredients_QYnU6a": {
+          "type": "ingredients",
+          "settings": {
+            "heading": "Ingredients"
+          }
+        },
+        "faq_accordion_Yg3rfw": {
+          "type": "faq_accordion",
+          "settings": {
+            "faq_heading": "FAQ",
+            "accordion_bg_color": "#f9f4f7"
+          }
+        },
+        "content_grid_W3Mqy6": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_247SUPPORT.svg"
+          }
+        },
+        "content_grid_iCJFCN": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-return",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_FREE_SHIPPING-_105.svg"
+          }
+        },
+        "content_grid_9JY4cX": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SECURECHECKOUT.svg"
+          }
+        },
+        "content_grid_8CpCeC": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SUPPORTING.svg"
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumbs_JRrp9d",
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8",
+        "judge_me_reviews_preview_badge_AwAVcA",
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b",
+        "divider_HGwyhB",
+        "description_qA3HqH",
+        "1e939cd6-0955-4135-a9e5-c50faef01437",
+        "1e939cd6-0958-4135-a9e5-c50faef01437",
+        "8604a6ff-ad0b-44dd-8068-1de4e062f8e8",
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e",
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27",
+        "payment_icons_riBFEG",
+        "banner_image_cRcnJA",
+        "ingredients_QYnU6a",
+        "faq_accordion_Yg3rfw",
+        "content_grid_W3Mqy6",
+        "content_grid_iCJFCN",
+        "content_grid_9JY4cX",
+        "content_grid_8CpCeC"
+      ],
+      "settings": {
+        "product_media_layout": "product__media-layout--full",
+        "product_media_layout_mobile": "product__media-layout--full--sm",
+        "product_media_aspect_ratio": "1/1",
+        "product_media_object_fit": "contain",
+        "product_slider_auto_height": false,
+        "media_transparent_background": false,
+        "display_media_zoom": "none",
+        "product_media_with_thumbs": "desktop_and_mobile",
+        "product_media_thumbs_ratio": "1/1",
+        "product_media_thumbs_object_fit": "contain",
+        "gallery_arrows_show_on": "desktop",
+        "display_media_gallery_pagination": "none",
+        "media_gallery_info": "",
+        "metafield_as_seen_on": "",
+        "color_scheme_gallery": "scheme-1",
+        "enable_sticky_info": true,
+        "enable_actions_bar": true,
+        "media_grid_size": "large",
+        "media_grid_position": "start",
+        "grid_gap": "4",
+        "spacing_grid": 0.8,
+        "grid_content_alignment": "start",
+        "show_border": false,
+        "border_color": "",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "1",
+        "spacing_bottom": "2"
+      }
+    },
+    "image_with_logo_text_blocks_UGJ4Rz": {
+      "type": "image-with-logo-text-blocks",
+      "blocks": {
+        "logo_GwTrh7": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/turmeric-soap-large_flower.svg",
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 30,
+            "heading": "<strong>Infused with Natural Turmeric & Ginger</strong>",
+            "text": "<p>Turmeric & Ginger: Known for their anti-inflammatory and antioxidant properties.</p>"
+          }
+        },
+        "logo_dXkpXw": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/Star.svg",
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 30,
+            "heading": "<strong>Supports Glowing, Refreshed Skin</strong>",
+            "text": "<p>Perfect for dry, dull, or uneven <br/>skin texture.</p>"
+          }
+        },
+        "logo_CrTgmi": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/precision_lamp_leaf.svg",
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 30,
+            "heading": "<strong>Built-In Exfoliating Sponge</strong>",
+            "text": "<p>Gently buffs away dead skin cells while you cleanse.</p>"
+          }
+        },
+        "logo_w7XDLU": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/turmeric-soap-large_bubbles.svg",
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 30,
+            "heading": "<strong>Comfort Grip Strap</strong>",
+            "text": "<p>The elastic band keeps it secure in your hand—even in the shower.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "logo_GwTrh7",
+        "logo_dXkpXw",
+        "logo_CrTgmi",
+        "logo_w7XDLU"
+      ],
+      "custom_css": [
+        "@media (min-width: 749px) {.h2 {font-size: 3.5rem; }}",
+        "@media (min-width: 1440px) {.section-image-logo-with-text__content {padding-left: var(--spacing-9); }}",
+        "@media (max-width: 749px) {.h2 {font-size: 2.5rem; } .text--label, h2 {text-align: center; }}",
+        "h2 {font-weight: 600; line-height: 1.5;}"
+      ],
+      "name": "Image With Logo Text Blocks",
+      "settings": {
+        "layout": "layout-1",
+        "image": "shopify://shop_images/turmeric-soap-large_banner.jpg",
+        "aspect_ratio": "auto",
+        "media_position": "end",
+        "mobile_media_position": "start",
+        "subheading": "<strong>A SPA-QUALITY CLEANSE, FROM HEAD TO TOE</strong>",
+        "heading": "Exfoliate. Cleanse. Glow. \\n All in one step.",
+        "heading_size": "h2",
+        "text": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "button_classes": "button--large",
+        "button_attributes": "",
+        "column_alignment_mobile": false,
+        "column_alignment_desktop": true,
+        "content_direction_desktop": "row",
+        "heading_size_mobile": 15,
+        "heading_size_desktop": 18,
+        "text_size_mobile": 14,
+        "text_size_desktop": 15,
+        "section_width": "max-w-full",
+        "mobile_section_width_narrow": false,
+        "color_scheme": "scheme-d79322e8-73cd-43a6-90f2-6051ff439691",
+        "spacing_top": "0",
+        "spacing_bottom": "0",
+        "enable_custom_colors": true,
+        "color_background": "#f9f4f7",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "image_with_logo_text_blocks_yiKmVY": {
+      "type": "image-with-logo-text-blocks",
+      "blocks": {
+        "logo_yfLMFX": {
+          "type": "logo",
+          "settings": {
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 80,
+            "heading": "<strong>Jojoba Oil</strong>",
+            "text": "<h4></h4><p>Moisturizes + </p><p>Balances</p>"
+          }
+        },
+        "logo_dc9nLy": {
+          "type": "logo",
+          "settings": {
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 80,
+            "heading": "<strong>Avocado Oil</strong>",
+            "text": "<h4></h4><p>Deep hydration</p>"
+          }
+        },
+        "logo_34ePjy": {
+          "type": "logo",
+          "settings": {
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 80,
+            "heading": "<strong>Papaya Fruit Essence</strong>",
+            "text": "<p>Brightens and </p><p>smooths</p>"
+          }
+        },
+        "logo_86KHXh": {
+          "type": "logo",
+          "settings": {
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 80,
+            "heading": "<strong>Lemon Essence</strong>",
+            "text": "<p>Cleanses and </p><p>refreshes</p>"
+          }
+        },
+        "logo_tykcdd": {
+          "type": "logo",
+          "settings": {
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 80,
+            "heading": "<strong>Turmeric Extract</strong>",
+            "text": "<p>Soothes + calms</p>"
+          }
+        },
+        "logo_gr83nf": {
+          "type": "logo",
+          "settings": {
+            "svg": "",
+            "icon_size": "custom",
+            "custom_icon_width": 80,
+            "heading": "<strong>Ginger Extract</strong>",
+            "text": "<p>Provides a warming sensation that refreshes the skin</p>"
+          }
+        }
+      },
+      "block_order": [
+        "logo_yfLMFX",
+        "logo_dc9nLy",
+        "logo_34ePjy",
+        "logo_86KHXh",
+        "logo_tykcdd",
+        "logo_gr83nf"
+      ],
+      "custom_css": [
+        ".section-image-logo-with-text__logo-text h4 {font-weight: 400; line-height: normal;}",
+        ".rte {font-weight: 500;}",
+        ".section-image-logo-with-text__logo-text strong,h2.h2 {font-weight: 600; display: block;}",
+        "@media (min-width: 1440px) {.section-image-logo-with-text__logo {flex: 0 1 32%; }}",
+        "@media (min-width: 750px) {.rte {font-size: 2rem; }}"
+      ],
+      "name": "Image With Logo Text Blocks",
+      "settings": {
+        "layout": "layout-1",
+        "image": "shopify://shop_images/turmeric-soap-large_banner_2.png",
+        "aspect_ratio": "auto",
+        "media_position": "start",
+        "mobile_media_position": "start",
+        "subheading": "",
+        "heading": "WHY YOUR SKIN WILL LOVE IT",
+        "heading_size": "h2",
+        "text": "<p>A luxurious blend of oils, extracts, and fruit essences for radiant results.</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "button_classes": "button--large",
+        "button_attributes": "",
+        "column_alignment_mobile": true,
+        "column_alignment_desktop": true,
+        "content_direction_desktop": "row",
+        "heading_size_mobile": 14,
+        "heading_size_desktop": 18,
+        "text_size_mobile": 14,
+        "text_size_desktop": 15,
+        "section_width": "max-w-full",
+        "mobile_section_width_narrow": false,
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "steps_slider_with_heading_x9gjLj": {
+      "type": "steps-slider-with-heading",
+      "blocks": {
+        "step_YHCU8C": {
+          "type": "step",
+          "settings": {
+            "step_title": "<h3><strong>STEP 1</strong></h3>",
+            "step_description": "<p>Wet the sponge side with warm water.</p>"
+          }
+        },
+        "step_Wd8L7p": {
+          "type": "step",
+          "settings": {
+            "step_title": "<h3><strong>STEP 2</strong></h3>",
+            "step_description": "<p>Let it lather and sweep over your skin in soft circular motions.</p>"
+          }
+        },
+        "step_L6NrYx": {
+          "type": "step",
+          "settings": {
+            "step_title": "<h3><strong>STEP 3</strong></h3>",
+            "step_description": "<p>Gently rinse it off with warm water.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_YHCU8C",
+        "step_Wd8L7p",
+        "step_L6NrYx"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "name": "Steps Slider with Heading",
+      "settings": {
+        "section_id": "",
+        "heading_desktop": "<span>3</span><br>Simple Steps",
+        "heading_mobile": "<b>3 Simple Steps</b>",
+        "background_color": "#F9F4F7",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "0"
+      }
+    },
+    "accordions_X8nNFx": {
+      "type": "accordions",
+      "blocks": {
+        "topic_pqwH7b": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "How often should I use the nail soap?",
+            "text": "<p>You can use it after every manicure to remove excess powder and residue or as part of your regular nail care routine.</p>",
+            "page": ""
+          }
+        },
+        "topic_FLWMWW": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "How long does the embedded sponge last? Can it be replaced?",
+            "text": "<p>The sponge is durable and long-lasting with regular use. It is embedded in the soap and cannot be replaced but can be used alone after the soap is finished!</p>",
+            "page": ""
+          }
+        },
+        "topic_V83mwh": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Does it have a strong ginger or turmeric scent?",
+            "text": "<p>The soap has a mild, refreshing ginger and turmeric scent, but it's not overpowering.</p>",
+            "page": ""
+          }
+        },
+        "topic_R67k3w": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "Can the elastic strap accommodate different hand sizes?",
+            "text": "<p>Yes, the elastic strap is flexible and designed to fit comfortably in most hand sizes.</p>",
+            "page": ""
+          }
+        },
+        "topic_83RWng": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "What’s the best way to clean and store the soap to keep it fresh?",
+            "text": "<p>After use, rinse the soap thoroughly and store in a dry area.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "topic_pqwH7b",
+        "topic_FLWMWW",
+        "topic_V83mwh",
+        "topic_R67k3w",
+        "topic_83RWng"
+      ],
+      "custom_css": [],
+      "name": "t:sections.accordions.name",
+      "settings": {
+        "section_id": "",
+        "layout": "layout-3",
+        "heading": "<strong>FAQs</strong>",
+        "subheading": "Our Frequently Asked Questions from our customers and community!",
+        "heading_size": "h2",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "accordion_bg_color": "#f9f4f7",
+        "spacing_top": "0",
+        "spacing_bottom": "6"
+      }
+    },
+    "1755762194361e9688": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_DbXhzQ": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_DbXhzQ"
+      ],
+      "settings": {
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_logo_text_blocks_UGJ4Rz",
+    "image_with_logo_text_blocks_yiKmVY",
+    "steps_slider_with_heading_x9gjLj",
+    "accordions_X8nNFx",
+    "1755762194361e9688"
+  ]
+}

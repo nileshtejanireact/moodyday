@@ -1,0 +1,953 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "breadcrumbs_JRrp9d": {
+          "type": "breadcrumbs",
+          "settings": {}
+        },
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8": {
+          "type": "title",
+          "settings": {
+            "spacing_bottom": "1"
+          }
+        },
+        "judge_me_reviews_preview_badge_AwAVcA": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b": {
+          "type": "price",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_price_tax_info": false,
+            "show_price_shipping_info": false,
+            "show_price_custom_info": ""
+          }
+        },
+        "divider_HGwyhB": {
+          "type": "divider",
+          "settings": {
+            "spacing_bottom": "3"
+          }
+        },
+        "description_qA3HqH": {
+          "type": "description",
+          "settings": {
+            "spacing_bottom": "2",
+            "behaviour": "plain",
+            "heading": "",
+            "text_truncate": 3,
+            "icon": "theme-release",
+            "metafield_for_product_variant": "",
+            "show_block_content": true
+          }
+        },
+        "1e939cd6-0955-4135-a9e5-c50faef01437": {
+          "type": "purchase_options",
+          "settings": {
+            "spacing_bottom": "1",
+            "show_subscription_title": true,
+            "show_subscription_custom_info": "",
+            "show_subscription_policy": true
+          }
+        },
+        "1e939cd6-0958-4135-a9e5-c50faef01437": {
+          "type": "variant_picker",
+          "settings": {
+            "spacing_bottom": "3",
+            "title": "Variant picker",
+            "picker_type": "swatch",
+            "variant_options_with_thumbnails": "Color",
+            "size_guide_page": "size-guide",
+            "sizes_option": "Size"
+          }
+        },
+        "8604a6ff-ad0b-44dd-8068-1de4e062f8e8": {
+          "type": "buy_buttons",
+          "settings": {
+            "spacing_bottom": "0",
+            "show_quantity": true,
+            "layout": "inline",
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e": {
+          "type": "inventory_notice",
+          "settings": {
+            "spacing_bottom": "1",
+            "inventory_threshold": 15,
+            "notice_just_text": false
+          }
+        },
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27": {
+          "type": "pickup-availability",
+          "settings": {
+            "spacing_bottom": "2"
+          }
+        },
+        "payment_icons_riBFEG": {
+          "type": "payment_icons",
+          "settings": {
+            "installments_text": "<p>4 payments of __AMOUNT__</p>",
+            "klarna": true,
+            "afterpay": true,
+            "paypal": false,
+            "shop_pay": false,
+            "apple_pay": false,
+            "sezzle": false
+          }
+        },
+        "banner_image_cRcnJA": {
+          "type": "banner_image",
+          "settings": {
+            "banner_image": "shopify://shop_images/bf-product-page_copy-v2.jpg",
+            "banner_link": "shopify://products/nail-sets-kit",
+            "spacing_bottom": "1"
+          }
+        },
+        "how_to_use_ajYNEz": {
+          "type": "how_to_use",
+          "settings": {
+            "how_to_use_heading": "How to Use"
+          }
+        },
+        "how_to_remove_gdgD4d": {
+          "type": "how_to_remove",
+          "disabled": true,
+          "settings": {
+            "how_to_remove_heading": "How to Remove"
+          }
+        },
+        "faq_accordion_6mXUjh": {
+          "type": "faq_accordion",
+          "settings": {
+            "faq_heading": "FAQ",
+            "accordion_bg_color": "#ffefef"
+          }
+        },
+        "ingredients_QYnU6a": {
+          "type": "ingredients",
+          "settings": {
+            "heading": "Ingredients"
+          }
+        },
+        "content_grid_W3Mqy6": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_247SUPPORT.svg"
+          }
+        },
+        "content_grid_iCJFCN": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-return",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_FREE_SHIPPING-_105.svg"
+          }
+        },
+        "content_grid_9JY4cX": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SECURECHECKOUT.svg"
+          }
+        },
+        "content_grid_8CpCeC": {
+          "type": "content_grid",
+          "settings": {
+            "heading": "",
+            "icon": "theme-box",
+            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SUPPORTING.svg"
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumbs_JRrp9d",
+        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8",
+        "judge_me_reviews_preview_badge_AwAVcA",
+        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b",
+        "divider_HGwyhB",
+        "description_qA3HqH",
+        "1e939cd6-0955-4135-a9e5-c50faef01437",
+        "1e939cd6-0958-4135-a9e5-c50faef01437",
+        "8604a6ff-ad0b-44dd-8068-1de4e062f8e8",
+        "e6d841d6-2f71-40b3-956a-912df13f9f6e",
+        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27",
+        "payment_icons_riBFEG",
+        "banner_image_cRcnJA",
+        "how_to_use_ajYNEz",
+        "how_to_remove_gdgD4d",
+        "faq_accordion_6mXUjh",
+        "ingredients_QYnU6a",
+        "content_grid_W3Mqy6",
+        "content_grid_iCJFCN",
+        "content_grid_9JY4cX",
+        "content_grid_8CpCeC"
+      ],
+      "settings": {
+        "product_media_layout": "product__media-layout--full",
+        "product_media_layout_mobile": "product__media-layout--full--sm",
+        "product_media_aspect_ratio": "1/1",
+        "product_media_object_fit": "contain",
+        "product_slider_auto_height": false,
+        "media_transparent_background": false,
+        "display_media_zoom": "none",
+        "product_media_with_thumbs": "desktop_and_mobile",
+        "product_media_thumbs_ratio": "1/1",
+        "product_media_thumbs_object_fit": "contain",
+        "gallery_arrows_show_on": "desktop",
+        "display_media_gallery_pagination": "none",
+        "media_gallery_info": "",
+        "metafield_as_seen_on": "",
+        "color_scheme_gallery": "scheme-1",
+        "enable_sticky_info": true,
+        "enable_actions_bar": true,
+        "media_grid_size": "large",
+        "media_grid_position": "start",
+        "grid_gap": "4",
+        "spacing_grid": 0.8,
+        "grid_content_alignment": "start",
+        "show_border": false,
+        "border_color": "",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "1",
+        "spacing_bottom": "2"
+      }
+    },
+    "image_with_text_iUqCme": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_ibhJrt": {
+          "type": "heading",
+          "settings": {
+            "heading_large": "",
+            "heading_size_xl_desktop": 75,
+            "heading_size_xl_mobile": 75,
+            "heading": "The Easiest Removal Ever",
+            "heading_size": "h3",
+            "heading_size_custom_desktop": 25,
+            "heading_size_custom_mobile": 25,
+            "heading_case": "none",
+            "show_above": "none"
+          }
+        },
+        "richtext_fTGUx6": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>The Rapid Remover is newly formulated and conveniently packaged for an effortless and mess-free experience. Ultimately created to enhance nail health and strength.</p>",
+            "text_size": "medium",
+            "text_size_custom_desktop": 14,
+            "mobile_text_size": "medium",
+            "text_size_custom_mobile": 12,
+            "rounded_number": false,
+            "enable_text_alignment": false,
+            "text_alignment": "start",
+            "custom_bullet_list": false,
+            "item_color": "#000000",
+            "item_bg": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "heading_ibhJrt",
+        "richtext_fTGUx6"
+      ],
+      "name": "Image with text",
+      "settings": {
+        "section_id": "",
+        "section_layout": "horizontal",
+        "stack_on_mobile": false,
+        "image": "shopify://shop_images/b70f27cc1d21ca37a4b68784b74d20b7.jpg",
+        "hide_media_on_mobile": false,
+        "hide_media_on_desktop": false,
+        "image_aspect_ratio": "4/3",
+        "media_height": "auto",
+        "desktop_media_position": "start",
+        "mobile_media_position": "start",
+        "grid_width": 50,
+        "media_corner_radius": 15,
+        "media_corner_radius_mobile": 15,
+        "content_position": "center",
+        "content_alignment": "center",
+        "content_alignment_mobile": "center",
+        "media_heading": "",
+        "media_text": "",
+        "badge_link": "",
+        "boxed_layout": false,
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "mobile_section_width_narrow": false,
+        "grid_spacing": "small",
+        "color_scheme": "",
+        "section_border": false,
+        "spacing_top": "2",
+        "spacing_bottom": "2",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "carousel_UBYCeb": {
+      "type": "carousel",
+      "blocks": {
+        "card_LqiUkM": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p>Coconut Oil</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/image_508.png",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        },
+        "card_YPnMcd": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p>Vitamin E</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+            "media_position": "top",
+            "content_position": "center",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/image_509.png",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "center",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "0"
+          }
+        }
+      },
+      "block_order": [
+        "card_LqiUkM",
+        "card_YPnMcd"
+      ],
+      "custom_css": [
+        "img {width: 80px; height: 80px; object-fit: contain;}",
+        ".media {height: 80px;}"
+      ],
+      "name": "t:sections.carousel.name",
+      "settings": {
+        "section_id": "",
+        "show_navigation_arrows": false,
+        "show_dots": false,
+        "enable_slider": false,
+        "loop": false,
+        "center_slider": false,
+        "center_slider_offset": 50,
+        "slideshow_autoplay_interval": 0,
+        "slides_per_view": 2,
+        "layout": "layout-2",
+        "heading": "Packed with hydration derived from coconut extract and vitamin E, your nails will remain hydrated throughout the simple process",
+        "heading_size": "h3",
+        "svg_code_map": "",
+        "subheading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "card_layout": "layout-1",
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "spacing_top": "2",
+        "spacing_bottom": "0",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "carousel_QBxtTP": {
+      "type": "carousel",
+      "blocks": {
+        "card_8pgXb7": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "STEP 1",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p>Begin by gently buffing away your Top Coat.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/101a3bdca93dc1dfe29b3663b4043901.png",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "start",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_BLHe9C": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "STEP 2",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p>Apply a slightly thickened layer of The Rapid Remover onto the nail shade.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/7b7170cabfeb81ffea2b6d3040485f28.png",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "start",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_jDjP7h": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "STEP 3",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p>The Rapid Remover coat should loosen the nail shade and allow you to gently push it away.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/348b86837193c4a4cac99b9a8fdb1a58.png",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "start",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_kgEtQT": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "STEP 4",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p>Wash nails thoroughly and apply The Nail Elixir for continued nail health.<br/><br/></p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/632a727e81e46f58922145387b9ee083.png",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "start",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        }
+      },
+      "block_order": [
+        "card_8pgXb7",
+        "card_BLHe9C",
+        "card_jDjP7h",
+        "card_kgEtQT"
+      ],
+      "custom_css": [
+        ".media-position--top .media + .content {margin-block-start: 0;}",
+        "@media (max-width: 749px) {.swiper-buttons {top: 40%; }}"
+      ],
+      "name": "t:sections.carousel.name",
+      "settings": {
+        "section_id": "",
+        "show_navigation_arrows": true,
+        "show_dots": true,
+        "enable_slider": true,
+        "loop": true,
+        "center_slider": false,
+        "center_slider_offset": 50,
+        "slideshow_autoplay_interval": 0,
+        "slides_per_view": 3,
+        "layout": "layout-2",
+        "heading": "<strong>How to Use The Rapid Remover</strong>",
+        "heading_size": "h2",
+        "svg_code_map": "",
+        "subheading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "card_layout": "layout-1",
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "scheme-1",
+        "spacing_top": "2",
+        "spacing_bottom": "0",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "rich_text_fMnpWr": {
+      "type": "rich-text",
+      "custom_css": [
+        "h2 {margin-bottom: 0;}"
+      ],
+      "name": "Richtext",
+      "settings": {
+        "link_label": "",
+        "heading": "WATCH THE TUTORIAL",
+        "heading_size": "h2",
+        "text_alignment": "text-center",
+        "subheading": "",
+        "text": "",
+        "text_size": "large",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "border_radius": 50,
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "spacing_top": "2",
+        "spacing_bottom": "0",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "custom_liquid_9KAxgR": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".video_wrapper {display: flex; align-items: center; gap: 10px; justify-content: center;}"
+      ],
+      "name": "t:sections.custom-liquid.name",
+      "settings": {
+        "custom_liquid": "<div class=\"video_wrapper\">\n<iframe src=\"https://www.facebook.com/plugins/video.php?height=476&amp;href=https%3A%2F%2Fwww.facebook.com%2Fsistaco%2Fvideos%2F343772255471047%2F&amp;show_text=false&amp;width=267&amp;t=0\" width=\"267\" height=\"476\" style=\"border:none;overflow:hidden\" scrolling=\"no\" frameborder=\"0\" allowfullscreen=\"true\" allow=\"autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share\"></iframe>\n</div>",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    },
+    "carousel_BHmKzW": {
+      "type": "carousel",
+      "blocks": {
+        "card_CVKA34": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "STEP 1",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p>Begin as usual by gently buffing away your Top Coat your nail colour should look mattified.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/Rapid_Remover_usage_step_1.png",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "start",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_aKB4yR": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "STEP 2",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p>Apply a thickened layer of The Rapid Remover onto the nail shade. Let sit for at least 1 minute or until dry to touch.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/Rapid_Remover_usage_step_2.png",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "start",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_iPKnLR": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "STEP 3",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p>With a bag and bowl of warm water, insert your hands into the bag, curling your fingers and let sit in the warm water for 2-3 minutes and remove. Ensure your hands are dry.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/Rapid_Remover_usage_step_3.png",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "start",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        },
+        "card_VqXUcC": {
+          "type": "card",
+          "settings": {
+            "number": "",
+            "heading": "STEP 4",
+            "heading_size": "h3",
+            "show_above": false,
+            "text": "<p>The Rapid Remover will have bonded with your nail colour allowing you to gently slide an orange stick under the colour. Start in the corner of your nail, slowly and gently pushing the layer of colour upwards.</p>",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "button--filled",
+            "aspect_ratio": "auto",
+            "color_scheme": "scheme-5",
+            "media_position": "top",
+            "content_position": "start",
+            "content_alignment": "center",
+            "image": "shopify://shop_images/Rapid_Remover_usage_step_4.png",
+            "svg": "",
+            "svg_width": 200,
+            "video_external": "",
+            "show_controls_on_video": false,
+            "content_position_mobile": "start",
+            "content_alignment_mobile": "center",
+            "svg_mobile": "",
+            "svg_width_mobile": 150,
+            "video_external_mobile": "",
+            "show_controls_on_video_mobile": false,
+            "spacing_inner": "2"
+          }
+        }
+      },
+      "block_order": [
+        "card_CVKA34",
+        "card_aKB4yR",
+        "card_iPKnLR",
+        "card_VqXUcC"
+      ],
+      "custom_css": [
+        ".media-position--top .media + .content {margin-block-start: 0;}",
+        "@media (max-width: 749px) {.swiper-buttons {top: 40%; }}"
+      ],
+      "name": "t:sections.carousel.name",
+      "settings": {
+        "section_id": "",
+        "show_navigation_arrows": true,
+        "show_dots": true,
+        "enable_slider": true,
+        "loop": true,
+        "center_slider": false,
+        "center_slider_offset": 50,
+        "slideshow_autoplay_interval": 0,
+        "slides_per_view": 3,
+        "layout": "layout-2",
+        "heading": "<strong>How to Use The Rapid Remover (Advanced Method)</strong>",
+        "heading_size": "h2",
+        "svg_code_map": "",
+        "subheading": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "button--filled",
+        "card_layout": "layout-1",
+        "section_padding": "default",
+        "section_width": "max-w-page",
+        "section_width_custom": 1200,
+        "color_scheme": "scheme-1",
+        "spacing_top": "2",
+        "spacing_bottom": "0",
+        "enable_custom_colors": false,
+        "color_background": "",
+        "gradient_background": "",
+        "color_secondary_background": "",
+        "color_heading": "",
+        "color_foreground": "",
+        "color_secondary_text": "",
+        "color_border": "",
+        "color_button_background": "",
+        "color_button_text": "",
+        "color_button_border": "",
+        "color_button_hover_background": "",
+        "color_button_hover_text": "",
+        "color_button_hover_border": "",
+        "color_secondary_button_background": "",
+        "color_secondary_button_text": "",
+        "color_secondary_button_border": "",
+        "color_secondary_button_hover_background": "",
+        "color_secondary_button_hover_text": "",
+        "color_secondary_button_hover_border": ""
+      }
+    },
+    "accordions_q49gkK": {
+      "type": "accordions",
+      "blocks": {
+        "topic_mPegQW": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "How much product do I get in the tube?",
+            "text": "<p>Each tube has 15mls of Rapid Remover.</p>",
+            "page": ""
+          }
+        },
+        "topic_JJgaz9": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "How long does it take to remove nail products with the Rapid Remover?",
+            "text": "<p><em>Depending on your application, approx 15 mins.</em></p>",
+            "page": ""
+          }
+        },
+        "topic_rcJjkp": {
+          "type": "topic",
+          "settings": {
+            "is_open": false,
+            "title": "How should I store the Rapid Remover?",
+            "text": "<p>You should store it safely in a dark cool space with the lid tightly sealed.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "topic_mPegQW",
+        "topic_JJgaz9",
+        "topic_rcJjkp"
+      ],
+      "custom_css": [],
+      "name": "t:sections.accordions.name",
+      "settings": {
+        "section_id": "",
+        "layout": "layout-3",
+        "heading": "<strong>FAQs</strong>",
+        "subheading": "Our Frequently Asked Questions from our customers and community!",
+        "heading_size": "h2",
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "accordion_bg_color": "#ffefef",
+        "spacing_top": "4",
+        "spacing_bottom": "4"
+      }
+    },
+    "166904322806a89075": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_4F3P9b": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_4F3P9b"
+      ],
+      "settings": {
+        "section_width": "max-w-page",
+        "color_scheme": "",
+        "spacing_top": "2",
+        "spacing_bottom": "2"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_iUqCme",
+    "carousel_UBYCeb",
+    "carousel_QBxtTP",
+    "rich_text_fMnpWr",
+    "custom_liquid_9KAxgR",
+    "carousel_BHmKzW",
+    "accordions_q49gkK",
+    "166904322806a89075"
+  ]
+}

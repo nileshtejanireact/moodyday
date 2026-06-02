@@ -1,0 +1,189 @@
+{% comment %} you can always turn off the speedupkernel{% endcomment %}
+{%- assign speedupkernel = true -%}
+{%- assign is_admin_interface = false -%}
+
+{%- if speedupkernel -%}
+  {%- if request.host contains 'myshopify.com' -%}
+    {%- assign is_admin_interface = true -%}
+  {%- else -%}
+    {%- assign is_admin_interface = false -%}
+  {%- endif -%}
+
+  {%- if request.host contains 'shopifypreview.com' -%}
+    {%- assign is_admin_interface = false -%}
+  {%- endif -%}
+
+  {%- if request.host contains 'gempages.net' -%}
+    {%- assign is_admin_interface = true -%}
+  {%- endif -%}
+
+  {%- if request.path contains 'cart' -%}
+    {%- assign is_admin_interface = true -%}
+  {%- endif -%}
+
+  {%- if request.path contains 'checkout' -%}
+    {%- assign is_admin_interface = true -%}
+  {%- endif -%}
+{%- endif -%}
+<!doctype html>
+
+<html class="no-js" lang="{{ request.locale.iso_code }}"{%- if request.locale.iso_code == 'ar' or request.locale.iso_code == 'he' -%} dir="rtl"{%- endif -%}>
+  <head>
+{% render 'shogun-optimizer' %}
+
+    {% unless is_admin_interface %}
+      {% render '__opt-theme-observer' %}
+    {% endunless %}
+    {% include '__opt-theme-headers' %}
+    {% render 'head-preload' %}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+    {% render 'pixels' %}
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {%- unless settings.type_heading_font.system? and settings.type_body_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    {% render 'meta-tags' %}
+    {% render 'social-meta-tags' %}
+    {%  render 'theme-libraries' %}
+    {% comment %} <script src="{{- 'swiper-bundle.min.js' | asset_url -}}" defer="defer" fetchpriority="low"></script> {% endcomment %}
+    {% comment %} <script src="{{- 'bodyScrollLock.min.js' | asset_url -}}" defer="defer" fetchpriority="low"></script> {% endcomment %}
+    {% comment %} <script src="{{- 'pubsub.js' | asset_url -}}" defer="defer" fetchpriority="low"></script> {% endcomment %}
+    <script src="{{- 'global.js' | asset_url -}}" defer="defer" fetchpriority="low"></script>
+    <script {% if template contains 'collection' or template contains 'page' %}{% endif  %}src="{{- 'custom.js' | asset_url -}}" defer="defer" fetchpriority="low"></script>
+
+    {% if settings.enable_confetti == true %}
+      <script {% unless template contains 'index' or template contains 'product' or template contains 'collection' %}type="noscript-s" data-{% endunless %}src="{{- 'confetti-lib.js' | asset_url -}}" defer="defer" fetchpriority="low"></script>
+    {% endif %}
+
+    <noscript>
+      <style>
+        img[loading='lazy'] { opacity: 1; }
+      </style>
+    </noscript>
+    <script {% unless template contains 'index' or template contains 'product' or template contains 'collection' %}type="noscript-s" data-{% endunless %}src="{{ 'cookies.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
+
+    {{ content_for_header }}
+
+    {%- render 'settings' -%}
+
+    <link rel='stylesheet' href='{{ 'base.css' | asset_url }}' fetchpriority="low" type="text/css" media="all">
+    <link rel='stylesheet' href='{{ 'swiper-bundle.min.css' | asset_url }}' fetchpriority="low" type="text/css" media="all">
+    {% render 'css', css: 'component-drawer.css' %}
+
+    {%- if settings.enable_predictive_search -%}
+      {% render 'css', css: 'component-predictive-search.css' %}
+      <script type="noscript-s" data-src="{{- 'predictive-search.js' | asset_url -}}" defer="defer" fetchpriority="low"></script>
+    {%- endif -%}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      if (Shopify.designMode) {
+        document.documentElement.classList.add('shopify-design-mode');
+      }
+    </script>
+    {% render 'microdata-schema' %}
+  </head>
+
+  <body class="template template--{{ template.name }}{% if template.suffix %} template--{{- template.suffix -}}{% endif %} is-at-top">
+    <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+      {{- 'theme.accessibility.skip_to_content' | t -}}
+    </a>
+
+    {% if template.name contains 'product' and product.tags contains 'not-for-sale' %}
+      <script>
+        window.location.href = '/';
+      </script>
+    {% endif %}
+    {% if request.path == '/collections' %}
+      <script>
+        window.location.href = '/collections/nail-powders';
+      </script>
+    {% endif %}
+
+    {%- sections 'header-group' -%}
+
+    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    <footer class="js-animation-fade-in">
+      {%- sections 'footer-group' -%}
+    </footer>
+
+    {%- sections 'overlay-group' -%}
+
+    <ul hidden>
+      <li id="a11y-refresh-page-message">{{- 'theme.accessibility.refresh_page' | t -}}</li>
+    </ul>
+
+    <script>
+      window.theme = window.theme || {};
+      theme = {
+        settings: {
+          money_format: {{ shop.money_format | json }},
+          symbol: {{ 0 | money | strip_html | json}}.replace(/0|\./g, '').trim(),
+          money_with_currency_format: {{ shop.money_with_currency_format | json }},
+          cart_free_shipping_threshold: {{ settings.shipping_notification_threshold | times: 100 }},
+          cart_free_shipping_text: `{{ 'cart.free_shipping_text_html' | t: amount: '0' }}`,
+          cart_free_shipping_text_success: `{{ 'cart.free_shipping_text_success' | t }}`,
+          shipping_protection_enabled: {{ settings.enable_shipping_protection }},
+          shipping_protection_product_data: {
+            id: {{ settings.shipping_protection_product.selected_or_first_available_variant.id }},
+            title: `{{ settings.shipping_protection_product.title }}`,
+            price: `{{ settings.shipping_protection_product.selected_or_first_available_variant.price | money_without_currency}}`,
+            image: `{{ settings.shipping_protection_product.featured_image | image_url: width: 100, height: 100 }}`,
+          },
+        }
+      }
+      window.shopUrl = '{{ request.origin }}';
+      window.routes = {
+        cart_url: '{{ routes.cart_url }}',
+        cart_add_url: '{{ routes.cart_add_url }}',
+        cart_change_url: '{{ routes.cart_change_url }}',
+        cart_update_url: '{{ routes.cart_update_url }}',
+        search_url: '{{ routes.search_url }}',
+        predictive_search_url: '{{ routes.predictive_search_url }}',
+      };
+      window.cartStrings = {
+        error: `{{ 'cart.error' | t }}`,
+        quantityError: `{{ 'cart.quantity_error_html' | t: quantity: '[quantity]' }}`
+      }
+      window.variantStrings = {
+        addToCart: '{{ 'theme.actions.add_to_cart' | t }}',
+        unavailable: '{{ 'product.unavailable' | t }}',
+        soldOut: '{{ 'product.sold_out' | t }}',
+        addSubscriptionToCart: 'Add subscription to cart'
+      }
+      window.validationStrings = {
+        invalidEmail: '{{ 'theme.form.invalid_email' | t }}'
+      }
+      window.accessibilityStrings = {
+        recipientFormExpanded: `{{ 'gift_card.recipient.expanded' | t }}`,
+        recipientFormCollapsed: `{{ 'gift_card.recipient.collapsed' | t }}`,
+      };
+    </script>
+
+    {% if settings.back_to_top_button != 'disable' %}
+      <back-to-top class="hide">
+        <button href="#" class="button back-to-top {{ settings.back_to_top_button }}">
+          {% render 'icon', icon_name: 'theme-chevron', class: 'icon--rotate-270' %}
+        </button>
+      </back-to-top>
+    {% endif %}
+
+    {% render 'live-chat' %}
+    {% comment %} {% render 'subify-snippet' %} {% endcomment %}
+    {% render '__opt-theme-js' %}
+  </body>
+</html>

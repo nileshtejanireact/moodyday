@@ -1,0 +1,268 @@
+<link rel="stylesheet" href="{{ 'component-steps-slider-with-heading.css' | asset_url }}" fetchpriority="low" type="text/css" media="all">
+
+{%- style -%}
+  #shopify-section-{{ section.id }} > div {
+    padding-block-start: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_top }});
+    padding-block-end: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_bottom }});
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign section_id = section.settings.heading_desktop | strip_html | handleize
+
+  if section.settings.section_id != blank
+    assign section_id = section.settings.section_id
+  endif
+-%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient" id="{{ section_id }}">
+  <div class="section section-w-swiper layout-2 section-{{ section.id }} overflow-hidden">
+    <div class="container {{ section.settings.section_width }} steps-slider__wrapper">
+      <div class="steps-slider__heading-wrapper">
+        <div
+          class="steps-slider__heading"
+          style="background-color: {{ section.settings.background_color }}"
+        >
+          <h2 class="steps-slider__heading-desktop">{{ section.settings.heading_desktop }}</h2>
+          <h2 class="steps-slider__heading-mobile">{{ section.settings.heading_mobile }}</h2>
+        </div>
+      </div>
+      <div class="section__body steps-slider__steps-wrapper">
+        {% capture step_swiper_options %}
+          {
+            "swiperName": "steps-slider",
+            "swiperId": "{{ section.id }}",
+            "slideCount": {{ section.blocks.size }},
+            "spaceBetweenDesktop": 0,
+            "spaceBetweenMobile": {{ settings.spacing_mobile | times: 10 | round: 0 }},
+            "slidesPerViewDesktop": 3,
+            "slidesPerViewTablet": 2,
+            "slidesPerViewMobile": 1,
+            "loop": true,
+            "navigation": {
+              "prevEl": ".swiper-button--prev-{{ section.id }}",
+              "nextEl": ".swiper-button--next-{{ section.id }}"
+            },
+            "pagination": "render_bullet",
+            "breakpoints": {
+              "320": {
+                "slidesPerView": 1
+              },
+              "749": {
+                "slidesPerView": 2
+              },
+              "1300": {
+                "slidesPerView": 3
+              }
+            }
+          }
+        {% endcapture %}
+        <swiper-component
+          class="swiper"
+          data-swiper-id="{{ section.id }}"
+          data-swiper-options='{{ step_swiper_options | strip_newlines | replace: " ", "" }}'
+          style="--swiper-pagination-bottom: -20px;"
+        >
+          <div class="swiper-wrapper">
+            {% for block in section.blocks %}
+              <div class="swiper-slide step-wrapper">
+                {% if block.settings.step_image %}
+                  <div class="step-image">
+                    {{ block.settings.step_image | image_url: width: 600 | image_tag: class: 'step-image__img', loading: 'lazy', fetchpriority: 'low' }}
+                  </div>
+                  <div class="step-content">
+                    <div class="step-title">
+                      {{ block.settings.step_title }}
+                    </div>
+                    <div class="step-description">
+                      {{ block.settings.step_description }}
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+          <div class="swiper-pagination swiper-pagination--{{ section.id }}"></div>
+        </swiper-component>
+      </div>
+      <div class="section__foot">
+        <div class="section__head--buttons">
+          <div class="swiper-buttons card-slider__buttons no-js-hidden">
+            <button
+              class="swiper-button {% if settings.arrow_type == 'plain' %}swiper-button--plain{% endif %} swiper-button--prev-{{ section.id }}"
+              aria-label="{{- 'theme.actions.previous' | t -}}"
+            >
+              {%- render 'icon', icon_name: 'theme-arrow' -%}
+            </button>
+            <button
+              class="swiper-button {% if settings.arrow_type == 'plain' %}swiper-button--plain{% endif %} swiper-button--next-{{ section.id }}"
+              aria-label="{{- 'theme.actions.next' | t -}}"
+            >
+              {%- render 'icon', icon_name: 'theme-arrow' -%}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Steps Slider with Heading",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID",
+      "info": "Add a unique ID (e.g., 'contact-form') to link directly to this section with a #anchor"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_desktop",
+      "label": "Heading (Desktop)",
+      "default": "<span class='big-number'>3</span><br>Simple Steps"
+    },
+    {
+      "type": "textarea",
+      "id": "heading_mobile",
+      "label": "Heading (Mobile)",
+      "default": "Create Endless Designs in 3 Simple Steps"
+    },
+    {
+      "type": "color_background",
+      "id": "background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.global.header.settings.content",
+      "info": "t:sections.global.header.settings.info"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:sections.global.section.width.label_alt",
+      "options": [
+        {
+          "value": "max-w-page",
+          "label": "t:sections.global.section.width.options.page.label"
+        },
+        {
+          "value": "max-w-fluid",
+          "label": "t:sections.global.section.width.options.fluid.label"
+        }
+      ],
+      "default": "max-w-page"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "scheme-1",
+      "label": "t:sections.global.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "spacing_top",
+      "label": "t:sections.global.spacing.spacing_top.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "No"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "spacing_bottom",
+      "label": "t:sections.global.spacing.spacing_bottom.label",
+      "options": [
+        {
+          "value": "0",
+          "label": "No"
+        },
+        {
+          "value": "1",
+          "label": "S"
+        },
+        {
+          "value": "2",
+          "label": "M"
+        },
+        {
+          "value": "4",
+          "label": "L"
+        },
+        {
+          "value": "6",
+          "label": "XL"
+        }
+      ],
+      "default": "2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "step_title",
+          "label": "Step Title",
+          "default": "<h3>Step Title</h3>"
+        },
+        {
+          "type": "textarea",
+          "id": "step_description",
+          "label": "Step Description",
+          "default": "<p>Step description goes here.</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "step_image",
+          "label": "Step Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Steps Slider with Heading",
+      "category": "Custom",
+      "settings": {
+        "heading_desktop": "<h2><span>3</span><br>Simple Steps</h2>",
+        "heading_mobile": "Create Endless Designs in 3 Simple Steps",
+        "background_color": "#FFFFFF"
+      },
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "step_title": "<h3>Step Title</h3>",
+            "step_description": "<p>Step description goes here.</p>",
+            "step_image": ""
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,112 @@
+.social-media-testimonials-wrapper.container {
+  text-align: center;
+  display: flex;
+  gap: 10px;
+}
+
+.social-testimonials-section button {
+  border-radius: 35px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 1rem;
+}
+
+.social-media-cta {
+  padding: 40px 25px;
+  max-width: 25%;
+  max-height: 370px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  justify-content: center;
+}
+
+.social-testimonials-section p {
+  margin: 0;
+}
+
+.social-testimonials-section .social-media-cta>* {
+  margin: 0 10px
+}
+
+.social-media-testimonials {
+  flex-grow: 1;
+  width: 70%;
+}
+
+.social-testimonials-section .swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.social-testimonials-section .swiper-slide {
+  width: calc(100% / (var(--slides-per-view)) - 10px);
+  border-radius: 10px;
+  text-align: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.social-testimonials-section .swiper:not(.swiper-initialized) .swiper-slide{
+  margin-right: 10px;
+}
+
+.social-testimonials-section .swiper-slide img {
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  aspect-ratio: 1;
+}
+
+.social-media-cta h2 {
+  font-size: 27px;
+}
+
+.social-media-cta__text {
+  font-size: 16px;
+}
+
+@media (max-width: 1200px) {
+  .social-media-cta {
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .social-media-cta h2 {
+    font-size: 20px;
+  }
+
+  .social-testimonials-section button,
+  .social-media-cta__text {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .social-testimonials-section .swiper-slide {
+    width: calc(100% / (var(--slides-per-view-mobile)) - 10px);
+  }
+  
+  .social-media-testimonials-wrapper.container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .social-media-cta {
+    max-width: 100%;
+    max-height: none;
+    padding: 30px calc((100% - 500px) / 2);
+  }
+
+  .social-media-testimonials {
+    width: 100%;
+  }
+}
+
+.social-media-testimonials-wrapper .swiper-wrapper {
+  transition-timing-function: linear;
+}

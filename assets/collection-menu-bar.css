@@ -1,0 +1,99 @@
+.collection-menu {
+  padding-block-start: calc(var(--section-spacing-unit-size) * {{section.settings.spacing_top}});
+  padding-block-end: calc(var(--section-spacing-unit-size) * {{section.settings.spacing_bottom}});
+}
+
+.collection-menu__list {
+  display: flex;
+  gap: var(--spacing-4);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collection-menu__item {
+  margin: 0;
+}
+
+.collection-menu__link {
+  display: inline-block;
+  padding: var(--spacing-3) var(--spacing-6);
+  border-radius: 999px;
+  text-decoration: none;
+  border: 0.1rem solid rgba(var(--color-outlined-button-text), 0.08);
+  color: rgb(var(--color-link));
+  background: transparent;
+  font-size: var(--font-size-static-lg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collection-menu__desktop .collection-menu__link:hover,
+  .collection-menu__desktop .collection-menu__link:focus {
+    background: rgba(var(--color-filled-button));
+    color: rgb(var(--color-filled-button-text));
+    border-color: rgba(var(--color-filled-button), 0.12);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    text-decoration: none;
+  }
+
+  .collection-menu__desktop .collection-menu__link--active:hover {
+    background: rgb(var(--color-filled-button));
+    filter: brightness(0.95);
+    border-color: transparent;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  }
+}
+
+.collection-menu__link--active {
+  background: rgb(var(--color-filled-button));
+  color: rgb(var(--color-filled-button-text));
+  border-color: transparent;
+}
+
+.collection-menu__mobile-scroll {
+  display: flex;
+  gap: var(--spacing-4);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.collection-menu__mobile-item {
+  flex: 0 0 auto;
+  width: 7.5rem;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.collection-menu__mobile-image {
+  margin-inline: auto;
+  border-radius: 100%;
+  overflow: hidden;
+  display: block;
+}
+
+.collection-menu__mobile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.collection-menu__mobile-title {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: var(--font-size-static-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+
+@media (max-width: 749px) {
+  .collection-menu .container {
+    padding-right: 0;
+  }
+}

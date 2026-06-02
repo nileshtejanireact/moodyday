@@ -1,0 +1,19 @@
+<div class="how-to-use">
+  {% for metaobject in product.metafields.custom.how_to_use.value %}
+    {% if metaobject.image != blank or metaobject.text != blank %}
+      <div class="how-to-use-item">
+        {% if metaobject.image %}
+          {{ metaobject.image | image_url: width: 150 | image_tag: loading: 'lazy', fetchpriority: 'low' }}
+        {% endif %}
+        {% if metaobject.text %}
+          <p>
+            {% unless metaobject.text contains 'IMPORTANT:' -%}
+              <span>Step {{ forloop.index }}:</span>
+            {%- endunless %}
+            {{ metaobject.text }}
+          </p>
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>

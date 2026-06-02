@@ -1,0 +1,55 @@
+{% if section.blocks.size > 0 %}
+  <script>
+    window.discountProduct = window.discountProduct || []
+    {% for block in section.blocks %}
+      window.discountProduct.push({
+        variantId: {{ all_products[block.settings.product].selected_or_first_available_variant.id | json}},
+        discountCode: {{ block.settings.discount_code | json }},
+        productHandle: {{ block.settings.product.handle | json }},
+        parentProductId: {{ block.settings.parent_product.id | json }},
+        noParentProduct: {{ block.settings.noParentProduct | json }}
+      });
+    {% endfor %}
+  </script>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Product Discount Groups",
+    "settings": [
+    ],
+    "blocks": [
+      {
+        "type": "product_discount",
+        "name": "Product Discount",
+        "settings": [
+          {
+            "type": "text",
+            "id": "discount_code",
+            "label": "Discount Code"
+          }, {
+            "type": "product",
+            "id": "product",
+            "label": "Select Product"
+          }, {
+            "type": "product",
+            "id": "parent_product",
+            "label": "Parent Product",
+            "info": "Select Parent Product in case of Buy X Get Y Discounts"
+          }, {
+            "type": "checkbox",
+            "id": "noParentProduct",
+            "label": "Applicable without Parent Product",
+            "default": true
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Product Discount Groups",
+        "category": "Sitewide"
+      }
+    ]
+  }
+{% endschema %}
