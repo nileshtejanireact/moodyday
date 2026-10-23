@@ -53,14 +53,14 @@
             {%- if card_image_mobile == blank -%}
               {%- assign desktop_image_class = '' -%}
             {%- endif -%}
-            {%- render 'image', image: card_image, class: desktop_image_class, alt: text | escape -%}
+            {%- render 'image', image: card_image, class: desktop_image_class, alt: text -%}
           {%- endif -%}
           {%- if card_image_mobile -%}
             {%- assign mobile_image_class = 'medium-hide' -%}
             {%- if card_image == blank -%}
               {%- assign mobile_image_class = '' -%}
             {%- endif -%}
-            {%- render 'image', image: card_image_mobile, alt: text | escape, class: mobile_image_class -%}
+            {%- render 'image', image: card_image_mobile, alt: text, class: mobile_image_class -%}
           {%- endif -%}
         </div>
       {%- endif -%}
@@ -88,3 +88,20 @@
     </div>
   </div>
 {%- endif -%}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: card_image, class: desktop_image_class, alt: text
+    | escape -%}"
+  to: "{%- render 'image', image: card_image, class: desktop_image_class, alt: text
+    -%}"
+  position: 1781..1861
+- from: "{%- render 'image', image: card_image_mobile, alt: text | escape, class:
+    mobile_image_class -%}"
+  to: "{%- render 'image', image: card_image_mobile, alt: text, class: mobile_image_class
+    -%}"
+  position: 2121..2207
+{% endcomment %}

@@ -31,7 +31,7 @@
             <div class="text--label rte">
               <span class="customer-review-card__stars" aria-label="5 stars">
                 {%- for i in (1..5) -%}
-                  {% render 'icon': icon_name: 'theme-star-filled' %}
+                  {% render 'icon', icon_name: 'theme-star-filled' %}
                 {%- endfor -%}
               </span>
               <span>{{ section.settings.summary }}</span>
@@ -91,7 +91,7 @@
                       <div class="customer-review-card__location text-subdued">{{ block.settings.location }}</div>
                       <span class="customer-review-card__stars" aria-label="5 stars">
                         {%- for i in (1..5) -%}
-                          {% render 'icon': icon_name: 'theme-star-filled' %}
+                          {% render 'icon', icon_name: 'theme-star-filled' %}
                         {%- endfor -%}
                       </span>
                     </div>
@@ -385,3 +385,16 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'icon': icon_name: 'theme-star-filled' %}"
+  to: "{% render 'icon', icon_name: 'theme-star-filled' %}"
+  position: 1787..1838
+- from: "{% render 'icon': icon_name: 'theme-star-filled' %}"
+  to: "{% render 'icon', icon_name: 'theme-star-filled' %}"
+  position: 4687..4738
+{% endcomment %}

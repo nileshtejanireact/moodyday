@@ -66,11 +66,11 @@
             <div class="grid__item section__media">
               {%- if block.settings.image != blank -%}
                 <div class="media{% if block.settings.image_mobile %} small-hide{% endif %}">
-                  {%- render 'image', image: block.settings.image, alt: block.settings.image.alt | escape -%}
+                  {%- render 'image', image: block.settings.image, alt: block.settings.image.alt -%}
                 </div>
                 {%- if block.settings.image_mobile != blank -%}
                   <div class="media small-up-hide">
-                    {%- render 'image', image: block.settings.image_mobile, alt: block.settings.image.alt | escape -%}
+                    {%- render 'image', image: block.settings.image_mobile, alt: block.settings.image.alt -%}
                   </div>
                 {%- endif -%}
               {%- else -%}
@@ -572,4 +572,20 @@
     }
   ]
 }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: block.settings.image, alt: block.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: block.settings.image, alt: block.settings.image.alt
+    -%}"
+  position: 3003..3085
+- from: "{%- render 'image', image: block.settings.image_mobile, alt: block.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: block.settings.image_mobile, alt: block.settings.image.alt
+    -%}"
+  position: 3245..3334
+{%- endcomment -%}

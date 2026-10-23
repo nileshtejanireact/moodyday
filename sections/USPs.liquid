@@ -47,11 +47,11 @@
         {%- if section.settings.image != blank -%}
           {%- if section.settings.image_mobile != blank -%}
             <div class="media small-up-hide">
-              {%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt | escape -%}
+              {%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt -%}
             </div>
           {%- endif -%}
           <div class="media {% if section.settings.image_mobile != blank %}small-hide{% endif %}">
-            {%- render 'image', image: section.settings.image, alt: section.settings.image.alt | escape -%}
+            {%- render 'image', image: section.settings.image, alt: section.settings.image.alt -%}
           </div>
         {%- else -%}
           <div class="media">
@@ -580,3 +580,20 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt
+    -%}"
+  position: 2603..2696
+- from: "{%- render 'image', image: section.settings.image, alt: section.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: section.settings.image, alt: section.settings.image.alt
+    -%}"
+  position: 2851..2937
+{% endcomment %}

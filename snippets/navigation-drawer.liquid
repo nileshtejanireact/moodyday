@@ -63,7 +63,7 @@
                   {% endif %}
                   {% if block.settings.image != blank %}
                     <div class="media media--overlay card__media">
-                      {%- render 'image', image: block.settings.image, alt: block.settings.image.alt | escape -%}
+                      {%- render 'image', image: block.settings.image, alt: block.settings.image.alt -%}
                     </div>
                   {% endif %}
                 </a>
@@ -213,7 +213,7 @@
                               <div class="card header__card header__card-text color-{{ block.settings.color_scheme }} block-{{ block.id }} {{ show_on_class }}">
                                 {%- if block.settings.image != blank -%}
                                   <div class="media media--overlay card__media media--{{ block.settings.card_media_aspect_ratio }}">
-                                    {%- render 'image', image: block.settings.image, alt: block.settings.image.alt | escape -%}
+                                    {%- render 'image', image: block.settings.image, alt: block.settings.image.alt -%}
                                   </div>
                                 {%- endif -%}
 
@@ -305,11 +305,7 @@
                 {%- if section.settings.country_drawer_navigation_menu -%}
                   <li class="drawer__subs-item">
                     <menu-drawer class="drawer">
-                      {%- render 'country-drawer',
-                        button_class: ' drawer__subs-link',
-                        section: section,
-                        append_id: 'header-drawer-' | append: section.id
-                      -%}
+                      {%- render 'country-drawer', button_class: ' drawer__subs-link', section: section, append_id: 'header-drawer-', append: section.id -%}
                     </menu-drawer>
                   </li>
                 {%- endif -%}
@@ -336,4 +332,29 @@
   <div class="header__utils-item header__utils-item--search header__utils-item--mobile large-up-hide">
     {%- render 'search-drawer', append_id: 'header' -%}
   </div>
-</div>
+</div>{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: block.settings.image, alt: block.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: block.settings.image, alt: block.settings.image.alt
+    -%}"
+  position: 3211..3293
+- from: "{%- render 'image', image: block.settings.image, alt: block.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: block.settings.image, alt: block.settings.image.alt
+    -%}"
+  position: 11630..11712
+- from: |-
+    {%- render 'country-drawer',
+                            button_class: ' drawer__subs-link',
+                            section: section,
+                            append_id: 'header-drawer-' | append: section.id
+                          -%}
+  to: "{%- render 'country-drawer', button_class: ' drawer__subs-link', section: section,
+    append_id: 'header-drawer-', append: section.id -%}"
+  position: 16195..16329
+{%- endcomment -%}

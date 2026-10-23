@@ -37,13 +37,13 @@
           <div class="section__media media">
             {%- if has_mobile_media -%}
               <div class="small-hide">
-                {%- render 'image', image: section.settings.image, alt: section.settings.image.alt, sizes: '100vw' | escape -%}
+                {%- render 'image', image: section.settings.image, alt: section.settings.image.alt, sizes: '100vw' -%}
               </div>
               <div class="medium-hide large-up-hide">
-                {%- render 'image', image: section.settings.image_mobile, alt: section.settings.image_mobile.alt, sizes: '100vw' | escape -%}
+                {%- render 'image', image: section.settings.image_mobile, alt: section.settings.image_mobile.alt, sizes: '100vw' -%}
               </div>
             {%- else -%}
-              {%- render 'image', image: section.settings.image, alt: section.settings.image.alt, sizes: '100vw' | escape -%}
+              {%- render 'image', image: section.settings.image, alt: section.settings.image.alt, sizes: '100vw' -%}
             {%- endif -%}
           </div>
         </div>
@@ -327,4 +327,25 @@
     }
   ]
 }
-{%- endschema -%}
+{%- endschema -%}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: section.settings.image, alt: section.settings.image.alt,
+    sizes: '100vw' | escape -%}"
+  to: "{%- render 'image', image: section.settings.image, alt: section.settings.image.alt,
+    sizes: '100vw' -%}"
+  position: 1385..1487
+- from: "{%- render 'image', image: section.settings.image_mobile, alt: section.settings.image_mobile.alt,
+    sizes: '100vw' | escape -%}"
+  to: "{%- render 'image', image: section.settings.image_mobile, alt: section.settings.image_mobile.alt,
+    sizes: '100vw' -%}"
+  position: 1579..1695
+- from: "{%- render 'image', image: section.settings.image, alt: section.settings.image.alt,
+    sizes: '100vw' | escape -%}"
+  to: "{%- render 'image', image: section.settings.image, alt: section.settings.image.alt,
+    sizes: '100vw' -%}"
+  position: 1756..1858
+{%- endcomment -%}

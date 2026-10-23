@@ -24,7 +24,7 @@
   <div class="section-reviews-slider layout--{{ section.settings.card_layout }} js-animation-fade-in">
     {%- if section.settings.image_background != blank -%}
       <div class="section__media media">
-        {%- render 'image', image: section.settings.image_background, alt: section.settings.image.alt | escape -%}
+        {%- render 'image', image: section.settings.image_background, alt: section.settings.image.alt -%}
       </div>
     {%- endif -%}
     <div 
@@ -134,7 +134,7 @@
                         if block.settings.media_type == 'video' and block.settings.video != blank
                           echo block.settings.video | video_tag: image_size: '600x', controls: true, playsinline: true
                         elsif block.settings.media_type == 'image' and block.settings.image != blank
-                          render 'image', image: block.settings.image alt: block.settings.image.alt | escape
+                          render 'image', image: block.settings.image, alt: block.settings.image.alt
                         else
                           echo 'image' | placeholder_svg_tag: 'placeholder-svg'
                         endif
@@ -685,4 +685,20 @@
     }
   ]
 }
-{%- endschema -%}
+{%- endschema -%}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: section.settings.image_background, alt: section.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: section.settings.image_background, alt: section.settings.image.alt
+    -%}"
+  position: 1274..1371
+- from: "                          render 'image', image: block.settings.image alt:
+    block.settings.image.alt | escape"
+  to: "                          render 'image', image: block.settings.image, alt:
+    block.settings.image.alt"
+  position: 6274..6374
+{%- endcomment -%}

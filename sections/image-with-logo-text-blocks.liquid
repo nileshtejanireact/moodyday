@@ -59,7 +59,7 @@
   <div class="section-image-logo-with-text__inner section-image-logo-with-text__{{ section.settings.layout }} container {{ section.settings.section_width }} {% if section.settings.section_width == 'max-w-full' %} section--full{% endif %}{% if section.settings.mobile_section_width_narrow %} container--narrow{% endif %}">
     <div class="section-image-logo-with-text__media media section__media-{{ section.settings.media_position }}-desktop section__media-{{ section.settings.mobile_media_position }}-mobile" style="--aspect-ratio: {{ aspect_ratio }};">
       {%- if section.settings.image != blank -%}
-        {%- render 'image', image: section.settings.image, sizes: 'auto', alt: section.settings.image.alt | escape -%}
+        {%- render 'image', image: section.settings.image, sizes: 'auto', alt: section.settings.image.alt -%}
       {%- else -%}
         {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
       {%- endif -%}
@@ -81,7 +81,7 @@
               <div class="section-image-logo-with-text__logo-svg"{% if block.settings.icon_size == 'custom' %} style="--custom-icon-width: {{ block.settings.custom_icon_width }}px;"{% endif %}>{{ block.settings.svg }}</div>
             {%- elsif block.settings.logo != blank -%}
               <div class="section-image-logo-with-text__logo-image"{% if block.settings.icon_size == 'custom' %} style="--custom-icon-width: {{ block.settings.custom_icon_width }}px;"{% endif %}>
-                {%- render 'image', image: block.settings.logo, alt: block.settings.logo.alt | escape -%}
+                {%- render 'image', image: block.settings.logo, alt: block.settings.logo.alt -%}
               </div>
             {%- endif -%}
             <div class="section-image-logo-with-text__logo-content">
@@ -647,4 +647,20 @@
     }
   ]
 }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: section.settings.image, sizes: 'auto', alt: section.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: section.settings.image, sizes: 'auto', alt: section.settings.image.alt
+    -%}"
+  position: 2907..3008
+- from: "{%- render 'image', image: block.settings.logo, alt: block.settings.logo.alt
+    | escape -%}"
+  to: "{%- render 'image', image: block.settings.logo, alt: block.settings.logo.alt
+    -%}"
+  position: 4761..4841
+{%- endcomment -%}

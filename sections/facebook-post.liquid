@@ -65,7 +65,7 @@
                     echo section_first_block.settings.video | video_tag: image_size: '600x', controls: true, playsinline: true
                     echo '<div class="media__play-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><path fill="currentColor" d="M40 0a40 40 0 1040 40A40 40 0 0040 0zM26 61.56V18.44L64 40z"></path></svg></div>'
                   elsif section_first_block.settings.media_type == 'image' and section_first_block.settings.image != blank
-                    render 'image', image: section_first_block.settings.image alt: block.settings.image.alt | escape
+                    render 'image', image: section_first_block.settings.image, alt: block.settings.image.alt
                   else
                     echo 'image' | placeholder_svg_tag: 'placeholder-svg'
                   endif
@@ -82,7 +82,7 @@
                         echo block.settings.video | video_tag: image_size: '600x', controls: true, playsinline: true
                         echo '<div class="media__play-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><path fill="currentColor" d="M40 0a40 40 0 1040 40A40 40 0 0040 0zM26 61.56V18.44L64 40z"></path></svg></div>'
                       elsif block.settings.media_type == 'image' and block.settings.image != blank
-                        render 'image', image: block.settings.image alt: block.settings.image.alt | escape
+                        render 'image', image: block.settings.image, alt: block.settings.image.alt
                       else
                         echo 'image' | placeholder_svg_tag: 'placeholder-svg'
                       endif
@@ -409,4 +409,19 @@
     }
   ]
 }
-{%- endschema -%}
+{%- endschema -%}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "                    render 'image', image: section_first_block.settings.image
+    alt: block.settings.image.alt | escape"
+  to: "                    render 'image', image: section_first_block.settings.image,
+    alt: block.settings.image.alt"
+  position: 4178..4286
+- from: "                        render 'image', image: block.settings.image alt:
+    block.settings.image.alt | escape"
+  to: "                        render 'image', image: block.settings.image, alt: block.settings.image.alt"
+  position: 5229..5327
+{%- endcomment -%}

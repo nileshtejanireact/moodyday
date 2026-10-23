@@ -474,7 +474,7 @@
           {%- when 'step_4'-%}
             <div class="bundle-product__featured-bundle">
               <div class="featured-bundle__media media" data-step-featured-bundle-media>
-                {%- render 'image', image: selected_bundle_variant.featured_media.preview_image, alt: selected_bundle_product.title | escape -%}
+                {%- render 'image', image: selected_bundle_variant.featured_media.preview_image, alt: selected_bundle_product.title -%}
               </div>
               <div class="featured-bundle__information">
                 <h3 class="featured-bundle__title" data-step-featured-bundle-title>{{ selected_bundle_product.title }}</h3>
@@ -519,7 +519,7 @@
             <div class="bundle-products__reviews">
               {%- if block.settings.review_image != blank -%}
                 <div class="bundle-products__reviews-media media">
-                  {%- render 'image', image: block.settings.review_image , alt: block.settings.review_image.alt | escape -%}
+                  {%- render 'image', image: block.settings.review_image, alt: block.settings.review_image.alt -%}
                 </div>
               {%- endif -%}
               <div class="bundle-products__reviews-text">
@@ -1305,4 +1305,20 @@
     }
   ]
 }
-{%- endschema -%}
+{%- endschema -%}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: selected_bundle_variant.featured_media.preview_image,
+    alt: selected_bundle_product.title | escape -%}"
+  to: "{%- render 'image', image: selected_bundle_variant.featured_media.preview_image,
+    alt: selected_bundle_product.title -%}"
+  position: 23232..23351
+- from: "{%- render 'image', image: block.settings.review_image , alt: block.settings.review_image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: block.settings.review_image, alt: block.settings.review_image.alt
+    -%}"
+  position: 25835..25931
+{%- endcomment -%}

@@ -53,10 +53,10 @@
             assign image_class = 'small-hide'
           endif 
 
-          render 'image', image: section.settings.image, class: image_class, alt: section.settings.image.alt | escape
+          render 'image', image: section.settings.image, class: image_class, alt: section.settings.image.alt
 
           if section.settings.image_mobile != blank
-            render 'image', image: section.settings.image_mobile, class: 'small-up-hide', alt: section.settings.image.alt | escape
+            render 'image', image: section.settings.image_mobile, class: 'small-up-hide', alt: section.settings.image.alt
           endif
         else
           echo 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg'
@@ -770,4 +770,20 @@
     }
   ]
 }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "          render 'image', image: section.settings.image, class: image_class,
+    alt: section.settings.image.alt | escape"
+  to: "          render 'image', image: section.settings.image, class: image_class,
+    alt: section.settings.image.alt"
+  position: 2268..2376
+- from: "            render 'image', image: section.settings.image_mobile, class:
+    'small-up-hide', alt: section.settings.image.alt | escape"
+  to: "            render 'image', image: section.settings.image_mobile, class: 'small-up-hide',
+    alt: section.settings.image.alt"
+  position: 2430..2551
+{%- endcomment -%}

@@ -54,14 +54,14 @@
             {%- if section.settings.image != blank -%}
               {%- if has_mobile_media -%}
                 <div class="media small-up-hide" style="--aspect-ratio: {{ section.settings.image_aspect_ratio }};">
-                  {%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt | escape -%}
+                  {%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt -%}
                 </div>
               {%- endif -%}
               <div
                 class="media {% if has_mobile_media %}small-hide{% endif %}"
                 style="--aspect-ratio: {{ section.settings.image_aspect_ratio }};"
               >
-                {%- render 'image', image: section.settings.image, alt: section.settings.image.alt | escape -%}
+                {%- render 'image', image: section.settings.image, alt: section.settings.image.alt -%}
               </div>
             {%- else -%}
               <div class="media">
@@ -467,3 +467,20 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt
+    -%}"
+  position: 2968..3061
+- from: "{%- render 'image', image: section.settings.image, alt: section.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: section.settings.image, alt: section.settings.image.alt
+    -%}"
+  position: 3324..3410
+{% endcomment %}

@@ -34,7 +34,7 @@
       <a href="{{- line_item.url -}}" class="cart-item__link{% for property in line_item.properties %}{% if property.first == 'free_color' and property.last == 'true' %} free_color_cart{% endif %}{% endfor %}">
         <span class="visually-hidden">{{- line_item.title | escape -}}</span>
         <div class="media">
-          {%- render 'image', image: line_item.image, loading: 'lazy', fetchpriority: 'low', image_url_width: 550, alt: line_item.image.alt | escape -%}
+          {%- render 'image', image: line_item.image, loading: 'lazy', fetchpriority: 'low', image_url_width: 550, alt: line_item.image.alt -%}
         </div>
       </a>
     {%- endif -%}
@@ -297,7 +297,7 @@
         <a href="{{- line_item.url -}}" class="cart-item__link{% for property in line_item.properties %}{% if property.first == 'free_color' and property.last == 'true' %} free_color_cart{% endif %}{% endfor %}">
           <span class="visually-hidden">{{- line_item.title | escape -}}</span>
           <div class="media">
-            {%- render 'image', image: line_item.image, loading: 'lazy', fetchpriority: 'low', image_url_width: 550, alt: line_item.image.alt | escape -%}
+            {%- render 'image', image: line_item.image, loading: 'lazy', fetchpriority: 'low', image_url_width: 550, alt: line_item.image.alt -%}
           </div>
         </a>
       {%- endif -%}
@@ -574,3 +574,20 @@
     </div>
   </div>
 {%- endif -%}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: line_item.image, loading: 'lazy', fetchpriority:
+    'low', image_url_width: 550, alt: line_item.image.alt | escape -%}"
+  to: "{%- render 'image', image: line_item.image, loading: 'lazy', fetchpriority:
+    'low', image_url_width: 550, alt: line_item.image.alt -%}"
+  position: 1625..1758
+- from: "{%- render 'image', image: line_item.image, loading: 'lazy', fetchpriority:
+    'low', image_url_width: 550, alt: line_item.image.alt | escape -%}"
+  to: "{%- render 'image', image: line_item.image, loading: 'lazy', fetchpriority:
+    'low', image_url_width: 550, alt: line_item.image.alt -%}"
+  position: 12891..13024
+{% endcomment %}

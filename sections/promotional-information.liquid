@@ -69,11 +69,11 @@
             {%- if section.settings.image != blank -%}
               {%- if has_mobile_media -%}
                 <div class="media small-up-hide">
-                  {%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt | escape -%}
+                  {%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt -%}
                 </div>
               {%- endif -%}
               <div class="media {% if has_mobile_media %}small-hide{% endif %}">
-                {%- render 'image', image: section.settings.image, alt: section.settings.image.alt | escape -%}
+                {%- render 'image', image: section.settings.image, alt: section.settings.image.alt -%}
               </div>
             {%- else -%}
               <div class="media">
@@ -175,7 +175,7 @@
                       style="--image-width: {{ block.settings.image_width }}px;"
                       {{ block.shopify_attributes }}
                     >
-                      {%- render 'image', image: block.settings.image, alt: block.settings.image.alt | escape -%}
+                      {%- render 'image', image: block.settings.image, alt: block.settings.image.alt -%}
                     </div>
                   {%- endif -%}
 
@@ -1102,3 +1102,25 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt
+    -%}"
+  position: 2671..2764
+- from: "{%- render 'image', image: section.settings.image, alt: section.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: section.settings.image, alt: section.settings.image.alt
+    -%}"
+  position: 2913..2999
+- from: "{%- render 'image', image: block.settings.image, alt: block.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: block.settings.image, alt: block.settings.image.alt
+    -%}"
+  position: 8787..8869
+{% endcomment %}

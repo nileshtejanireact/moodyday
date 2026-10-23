@@ -89,7 +89,7 @@
 
                   {%- if mobile_image != null -%}
                     {%- capture mobile_img -%}
-                        {%- render 'image', image: mobile_image, loading: 'eager', fetchpriority: 'low', preload: false, alt: mobile_alt | escape -%}
+                        {%- render 'image', image: mobile_image, loading: 'eager', fetchpriority: 'low', preload: false, alt: mobile_alt -%}
                     {%- endcapture -%}
                     {{ mobile_img }}
                   {%- else -%}
@@ -248,3 +248,15 @@
   ]
 }
 {%- endschema -%}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: mobile_image, loading: 'eager', fetchpriority:
+    'low', preload: false, alt: mobile_alt | escape -%}"
+  to: "{%- render 'image', image: mobile_image, loading: 'eager', fetchpriority: 'low',
+    preload: false, alt: mobile_alt -%}"
+  position: 4192..4308
+{% endcomment %}

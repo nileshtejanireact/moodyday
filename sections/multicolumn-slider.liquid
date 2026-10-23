@@ -28,7 +28,7 @@
   <div class="section-multicolumn-slider {{ section.settings.section_layout }} js-animation-fade-in">
     {%- if section.settings.image_background != blank -%}
       <div class="section__media media">
-        {%- render 'image', image: section.settings.image_background, alt: section.settings.image_background.alt | escape -%}
+        {%- render 'image', image: section.settings.image_background, alt: section.settings.image_background.alt -%}
       </div>
     {%- endif -%}
 
@@ -556,4 +556,15 @@
     }
   ]
 }
-{%- endschema -%}
+{%- endschema -%}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: section.settings.image_background, alt: section.settings.image_background.alt
+    | escape -%}"
+  to: "{%- render 'image', image: section.settings.image_background, alt: section.settings.image_background.alt
+    -%}"
+  position: 1244..1352
+{%- endcomment -%}

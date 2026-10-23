@@ -53,10 +53,10 @@
               assign image_class ='small-hide'
             endif
           -%}
-          {%- render 'image', image: section.settings.image, class: image_class, alt: section.settings.image.alt | escape -%}
+          {%- render 'image', image: section.settings.image, class: image_class, alt: section.settings.image.alt -%}
 
           {%- if section.settings.image_mobile != blank -%}
-            {%- render 'image', image: section.settings.image_mobile, class: 'medium-hide large-up-hide', alt: section.settings.image_mobile.alt | escape -%}
+            {%- render 'image', image: section.settings.image_mobile, class: 'medium-hide large-up-hide', alt: section.settings.image_mobile.alt -%}
           {%- endif -%}
 
           {%- if section.settings.link != blank or section.settings.link_attributes != blank -%}
@@ -427,3 +427,20 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: section.settings.image, class: image_class, alt:
+    section.settings.image.alt | escape -%}"
+  to: "{%- render 'image', image: section.settings.image, class: image_class, alt:
+    section.settings.image.alt -%}"
+  position: 2042..2148
+- from: "{%- render 'image', image: section.settings.image_mobile, class: 'medium-hide
+    large-up-hide', alt: section.settings.image_mobile.alt | escape -%}"
+  to: "{%- render 'image', image: section.settings.image_mobile, class: 'medium-hide
+    large-up-hide', alt: section.settings.image_mobile.alt -%}"
+  position: 2222..2358
+{% endcomment %}

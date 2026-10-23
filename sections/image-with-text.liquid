@@ -152,11 +152,11 @@
             {%- if section.settings.image != blank and section.settings.video == blank -%}
               {%- if has_mobile_media -%}
                 <div class="media small-up-hide">
-                  {%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt | escape -%}
+                  {%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt -%}
                 </div>
               {%- endif -%}
               <div class="media {% if has_mobile_media %}small-hide{% endif %}">
-                {%- render 'image', image: section.settings.image, alt: section.settings.image.alt | escape -%}
+                {%- render 'image', image: section.settings.image, alt: section.settings.image.alt -%}
               </div>
             {%- elsif section.settings.video != blank -%}
               <div class="media">
@@ -311,7 +311,7 @@
                         </div>
                       {%- elsif block.settings.logo != blank -%}
                         <div class="section__logo-image">
-                          {%- render 'image', image: block.settings.logo, alt: block.settings.logo.alt | escape -%}
+                          {%- render 'image', image: block.settings.logo, alt: block.settings.logo.alt -%}
                         </div>
                       {%- endif -%}
                     </div>
@@ -369,7 +369,7 @@
                       style="--image-width: {{ block.settings.image_width }}px;"
                       {{ block.shopify_attributes }}
                     >
-                      {%- render 'image', image: block.settings.image, alt: block.settings.image.alt | escape -%}
+                      {%- render 'image', image: block.settings.image, alt: block.settings.image.alt -%}
                     </div>
                   {%- endif -%}
                   
@@ -1763,3 +1763,30 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: section.settings.image_mobile, alt: section.settings.image.alt
+    -%}"
+  position: 7846..7939
+- from: "{%- render 'image', image: section.settings.image, alt: section.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: section.settings.image, alt: section.settings.image.alt
+    -%}"
+  position: 8088..8174
+- from: "{%- render 'image', image: block.settings.logo, alt: block.settings.logo.alt
+    | escape -%}"
+  to: "{%- render 'image', image: block.settings.logo, alt: block.settings.logo.alt
+    -%}"
+  position: 16554..16634
+- from: "{%- render 'image', image: block.settings.image, alt: block.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: block.settings.image, alt: block.settings.image.alt
+    -%}"
+  position: 19668..19750
+{% endcomment %}

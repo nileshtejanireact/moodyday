@@ -227,7 +227,7 @@
                       style="--image-width: {{ block.settings.image_width }}px;"
                       {{ block.shopify_attributes }}
                     >
-                      {%- render 'image', image: block.settings.image, alt: block.settings.image.alt | escape -%}
+                      {%- render 'image', image: block.settings.image, alt: block.settings.image.alt -%}
                     </div>
                   {%- endif -%}
                 
@@ -253,11 +253,11 @@
                   <div id="{{ block.id }}" class="section-full-width-banner__buttons max-w-sm {{ section.settings.content_position_horizontal }}">
                     {%- liquid
                       if block.settings.button_label_1 != blank and block.settings.button_link_1 != blank
-                        render 'button', type: 'link', class: 'button section-full-width-banner__button', button_style: block.settings.button_style_1 | default: 'default', value: block.settings.button_label_1, href: block.settings.button_link_1, color_scheme: block.settings.color_scheme_first_button
+                        render 'button', type: 'link', class: 'button section-full-width-banner__button', button_style: block.settings.button_style_1, default: 'default', value: block.settings.button_label_1, href: block.settings.button_link_1, color_scheme: block.settings.color_scheme_first_button
                       endif
 
                       if block.settings.button_label_2 != blank and block.settings.button_link_2 != blank
-                        render 'button', type: 'link', class: 'button section-full-width-banner__button', button_style: block.settings.button_style_2 | default: 'default', value: block.settings.button_label_2, href: block.settings.button_link_2, color_scheme: block.settings.color_scheme_second_button
+                        render 'button', type: 'link', class: 'button section-full-width-banner__button', button_style: block.settings.button_style_2, default: 'default', value: block.settings.button_label_2, href: block.settings.button_link_2, color_scheme: block.settings.color_scheme_second_button
                       endif
                     -%}
                   </div>
@@ -1510,3 +1510,29 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'image', image: block.settings.image, alt: block.settings.image.alt
+    | escape -%}"
+  to: "{%- render 'image', image: block.settings.image, alt: block.settings.image.alt
+    -%}"
+  position: 11692..11774
+- from: "                        render 'button', type: 'link', class: 'button section-full-width-banner__button',
+    button_style: block.settings.button_style_1 | default: 'default', value: block.settings.button_label_1,
+    href: block.settings.button_link_1, color_scheme: block.settings.color_scheme_first_button"
+  to: "                        render 'button', type: 'link', class: 'button section-full-width-banner__button',
+    button_style: block.settings.button_style_1, default: 'default', value: block.settings.button_label_1,
+    href: block.settings.button_link_1, color_scheme: block.settings.color_scheme_first_button"
+  position: 13033..13332
+- from: "                        render 'button', type: 'link', class: 'button section-full-width-banner__button',
+    button_style: block.settings.button_style_2 | default: 'default', value: block.settings.button_label_2,
+    href: block.settings.button_link_2, color_scheme: block.settings.color_scheme_second_button"
+  to: "                        render 'button', type: 'link', class: 'button section-full-width-banner__button',
+    button_style: block.settings.button_style_2, default: 'default', value: block.settings.button_label_2,
+    href: block.settings.button_link_2, color_scheme: block.settings.color_scheme_second_button"
+  position: 13468..13768
+{% endcomment %}
