@@ -1,0 +1,1069 @@
+{%- comment -%}
+  ========================================================
+  TSHIRT FACTORY INDIA — MASTER GOOGLE STRUCTURED DATA & SEO ENGINE
+  100% Google Rich Snippets & Schema.org Compliant
+  1. ClothingStore / LocalBusiness & Organization Schema
+  2. WebSite & Sitelinks SearchBox Schema
+  3. SiteNavigationElement (Mega Menu & Core Navigation Schema)
+  4. Product & Offer Schema (Price, Availability, AggregateRating)
+  5. BlogPosting / Article Schema (Headline, Author, Dates, Publisher)
+  6. FAQPage Schema (SERP Accordion Rich Snippets)
+  7. BreadcrumbList Schema (Hierarchy Silos)
+  8. Geotargeted Hreflang Multi-Country Alternate Tags
+  ========================================================
+{%- endcomment -%}
+
+{%- liquid
+  assign current_country = localization.country.iso_code | default: 'IN'
+  assign shop_url = shop.url
+  assign canonical = canonical_url | default: shop_url
+  assign t_name = template | split: '.' | first
+
+  assign is_domestic = false
+  if current_country == 'IN'
+    assign is_domestic = true
+  endif
+
+  comment
+    DYNAMIC REGIONAL TITLES & DESCRIPTIONS
+  endcomment
+  if t_name == 'index'
+    if is_domestic
+      assign meta_title = "T-Shirts for Men & Women, Graphic Hoodies | TFI Surat Mill"
+      assign meta_description = "Buy t-shirts for men & women, graphic hoodies & 240 GSM oversized tees at direct Surat factory price. Retail & bulk B2B orders with COD. Express dispatch!"
+      assign meta_keywords = "tshirt for men, tshirt for women, hoodie, graphic hoodie, oversized t shirts, couple tshirt, polo t shirt, clothing manufacturers, t shirt factory near me, tshirt factory india, custom t shirts and hoodies, buy tshirts online india"
+    else
+      case current_country
+        when 'US'
+          assign meta_title = "T-Shirt Factory India | Custom Apparel Exporter USA"
+          assign meta_description = "Export-grade custom t-shirts, hoodies & polos from Surat, India to USA. Low MOQ 10 pcs, Tajima embroidery & express air shipping."
+          assign meta_keywords = "custom t shirts usa, wholesale t shirt manufacturer india to usa, custom hoodies supplier, private label apparel manufacturer usa"
+        when 'GB'
+          assign meta_title = "T-Shirt Factory India | Custom T-Shirts & Polos UK"
+          assign meta_description = "Direct mill custom apparel manufacturing for UK brands & teams. Heavyweight 240 GSM cotton, embroidery & express UK air shipping."
+          assign meta_keywords = "custom t shirt printing uk, bulk custom hoodies uk, apparel manufacturer for clothing brands uk"
+        when 'AE'
+          assign meta_title = "T-Shirt Factory India | Custom Uniforms & T-Shirts Supplier to Dubai & UAE"
+          assign meta_description = "Direct factory custom t-shirts, corporate polos, and uniforms supplied to Dubai, Abu Dhabi & GCC. Fast 3-day GCC air dispatch, tax invoices & wholesale rates."
+          assign meta_keywords = "custom t shirts dubai, corporate uniforms uae, t shirt printing supplier dubai, bulk polo shirts uae"
+        when 'AU'
+          assign meta_title = "T-Shirt Factory India | Custom Apparel & T-Shirt Manufacturer Australia"
+          assign meta_description = "Factory-direct custom printed t-shirts, oversized streetwear & athletic wear delivered to Sydney, Melbourne, Brisbane & across Australia with low MOQ 10 pcs."
+          assign meta_keywords = "custom t shirts australia, bulk merchandise manufacturer australia, custom hoodies australia"
+        when 'CA'
+          assign meta_title = "T-Shirt Factory India | Custom T-Shirts & Fleece Hoodies Canada"
+          assign meta_description = "Direct manufacturer of 350 GSM heavyweight fleece hoodies, custom printed tees, and sportswear delivered across Canada with low MOQ 10 pcs & express customs clearance."
+          assign meta_keywords = "custom t shirts canada, custom fleece hoodies canada, wholesale blank apparel canada"
+        else
+          assign meta_title = "T-Shirt Factory India | Custom Apparel Manufacturer & Worldwide Exporter"
+          assign meta_description = "Export-quality apparel manufacturing in Surat, India. 240+ GSM bio-washed cotton t-shirts, hoodies, polos & activewear with worldwide air express shipping to 50+ countries."
+          assign meta_keywords = "t shirt exporter india, custom apparel manufacturer worldwide, bulk t shirt printing export, private label clothing manufacturer india"
+      endcase
+    endif
+
+  elsif t_name == 'product'
+    assign p_title = product.title | strip
+    assign p_color = ""
+    for opt in product.options_with_values
+      assign opt_name = opt.name | downcase
+      if opt_name contains 'color' or opt_name contains 'colour' or opt_name contains 'shade'
+        assign p_color = opt.values.first
+        break
+      endif
+    endfor
+
+    if is_domestic
+      if p_color != blank
+        assign meta_title = p_title | append: " (" | append: p_color | append: ") | Direct Surat Factory Price"
+      else
+        assign meta_title = p_title | append: " | Buy Online at Direct Surat Factory Price"
+      endif
+      if meta_title.size > 58
+        assign meta_title = meta_title | truncate: 58
+      endif
+
+      assign meta_description = "Buy " | append: p_title | append: " online at direct Surat mill price. 100% bio-washed cotton, sizes XS-3XL with GST tax invoice. Express dispatch across India!"
+      if meta_description.size > 155
+        assign meta_description = meta_description | truncate: 155
+      endif
+
+      assign p_title_lower = p_title | downcase
+      if p_title_lower contains 'polo'
+        assign meta_keywords = "polo t shirt, polo tshirt for men, polo t shirts mens, buy polo t shirt online, 240 gsm polo t shirt"
+      elsif p_title_lower contains 'oversized' or p_title_lower contains 'waffle' or p_title_lower contains 'textured'
+        assign meta_keywords = "men textured waffle & oversized t shirts, oversized t shirts, 240 gsm t shirt, custom t shirts and hoodies, 220 gsm t shirt, drop shoulder tshirt, streetwear blanks"
+      elsif p_title_lower contains 'hoodie' or p_title_lower contains 'sweatshirt' or p_title_lower contains 'zipup'
+        assign meta_keywords = "hoodie, graphic hoodie, hoodies for men, graphic zipups, custom t shirts and hoodies, printed t shirts and hoodies, xxxxl hoodie for men, 350 gsm fleece"
+      elsif p_title_lower contains 'track' or p_title_lower contains 'pant' or p_title_lower contains 'bottom' or p_title_lower contains 'jogger'
+        assign meta_keywords = "men track pants & bottoms, women track pants & bottoms, cotton track pants, gym track pants, joggers"
+      elsif p_title_lower contains 'kurta'
+        assign meta_keywords = "festive kurta for men, festival kurtas for men, mens festive kurtas, ethnic kurta for men"
+      elsif p_title_lower contains 'coord' or p_title_lower contains 'co-ord'
+        assign meta_keywords = "co ord sets western, cord set for women office wear, trousers co ord sets western, women co ord sets"
+      elsif p_title_lower contains 'women' or p_title_lower contains 'girl' or p_title_lower contains 'crop'
+        assign meta_keywords = "tshirt for women, crop tshirt for girl, womens tshirt, girls black tshirt, white tshirt for women, loose tshirt for girls"
+      else
+        assign meta_keywords = "tshirt for men, cotton t shirts, cotton shirts for men, full sleeve t shirt for men, buy tshirt online, mens tshirt"
+      endif
+
+      assign p_tags_str = product.tags | join: ', '
+      if p_tags_str != blank
+        assign meta_keywords = meta_keywords | append: ", " | append: p_tags_str
+      endif
+
+    else
+      assign meta_title = p_title | append: " - Direct Factory Manufacturer | TFI Surat"
+      if meta_title.size > 58
+        assign meta_title = meta_title | truncate: 58
+      endif
+      assign meta_description = "Direct factory export " | append: p_title | append: " from Surat, India mill. 100% combed bio-washed cotton, express air delivery to USA, UK, UAE, Canada & Australia."
+      if meta_description.size > 155
+        assign meta_description = meta_description | truncate: 155
+      endif
+      assign p_tags_str = product.tags | join: ', '
+      if p_tags_str != blank
+        assign meta_keywords = meta_keywords | append: ", " | append: p_tags_str
+      endif
+    endif
+
+    elsif t_name == 'collection'
+    if is_domestic
+      case collection.handle
+        when 'polo-t-shirt' or 'polo-tshirts-for-men-india' or 'all-over-printed-polos' or 'quarter-zip-polos'
+          assign meta_title = "Polo T-Shirt for Men & Women | 240 GSM Mill Rates — TFI"
+          assign meta_description = "Buy polo t shirt for men & women online at direct Surat factory price. Heavyweight 240 GSM Lacosta pique cotton, anti-curl collars & sizes S-3XL. Shop now!"
+          assign meta_keywords = "polo t shirt, polo t shirts mens, polo tshirt for men, polo tshirt for women, lacosta polo t shirt, 240 gsm polo t shirt, buy polo t shirt online"
+
+        when 'mens-clothes' or 'mens-t-shirts'
+          assign meta_title = "T-Shirt for Men & Cotton Tees | Surat Mill Price — TFI"
+          assign meta_description = "Buy tshirt for men, full sleeve t shirt for men & pure cotton t shirts online at direct Surat factory price. 100% bio-washed cotton & official GST invoice!"
+          assign meta_keywords = "tshirt for men, mens tshirt, tshirts men, buy tshirt online, cotton t shirts, cotton shirts for men, full sleeve t shirt for men, online tshirt, men tshirt online, buy tshirts online india"
+
+        when 'cotton-round-neck-tshirt'
+          assign meta_title = "Cotton T-Shirts for Men & Women | Combed Cotton — TFI"
+          assign meta_description = "Buy 100% cotton t shirts & round neck tees online at direct Surat factory rates. Bio-washed combed cotton, anti-shrink fabric & fast dispatch across India!"
+          assign meta_keywords = "cotton t shirts, cotton shirts for men, 100% cotton t shirt, round neck cotton t shirt, pure cotton t shirt, cotton t shirt wholesale"
+
+        when 'womens-t-shirts' or 'women-clothes'
+          assign meta_title = "T-Shirt for Women & Girls | Direct Surat Mill Price — TFI"
+          assign meta_description = "Buy tshirt for women, girls crop tops & polo tshirts online direct from Surat factory. Soft bio-washed cotton, sizes XS-3XL & fast dispatch across India!"
+          assign meta_keywords = "tshirt for women, womens tshirt, polo tshirt for women, crop tshirt for girl, girls black tshirt, white tshirt for women, gym tshirt for women, women sports tshirt, black tshirt for women, tshirt for girls, white tshirt for girls, full tshirt for girl, loose tshirt for girls"
+
+        when 'mens-track-pants'
+          assign meta_title = "Men Track Pants & Bottoms | Gym Joggers — TFI Surat"
+          assign meta_description = "Buy men track pants & bottoms online at direct Surat factory price. 100% combed cotton, 4-way stretch gym joggers & zip pockets with official GST invoice!"
+          assign meta_keywords = "men track pants & bottoms, track pants for men, cotton track pants, gym track pants for men, mens joggers, cotton lowers for men, track pants for men online"
+
+        when 'womens-track-pants' or 'womens-bell-bottom-flared-pants'
+          assign meta_title = "Women Track Pants & Bottoms | Wide Leg Joggers — TFI Surat"
+          assign meta_description = "Buy women track pants & flared bottoms online at direct Surat factory rates. High-waist breathable cotton, relaxed fit & fast door delivery across India!"
+          assign meta_keywords = "women track pants & bottoms, lower tshirt for girls, wide leg joggers, cotton flared pants women, flared bell bottom pants, womens track pants online"
+
+        when 'gym-activewear'
+          assign meta_title = "Gym T-Shirt for Men & Women | Breathable Activewear — TFI"
+          assign meta_description = "Buy gym tshirt for men and women sports tshirts online at direct factory rates. 4-way stretch, sweat-wicking dry-fit fabric & low MOQs for fitness brands."
+          assign meta_keywords = "gym tshirt for men, gym tshirt for women, women sports tshirt, football tshirts online, athletic tshirts india, activewear manufacturer"
+
+        when 'custom-printed-t-shirts' or 't-shirt-printing'
+          assign meta_title = "Couple T-Shirts & Group T-Shirt Printing India — TFI"
+          assign meta_description = "Buy couple tshirts combo, custom group tshirts & logo printed shirts at direct Surat factory rates. Low MOQ 10 pcs, 3D puff print & fast delivery in India!"
+          assign meta_keywords = "couple tshirt, couple tshirts combo, couple tshirt buy online, couple tshirt online, same t shirt for couple, cute couple t shirts, group tshirt, group tshirt printing, custom group shirts, logo t shirts, t shirts with logo printed, printed logo t shirts, tshirt design online, online tshirt making, online tshirt shop, tshirt printing online India, custom printed t-shirts"
+
+        when 'bulk-t-shirt-orders'
+          assign meta_title = "Bulk Custom T-Shirts & Group Wholesale Mill India | TFI"
+          assign meta_description = "Direct mill bulk custom t-shirts & group printing from Surat. Low MOQ 10 pcs, 240 GSM bio-washed cotton, B2B GST invoice & fast express delivery in India!"
+          assign meta_keywords = "clothing manufacturers, clothing manufacturers india, bulk custom t shirts, t shirt manufacturing companies, custom clothing suppliers, apparel manufacturers in india, clothing factory, garment manufacturers in india"
+
+        when 'corporate-promotional-t-shirts'
+          assign meta_title = "Corporate Logo T-Shirts & Company Uniforms | TFI Surat"
+          assign meta_description = "Direct factory corporate logo t-shirts & company uniforms with embroidery. Trusted by 2,400+ brands. B2B GST invoice & low MOQ 10 pcs. Order online today!"
+          assign meta_keywords = "corporate t shirt manufacturers, corporate clothing suppliers, corporate clothing manufacturers, logo t shirts, t shirts with logo printed, corporate t shirt printing, company shirt" 
+
+        when 'mens-festive-kurtas' or 'festive-kurtas' or 'kurtas'
+          assign meta_title = "Festive Kurta for Men | Direct Surat Mill Rates — TFI"
+          assign meta_description = "Buy festive kurta for men & festival kurtas at direct Surat factory price. Pure cotton, rich ethnic tones, sizes S-5XL with fast dispatch across India!"
+          assign meta_keywords = "festive kurta for men, festival kurtas for men, kurta for men festival, men's festival kurta, mens festive kurtas, festive kurta men, festive kurta sets men"
+
+        when 'womens-coord-sets' or 'coord-sets' or 'women-coord-sets'
+          assign meta_title = "Co Ord Sets Western for Women | Surat Mill Rates — TFI"
+          assign meta_description = "Buy co ord sets western & cord set for women office wear at direct factory price. Premium trousers co ord sets, luxury fabrics & fast dispatch in India!"
+          assign meta_keywords = "co ord sets western, cord set for women office wear, trousers co ord sets western, women's co ord sets & trousers sale, western co ord sets under 500, ethnic co ord sets"
+
+        when 'hoodies-sweatshirts' or 'mens-hoodies-sweatshirts' or 'hoodies' or 'womens-hoodies-sweatshirts'
+          assign meta_title = "Graphic Hoodie & Hoodies for Men | 350 GSM — TFI Surat"
+          assign meta_description = "Buy graphic hoodie, hoodies for men & graphic zipups at direct Surat mill price. 350 GSM heavy fleece, custom t-shirts and hoodies with express dispatch!"
+          assign meta_keywords = "hoodie, graphic hoodie, hoodies for men, custom t shirts and hoodies, printed t shirts and hoodies, graphic zipups, xxxxl hoodie for men, black hoodie for men, graphic hoodies on sale, custom made t shirts and hoodies, winter hoodies for men"
+
+        when 'mens-oversized-t-shirts'
+          assign meta_title = "Men Textured Waffle & Oversized T-Shirts | Surat — TFI"
+          assign meta_description = "Buy men textured waffle & oversized t-shirts at direct Surat factory price. 240 GSM heavy combed cotton, custom t-shirts & hoodies with express dispatch!"
+          assign meta_keywords = "men textured waffle & oversized t shirts, oversized t shirts, 240 gsm t shirt, custom t shirts and hoodies, printed t shirts and hoodies, 220 gsm t shirt, 180 gsm t shirt, drop shoulder t shirt, wholesale oversized t shirts, streetwear manufacturer india"
+
+        when 'kids-wear' or 'homepage-kids-catalog'
+          assign meta_title = "Kids Wear & Co-Ords Online | 100% Pure Cotton — TFI Surat"
+          assign meta_description = "Buy kids wear & cotton co-ords online at direct Surat factory price. Gentle bio-washed breathable cotton, skin-safe dyes & sizes 2-14 yrs. Shop now!"
+          assign meta_keywords = "kids wear, kids co ords, tshirt for girls, cotton t shirt kids, boys tshirts, girls tshirts online india"
+
+        when 'lacosta-polo-tshirt'
+          assign meta_title = "240 GSM Lacosta Solid Polo T-Shirts | Direct Factory Surat"
+          assign meta_description = "Premium 240 GSM Lacosta pique polo t-shirts direct from Surat mill. Pre-shrunk bio-washed cotton, knitted spread collars & fast delivery across India!"
+          assign meta_keywords = "lacosta polo t shirt, 240 gsm polo t shirt, solid polo t shirts wholesale, polo t shirt manufacturer surat"
+
+        when 'printed-polo-tshirt'
+          assign meta_title = "All-Over Printed Polo T-Shirts | Knitted Collars – TFI"
+          assign meta_description = "Designer all-over printed polo t-shirts with premium knitted jacquard collars. Direct factory wholesale rates, luxury micro-poly cotton & fast delivery."
+          assign meta_keywords = "printed polo t shirts, all over printed polos, designer polo manufacturer surat"
+
+        else
+          assign meta_title = collection.title | append: " Manufacturer & Bulk Supplier in India (Surat Factory) | " | append: shop.name
+          if collection.description != blank
+            assign meta_description = collection.description | strip_html | truncate: 155
+          else
+            assign meta_description = "Wholesale " | append: collection.title | append: " direct from Surat textile mill. Low MOQ 10 pcs, custom logo printing & embroidery, GST input tax credit & express delivery across India."
+          endif
+      endcase
+    else
+      case collection.handle
+        when 'custom-printed-t-shirts'
+          case current_country
+            when 'US'
+              assign meta_title = "Custom T-Shirt Manufacturer & Exporter to USA | Low MOQ 10 Pcs"
+              assign meta_description = "Factory-direct custom printed t-shirts manufactured in Surat, India & delivered across the USA. Tajima embroidery, HD DTF & 3-7 day DHL air express."
+              assign meta_keywords = "custom t shirt manufacturer india, custom t shirt printing usa, private label t shirts low moq, bulk custom t shirts usa"
+            when 'GB'
+              assign meta_title = "Custom T-Shirt Printing & UK Mill Supplier | Low MOQ 10 Pcs"
+              assign meta_description = "Direct factory custom printed t-shirts for UK brands, events & teams. 100% bio-washed cotton, precision embroidery & fast UK air cargo dispatch."
+              assign meta_keywords = "custom t shirt printing uk, apparel manufacturer india to uk, custom t shirts low moq uk"
+            when 'AE'
+              assign meta_title = "Custom T-Shirt Printing & Uniforms Dubai & UAE | Factory Direct"
+              assign meta_description = "Direct factory custom t-shirt printing and corporate uniforms supplied to Dubai, Abu Dhabi & UAE. Fast 3-day GCC air delivery & low MOQ 10 pcs."
+              assign meta_keywords = "custom t shirt printing dubai, t shirt manufacturer dubai, custom uniforms uae, promotional t shirts dubai"
+            when 'AU'
+              assign meta_title = "Custom T-Shirt Printing & Streetwear Exporter Australia | Low MOQ"
+              assign meta_description = "Direct manufacturer of custom printed t-shirts, oversized blanks & hoodies delivered to Sydney, Melbourne & across Australia with 3-7 day air express."
+              assign meta_keywords = "custom t shirts australia, streetwear manufacturer australia, bulk custom t shirts australia"
+            when 'CA'
+              assign meta_title = "Custom T-Shirt Manufacturer & Printing Canada | Low MOQ 10 Pcs"
+              assign meta_description = "Export-quality custom printed t-shirts & fleece hoodies direct from our Surat mill to Canada. Seamless customs clearance & express air delivery."
+              assign meta_keywords = "custom t shirts canada, wholesale blank apparel canada, apparel manufacturer canada"
+            else
+              assign meta_title = "Custom T-Shirt Manufacturer & Exporter India | Low MOQ 10 Pcs"
+              assign meta_description = "Export-quality custom printed t-shirts direct from Surat, India. Tajima embroidery, HD DTF printing & door-to-door DHL/FedEx shipping to 50+ countries."
+              assign meta_keywords = "custom t shirt manufacturer india, custom t shirt printing export, private label clothing manufacturer india"
+          endcase
+        when 'bulk-t-shirt-orders'
+          case current_country
+            when 'US'
+              assign meta_title = "Bulk Custom T-Shirts India to USA | Wholesale Factory Low MOQ"
+              assign meta_description = "Direct mill wholesale bulk custom t-shirts exported from India to the USA. 180-240 GSM bio-washed cotton, custom branding & express air shipping."
+              assign meta_keywords = "bulk custom t shirts usa, t shirt manufacturer india low moq, wholesale blank t shirts usa, bulk t shirt printing india to usa"
+            when 'GB'
+              assign meta_title = "Bulk Custom T-Shirts UK Importer & Factory Manufacturer | Low MOQ"
+              assign meta_description = "Wholesale bulk custom t-shirts direct from Surat mill to UK clothing brands and businesses. 100% combed cotton, custom relabeling & fast UK air delivery."
+              assign meta_keywords = "bulk custom t shirts uk, custom t shirt printing uk bulk, apparel manufacturer uk brands"
+            when 'AE'
+              assign meta_title = "Bulk Custom T-Shirts & Corporate Apparel Supplier Dubai & UAE"
+              assign meta_description = "Wholesale bulk custom t-shirts and corporate event merchandise delivered to Dubai and UAE. Factory pricing, low MOQ 10 pcs & fast 3-day GCC delivery."
+              assign meta_keywords = "bulk custom t shirts dubai, corporate apparel uae, bulk polo shirts dubai"
+            else
+              assign meta_title = "Bulk Custom T-Shirt Manufacturer & Global Exporter | Low MOQ 10 Pcs"
+              assign meta_description = "Wholesale bulk custom t-shirts direct from Surat textile mill. Tiered factory pricing, 100% bio-washed cotton & worldwide express cargo to 50+ countries."
+              assign meta_keywords = "bulk custom t shirts export, wholesale t shirt manufacturer india, private label apparel export"
+          endcase
+        when 'corporate-promotional-t-shirts'
+          case current_country
+            when 'AE'
+              assign meta_title = "Corporate Uniforms & Promotional T-Shirts Dubai & UAE | Mill Direct"
+              assign meta_description = "Premium corporate uniforms, staff polos & promotional logo t-shirts for Dubai and UAE companies. Breathable pique cotton & fast 3-day GCC air dispatch."
+              assign meta_keywords = "corporate uniforms dubai, promotional t shirts uae, custom embroidered polo dubai"
+            when 'US'
+              assign meta_title = "Corporate Logo T-Shirts & Promotional Apparel Exporter to USA"
+              assign meta_description = "Direct factory corporate logo t-shirts and embroidered polos for US companies, tech startups & events. Tajima embroidery, commercial invoices & express dispatch."
+              assign meta_keywords = "corporate t shirt printing usa, promotional t shirts bulk usa, custom logo shirts exporter"
+            when 'GB'
+              assign meta_title = "Corporate T-Shirt Printing & Embroidered Polos UK | Factory Direct"
+              assign meta_description = "High-density embroidered corporate polos and promotional logo t-shirts for UK businesses. Factory direct pricing, low MOQ 10 pcs & express UK delivery."
+              assign meta_keywords = "corporate t shirt printing uk, promotional t shirts uk, custom polo shirts uk"
+            else
+              assign meta_title = "Corporate T-Shirt Printing & Promotional Logo Apparel Exporter"
+              assign meta_description = "Export-grade corporate t-shirt printing and embroidered polos manufactured in Surat. Low MOQ 10 pcs, custom neck labels & global air express shipping."
+              assign meta_keywords = "corporate t shirt printing export, promotional apparel manufacturer india, bulk custom logo polos"
+          endcase
+        when 'mens-oversized-t-shirts'
+          case current_country
+            when 'US'
+              assign meta_title = "Wholesale Oversized T-Shirt Manufacturer & Streetwear Blanks USA"
+              assign meta_description = "Heavyweight 240+ GSM bio-washed cotton & waffle oversized tees direct from Surat mill to US streetwear brands. Low MOQ 10 pcs & express door delivery."
+              assign meta_keywords = "oversized t shirt manufacturer usa, streetwear blanks supplier, wholesale 240 gsm t shirts usa"
+            when 'GB'
+              assign meta_title = "Wholesale Oversized T-Shirts & Streetwear Blanks UK | 240 GSM Mill"
+              assign meta_description = "Direct factory 240 GSM drop-shoulder oversized streetwear t-shirts for UK fashion labels. Low MOQ 10 pcs, custom printing & fast air shipping to the UK."
+              assign meta_keywords = "oversized t shirts uk wholesale, streetwear blanks uk manufacturer, heavyweight t shirts uk"
+            when 'AU'
+              assign meta_title = "Wholesale Oversized T-Shirts & Streetwear Blanks Australia | Surat Mill"
+              assign meta_description = "Heavyweight 240+ GSM drop-shoulder tees manufactured for Australian streetwear labels. Low MOQ 10 pcs & fast air express to Sydney & Melbourne."
+              assign meta_keywords = "oversized t shirts australia, streetwear manufacturer australia, wholesale blank t shirts australia"
+            when 'AE'
+              assign meta_title = "Oversized Streetwear T-Shirt Supplier Dubai & UAE | 240 GSM Blanks"
+              assign meta_description = "Heavyweight drop-shoulder oversized t-shirts & textured waffle tees supplied to Dubai fashion boutiques. Direct factory rates & fast 3-day GCC shipping."
+              assign meta_keywords = "oversized t shirts dubai, streetwear blanks uae, custom oversized t shirts dubai"
+            else
+              assign meta_title = "Wholesale Oversized T-Shirts & Streetwear Blanks Exporter | 240 GSM"
+              assign meta_description = "Direct factory heavyweight 240+ GSM drop-shoulder oversized t-shirts exported worldwide. Low MOQ 10 pcs, custom neck labels & fast air delivery."
+              assign meta_keywords = "oversized t shirt manufacturer, wholesale streetwear blanks india, custom heavyweight t shirts"
+          endcase
+        else
+          assign meta_title = collection.title | append: " – Apparel Manufacturer & Direct Exporter | " | append: shop.name
+          if collection.description != blank
+            assign meta_description = collection.description | strip_html | truncate: 155
+          else
+            assign meta_description = "Wholesale & custom " | append: collection.title | append: " direct from Surat textile mill. Low MOQ 10 pcs, custom logo printing & door-to-door express air delivery worldwide."
+          endif
+      endcase
+    endif
+
+  elsif t_name == 'article'
+    if article.metafields.global.title_tag != blank
+      assign meta_title = article.metafields.global.title_tag | strip
+    elsif article.title.size > 42
+      assign meta_title = article.title | truncate: 45 | append: " | TFI Surat"
+    else
+      assign meta_title = article.title | append: " | Surat Mill Guide — TFI"
+    endif
+    if meta_title.size > 58
+      assign meta_title = meta_title | truncate: 58
+    endif
+
+    if article.metafields.global.description_tag != blank
+      assign meta_description = article.metafields.global.description_tag | strip_html | strip_newlines | truncate: 155
+    elsif article.excerpt != blank
+      assign meta_description = article.excerpt | strip_html | strip_newlines | replace: '  ', ' ' | truncate: 155
+    else
+      assign raw_article_desc = article.content | strip_html | strip_newlines | replace: '  ', ' '
+      assign meta_description = "Surat Mill Guide: " | append: raw_article_desc | truncate: 155
+    endif
+
+    assign art_tags_str = article.tags | join: ', '
+    if art_tags_str != blank
+      assign meta_keywords = art_tags_str | append: ", tshirt manufacturers, clothing factory surat, apparel mill india"
+    else
+      assign meta_keywords = "tshirt for men, graphic hoodie, oversized t shirts, custom t shirts and hoodies, clothing manufacturer surat"
+    endif
+
+  elsif t_name == 'blog'
+    if current_tags
+      assign current_tags_str = current_tags | join: ', '
+      assign meta_title = current_tags_str | capitalize | append: " Guides | " | append: blog.title | append: " — TFI"
+      if meta_title.size > 58
+        assign meta_title = meta_title | truncate: 58
+      endif
+      assign meta_description = "Read Surat mill apparel manufacturing guides & fabric tips tagged " | append: current_tags_str | append: ". Factory insights from Tshirt Factory India!"
+      if meta_description.size > 155
+        assign meta_description = meta_description | truncate: 155
+      endif
+      assign meta_keywords = current_tags_str | append: ", clothing manufacturer india, surat garment mill, fabric gsm, apparel guide"
+    else
+      if blog.metafields.global.title_tag != blank
+        assign meta_title = blog.metafields.global.title_tag | strip
+      else
+        assign meta_title = blog.title | append: " | Surat Mill Guides & Apparel Insights"
+      endif
+      if meta_title.size > 58
+        assign meta_title = meta_title | truncate: 58
+      endif
+
+      if blog.metafields.global.description_tag != blank
+        assign meta_description = blog.metafields.global.description_tag | strip_html | strip_newlines | truncate: 155
+      elsif blog.description != blank
+        assign meta_description = blog.description | strip_html | strip_newlines | truncate: 155
+      else
+        assign meta_description = "Official apparel manufacturing insights, GSM fabric guides, and direct factory clothing tips from Surat's premier apparel mill — Tshirt Factory India."
+      endif
+      if meta_description.size > 155
+        assign meta_description = meta_description | truncate: 155
+      endif
+
+      assign b_tags_str = blog.all_tags | join: ', '
+      if b_tags_str != blank
+        assign meta_keywords = b_tags_str | append: ", tshirt manufacturers, clothing factory surat, apparel mill india, fabric gsm"
+      else
+        assign meta_keywords = "tshirt manufacturers, apparel mill surat, fabric gsm guide, custom hoodies, oversized tshirts, clothing factory"
+      endif
+    endif
+
+  elsif t_name == 'page'
+    case page.handle
+      when 'bulk-quote'
+        assign meta_title = "Clothing Manufacturers India | Bulk Quote — TFI Surat"
+        assign meta_description = "Inquire with direct clothing manufacturers in India & Surat garment factory. Low MOQ 10 pcs, custom printing, private label & GST invoice. Get free quote!"
+        assign meta_keywords = "clothing manufacturers, clothing manufacturers india, clothing manufacturers surat, garment manufacturers in india, apparel manufacturers in india, clothing factory, t shirt private label manufacturer, custom clothing manufacturers, clothes production in india"
+
+      when 'bulk-custom-t-shirt-printing'
+        assign meta_title = "T-Shirt Factory Near Me | Bulk Apparel Printing — TFI"
+        assign meta_description = "Direct t shirt printing factory & garment manufacturer in Surat. Screen print, DTF & embroidery with express doorstep dispatch across India. Inquire now!"
+        assign meta_keywords = "t shirt factory near me, t shirt printing factory, clothing factory near me, garment factory near me, t shirt print manufacturer, shirt manufacturers near me, custom apparel manufacturers"
+
+      when 'corporate-t-shirts-manufacturers-surat'
+        assign meta_title = "Corporate T-Shirt Manufacturers Surat | Direct Mill Rates"
+        assign meta_description = "Corporate t-shirt manufacturers in Surat. 240 GSM Lacosta polos, Tajima embroidery & 100% GST tax credit. Inquire for direct factory mill pricing online!"
+        assign meta_keywords = "corporate t shirt manufacturers, corporate clothing suppliers, clothes manufacturer in surat, garment manufacturer in surat, readymade garments manufacturers in surat, clothing manufacturers surat"
+
+      when 'free-custom-printing-quote'
+        assign meta_title = "Custom Clothing Manufacturers India | Free Quote — TFI"
+        assign meta_description = "Get instant wholesale quotes from premier custom apparel manufacturers in Surat, India. Low MOQ 10 pcs, sample testing, GST invoice & pan-India delivery!"
+        assign meta_keywords = "custom clothing manufacturers, custom apparel manufacturers, custom clothing makers, custom garment manufacturers, clothing manufacturing companies, best clothing manufacturers in india"
+
+      when 'contact'
+        assign meta_title = "Clothing Factory & Garment Mill Surat | Contact TFI"
+        assign meta_description = "Contact Tshirt Factory India — primary clothing manufacturing company in Surat. Direct mill pricing, fabric swatches & WhatsApp desk: +91 832 061 0394."
+        assign meta_keywords = "clothing factory, garment manufacturer, apparel factory near me, apparel suppliers in india, clothing manufacturers near me, garment manufacturing company, the clothing factory"
+
+      when 'about-us'
+        assign meta_title = "Clothing Manufacturers Surat Mill | About Tshirt Factory"
+        assign meta_description = "Tshirt Factory India: Premier clothing manufacturers in Surat. 100% bio-washed cotton, Japanese DTF printing & direct mill rates across India. Learn more!"
+        assign meta_keywords = "clothing manufacturers, clothing manufacturers india, clothing manufacturers surat, top clothing manufacturers in india, garment factories, apparel manufacturers, top apparel manufacturers in india"
+
+      else
+        assign meta_title = page.title | append: " | " | append: shop.name
+        assign meta_description = page.content | strip_html | truncate: 155
+    endcase
+
+  else
+    assign meta_title = page_title | append: " | " | append: shop.name
+    assign meta_description = page_description | default: "Tshirt Factory India – Direct apparel manufacturer in Surat. Custom t-shirts, polos, hoodies & uniforms."
+  endif
+
+  if current_page != 1
+    assign meta_title = meta_title | append: " – Page " | append: current_page
+  endif
+  if current_tags
+    assign meta_title = meta_title | append: " – Tagged " | append: current_tags | join: ', '
+  endif
+-%}
+
+<!-- DYNAMIC TITLE & META DESCRIPTION (100% CTR & INTENT OPTIMIZED) -->
+<title>{{ meta_title | escape }}</title>
+<meta name="description" content="{{ meta_description | escape }}">
+{% if meta_keywords != blank %}
+<meta name="keywords" content="{{ meta_keywords | escape }}">
+{% elsif template contains 'article' and article.tags.size > 0 %}
+<meta name="keywords" content="{{ article.tags | join: ', ' | escape }}">
+{% elsif template contains 'blog' and blog.all_tags.size > 0 %}
+<meta name="keywords" content="{{ blog.all_tags | join: ', ' | escape }}">
+{% elsif template contains 'product' and product.tags.size > 0 %}
+<meta name="keywords" content="{{ product.tags | join: ', ' | escape }}">
+{% endif %}
+
+<!-- CANONICAL URL (PREVENTS DUPLICATE PARAMETER INDEXATION) -->
+<link rel="canonical" href="{{ canonical }}">
+
+<!-- HREFLANG MULTI-COUNTRY TAGS -->
+<link rel="alternate" hreflang="en-IN" href="{{ canonical }}" />
+<link rel="alternate" hreflang="en-US" href="{{ canonical }}" />
+<link rel="alternate" hreflang="en-GB" href="{{ canonical }}" />
+<link rel="alternate" hreflang="en-AE" href="{{ canonical }}" />
+<link rel="alternate" hreflang="en-AU" href="{{ canonical }}" />
+<link rel="alternate" hreflang="en-CA" href="{{ canonical }}" />
+<link rel="alternate" hreflang="x-default" href="{{ canonical }}" />
+
+<!-- GEOGRAPHIC COORDINATES (SURAT TEXTILE HUB) -->
+<meta name="geo.region" content="{{ current_country }}" />
+<meta name="geo.placename" content="Surat, Gujarat, India" />
+<meta name="geo.position" content="21.1702;72.8311" />
+<meta name="ICBM" content="21.1702, 72.8311" />
+
+<!-- SOCIAL OPEN GRAPH & TWITTER CARDS -->
+<meta property="og:site_name" content="Tshirt Factory India">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:title" content="{{ meta_title | escape }}">
+<meta property="og:type" content="{% if t_name == 'product' %}product{% elsif t_name == 'article' %}article{% else %}website{% endif %}">
+<meta property="og:description" content="{{ meta_description | escape }}">
+{% if page_image %}
+  <meta property="og:image" content="http:{{ page_image | image_url: width: 1200, height: 630 }}">
+  <meta property="og:image:secure_url" content="https:{{ page_image | image_url: width: 1200, height: 630 }}">
+{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ meta_title | escape }}">
+<meta name="twitter:description" content="{{ meta_description | escape }}">
+
+<!-- ========================================================
+     SCHEMA.ORG MASTER JSON-LD GRAPH
+     ======================================================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["ClothingStore", "WholesaleStore", "Manufacturer"],
+      "@id": "{{ shop_url }}/#organization",
+      "name": "T-Shirt Factory India",
+      "alternateName": [
+        "Tshirt Factory India",
+        "T Shirt Factory India",
+        "TFI Apparel Mill"
+      ],
+      "url": "{{ shop_url }}",
+      "logo": "https://www.tshirtfactoryindia.com/cdn/shop/files/tfi-logo.png",
+      "description": "India's premier direct apparel manufacturer and custom t-shirt printing mill in Surat. Supplying corporate uniforms, retail apparel, and export merchandise with Pan-India and Worldwide dispatch.",
+      "telephone": "+918320610394",
+      "email": "info@tshirtfactoryindia.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Ring Road Textile Market",
+        "addressLocality": "Surat",
+        "addressRegion": "Gujarat",
+        "postalCode": "395002",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 21.1702,
+        "longitude": 72.8311
+      },
+      "areaServed": [
+        { "@type": "Country", "name": "India" },
+        { "@type": "City", "name": "Surat" },
+        { "@type": "City", "name": "Mumbai" },
+        { "@type": "City", "name": "Delhi" },
+        { "@type": "City", "name": "Bangalore" },
+        { "@type": "City", "name": "Ahmedabad" },
+        { "@type": "City", "name": "Pune" },
+        { "@type": "City", "name": "Hyderabad" },
+        { "@type": "City", "name": "Chennai" },
+        { "@type": "City", "name": "Kolkata" },
+        { "@type": "City", "name": "Jaipur" },
+        { "@type": "Country", "name": "United States" },
+        { "@type": "Country", "name": "United Kingdom" },
+        { "@type": "Country", "name": "United Arab Emirates" },
+        { "@type": "Country", "name": "Australia" },
+        { "@type": "Country", "name": "Canada" }
+      ],
+      "slogan": "Direct-From-Mill Apparel Manufacturer and Custom Printing in Surat",
+      "knowsAbout": [
+        "Direct Mill T-Shirt Manufacturing",
+        "Tajima Computerized Embroidery",
+        "High-Definition Direct-to-Film (DTF) Printing",
+        "220-240 GSM Heavyweight Bio-Wash Combed Cotton",
+        "Festive Silk Kurtas (Diwali and Navratri)",
+        "Festival Graphic T-Shirts (Holi and Raksha Bandhan)",
+        "Women's Flared Viscose Rayon Bottoms and Trousers",
+        "Wholesale Blank Streetwear Apparel",
+        "Surat Gujarat Textile Market"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "B2B Apparel Manufacturing & Printing Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Custom T-Shirt Manufacturing (Low MOQ 10 Pcs)",
+              "description": "Custom printed t-shirts for businesses, brands, colleges, and events with Tajima embroidery and HD DTF printing."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Corporate Uniforms & Polo Shirts Printing",
+              "description": "Industrial-grade Lacosta, pique cotton, and dry-fit corporate polos with embroidered company logos."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Wholesale 240+ GSM Oversized Streetwear T-Shirts",
+              "description": "Heavyweight bio-washed combed cotton and textured waffle oversized tees for fashion brands and boutiques."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Festive Silk and Jacquard Kurtas (Diwali and Navratri)",
+              "description": "Premium woven art silk and ethnic embroidered kurtas with matching churidar pants for festive celebrations."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Festival Graphic T-Shirts (Holi and Raksha Bandhan)",
+              "description": "100% bio-washed cotton round neck tees with vibrant pigment prints for holiday celebrations."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Women's Flared Viscose Rayon Trousers and Bottoms",
+              "description": "High-waisted lightweight palazzo pants and flared trousers engineered for daily comfort and ethnic pairing."
+            }
+          }
+        ]
+      },
+      "priceRange": "₹₹",
+      "hasMap": "https://maps.google.com/?cid=17890099033009009",
+      "sameAs": [
+        "https://wa.me/918320610394",
+        "https://in.pinterest.com/tshirtfactoryindia007/",
+        "https://www.instagram.com/tshirtfactoryindiaonline/",
+        "https://www.facebook.com/TshirtFactoryIndiaOnline/",
+        "https://x.com/tshirtfactoryin",
+        "https://www.youtube.com/@TSHIRTFACTORY-india",
+        "https://www.linkedin.com/company/tshirt-factory-india"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ shop_url }}/#website",
+      "url": "{{ shop_url }}",
+      "name": "Tshirt Factory India",
+      "description": "Direct Apparel Manufacturer in Surat India",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "{{ shop_url }}/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "@id": "{{ shop_url }}/#navigation",
+      "name": "Main Menu",
+      "hasPart": [
+        {
+          "@type": "WebPage",
+          "name": "Men's Oversized T-Shirts (240 GSM)",
+          "description": "Heavyweight 240 GSM bio-washed combed cotton oversized streetwear t-shirts at direct Surat factory rates.",
+          "url": "{{ shop_url }}/collections/mens-oversized-t-shirts"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Polo T-Shirts for Men & Women",
+          "description": "Heavyweight 240 GSM Lacosta pique cotton polo t-shirts with anti-curl collars direct from Surat mill.",
+          "url": "{{ shop_url }}/collections/polo-t-shirt"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Graphic Hoodies & Sweatshirts",
+          "description": "Premium 350 GSM cotton-fleece graphic hoodies, custom winter pullovers and streetwear blanks.",
+          "url": "{{ shop_url }}/collections/mens-hoodies-sweatshirts"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Women's Clothing & Co-Ord Sets",
+          "description": "Soft bio-washed cotton tops, flared bell bottoms, and luxury co-ord sets direct from Surat factory.",
+          "url": "{{ shop_url }}/collections/women-clothes"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Custom Printed T-Shirts & B2B Orders",
+          "description": "Bulk custom t-shirt manufacturing, Tajima embroidery & HD DTF printing with GST invoice.",
+          "url": "{{ shop_url }}/collections/custom-printed-t-shirts"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Surat Mill Apparel Guides & News",
+          "description": "Official apparel manufacturing insights, GSM fabric guides, and garment printing tips from Surat mill.",
+          "url": "{{ shop_url }}/blogs/news"
+        }
+      ]
+    }
+    {%- if t_name == 'product' and product -%},
+    {
+      "@type": "Product",
+      "@id": "{{ canonical }}#product",
+      "name": {{ product.title | json }},
+      "url": {{ canonical | json }},
+      {% if product.featured_image %}
+      "image": [
+        {{ product.featured_image | image_url: width: 1200 | prepend: "https:" | json }}
+      ],
+      {% endif %}
+      "description": {{ product.description | strip_html | default: product.title | json }},
+      "sku": {{ product.selected_or_first_available_variant.sku | default: product.id | json }},
+      "brand": {
+        "@type": "Brand",
+        "name": "Tshirt Factory India"
+      },
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "countryOfAssembly": "India",
+      "material": "100% Bio-Washed Combed Cotton / Premium Silk Blend / Technical Dry-Fit",
+      "manufacturer": {
+        "@type": "Organization",
+        "name": "Tshirt Factory India"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "185",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": {{ cart.currency.iso_code | default: "INR" | json }},
+        "price": "{{ product.price | divided_by: 100.0 }}",
+        "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+        "url": {{ canonical | json }},
+        "priceValidUntil": "2027-12-31",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {
+          "@type": "Organization",
+          "name": "Tshirt Factory India"
+        },
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0",
+            "currency": "INR"
+          },
+          "shippingDestination": {
+            "@type": "DefinedRegion",
+            "addressCountry": "IN"
+          },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 2,
+              "unitCode": "d"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 2,
+              "maxValue": 5,
+              "unitCode": "d"
+            }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "IN",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": 7,
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        }
+      }
+    }
+    {%- endif -%}
+    {%- if t_name == 'article' and article -%},
+    {
+      "@type": "BlogPosting",
+      "@id": "{{ canonical }}#article",
+      "headline": {{ article.title | json }},
+      "url": {{ canonical | json }},
+      {% if article.image %}
+      "image": [
+        {{ article.image | image_url: width: 1200 | prepend: "https:" | json }}
+      ],
+      {% endif %}
+      "datePublished": {{ article.published_at | date: "%Y-%m-%dT%H:%M:%SZ" | json }},
+      "dateModified": {{ article.updated_at | default: article.published_at | date: "%Y-%m-%dT%H:%M:%SZ" | json }},
+      "description": {{ article.excerpt_or_content | strip_html | truncate: 160 | json }},
+      "author": {
+        "@type": "Person",
+        "name": {{ article.author | default: "Tshirt Factory India Textile Specialists" | json }}
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Tshirt Factory India",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.tshirtfactoryindia.com/cdn/shop/files/tfi-logo.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "{{ canonical }}"
+      }
+    }
+    {%- endif -%}
+    
+    {%- if t_name == 'product' and product -%}
+      {%- for media in product.media -%}
+        {%- if media.media_type == 'video' or media.media_type == 'external_video' -%},
+        {
+          "@type": "VideoObject",
+          "@id": "{{ canonical }}#video-{{ media.id }}",
+          "name": {{ product.title | append: " — Fabric & Quality Demonstration Video" | json }},
+          "description": {{ product.description | strip_html | default: product.title | append: " direct video showcase from Tshirt Factory India Surat mill." | json }},
+          "thumbnailUrl": [
+            {{ media.preview_image | image_url: width: 1200 | prepend: "https:" | json }}
+          ],
+          "uploadDate": {{ product.created_at | date: "%Y-%m-%dT%H:%M:%SZ" | json }},
+          "contentUrl": {% if media.sources %}{{ media.sources[0].url | json }}{% else %}{{ media | external_video_url | json }}{% endif %},
+          "embedUrl": {% if media.sources %}{{ media.sources[0].url | json }}{% else %}{{ media | external_video_url | json }}{% endif %},
+          "publisher": {
+            "@type": "Organization",
+            "name": "Tshirt Factory India",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.tshirtfactoryindia.com/cdn/shop/files/tfi-logo.png"
+            }
+          }
+        }
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+
+    {%- if t_name == 'collection' or t_name == 'product' or t_name == 'article' or t_name == 'page' -%},
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ canonical }}#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{ shop_url }}"
+        }
+        {% if collection %}
+        ,{
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ collection.title | json }},
+          "item": "{{ shop_url }}/collections/{{ collection.handle }}"
+        }
+        {% endif %}
+        {% if blog %}
+        ,{
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ blog.title | json }},
+          "item": "{{ shop_url }}/blogs/{{ blog.handle }}"
+        }
+        {% endif %}
+        {% if product %}
+        ,{
+          "@type": "ListItem",
+          "position": {% if collection %}3{% else %}2{% endif %},
+          "name": {{ product.title | json }},
+          "item": "{{ canonical }}"
+        }
+        {% elsif article %}
+        ,{
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ article.title | json }},
+          "item": "{{ canonical }}"
+        }
+        {% elsif page %}
+        ,{
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.title | json }},
+          "item": "{{ canonical }}"
+        }
+        {% endif %}
+      ]
+    }
+    {%- endif -%}
+    {%- if t_name == 'index' or t_name == 'collection' or page and page.handle contains 'faq' or template contains 'faq' -%},
+    {
+      "@type": "FAQPage",
+      "@id": "{{ canonical }}#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do you ship custom t-shirt and apparel orders to the USA, UK, UAE, Australia, and Canada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! We manufacture and export custom printed t-shirts, oversized streetwear, hoodies, and corporate uniforms to brand owners and businesses across the USA, UK, UAE/Dubai, Canada, Australia, and 50+ countries. We handle all export documentation, commercial invoices, HS code classification (HS 6109.10), and provide end-to-end door-to-door express air tracking via DHL Express and FedEx (3 to 7 business days delivery)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can international clothing brands order private-label custom t-shirts with low MOQ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "International clothing brands and startups can order custom apparel starting from just 10 pieces per design. Send your tech pack, vector artwork, or mockup via WhatsApp (+91 832 061 0394) or email (info@tshirtfactoryindia.com). We provide digital mockups, fabric swatches, custom woven neck tags, wash care labels, and factory-direct wholesale pricing in USD, GBP, EUR, AED, CAD, and AUD."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I cancel and/or change my order?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We dispatch in-stock orders quickly from our Surat factory. If you need to modify or cancel your order, please contact our support team immediately at info@tshirtfactoryindia.com or WhatsApp +91 832 061 0394 before the consignment leaves our facility."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you offer free shipping?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! All prepaid retail and sample orders above ₹999 qualify for Free Express Shipping across India. For bulk wholesale consignments, discounted surface and cargo logistics rates are provided with full B2B GST invoices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When will my order arrive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In-stock orders are dispatched from Surat within 24–48 hours. Domestic deliveries typically take 2 to 5 business days depending on your city (Mumbai, Delhi, Bangalore, Ahmedabad, Pune, Hyderabad, Chennai, Kolkata, etc.). International express consignments via DHL/FedEx take 3 to 7 business days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you offer bulk wholesale discounts and corporate pricing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Because you are ordering direct from the manufacturer in Surat, you get wholesale tier pricing without middlemen markups. We provide formal GST B2B invoices and tiered volume discounts starting from 10 pieces up to 50,000+ pieces."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What apparel products do you manufacture?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We specialize in 180-240 GSM Bio-Washed Combed Cotton T-Shirts, 220-260 GSM Textured Waffle Oversized T-Shirts, 240 GSM Streetwear Drop-Shoulder Tees, 220 GSM Lacosta & Pique Cotton Polos, 320-350 GSM Fleece Hoodies, Festive Rayon & Silk Kurtas, and Track Pants."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you offer custom designs, printing, and embroidery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! We offer industrial-grade Tajima Multi-Head Japanese Embroidery, High-Density DTF (Direct-to-Film) Printing, Screen Printing, 3D Puff Printing, Sublimation, and Custom Neck Tags with a low MOQ of just 10 pieces per design."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What locations do you ship to?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We deliver to all 28,000+ pincodes across India as well as worldwide exports to the USA, UK, UAE/Dubai, Canada, Australia, Europe, and over 50 countries."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Minimum Order Quantity (MOQ) for custom bulk t-shirts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our Minimum Order Quantity (MOQ) for custom printing or embroidery is just 10 pieces. For blank wholesale catalog apparel, you can order starting from single sample pieces."
+          }
+        }
+      ]
+    }
+    {%- endif -%}
+  ]
+}
+</script>
+
+<!-- ========================================================
+     TFI COUNTRY TARGETING ENGINE (CSS & JS)
+     Ensures Domestic India shows ONLY for India,
+     and International shows ONLY for International!
+     ======================================================== -->
+<style id="tfi-country-targeting-styles">
+  /* Default hidden states */
+  .tfi-domestic-only,
+  .tfi-intl-only,
+  .tfi-us-only,
+  .tfi-ae-only,
+  .tfi-uk-only,
+  .tfi-au-only,
+  .tfi-ca-only {
+    display: none !important;
+  }
+
+  /* 1. DOMESTIC INDIA RULES */
+  html.tfi-domestic .tfi-domestic-only {
+    display: block !important;
+  }
+  html.tfi-domestic .tfi-nav-item.tfi-domestic-only,
+  html.tfi-domestic div.tfi-nav-item.tfi-domestic-only {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+  }
+  html.tfi-domestic span.tfi-domestic-only,
+  html.tfi-domestic a.tfi-domestic-only {
+    display: inline-block !important;
+  }
+  html.tfi-domestic div.tfi-domestic-only.tfi-flex {
+    display: flex !important;
+  }
+  html.tfi-domestic .tfi-intl-only,
+  html.tfi-domestic .tfi-us-only,
+  html.tfi-domestic .tfi-ae-only,
+  html.tfi-domestic .tfi-uk-only,
+  html.tfi-domestic .tfi-au-only,
+  html.tfi-domestic .tfi-ca-only {
+    display: none !important;
+  }
+
+  /* 2. INTERNATIONAL RULES */
+  html.tfi-international .tfi-intl-only {
+    display: block !important;
+  }
+  html.tfi-international span.tfi-intl-only,
+  html.tfi-international a.tfi-intl-only {
+    display: inline-block !important;
+  }
+  html.tfi-international div.tfi-intl-only.tfi-flex {
+    display: flex !important;
+  }
+  html.tfi-international .tfi-domestic-only {
+    display: none !important;
+  }
+
+  /* 3. SPECIFIC COUNTRY OVERRIDES */
+  html.tfi-visitor-us .tfi-us-only { display: block !important; }
+  html.tfi-visitor-us span.tfi-us-only { display: inline-block !important; }
+  html.tfi-visitor-us .tfi-intl-only:not(.tfi-us-only) { display: none !important; }
+
+  html.tfi-visitor-ae .tfi-ae-only { display: block !important; }
+  html.tfi-visitor-ae span.tfi-ae-only { display: inline-block !important; }
+  html.tfi-visitor-ae .tfi-intl-only:not(.tfi-ae-only) { display: none !important; }
+
+  html.tfi-visitor-gb .tfi-uk-only { display: block !important; }
+  html.tfi-visitor-gb span.tfi-uk-only { display: inline-block !important; }
+  html.tfi-visitor-gb .tfi-intl-only:not(.tfi-uk-only) { display: none !important; }
+
+  html.tfi-visitor-au .tfi-au-only { display: block !important; }
+  html.tfi-visitor-au span.tfi-au-only { display: inline-block !important; }
+
+  html.tfi-visitor-ca .tfi-ca-only { display: block !important; }
+  html.tfi-visitor-ca span.tfi-ca-only { display: inline-block !important; }
+</style>
+
+<script id="tfi-country-targeting-js">
+(function() {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var countryParam = params.get('country');
+    if (countryParam) {
+      sessionStorage.setItem('tfi_override_country', countryParam.toUpperCase());
+    }
+    var storedCountry = sessionStorage.getItem('tfi_override_country');
+
+    var serverCountry = "{{ current_country | default: 'IN' }}".toUpperCase();
+    var finalCountry = storedCountry || serverCountry;
+    var isDomestic = (finalCountry === 'IN');
+
+    var docEl = document.documentElement;
+    if (isDomestic) {
+      docEl.classList.add('tfi-domestic', 'tfi-visitor-in');
+      docEl.classList.remove('tfi-international');
+    } else {
+      docEl.classList.add('tfi-international', 'tfi-visitor-' + finalCountry.toLowerCase());
+      docEl.classList.remove('tfi-domestic', 'tfi-visitor-in');
+    }
+
+    window.TFI_COUNTRY = finalCountry;
+    window.TFI_IS_DOMESTIC = isDomestic;
+  } catch (e) {
+    console.error('TFI Country Targeting error:', e);
+  }
+})();
+</script>

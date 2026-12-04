@@ -1,607 +1,541 @@
-<link rel="stylesheet" href="{{ 'section-collection.css' | asset_url }}" fetchpriority="low" type="text/css" media="all">
-<link rel="stylesheet" href="{{ 'component-card-product.css' | asset_url }}" fetchpriority="low" type="text/css" media="all">
-<link rel="stylesheet" href="{{ 'component-card-text.css' | asset_url }}" fetchpriority="low" type="text/css" media="all">
-{% if section.settings.filters != 'none' or section.settings.enable_sorting or section.settings.enable_products_count %}
-  <link rel="stylesheet" href="{{ 'component-facets.css' | asset_url }}" fetchpriority="low" type="text/css" media="all">
-{% endif %}
-{%- style -%}
-  #shopify-section-{{ section.id }} > div {
-    padding-block-start: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_top }});
-    padding-block-end: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_bottom }});
-    --products_per_row: {{ section.settings.products_per_row_mobile }};
-  }
-  {%- if section.settings.show_top_border_for_utilities_bar -%}
-    #shopify-section-{{ section.id }} .collection-facets__inner {
-      padding-block-start: var(--spacing-5);
-      border-block-start: 0.1rem solid rgba(var(--color-border), var(--alpha-border));
-    }
-  {%- endif -%}
-  #shopify-section-{{ section.id }} .collection__grid {
-    grid-auto-rows: minmax(var(--collection-product-card-height), auto);
-  }
-  @media screen and (min-width: 750px) {
-    #shopify-section-{{ section.id }} > div {
-      --products_per_row: {{ section.settings.products_per_row }};
-    }
-  }
-{%- endstyle -%}
+<section class="wrap collection-page-container">
+  <!-- BREADCRUMBS WITH GOOGLE SCHEMA MICRODATA -->
+  <nav class="coll-seo-breadcrumbs" aria-label="Breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+    <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="{{ routes.root_url }}" itemprop="item"><span itemprop="name">Home</span></a>
+      <meta itemprop="position" content="1" />
+    </span>
+    <span class="coll-crumb-sep">/</span>
+    <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <a href="/collections" itemprop="item"><span itemprop="name">Collections</span></a>
+      <meta itemprop="position" content="2" />
+    </span>
+    <span class="coll-crumb-sep">/</span>
+    <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+      <span class="coll-crumb-current" itemprop="name">{{ collection.title }}</span>
+      <meta itemprop="position" content="3" />
+    </span>
+  </nav>
 
-{%- if section.settings.filters != 'none' or section.settings.enable_sorting -%}
-  <script src="{{- 'facets.js' | asset_url -}}" defer="defer"></script>
-{%- endif -%}
+  <!-- NEIL PATEL STRATEGY 2, 5 & 7: HERO HEADER WITH TARGET KEYWORD H1, SOCIAL PROOF & CONCISE 50-WORD INTRO -->
+  <div class="coll-seo-hero">
+    <div class="coll-seo-hero-meta">
+      <div class="coll-seo-badges">
+        <span class="coll-pill-badge mill-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          Surat Mill Direct · Factory Sourced
+        </span>
+        <span class="coll-pill-badge rating-badge">
+          <span style="color:#e11d48;">★ 4.9</span> / 5.0 (2,400+ Surat Mill Buyers)
+        </span>
+      </div>
 
-{%- if section.settings.pagination_style == 'load_more' -%}
-  <script type="noscript-s" data-src="{{- 'collection-load-more.js' | asset_url -}}" defer="defer"></script>
-  <script type="noscript-s" data-src="{{- 'collection-load-previous.js' | asset_url -}}" defer="defer"></script>
-  {%- if section.settings.enable_infinity_scroll -%}
-    <script type="noscript-s" data-src="{{- 'collection-infinity-scroll.js' | asset_url -}}" defer="defer"></script>
-  {%- endif -%}
-{%- endif -%}
+      <h1 class="coll-main-title">{{ collection.title }}</h1>
 
-{%- liquid
-  assign product_cells_on_page = section.settings.products_per_page
-  assign card_cells_on_page = 0
-  for block in section.blocks
-    assign block_area = block.settings.column_factor | times: block.settings.row_factor
-    assign card_cells_on_page = card_cells_on_page | plus: block_area
-  endfor
-  assign cells_on_page = product_cells_on_page | plus: card_cells_on_page
-  assign cells_correction = cells_on_page | modulo: section.settings.products_per_row
-  assign cells_correction = section.settings.products_per_row | minus: cells_correction
+      <p class="coll-seo-intro">
+        Shop Surat's premier factory-direct catalog of <strong>{{ collection.title | downcase }}</strong>. Engineered with heavyweight bio-washed combed cotton, luxury textures, and reinforced double-needle seam stitching. Directly dispatched from Surat's textile hub at true factory rates with low MOQs, wholesale tiers, and express pan-India delivery.
+      </p>
 
-  assign products_per_page = section.settings.products_per_page | plus: cells_correction
-  if products_per_page > 50
-    assign products_per_page = 50
-  endif
-
-  if section.settings.filters != 'none' or section.settings.enable_sorting or section.settings.enable_products_count
-    capture facets_html
-      if section.settings.filter_source == 'tags'
-        render 'facets-tags', results: collection, filters: section.settings.filters, enable_sorting: section.settings.enable_sorting, section_id: section.id, container_width: section.settings.section_width, opened_accordions: section.settings.enable_opened_accordions, pagination_style: section.settings.pagination_style, products_per_page: products_per_page
-      else
-        render 'facets', results: collection, filters: section.settings.filters, enable_sorting: section.settings.enable_sorting, section_id: section.id, container_width: section.settings.section_width, opened_accordions: section.settings.enable_opened_accordions, pagination_style: section.settings.pagination_style, products_per_page: products_per_page
-      endif
-    endcapture
-  endif
--%}
-
-<div class="collection js-animation-fade-in color-{{ section.settings.color_scheme }} filters--{{ section.settings.filters }} {{ settings.card_product_layout }}">
-
-  {{ facets_html }}
-
-  <div class="container {{ section.settings.section_width }} collection__container" id="ProductGridContainer">
-    {%- paginate collection.products by products_per_page -%}
-
-        {%- if section.settings.filters == 'sidebar' -%}
-          <facet-filters-form class="collection-facets collection__facets--sidebar" data-section-id="{{- section.id -}}">
-            <form id="FacetFiltersForm" class="facets__form">
-              <div class="collection-grid__filter">
-                <accordion-default class="accordion facets__accordion collection-grid__sidebar-filter">
-                  <span class="facets__accordion-header">{{- 'collection.filter_by' | t -}}</span>
-                  {% assign total_active_values = 0 %}
-                  {%- for filter in collection.filters -%}
-                    {%- render 'facet', index: forloop.index, section_id: section.id, filter: filter, opened_accordions: section.settings.enable_opened_accordions, total_active_values: total_active_values -%}
-                  {%- endfor -%}
-                </accordion-default>
-              </div>
-            </form>
-          </facet-filters-form>
-        {%- endif -%}
-        <div class="collection-grid-container collection-grid-container--{{ section.settings.filters }} js-collection-grid{% if section.settings.pagination_style == 'load_more' and section.settings.enable_infinity_scroll %} infinity-scroll-active{% endif %}">
-
-          {% if section.settings.pagination_style == 'load_more' and paginate.previous and paginate.pages > 1 and paginate.current_page <= paginate.pages %}
-            <collection-load-previous class="text-center no-js-hidden color-{{ section.settings.color_scheme }}" data-current-page="{{- paginate.current_page -}}">
-              {%- liquid
-                assign load_more_button_data_href = 'data-href="' | append: paginate.previous.url | append: '"'
-                assign load_previous_value = 'theme.actions.load_previous' | t
-                render 'button', class: 'button js-btn-load-previous', button_style: 'button--outlined', attr: load_more_button_data_href, value: load_previous_value, loading_spinner: true
-              -%}
-            </collection-load-previous>
-          {% endif %}
-          <div
-            class="collection__grid{% if section.settings.products_per_row_mobile != '2' %} collection__grid-single{% endif %}{% if section.settings.filters == 'drawer' %} collection-grid-container__products{% endif %}"
-            id="product-grid"
-            data-id="{{- section.id -}}"
-            data-cols="{{- section.settings.products_per_row -}}"
-          >
-            {%- if collection.products_count == 0 -%}
-              <h3 class="collection__title collection__no-result text-center">
-                {{- 'collection.no_products' | t -}}
-              </h3>
-            {%- else -%}
-              {% capture product_list %}
-                {%- liquid
-                  assign product_index_counter = 0
-                  for product_ref in collection.products
-                    comment
-                      Check if product has SplitVariants tag and multiple variants
-                      If yes, render each variant as individual product
-                      If no, render product normally
-                    endcomment
-                    
-                    if product_ref.tags contains 'SplitVariants' and product_ref.variants.size > 1
-                      for variant in product_ref.variants
-                        assign product_index_counter = product_index_counter | plus: 1
-                        if section.blocks.size > 0 and paginate.current_page == 1
-                          for block in section.blocks
-                            assign display_card_text = false
-
-                            if product_index_counter == block.settings.position
-                              assign display_card_text = true
-                            endif
-
-                            if block.settings.card_image != blank and display_card_text and section.settings.pagination_style == 'default' or paginate.current_page == 1 and section.settings.pagination_style == 'load_more'
-                              assign block_additional_classes = 'collection__card-text js-card-text' | append: ' color-' | append: block.settings.color_scheme
-                              render 'card-text', block_id: block.id, class: block_additional_classes, text: block.settings.text, link_type: block.settings.link_type, button_label: block.settings.button_label, button_link: block.settings.button_link, button_style: block.settings.button_style, card_image: block.settings.card_image, card_image_mobile: block.settings.card_image_mobile, column_factor: block.settings.column_factor, row_factor: block.settings.row_factor, column_count: section.settings.products_per_row, column_count_mobile: section.settings.products_per_row_mobile, content_position: block.settings.content_position, content_alignment: block.settings.content_alignment, content_position_mobile: block.settings.content_position_mobile, content_alignment_mobile: block.settings.content_alignment_mobile
-                            endif
-                          endfor
-                        endif
-                        render 'card-product', product_ref: product_ref, variant_ref: variant, section_id: section.id, product_index: product_index_counter, is_variant_split: true
-                      endfor
-                    else
-                      assign product_index_counter = product_index_counter | plus: 1
-                      if section.blocks.size > 0 and paginate.current_page == 1
-                        for block in section.blocks
-                          assign display_card_text = false
-
-                          if product_index_counter == block.settings.position
-                            assign display_card_text = true
-                          endif
-
-                          if block.settings.card_image != blank and display_card_text and section.settings.pagination_style == 'default' or paginate.current_page == 1 and section.settings.pagination_style == 'load_more'
-                            assign block_additional_classes = 'collection__card-text js-card-text' | append: ' color-' | append: block.settings.color_scheme
-                            render 'card-text', block_id: block.id, class: block_additional_classes, text: block.settings.text, link_type: block.settings.link_type, button_label: block.settings.button_label, button_link: block.settings.button_link, button_style: block.settings.button_style, card_image: block.settings.card_image, card_image_mobile: block.settings.card_image_mobile, column_factor: block.settings.column_factor, row_factor: block.settings.row_factor, column_count: section.settings.products_per_row, column_count_mobile: section.settings.products_per_row_mobile, content_position: block.settings.content_position, content_alignment: block.settings.content_alignment, content_position_mobile: block.settings.content_position_mobile, content_alignment_mobile: block.settings.content_alignment_mobile
-                          endif
-                        endfor
-                      endif
-                      render 'card-product', product_ref: product_ref, section_id: section.id, product_index: product_index_counter
-                    endif
-                  endfor
-                -%}
-              {% endcapture %}
-              {%- if section.settings.filters == 'sidebar' -%}
-                {{ product_list }}
-              {%- else -%}
-                {{ product_list }}
-              {%- endif -%}
-            {%- endif -%}
-          </div>
-
-          {%- if paginate.pages > 1 -%}
-            {% if section.settings.pagination_style == 'load_more' %}
-              <collection-load-more class="text-center no-js-hidden{% unless paginate.next %} hidden{% endunless %} color-{{ section.settings.color_scheme }}" data-current-page="{{- paginate.current_page -}}">
-                {%- liquid
-                  assign load_more_button_data_href = 'data-href="' | append: paginate.next.url | append: '"'
-                  assign load_more_value = 'theme.actions.load_more' | t
-
-                  render 'button', class: 'button js-btn-load-more', button_style: 'button--outlined', attr: load_more_button_data_href, value: load_more_value, loading_spinner: true
-                -%}
-              </collection-load-more>
-            {% else %}
-              <div class="collection__actions">
-                {%- render 'pagination', paginate: paginate, anchor: '' -%}
-              </div>
-            {% endif %}
-          {%- endif -%}
+      <!-- MICRO VALUE PROPOSITIONS -->
+      <div class="coll-quick-usps">
+        <div class="coll-usp-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>240+ GSM Bio-Washed Cotton</span>
         </div>
-    {%- endpaginate -%}
+        <div class="coll-usp-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Direct Mill Rates (Zero Middlemen)</span>
+        </div>
+        <div class="coll-usp-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Pan-India 24-48h Dispatch</span>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
+
+  <!-- NEIL PATEL STRATEGY 10: LATERAL CATEGORY NAVIGATION PILLS -->
+  <div class="coll-quick-nav-pills" aria-label="Browse Top Factory Categories">
+    <a href="/collections/mens-oversized-t-shirts" class="quick-pill {% if collection.handle == 'mens-oversized-t-shirts' %}active{% endif %}">Oversized T-Shirts</a>
+    <a href="/collections/polo-tshirts-for-men-india" class="quick-pill {% if collection.handle == 'polo-tshirts-for-men-india' %}active{% endif %}">Polo T-Shirts</a>
+    <a href="/collections/womens-bell-bottom-pants" class="quick-pill {% if collection.handle == 'womens-bell-bottom-pants' %}active{% endif %}">Bell Bottom Pants</a>
+    <a href="/collections/mens-festive-kurtas" class="quick-pill {% if collection.handle == 'mens-festive-kurtas' %}active{% endif %}">Festive Kurtas</a>
+    <a href="/collections/womens-hoodies" class="quick-pill {% if collection.handle == 'womens-hoodies' %}active{% endif %}">Hoodies & Sweatshirts</a>
+    <a href="/collections/gym-activewear" class="quick-pill {% if collection.handle == 'gym-activewear' %}active{% endif %}">Gym & Activewear</a>
+    <a href="/collections/quarter-zip-polos" class="quick-pill {% if collection.handle == 'quarter-zip-polos' %}active{% endif %}">Quarter-Zip Polos</a>
+    <a href="/collections/bulk-t-shirt-orders" class="quick-pill {% if collection.handle == 'bulk-t-shirt-orders' %}active{% endif %}">Bulk Orders</a>
+  </div>
+
+  <!-- SISTACO-STYLE CLEAN TOOLBAR: LEFT FILTERS DRAWER BUTTON + RIGHT SORT -->
+  <div class="tfi-coll-toolbar">
+    <div class="tfi-coll-toolbar-left">
+      <button type="button" class="tfi-filter-trigger-btn" id="tfiOpenFilterDrawerBtn" aria-expanded="false" aria-controls="tfiFilterDrawer">
+        <span>Filters</span>
+        <span class="tfi-filter-count-pill" id="tfiFilterCountPill">0</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="tfi-coll-status-meta">
+      Showing <strong id="collCount">{{ collection.products_count }}</strong> of <strong>{{ collection.all_products_count }}</strong> Factory Styles
+    </div>
+
+    <div class="tfi-coll-toolbar-right">
+      <select id="collectionSortBy" class="tfi-coll-sort-select" aria-label="Sort products" onchange="if(!document.querySelector('#tfiFilterCountPill.on')){window.location.href = window.location.pathname + '?sort_by=' + this.value}">
+        {% assign current_sort = collection.sort_by | default: collection.default_sort_by %}
+        <option value="manual" {% if current_sort == 'manual' %}selected{% endif %}>Sort: Featured</option>
+        <option value="best-selling" {% if current_sort == 'best-selling' %}selected{% endif %}>Sort: Best Selling</option>
+        <option value="price-ascending" {% if current_sort == 'price-ascending' %}selected{% endif %}>Price: Low to High</option>
+        <option value="price-descending" {% if current_sort == 'price-descending' %}selected{% endif %}>Price: High to Low</option>
+        <option value="created-descending" {% if current_sort == 'created-descending' %}selected{% endif %}>Sort: Newest</option>
+        <option value="title-ascending" {% if current_sort == 'title-ascending' %}selected{% endif %}>Alphabetically (A-Z)</option>
+      </select>
+    </div>
+  </div>
+  <div class="tfi-active-facets-row" id="tfiActiveFacetsRow"></div>
+  {% render 'tfi-collection-filter-drawer' %}
+
+  <!-- PRODUCTS GRID WITH PORTRAIT 2:3/3:4 FRAMING, HOVER FLIP & INFINITE SCROLL -->
+  <div class="grid" id="collectionProductGrid">
+    {% paginate collection.products by 16 %}
+      {% for product in collection.products %}
+        {% assign is_top_6 = false %}
+        {% assign is_lcp_card = false %}
+        {% if forloop.index <= 6 %}{% assign is_top_6 = true %}{% endif %}
+        {% if forloop.index <= 2 %}{% assign is_lcp_card = true %}{% endif %}
+        {% render 'tfi-product-card', product: product, is_top_card: is_top_6, is_lcp: is_lcp_card %}
+      {% endfor %}
+
+      <!-- INFINITE SCROLL SENTINEL -->
+      {% if paginate.next %}
+        <div id="infiniteScrollSentinel" data-next-url="{{ paginate.next.url }}" style="grid-column: 1 / -1; text-align: center; padding: 40px 0 60px;">
+          <button type="button" id="loadMoreBtn" class="tfi-load-more-btn" onclick="window.tfiLoadNextPage && window.tfiLoadNextPage(event)">
+            <span class="btn-text">Load More Factory Styles</span>
+            <span class="btn-spinner" style="display:none;"></span>
+          </button>
+          <div class="infinite-loader" id="infiniteLoader" style="display:none;margin-top:16px;">
+            <div class="infinite-spinner"></div>
+            <span style="font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#e11d48;font-weight:700;margin-top:12px;display:block">Loading more factory styles...</span>
+          </div>
+        </div>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+
+  <!-- NEIL PATEL STRATEGY 5: DEEP TECHNICAL SEO CONTENT (BELOW PRODUCTS TO PRESERVE BOUNCE RATE) -->
+  <section class="coll-seo-deep-section" aria-label="Surat Manufacturing Specifications">
+    <div class="coll-seo-deep-card">
+      <div class="coll-seo-deep-header">
+        <span class="coll-eyebrow-tag">Surat Textile Mill Authority</span>
+        <h2>Manufacturing Standards & Fabric Specifications for {{ collection.title }}</h2>
+      </div>
+
+      <div class="coll-tech-grid">
+        <div class="coll-tech-box">
+          <div class="coll-tech-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>220-260 GSM Super-Combed Cotton</h3>
+          <p>Woven using compact-spun, long-staple cotton yarns. Bio-washed with organic cellulase enzymes for zero surface fuzz, zero pilling, and maximum breathability in hot climates.</p>
+        </div>
+
+        <div class="coll-tech-box">
+          <div class="coll-tech-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+          </div>
+          <h3>Reactive Dyeing & Grade 4+ Fastness</h3>
+          <p>Processed in eco-compliant Surat dye houses using reactive dyeing. Guaranteed zero color bleeding during domestic machine washing with high UV daylight fade resistance.</p>
+        </div>
+
+        <div class="coll-tech-box">
+          <div class="coll-tech-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <h3>Wholesale MOQs from 10 Pcs</h3>
+          <p>Order single samples directly or take advantage of bulk wholesale tiered pricing starting from 10 pieces with custom size breaks (S to 3XL) for retail stores and fashion resellers.</p>
+        </div>
+
+        <div class="coll-tech-box">
+          <div class="coll-tech-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <h3>Custom Branding & Screen/DTF Ready</h3>
+          <p>Full manufacturing support for custom private labels, high-density 3D puff print, screen printing, and custom woven neck tags with fast 48-hour prototype sampling.</p>
+        </div>
+      </div>
+
+      {% if collection.description != blank %}
+        <div class="coll-admin-desc-box">
+          <div class="rte coll-seo-content">
+            {{ collection.description }}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- NEIL PATEL STRATEGY 6: INTERACTIVE CATEGORY FAQ ACCORDION WITH GOOGLE FAQPAGE SCHEMA -->
+  <section class="coll-faq-section" aria-label="Frequently Asked Questions">
+    <div class="coll-faq-card">
+      <div class="coll-faq-header">
+        <span class="coll-eyebrow-tag">Buyer Guide & FAQ</span>
+        <h2>Frequently Asked Questions About {{ collection.title }}</h2>
+        <p>Everything you need to know about fabric specs, sizing, minimum orders, and direct delivery from our Surat mills.</p>
+      </div>
+
+      <div class="coll-faq-list">
+        <details class="coll-faq-item" open>
+          <summary class="coll-faq-question">
+            <span>What is the fabric quality, GSM, and manufacturing standard for {{ collection.title }}?</span>
+            <span class="coll-faq-arrow">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </summary>
+          <div class="coll-faq-answer">
+            <p>All garments in our {{ collection.title }} collection are manufactured directly in Surat textile mills using 100% premium combed cotton (220 to 260 GSM depending on the weave). Every fabric roll is bio-washed, pre-shrunk, and silicon-softened to ensure zero shrinkage, extreme softness, and all-day breathable comfort in Indian weather.</p>
+          </div>
+        </details>
+
+        <details class="coll-faq-item">
+          <summary class="coll-faq-question">
+            <span>Can I buy single pieces or is there a Minimum Order Quantity (MOQ)?</span>
+            <span class="coll-faq-arrow">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </summary>
+          <div class="coll-faq-answer">
+            <p>Both options are fully supported! Individual shoppers can buy single sample pieces directly at factory rates with no minimum restriction. For boutique owners, reseller businesses, college societies, and corporate clients, our discounted wholesale tier unlocks at just 10 pieces with mix-and-match sizing.</p>
+          </div>
+        </details>
+
+        <details class="coll-faq-item">
+          <summary class="coll-faq-question">
+            <span>Do you provide custom branding, private labels, or custom printing?</span>
+            <span class="coll-faq-arrow">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </summary>
+          <div class="coll-faq-answer">
+            <p>Yes. As a primary textile manufacturer based in Surat, we provide end-to-end custom garment manufacturing. We support Direct-to-Film (DTF) printing, plastisol screen printing, 3D high-density puff printing, computer embroidery, and private woven neck tags for orders starting from 25 pieces per design.</p>
+          </div>
+        </details>
+
+        <details class="coll-faq-item">
+          <summary class="coll-faq-question">
+            <span>How fast is pan-India dispatch and delivery?</span>
+            <span class="coll-faq-arrow">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </summary>
+          <div class="coll-faq-answer">
+            <p>Ready factory inventory is packed and dispatched within 24 to 48 hours straight from our Surat mill facility. Metro deliveries (Mumbai, Delhi NCR, Bangalore, Hyderabad, Ahmedabad) take 2 to 4 business days via express air cargo (Bluedart, Delhivery, Xpressbees). Real-time courier tracking is shared automatically to your WhatsApp and SMS.</p>
+          </div>
+        </details>
+
+        <details class="coll-faq-item">
+          <summary class="coll-faq-question">
+            <span>What is your return, exchange, or defect replacement policy?</span>
+            <span class="coll-faq-arrow">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </summary>
+          <div class="coll-faq-answer">
+            <p>We provide a hassle-free 7-day replacement guarantee for any size exchanges or manufacturing defects. Every garment undergoes a 3-stage manual quality check (seam tension, stitch alignment, and surface check) before dispatch to ensure defect-free delivery.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEIL PATEL STRATEGY 10: INTERNAL CATEGORY CROSS-LINKING GRID -->
+  <section class="coll-crosslink-section" aria-label="Explore Related Factory Collections">
+    <div class="coll-crosslink-header">
+      <span class="coll-eyebrow-tag">Direct Mill Catalogs</span>
+      <h2>Explore Related Factory Collections</h2>
+      <p>Source high-demand apparel straight from Surat's spinning and knitting mills at guaranteed manufacturer prices.</p>
+    </div>
+
+    <div class="coll-crosslink-grid">
+      <a href="/collections/mens-oversized-t-shirts" class="crosslink-card">
+        <div class="crosslink-meta">
+          <span class="crosslink-tag">Heavyweight 240 GSM</span>
+          <h3>Men's Oversized T-Shirts</h3>
+          <p>Waffle-knit and drop-shoulder streetwear fits in 7 aesthetic colors.</p>
+          <span class="crosslink-cta">View Collection →</span>
+        </div>
+      </a>
+
+      <a href="/collections/polo-tshirts-for-men-india" class="crosslink-card">
+        <div class="crosslink-meta">
+          <span class="crosslink-tag">Matty Knit & Jacquard</span>
+          <h3>Polo T-Shirts for Men</h3>
+          <p>Classic ribbed collars, tipped knits, and premium corporate polos.</p>
+          <span class="crosslink-cta">View Collection →</span>
+        </div>
+      </a>
+
+      <a href="/collections/womens-bell-bottom-pants" class="crosslink-card">
+        <div class="crosslink-meta">
+          <span class="crosslink-tag">4-Way Stretch Twill</span>
+          <h3>Women's Bell Bottom Pants</h3>
+          <p>High-waisted flared trousers crafted for all-day comfort and silhouette.</p>
+          <span class="crosslink-cta">View Collection →</span>
+        </div>
+      </a>
+
+      <a href="/collections/mens-festive-kurtas" class="crosslink-card">
+        <div class="crosslink-meta">
+          <span class="crosslink-tag">Ethnic Slub & Silk-Blend</span>
+          <h3>Men's Festive Kurtas</h3>
+          <p>Hand-finished festive kurtas and wedding collections at factory rates.</p>
+          <span class="crosslink-cta">View Collection →</span>
+        </div>
+      </a>
+
+      <a href="/collections/womens-hoodies" class="crosslink-card">
+        <div class="crosslink-meta">
+          <span class="crosslink-tag">320 GSM Fleece</span>
+          <h3>Hoodies & Sweatshirts</h3>
+          <p>Cozy brushed-fleece winterwear with double-layered hood construction.</p>
+          <span class="crosslink-cta">View Collection →</span>
+        </div>
+      </a>
+
+      <a href="/collections/gym-activewear" class="crosslink-card">
+        <div class="crosslink-meta">
+          <span class="crosslink-tag">Dry-Fit Spandex</span>
+          <h3>Gym & Activewear</h3>
+          <p>Moisture-wicking breathable sports tees and performance bottoms.</p>
+          <span class="crosslink-cta">View Collection →</span>
+        </div>
+      </a>
+
+      <a href="/collections/quarter-zip-polos" class="crosslink-card">
+        <div class="crosslink-meta">
+          <span class="crosslink-tag">Executive Knits</span>
+          <h3>Quarter-Zip Polos</h3>
+          <p>Smart luxury metal zipper collars with precision rib cuffs.</p>
+          <span class="crosslink-cta">View Collection →</span>
+        </div>
+      </a>
+
+      <a href="/collections/bulk-t-shirt-orders" class="crosslink-card">
+        <div class="crosslink-meta">
+          <span class="crosslink-tag">Wholesale Mill Tier</span>
+          <h3>Bulk Custom Orders</h3>
+          <p>Wholesale lots from 50 to 10,000+ pieces with custom branding & tags.</p>
+          <span class="crosslink-cta">Get Factory Quote →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+</section>
+
+<!-- NEIL PATEL STRATEGY 11: FULL SCHEMA.ORG JSON-LD (BREADCRUMBLIST, ITEMLIST & FAQPAGE) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{ shop.url }}"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Collections",
+          "item": "{{ shop.url }}/collections"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ collection.title | json }},
+          "item": "{{ shop.url }}{{ collection.url }}"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": {{ collection.title | json }},
+      "description": {{ page_description | default: collection.description | strip_html | truncatewords: 30 | json }},
+      "url": "{{ shop.url }}{{ collection.url }}",
+      "numberOfItems": {{ collection.products_count }},
+      "itemListElement": [
+        {% for product in collection.products limit: 24 %}
+        {
+          "@type": "ListItem",
+          "position": {{ forloop.index }},
+          "item": {
+            "@type": "Product",
+            "name": {{ product.title | json }},
+            "url": "{{ shop.url }}{{ product.url }}",
+            "image": "{{ product.featured_image | image_url: width: 600 }}",
+            "offers": {
+              "@type": "Offer",
+              "priceCurrency": "INR",
+              "price": "{{ product.price | divided_by: 100.0 }}",
+              "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
+            }
+          }
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the fabric quality, GSM, and manufacturing standard for {{ collection.title }}?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All our {{ collection.title }} are produced directly in Surat textile mills using 100% premium combed cotton (220 to 260 GSM). Every fabric roll is bio-washed, pre-shrunk, and silicon-softened to ensure zero shrinkage, extreme softness, and all-day breathable comfort."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I buy single pieces or is there a Minimum Order Quantity (MOQ)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both options are available! Individual buyers can order single sample pieces directly at factory rates. For resellers, clothing brands, colleges, and corporate orders, wholesale pricing kicks in at just 10 pieces with mix-and-match sizing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you offer custom printing, private branding, or custom colors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. As direct mill manufacturers, we offer DTF printing, screen printing, high-density 3D puff print, embroidery, and private neck label tagging for bulk orders of 25+ pieces."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does express dispatch and delivery take across India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Orders are dispatched within 24 to 48 hours straight from our Surat mill dispatch center. Metro deliveries take 2 to 4 business days via express air cargo (Bluedart, Delhivery, Xpressbees), with tracking updates sent to your WhatsApp and SMS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the return and replacement policy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We provide a hassle-free 7-day replacement policy for sizing exchanges or manufacturing defects. Every garment passes a 3-stage quality check before being packed."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function() {
+  function initInfiniteScroll() {
+    const sentinel = document.getElementById('infiniteScrollSentinel');
+    const grid = document.getElementById('collectionProductGrid');
+    const btn = document.getElementById('loadMoreBtn');
+    const loader = document.getElementById('infiniteLoader');
+    if (!sentinel || !grid) return;
+
+    let isLoading = false;
+
+    window.tfiLoadNextPage = async function(e) {
+      if (e) e.preventDefault();
+      const nextUrl = sentinel.dataset.nextUrl;
+      if (!nextUrl || isLoading) return;
+
+      isLoading = true;
+      if (btn) {
+        btn.querySelector('.btn-text').textContent = 'Loading Factory Styles...';
+        btn.querySelector('.btn-spinner').style.display = 'inline-block';
+        btn.style.opacity = '0.75';
+        btn.disabled = true;
+      }
+      if (loader) loader.style.display = 'block';
+
+      try {
+        const res = await fetch(nextUrl);
+        const html = await res.text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+
+        // Match cards using multiple selector fallbacks
+        const newCards = doc.querySelectorAll('#collectionProductGrid .card, #collectionProductGrid .product-card-hover, .collection-product-card');
+        
+        if (newCards.length > 0) {
+          newCards.forEach(card => {
+            grid.insertBefore(card, sentinel);
+          });
+        }
+
+        if (typeof window.updateAllStorePrices === 'function') {
+          window.updateAllStorePrices();
+        }
+
+        const nextSentinel = doc.getElementById('infiniteScrollSentinel');
+        if (nextSentinel && nextSentinel.dataset.nextUrl) {
+          sentinel.dataset.nextUrl = nextSentinel.dataset.nextUrl;
+          isLoading = false;
+          if (btn) {
+            btn.querySelector('.btn-text').textContent = 'Load More Factory Styles';
+            btn.querySelector('.btn-spinner').style.display = 'none';
+            btn.style.opacity = '1';
+            btn.disabled = false;
+          }
+          if (loader) loader.style.display = 'none';
+        } else {
+          sentinel.dataset.nextUrl = '';
+          if (observer) observer.unobserve(sentinel);
+          sentinel.innerHTML = '<div style="font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;font-weight:700;padding:24px 0;border-top:1px solid rgba(255,255,255,0.08);">✨ You have viewed all available styles in this collection</div>';
+        }
+      } catch (err) {
+        console.error('Error loading collection styles:', err);
+        isLoading = false;
+        if (btn) {
+          btn.querySelector('.btn-text').textContent = 'Try Again';
+          btn.querySelector('.btn-spinner').style.display = 'none';
+          btn.style.opacity = '1';
+          btn.disabled = false;
+        }
+        if (loader) loader.style.display = 'none';
+      }
+    };
+
+    let observer = null;
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !isLoading && sentinel.dataset.nextUrl) {
+            window.tfiLoadNextPage();
+          }
+        });
+      }, { rootMargin: '350px' });
+      observer.observe(sentinel);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initInfiniteScroll);
+  } else {
+    initInfiniteScroll();
+  }
+})();
+</script>
 
 {% schema %}
 {
-  "name": "t:sections.main-collection.name",
-  "tag": "section",
-  "class": "section-collection",
-  "settings": [
+  "name": "Collection Catalog",
+  "settings": [],
+  "presets": [
     {
-      "type": "header",
-      "content": "t:sections.global.header.utilities_bar.content"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_top_border_for_utilities_bar",
-      "label": "t:sections.main-collection.settings.show_top_border_for_utilities_bar.label",
-      "default": false
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_products_count",
-      "label": "t:sections.main-collection.settings.enable_products_count.label",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_sorting",
-      "label": "t:sections.main-collection.settings.enable_sorting.label",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_opened_accordions",
-      "label": "t:sections.main-collection.settings.enable_opened_filter_accordions.label",
-      "default": true
-    },
-    {
-      "type": "select",
-      "id": "filters",
-      "label": "t:sections.main-collection.settings.filters.label",
-      "options": [
-        {
-          "value": "none",
-          "label": "t:sections.main-collection.settings.filters.options.none.label"
-        },
-        {
-          "value": "drawer",
-          "label": "t:sections.main-collection.settings.filters.options.drawer.label"
-        },
-        {
-          "value": "sidebar",
-          "label": "t:sections.main-collection.settings.filters.options.sidebar.label"
-        }
-      ],
-      "default": "drawer"
-    },
-    {
-      "type": "select",
-      "id": "filter_source",
-      "label": "Filter Source",
-      "options": [
-        { "value": "theme", "label": "Theme Default Filters" },
-        { "value": "tags", "label": "Product Tags" }
-      ],
-      "default": "theme",
-      "info": "Theme's default filters can be managed in Search & Discovery App."
-    },
-    {
-      "type": "text",
-      "id": "filter_tag_types",
-      "label": "Allowed Tag Types (for Tag filters)",
-      "info": "Enter tag types separated by commas (e.g. Colour_, Finish_, Shape_). Only tags with these prefixes will be shown.",
-      "default": "Colour_,Finish_,Color_"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.global.header.products_grid.content"
-    },
-    {
-      "type": "select",
-      "id": "products_per_row",
-      "label": "t:sections.main-collection.settings.products_per_row.label",
-      "options": [
-        {
-          "value": "3",
-          "label": "3"
-        },
-        {
-          "value": "4",
-          "label": "4"
-        }
-      ],
-      "default": "4"
-    },
-    {
-      "type": "select",
-      "id": "products_per_row_mobile",
-      "label": "t:sections.main-collection.settings.products_per_row_mobile.label",
-      "options": [
-        {
-          "value": "1",
-          "label": "1"
-        },
-        {
-          "value": "2",
-          "label": "2"
-        }
-      ],
-      "default": "2"
-    },
-    {
-      "type": "range",
-      "id": "products_per_page",
-      "label": "t:sections.main-collection.settings.products_per_page.label",
-      "info": "t:sections.main-collection.settings.products_per_page.info",
-      "min": 12,
-      "max": 50,
-      "step": 1,
-      "default": 16
-    },
-    {
-      "type": "select",
-      "id": "pagination_style",
-      "label": "t:sections.global.pagination.style.label",
-      "options": [
-        {
-          "value": "default",
-          "label": "t:sections.global.pagination.style.options.default.label"
-        },
-        {
-          "value": "load_more",
-          "label": "t:sections.global.pagination.style.options.load_more.label"
-        }
-      ],
-      "default": "default"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_infinity_scroll",
-      "label": "t:sections.global.pagination.enable_infinity_scroll.label",
-      "info": "t:sections.global.pagination.enable_infinity_scroll.info",
-      "default": false
-    },
-    {
-      "type": "header",
-      "content": "t:sections.global.header.settings.content",
-      "info": "t:sections.global.header.settings.info"
-    },
-    {
-      "type": "select",
-      "id": "section_width",
-      "options": [
-        {
-          "value": "max-w-page",
-          "label": "t:sections.global.settings.section_width.options__1.label"
-        },
-        {
-          "value": "max-w-fluid",
-          "label": "t:sections.global.settings.section_width.options__2.label"
-        }
-      ],
-      "default": "max-w-page",
-      "label": "t:sections.global.settings.section_width.label"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "default": "scheme-1",
-      "label": "t:sections.global.color_scheme.label"
-    },
-    {
-      "type": "select",
-      "id": "spacing_top",
-      "label": "t:sections.global.settings.spacing.settings.spacing_top.label",
-      "options": [
-        {
-          "value": "0",
-          "label": "No"
-        },
-        {
-          "value": "1",
-          "label": "S"
-        },
-        {
-          "value": "2",
-          "label": "M"
-        },
-        {
-          "value": "4",
-          "label": "L"
-        },
-        {
-          "value": "6",
-          "label": "XL"
-        }
-      ],
-      "default": "2"
-    },
-    {
-      "type": "select",
-      "id": "spacing_bottom",
-      "label": "t:sections.global.settings.spacing.settings.spacing_bottom.label",
-      "options": [
-        {
-          "value": "0",
-          "label": "No"
-        },
-        {
-          "value": "1",
-          "label": "S"
-        },
-        {
-          "value": "2",
-          "label": "M"
-        },
-        {
-          "value": "4",
-          "label": "L"
-        },
-        {
-          "value": "6",
-          "label": "XL"
-        }
-      ],
-      "default": "2"
-    }
-  ],
-  "max_blocks": 5,
-  "blocks": [
-    {
-      "type": "text-card",
-      "name": "t:sections.main-collection.blocks.text-card.name",
-      "settings": [
-        {
-          "type": "color_scheme",
-          "id": "color_scheme",
-          "label": "t:sections.global.color_scheme.label",
-          "default": "scheme-1"
-        },
-        {
-          "type": "richtext",
-          "id": "text",
-          "label": "t:sections.global.element.text.label",
-          "default": "<h3>Heading goes here</h3>"
-        },
-        {
-          "type": "url",
-          "id": "button_link",
-          "label": "t:sections.global.element.button.link.label_alt"
-        },
-        {
-          "type": "select",
-          "id": "link_type",
-          "label": "t:sections.global.element.link.type.label",
-          "options": [
-            {
-              "value": "button",
-              "label": "t:sections.global.element.link.type.options.button.label"
-            },
-            {
-              "value": "card",
-              "label": "t:sections.global.element.link.type.options.card.label"
-            }
-          ],
-          "default": "button"
-        },
-        {
-          "type": "text",
-          "id": "button_label",
-          "label": "t:sections.global.element.button_label.label",
-          "info": "t:sections.global.element.button_label.info"
-        },
-        {
-          "type": "select",
-          "id": "button_style",
-          "label": "t:sections.global.element.button.style.label",
-          "options": [
-            {
-              "value": "button--filled",
-              "label": "t:sections.global.element.button.style.options.filled.label"
-            },
-            {
-              "value": "button--outlined",
-              "label": "t:sections.global.element.button.style.options.outlined.label"
-            },
-            {
-              "value": "button--text",
-              "label": "t:sections.global.element.button.style.options.text.label"
-            }
-          ],
-          "default": "button--text"
-        },
-        {
-          "type": "select",
-          "id": "content_position",
-          "label": "t:sections.global.content.position.label",
-          "options": [
-            {
-              "value": "start",
-              "label": "t:sections.global.content.position.options.start.label"
-            },
-            {
-              "value": "center",
-              "label": "t:sections.global.content.position.options.center.label"
-            },
-            {
-              "value": "end",
-              "label": "t:sections.global.content.position.options.end.label"
-            }
-          ],
-          "default": "center"
-        },
-        {
-          "type": "select",
-          "id": "content_alignment",
-          "label": "t:sections.global.content.alignment.label",
-          "options": [
-            {
-              "value": "start",
-              "label": "t:sections.global.content.alignment.options.start.label"
-            },
-            {
-              "value": "center",
-              "label": "t:sections.global.content.alignment.options.center.label"
-            },
-            {
-              "value": "end",
-              "label": "t:sections.global.content.alignment.options.end.label"
-            }
-          ],
-          "default": "center"
-        },
-        {
-          "type": "select",
-          "id": "content_position_mobile",
-          "label": "t:sections.global.content.position.for__mobile.label",
-          "options": [
-            {
-              "value": "start",
-              "label": "t:sections.global.content.position.options.start.label"
-            },
-            {
-              "value": "center",
-              "label": "t:sections.global.content.position.options.center.label"
-            },
-            {
-              "value": "end",
-              "label": "t:sections.global.content.position.options.end.label"
-            }
-          ],
-          "default": "center"
-        },
-        {
-          "type": "select",
-          "id": "content_alignment_mobile",
-          "label": "t:sections.global.content.alignment.for__mobile.label",
-          "options": [
-            {
-              "value": "start",
-              "label": "t:sections.global.content.alignment.options.start.label"
-            },
-            {
-              "value": "center",
-              "label": "t:sections.global.content.alignment.options.center.label"
-            },
-            {
-              "value": "end",
-              "label": "t:sections.global.content.alignment.options.end.label"
-            }
-          ],
-          "default": "center"
-        },
-        {
-          "type": "header",
-          "content": "t:sections.global.header.general.content"
-        },
-        {
-          "type": "range",
-          "id": "position",
-          "min": 1,
-          "max": 50,
-          "step": 1,
-          "label": "t:sections.main-collection.blocks.text-card.settings.position.label",
-          "info": "t:sections.main-collection.blocks.text-card.settings.position.info",
-          "default": 8
-        },
-        {
-          "type": "range",
-          "id": "column_factor",
-          "label": "t:sections.global.settings.grid.blocks.settings.column_factor.label",
-          "info": "t:sections.main-collection.blocks.text-card.settings.column_factor.info",
-          "min": 1,
-          "max": 4,
-          "step": 1,
-          "default": 1
-        },
-        {
-          "type": "range",
-          "id": "row_factor",
-          "label": "t:sections.global.settings.grid.blocks.settings.row_factor.label",
-          "min": 1,
-          "max": 4,
-          "step": 1,
-          "default": 1
-        },
-        {
-          "type": "image_picker",
-          "id": "card_image",
-          "label": "t:sections.global.element.image.label"
-        },
-        {
-          "type": "image_picker",
-          "id": "card_image_mobile",
-          "label": "Image Mobile"
-        }
-      ]
+      "name": "Collection Catalog"
     }
   ]
 }

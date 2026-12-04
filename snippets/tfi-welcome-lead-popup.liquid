@@ -1,0 +1,305 @@
+{% comment %}
+<!-- ========================================================
+     TSHIRT FACTORY INDIA — ELEGANT FASHION WELCOME POPUP
+     ======================================================== -->
+<div id="wlpBackdrop" class="wlp-backdrop" onclick="window.closeWelcomeLeadPopup()"></div>
+
+<div id="welcomeLeadPopup" class="wlp-modal" role="dialog" aria-modal="true" aria-label="Get Flat Discount on First Order">
+  <button type="button" class="wlp-close-btn" onclick="window.closeWelcomeLeadPopup()" aria-label="Close Popup">✕</button>
+
+  <div class="wlp-inner">
+    <div class="wlp-hero-badge">
+      <span class="wlp-tag">✨ SPECIAL WELCOME OFFER</span>
+      <h3 class="wlp-title">Get Flat <span class="wlp-highlight">₹150 OFF</span></h3>
+      <p class="wlp-subtitle">Enjoy ₹150 off your first fashion order. Enter your details to get your instant coupon code.</p>
+    </div>
+
+    <!-- FORM CONTAINER -->
+    <div id="wlpFormContainer">
+      <form id="wlpLeadForm" class="wlp-form" onsubmit="window.handleWelcomeLeadSubmit(event)">
+        <!-- MOBILE NUMBER -->
+        <div class="wlp-input-group">
+          <label for="wlpPhone">Mobile Number (WhatsApp):</label>
+          <div class="wlp-phone-row">
+            <span class="wlp-country-badge">🇮🇳 +91</span>
+            <input type="tel" id="wlpPhone" name="phone" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required />
+          </div>
+        </div>
+
+        <!-- EMAIL ADDRESS -->
+        <div class="wlp-input-group">
+          <label for="wlpEmail">Email Address:</label>
+          <input type="email" id="wlpEmail" name="email" placeholder="name@example.com" required />
+        </div>
+
+        <!-- SUBMIT BUTTON -->
+        <button type="submit" id="wlpSubmitBtn" class="wlp-submit-btn">
+          Claim Flat ₹150 OFF →
+        </button>
+        <button type="button" class="wlp-skip-btn" onclick="window.closeWelcomeLeadPopup()">
+          No thanks, continue shopping
+        </button>
+      </form>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div id="wlpSuccessState" class="wlp-success-state" style="display:none;">
+      <div class="wlp-success-icon">🎉</div>
+      <h4>Your Welcome Coupon is Ready!</h4>
+      <p>Use this exclusive code at checkout for <b>Flat ₹150 OFF</b>:</p>
+      
+      <div class="wlp-coupon-box" onclick="window.copyWelcomeCoupon()">
+        <span class="wlp-code" id="wlpCouponCode">WELCOME150</span>
+        <span class="wlp-copy-badge" id="wlpCopyBadge">COPY CODE 📋</span>
+      </div>
+
+      <button type="button" class="wlp-submit-btn" onclick="window.closeWelcomeLeadPopup()" style="margin-top:16px;">
+        Start Shopping Now →
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+.wlp-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 99998;
+}
+.wlp-backdrop.is-active { display: block !important; }
+
+.wlp-modal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(17, 17, 17, 0.10);
+  z-index: 99999;
+  padding: 32px 28px 24px;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+.wlp-modal.is-active {
+  display: block !important;
+}
+.wlp-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 50%;
+  font-size: 16px;
+  color: #7c736c;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wlp-close-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.wlp-hero-badge { text-align: center; margin-bottom: 20px; }
+.wlp-tag {
+  display: inline-block;
+  background: #fef3c7;
+  color: #a15b62;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.wlp-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 4px 0 8px;
+}
+.wlp-highlight { color: #e11d48; }
+.wlp-subtitle {
+  font-size: 13px;
+  color: #7c736c;
+  line-height: 1.5;
+  margin: 0;
+}
+.wlp-form { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+.wlp-input-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+.wlp-phone-row {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.wlp-phone-row:focus-within {
+  border-color: #0f172a;
+}
+.wlp-country-badge {
+  padding: 10px 12px;
+  background: #ffffff;
+  border-right: 1px solid #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+.wlp-phone-row input {
+  flex: 1;
+  border: none;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+}
+.wlp-input-group input[type="email"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+.wlp-input-group input[type="email"]:focus {
+  border-color: #0f172a;
+}
+.wlp-submit-btn {
+  width: 100%;
+  padding: 13px;
+  background: #ffffff;
+  color: #111111;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.wlp-submit-btn:hover {
+  background: #e11d48;
+}
+.wlp-skip-btn {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: #7c736c;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 4px;
+}
+.wlp-success-state {
+  text-align: center;
+  padding: 10px 0;
+}
+.wlp-success-icon { font-size: 40px; margin-bottom: 8px; }
+.wlp-success-state h4 { font-size: 18px; margin: 0 0 6px; color: #0f172a; }
+.wlp-success-state p { font-size: 13px; color: #7c736c; margin: 0 0 16px; }
+.wlp-coupon-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 2px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+.wlp-code {
+  font-family: monospace;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #e11d48;
+}
+.wlp-copy-badge {
+  font-size: 11px;
+  font-weight: 700;
+  background: #ffffff;
+  color: #111111;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+</style>
+
+<script>
+(function() {
+  var POPUP_STORAGE_KEY = 'tfi_welcome_popup_dismissed_v2';
+  
+  window.openWelcomeLeadPopup = function() {
+    var modal = document.getElementById('welcomeLeadPopup');
+    var backdrop = document.getElementById('wlpBackdrop');
+    if (modal && backdrop) {
+      modal.classList.add('is-active');
+      backdrop.classList.add('is-active');
+    }
+  };
+
+  window.closeWelcomeLeadPopup = function() {
+    var modal = document.getElementById('welcomeLeadPopup');
+    var backdrop = document.getElementById('wlpBackdrop');
+    if (modal && backdrop) {
+      modal.classList.remove('is-active');
+      backdrop.classList.remove('is-active');
+    }
+    try { sessionStorage.setItem(POPUP_STORAGE_KEY, 'true'); } catch(e) {}
+  };
+
+  window.handleWelcomeLeadSubmit = function(e) {
+    e.preventDefault();
+    var phone = document.getElementById('wlpPhone').value;
+    var email = document.getElementById('wlpEmail').value;
+    
+    try {
+      localStorage.setItem('tfi_customer_lead', JSON.stringify({ phone: phone, email: email, date: new Date().toISOString() }));
+      sessionStorage.setItem(POPUP_STORAGE_KEY, 'true');
+    } catch(err) {}
+
+    var formBox = document.getElementById('wlpFormContainer');
+    var successBox = document.getElementById('wlpSuccessState');
+    if (formBox) formBox.style.display = 'none';
+    if (successBox) successBox.style.display = 'block';
+  };
+
+  window.copyWelcomeCoupon = function() {
+    var code = document.getElementById('wlpCouponCode').innerText;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code).then(function() {
+        var badge = document.getElementById('wlpCopyBadge');
+        if (badge) {
+          badge.innerText = 'COPIED! ✓';
+          badge.style.background = '#10b981';
+        }
+      });
+    }
+  };
+
+  window.addEventListener('load', function() {
+    try {
+      if (!sessionStorage.getItem(POPUP_STORAGE_KEY)) {
+        setTimeout(function() {
+          window.openWelcomeLeadPopup();
+        }, 7000);
+      }
+    } catch(e) {}
+  });
+})();
+</script>
+{% endcomment %}

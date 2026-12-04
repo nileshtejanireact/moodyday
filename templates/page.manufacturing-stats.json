@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "tfi-manufacturing-stats",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

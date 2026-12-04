@@ -1,0 +1,467 @@
+
+<style>
+  .responsibility-section {
+    background: var(--canvas, #ffffff) !important;
+    color: var(--ink, #111111);
+    padding: 60px 0;
+  }
+  .resp-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 50px;
+    align-items: center;
+    position: relative;
+  }
+  .resp-timeline {
+    display: flex;
+    gap: 28px;
+    position: relative;
+  }
+  .resp-line-track {
+    width: 2px;
+    background: var(--line, #fdeae2);
+    border-radius: 4px;
+    position: relative;
+    margin: 16px 0;
+    flex-shrink: 0;
+  }
+  .resp-line-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: var(--brass-deep, #111111);
+    border-radius: 4px;
+    transition: height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .resp-steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    flex: 1;
+  }
+  .resp-step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    cursor: pointer;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--paper, #fff1f2);
+    border: 1px solid var(--line, #f6d4d4);
+    transition: all 0.25s ease;
+  }
+  .resp-step-item:hover, .resp-step-item.active {
+    background: var(--panel-2, #fdeae2);
+    border-color: var(--brass, #e8b9b2);
+  }
+  .resp-step-badge {
+    background: var(--panel, #fff1f2);
+    border: 1px solid var(--line, #f6d4d4);
+    color: var(--shadow, #7c736c);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    padding: 5px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+  }
+  .resp-step-item.active .resp-step-badge {
+    background: var(--brass-deep, #111111);
+    border-color: var(--brass-deep, #e8b9b2);
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .resp-step-content h3 {
+    font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    margin: 0 0 6px;
+    color: var(--ink, #111111);
+    transition: color 0.25s;
+  }
+  .resp-step-item.active .resp-step-content h3 {
+    color: var(--brass, #a15b62);
+  }
+  .resp-step-content p {
+    color: var(--shadow, #7c736c);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .resp-cards-wrap {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .resp-cards-stack {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 460px;
+  }
+  .resp-card {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: none;
+    border: 1px solid var(--line, #f6d4d4);
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease, z-index 0.5s ease;
+  }
+  .resp-card.card-front {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+    z-index: 10;
+  }
+  .resp-card.card-mid {
+    transform: translate3d(22px, 14px, -40px) scale(0.94);
+    opacity: 0.75;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .resp-card.card-back {
+    transform: translate3d(40px, 26px, -80px) scale(0.88);
+    opacity: 0.45;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .resp-card.card-hidden {
+    transform: translate3d(55px, 35px, -120px) scale(0.82);
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .resp-card-img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  .resp-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .resp-card-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(14,12,9,0.92) 100%);
+  }
+  .resp-card-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 24px 20px;
+    color: var(--ink, #111111);
+    z-index: 2;
+  }
+  .resp-card-caption h4 {
+    font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin: 0 0 6px;
+    color: #111111;
+  }
+  .resp-card-caption p {
+    color: var(--shadow, #7c736c);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .resp-mobile-list {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .resp-grid {
+      display: none !important;
+    }
+    .resp-mobile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .resp-mob-item {
+      background: var(--paper, #fff1f2);
+      border: 1px solid var(--line, #f6d4d4);
+      border-radius: 12px;
+      padding: 18px 16px;
+    }
+    .resp-mob-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .resp-mob-head h4 {
+      font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+      font-size: 1.35rem;
+      margin: 0;
+      color: var(--ink, #111111);
+    }
+    .resp-mob-item p {
+      color: var(--shadow, #7c736c);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin: 0 0 14px;
+    }
+    .resp-mob-img {
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .resp-mob-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+</style>
+<section class="block responsibility-section" id="Responsibility-{{ section.id }}" style="background:{{ section.settings.bg_color | default: 'var(--paper)' }}">
+  <div class="wrap">
+    
+    <!-- HEADER -->
+    <div class="sechead center reveal in" style="margin-bottom:48px;max-width:46rem;margin-left:auto;margin-right:auto">
+      {% if section.settings.eyebrow != blank %}
+        <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      {% endif %}
+      <h2 style="font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.15;color:var(--ink, #111111)">
+        {{ section.settings.heading | default: 'Your change is <span class="ital" style="color:var(--brass)">Our Responsibility</span>' }}
+      </h2>
+      <p style="color:var(--shadow);font-size:1.05rem;line-height:1.65;margin-top:16px">
+        {{ section.settings.subtitle | default: 'Authentic. Activated. Delivered with purpose. Every Rudraksha reflects our commitment to your transformation.' }}
+      </p>
+    </div>
+
+    <!-- DESKTOP / TABLET INTERACTIVE JOURNEY -->
+    <div class="resp-grid reveal in" id="respJourneyContainer">
+      
+      <!-- LEFT: TIMELINE STEPS -->
+      <div class="resp-timeline">
+        <div class="resp-line-track">
+          <div class="resp-line-bar" id="respProgressBar" style="height:20%"></div>
+        </div>
+
+        <div class="resp-steps-list">
+          {% if section.blocks.size > 0 %}
+            {% for block in section.blocks %}
+              <div class="resp-step-item {% if forloop.first %}active{% endif %}" 
+                   data-step-index="{{ forloop.index0 }}" 
+                   {{ block.shopify_attributes }}>
+                <div class="resp-step-badge">{{ block.settings.step_number | default: forloop.index }}</div>
+                <div class="resp-step-content">
+                  <h3>{{ block.settings.title }}</h3>
+                  <p>{{ block.settings.description }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- RIGHT: 3D STACKED IMAGE CARDS -->
+      <div class="resp-cards-wrap">
+        <div class="resp-cards-stack" id="respCardsStack">
+          {% if section.blocks.size > 0 %}
+            {% for block in section.blocks %}
+              {% assign def_asset = 'resp-step-' | append: forloop.index | append: '.webp' %}
+              <div class="resp-card {% if forloop.first %}card-front{% elsif forloop.index == 2 %}card-mid{% elsif forloop.index == 3 %}card-back{% else %}card-hidden{% endif %}" 
+                   data-card-index="{{ forloop.index0 }}">
+                <div class="resp-card-img">
+                  {% if block.settings.image != blank %}
+                    <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ block.settings.card_title | default: block.settings.title | escape }}" loading="lazy" width="600" height="750" />
+                  {% elsif block.settings.image_url != blank %}
+                    <img src="{{ block.settings.image_url }}" alt="{{ block.settings.card_title | default: block.settings.title | escape }}" loading="lazy" width="600" height="750" />
+                  {% else %}
+                    <img src="{{ def_asset | asset_url }}" alt="{{ block.settings.card_title | default: block.settings.title | escape }}" loading="lazy" width="600" height="750" />
+                  {% endif %}
+                  <div class="resp-card-scrim"></div>
+                </div>
+                <div class="resp-card-caption">
+                  <h4>{{ block.settings.card_title | default: block.settings.title }}</h4>
+                  <p>{{ block.settings.card_description | default: block.settings.description }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MOBILE ACCORDION TIMELINE -->
+    <div class="resp-mobile-list" id="respMobileList">
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          {% assign def_asset = 'resp-step-' | append: forloop.index | append: '.webp' %}
+          <div class="resp-mob-item">
+            <div class="resp-mob-head">
+              <span class="resp-step-badge">{{ block.settings.step_number | default: forloop.index }}</span>
+              <h4>{{ block.settings.title }}</h4>
+            </div>
+            <p>{{ block.settings.description }}</p>
+            <div class="resp-mob-img">
+              {% if block.settings.image != blank %}
+                <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" loading="lazy" />
+              {% elsif block.settings.image_url != blank %}
+                <img src="{{ block.settings.image_url }}" alt="{{ block.settings.title | escape }}" loading="lazy" />
+              {% else %}
+                <img src="{{ def_asset | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy" />
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const steps = document.querySelectorAll("#respJourneyContainer .resp-step-item");
+  const cards = document.querySelectorAll("#respCardsStack .resp-card");
+  const progressBar = document.getElementById("respProgressBar");
+
+  if (!steps.length || !cards.length) return;
+
+  function setActiveStep(index) {
+    steps.forEach((s, idx) => {
+      if (idx === index) {
+        s.classList.add("active");
+      } else {
+        s.classList.remove("active");
+      }
+    });
+
+    if (progressBar) {
+      const pct = ((index + 1) / steps.length) * 100;
+      progressBar.style.height = pct + "%";
+    }
+
+    cards.forEach((c, idx) => {
+      c.className = "resp-card";
+      if (idx === index) {
+        c.classList.add("card-front");
+      } else if (idx === (index + 1) % cards.length) {
+        c.classList.add("card-mid");
+      } else if (idx === (index + 2) % cards.length) {
+        c.classList.add("card-back");
+      } else {
+        c.classList.add("card-hidden");
+      }
+    });
+  }
+
+  steps.forEach((step, idx) => {
+    step.addEventListener("click", function() {
+      setActiveStep(idx);
+    });
+    step.addEventListener("mouseenter", function() {
+      setActiveStep(idx);
+    });
+  });
+
+  cards.forEach(card => {
+    card.addEventListener("click", function() {
+      const curIndex = parseInt(this.dataset.cardIndex) || 0;
+      const nextIndex = (curIndex + 1) % steps.length;
+      setActiveStep(nextIndex);
+    });
+  });
+});
+</script>
+
+
+{% schema %}
+{
+  "name": "Responsibility Journey",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Our Commitment"
+    },
+    {
+      "type": "html",
+      "id": "heading",
+      "label": "Heading (HTML)",
+      "default": "Your change is <span class=\"ital\" style=\"color:var(--brass)\">Our Responsibility</span>"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Authentic. Activated. Delivered with purpose. Every Rudraksha reflects our commitment to your transformation."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FAF7F2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "journey_step",
+      "name": "Journey Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_number",
+          "label": "Step Pill Text (e.g. Step 1)",
+          "default": "Step 1"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step Title",
+          "default": "Arun Valley"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Step Description",
+          "default": "Handpicked from the sacred region for the best quality and authentic Rudraksha."
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Card Caption Title",
+          "default": "Arun Valley, Nepal"
+        },
+        {
+          "type": "textarea",
+          "id": "card_description",
+          "label": "Card Caption Description",
+          "default": "Harvested directly from high-altitude ancient trees in the sacred valley."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom Card Image"
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Image URL (CDN)",
+          "default": "https://nepalirudraksha.com/cdn/shop/files/image_92_1.webp?v=1781596943&width=1100"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Responsibility Journey"
+    }
+  ]
+}
+{% endschema %}

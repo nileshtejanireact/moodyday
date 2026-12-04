@@ -1,0 +1,548 @@
+{% comment %}
+  TSHIRT FACTORY INDIA — COMPACT COLOR SWATCH SLIDER (STRICTLY INSIDE CONTAINER AREA)
+  Neil Patel SEO Architecture & Seamless AJAX Variant / Sibling Color Switching
+  Compact single-row slider keeps Size Selector & Add to Cart visible in one view.
+{% endcomment %}
+
+{% assign choose_colors = product.metafields.custom.choose_other_color.value %}
+{% assign cur_color_name = '' %}
+{% for opt in product.options_with_values %}
+  {% assign opt_d = opt.name | downcase %}
+  {% if opt_d contains 'color' or opt_d contains 'colour' %}
+    {% assign cur_color_name = opt.values.first %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% if cur_color_name == blank %}
+  {% if product.title contains '—' %}
+    {% assign cur_color_name = product.title | split: '—' | last | strip %}
+  {% elsif product.title contains ' - ' %}
+    {% assign cur_color_name = product.title | split: ' - ' | last | strip %}
+  {% elsif product.title contains ' in ' %}
+    {% assign cur_color_name = product.title | split: ' in ' | last | strip %}
+  {% else %}
+    {% assign title_words = product.title | split: ' ' %}
+    {% assign cur_color_name = title_words | last | strip %}
+  {% endif %}
+{% endif %}
+
+<div class="pdp-sibling-colors-wrap pdp-sibling-swatch-group">
+  <div class="pdp-opt-head" style="margin-bottom:4px;display:flex;align-items:center;justify-content:space-between;">
+    <span class="slabel" style="color:#a15b62;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;font-size:0.8rem;display:flex;align-items:center;">
+      {% if choose_colors != blank and choose_colors.size > 0 %}
+        Choose Color:
+      {% else %}
+        Color:
+      {% endif %}
+      <b id="selectedColorLabel" class="opt-active-val" style="color:#111111;font-weight:800;margin-left:6px;text-transform:capitalize;">{{ cur_color_name }}</b>
+    </span>
+    <div style="display:inline-flex;align-items:center;gap:8px;">
+      {% if choose_colors != blank and choose_colors.size > 0 %}
+        <span class="pdp-swatch-badge" style="font-size:0.68rem;font-weight:700;color:#a15b62;background:rgba(225, 29, 72,0.12);border:1px solid #e8b9b2;padding:2px 8px;border-radius:12px;letter-spacing:0.04em;">
+          {{ choose_colors.size }} Colors
+        </span>
+      {% endif %}
+      {% if choose_colors != blank and choose_colors.size > 3 %}
+        <span class="color-swipe-hint" style="font-size:0.72rem;color:#7c736c;letter-spacing:0.04em;display:inline-flex;align-items:center;gap:3px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg> Slide
+        </span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="pdp-color-slider-wrap">
+    <button type="button" class="pdp-color-scroll-btn pdp-color-scroll-prev" onclick="window.scrollColorSwatches(-1, 'colorSelectorGrid')" aria-label="Previous Colors">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+
+    <div class="color-swatch-grid pdp-color-swatch-scroll" id="colorSelectorGrid" onscroll="window.checkColorScrollArrows()">
+      <!-- Active product swatch -->
+      <a href="{{ product.url }}" class="color-pill-btn selected" data-color-pdp-ajax="true" data-color-name="{{ cur_color_name | escape }}" data-tooltip-img="{{ product.featured_image | image_url: width: 280 }}" style="text-decoration:none;" title="{{ product.title | escape }}" onclick="return false;">
+        {% if product.featured_image %}
+          <img src="{{ product.featured_image | image_url: width: 160 }}" class="swatch-thumb-img" alt="{{ product.title | escape }}" loading="lazy" />
+        {% else %}
+          <span class="color-dot color-dot-default"></span>
+        {% endif %}
+        <span class="swatch-label-text" style="text-transform:capitalize;">{{ cur_color_name }}</span>
+      </a>
+
+      <!-- Sibling products from choose_other_color metafield -->
+      {% if choose_colors != blank and choose_colors.size > 0 %}
+        {% for sib in choose_colors %}
+          {% if sib.handle != product.handle %}
+            {% assign sib_color_name = '' %}
+            {% for opt in sib.options_with_values %}
+              {% assign opt_d = opt.name | downcase %}
+              {% if opt_d contains 'color' or opt_d contains 'colour' %}
+                {% assign sib_color_name = opt.values.first %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+            {% if sib_color_name == blank %}
+              {% if sib.title contains '—' %}
+                {% assign sib_color_name = sib.title | split: '—' | last | strip %}
+              {% elsif sib.title contains ' - ' %}
+                {% assign sib_color_name = sib.title | split: ' - ' | last | strip %}
+              {% elsif sib.title contains ' in ' %}
+                {% assign sib_color_name = sib.title | split: ' in ' | last | strip %}
+              {% else %}
+                {% assign sib_words = sib.title | split: ' ' %}
+                {% assign sib_color_name = sib_words | last | strip %}
+              {% endif %}
+            {% endif %}
+
+            <a href="{{ sib.url }}" class="color-pill-btn" data-color-pdp-ajax="true" data-color-name="{{ sib_color_name | escape }}" data-tooltip-img="{{ sib.featured_image | image_url: width: 280 }}" style="text-decoration:none;" title="{{ sib.title | escape }}" onclick="return window.switchPdpColorAjax(this.getAttribute('href'), this, event);">
+              {% if sib.featured_image %}
+                <img src="{{ sib.featured_image | image_url: width: 160 }}" class="swatch-thumb-img" alt="{{ sib.title | escape }}" loading="lazy" />
+              {% else %}
+                <span class="color-dot color-dot-default"></span>
+              {% endif %}
+              <span class="swatch-label-text" style="text-transform:capitalize;">{{ sib_color_name }}</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <button type="button" class="pdp-color-scroll-btn pdp-color-scroll-next is-active" onclick="window.scrollColorSwatches(1, 'colorSelectorGrid')" aria-label="Next Colors">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
+</div>
+
+<style>
+/* 100% CONTAINER ENFORCEMENT — NO OVERFLOW PAST CONTAINER BOUNDARY */
+.pdp-option-group,
+.pdp-option-color-group,
+.pdp-sibling-colors-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  margin-bottom: 8px !important;
+}
+
+/* FLEX ROW SLIDER — ARROWS FLANK THE TRACK, NEVER OVERLAPPING PILLS */
+.pdp-color-slider-wrap {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  margin-top: 2px !important;
+  background: transparent !important;
+}
+
+.color-swatch-grid,
+.pdp-color-swatch-scroll {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-behavior: smooth !important;
+  gap: 6px !important;
+  padding: 2px 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  cursor: grab;
+}
+.color-swatch-grid:active,
+.pdp-color-swatch-scroll:active {
+  cursor: grabbing;
+}
+.color-swatch-grid::-webkit-scrollbar,
+.pdp-color-swatch-scroll::-webkit-scrollbar {
+  display: none !important;
+}
+
+.pdp-sibling-colors-wrap #colorSelectorGrid .color-pill-btn,
+#colorSelectorGrid .color-pill-btn {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 3px !important;
+  width: 62px !important;
+  min-width: 62px !important;
+  max-width: 66px !important;
+  height: auto !important;
+  padding: 3px 3px 4px !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  border: 1px solid #e5e7eb !important;
+  color: #4b443f !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  text-decoration: none !important;
+  user-select: none;
+  box-sizing: border-box !important;
+}
+.pdp-sibling-colors-wrap #colorSelectorGrid .color-pill-btn:hover,
+#colorSelectorGrid .color-pill-btn:hover {
+  border-color: #111111 !important;
+  background: transparent !important;
+  color: #111111 !important;
+  transform: translateY(-1px);
+}
+.pdp-sibling-colors-wrap #colorSelectorGrid .color-pill-btn.selected,
+#colorSelectorGrid .color-pill-btn.selected {
+  border: 1.5px solid #111111 !important;
+  background: transparent !important;
+  color: #111111 !important;
+  box-shadow: none !important;
+}
+
+.pdp-sibling-colors-wrap #colorSelectorGrid .color-pill-btn .swatch-thumb-img,
+#colorSelectorGrid .color-pill-btn .swatch-thumb-img {
+  width: 52px !important;
+  height: 58px !important;
+  border-radius: 6px !important;
+  object-fit: cover !important;
+  object-position: center 22% !important;
+  border: none !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+  background: #ffffff !important;
+}
+.pdp-sibling-colors-wrap #colorSelectorGrid .color-pill-btn .swatch-label-text,
+#colorSelectorGrid .color-pill-btn .swatch-label-text {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  line-height: 1.2 !important;
+}
+.color-dot {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 7px !important;
+  background: #475569;
+  border: 1px solid #f6d4d4;
+  flex-shrink: 0 !important;
+}
+
+/* SLIDER ARROW BUTTONS */
+/* SLEEK DESIGNER NON-OVERLAPPING ARROWS */
+.pdp-color-scroll-btn {
+  position: static !important;
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  height: 76px !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  color: #111111 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  opacity: 0.45 !important;
+  pointer-events: none !important;
+}
+
+.pdp-color-scroll-btn svg {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  stroke: currentColor !important;
+  transition: transform 0.2s ease, stroke 0.2s ease !important;
+}
+
+.pdp-color-scroll-btn.is-active {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  background: #ffffff !important;
+  border-color: #e5e7eb !important;
+  color: #111111 !important;
+}
+
+.pdp-color-scroll-btn.is-active:hover {
+  background: #a15b62 !important;
+  border-color: #a15b62 !important;
+  color: #ffffff !important;
+  transform: scale(1.04) !important;
+  box-shadow: none !important;
+}
+
+.pdp-color-scroll-btn.is-active:hover svg {
+  stroke: #ffffff !important;
+}
+
+.pdp-color-scroll-prev.is-active:hover svg {
+  transform: translateX(-2px);
+}
+
+.pdp-color-scroll-next.is-active:hover svg {
+  transform: translateX(2px);
+}
+
+/* Hide arrow buttons when all pills fit without horizontal scroll */
+.pdp-color-slider-wrap:not(.has-overflow) .pdp-color-scroll-btn {
+  display: none !important;
+}
+
+/* CLEAN CONTAINER EDGES — ZERO OBSCURITY */
+.pdp-color-slider-wrap::before,
+.pdp-color-slider-wrap::after {
+  display: none !important;
+}
+
+/* FULL COLOR HOVER TOOLTIP (FIXED PORTAL TO AVOID OVERFLOW CLIPPING) */
+.tfi-color-tooltip {
+  position: fixed !important;
+  z-index: 999999 !important;
+  pointer-events: none !important;
+  background: #fff1f2 !important;
+  border: 1.5px solid #e8b9b2 !important;
+  border-radius: 12px !important;
+  padding: 8px 8px 9px !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 7px !important;
+  width: 140px !important;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  visibility: hidden;
+  box-sizing: border-box !important;
+}
+.tfi-color-tooltip.is-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  visibility: visible !important;
+}
+.tfi-color-tooltip img {
+  width: 122px !important;
+  height: 140px !important;
+  border-radius: 8px !important;
+  object-fit: cover !important;
+  object-position: center 20% !important;
+  background: #ffffff !important;
+  border: 1px solid #f6d4d4 !important;
+  display: block !important;
+}
+.tfi-color-tooltip-name {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  color: #e11d48 !important;
+  text-align: center !important;
+  line-height: 1.25 !important;
+  word-break: break-word !important;
+  text-transform: capitalize !important;
+  padding: 0 4px !important;
+}
+
+</style>
+
+<script>
+window.switchPdpColorAjax = window.switchPdpColorAjax || function(url, el, e) {
+  if (el) el.style.opacity = '0.72';
+  return true; // Clean SEO navigation to sibling color PDP so variants, pricing & cart stay 100% synced
+};
+window.scrollColorSwatches = function(direction, gridId) {
+  var grid = document.getElementById(gridId || 'colorSelectorGrid');
+  if (!grid) return;
+  var step = Math.max(160, grid.clientWidth * 0.65);
+  grid.scrollBy({ left: direction * step, behavior: 'smooth' });
+  setTimeout(window.checkColorScrollArrows, 320);
+};
+
+window.checkColorScrollArrows = function() {
+  var grid = document.getElementById('colorSelectorGrid');
+  if (!grid) return;
+  var sliderWrap = grid.closest('.pdp-color-slider-wrap') || grid.parentElement;
+  if (!sliderWrap) return;
+  var prevBtn = sliderWrap.querySelector('.pdp-color-scroll-prev');
+  var nextBtn = sliderWrap.querySelector('.pdp-color-scroll-next');
+  if (!prevBtn || !nextBtn) return;
+
+  var maxScroll = grid.scrollWidth - grid.clientWidth;
+  if (maxScroll > 8) {
+    sliderWrap.classList.add('has-overflow');
+    if (grid.scrollLeft > 8) {
+      prevBtn.classList.add('is-active');
+    } else {
+      prevBtn.classList.remove('is-active');
+    }
+    if (grid.scrollLeft < maxScroll - 8) {
+      nextBtn.classList.add('is-active');
+    } else {
+      nextBtn.classList.remove('is-active');
+    }
+  } else {
+    sliderWrap.classList.remove('has-overflow');
+    prevBtn.classList.remove('is-active');
+    nextBtn.classList.remove('is-active');
+  }
+};
+
+window.initColorSlider = function() {
+  var grid = document.getElementById('colorSelectorGrid');
+  if (!grid) return;
+
+  window.checkColorScrollArrows();
+
+  // Scroll active swatch to center
+  var sel = grid.querySelector('.color-pill-btn.selected');
+  if (sel) {
+    var targetLeft = sel.offsetLeft - (grid.clientWidth / 2) + (sel.clientWidth / 2);
+    grid.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    setTimeout(window.checkColorScrollArrows, 350);
+  }
+
+  // Mouse drag support for desktop
+  if (!grid._hasDragInit) {
+    grid._hasDragInit = true;
+    var isDown = false;
+    var startX;
+    var startScrollLeft;
+    var moved = false;
+
+    grid.addEventListener('mousedown', function(e) {
+      isDown = true;
+      moved = false;
+      startX = e.pageX - grid.offsetLeft;
+      startScrollLeft = grid.scrollLeft;
+    });
+
+    window.addEventListener('mouseup', function() {
+      if (isDown) {
+        isDown = false;
+        setTimeout(window.checkColorScrollArrows, 150);
+      }
+    });
+
+    grid.addEventListener('mousemove', function(e) {
+      if (!isDown) return;
+      var x = e.pageX - grid.offsetLeft;
+      var walk = (x - startX) * 1.5;
+      if (Math.abs(walk) > 4) moved = true;
+      grid.scrollLeft = startScrollLeft - walk;
+      window.checkColorScrollArrows();
+    });
+
+    grid.addEventListener('click', function(e) {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    grid.addEventListener('wheel', function(e) {
+      if (e.deltaY !== 0 && Math.abs(e.deltaX) < Math.abs(e.deltaY)) {
+        grid.scrollLeft += e.deltaY;
+        window.checkColorScrollArrows();
+      }
+    }, { passive: true });
+  }
+};
+
+// Immediate & staggered execution to catch initial rendering
+window.initColorSlider();
+setTimeout(window.initColorSlider, 80);
+setTimeout(window.initColorSlider, 250);
+setTimeout(window.initColorSlider, 600);
+window.addEventListener('DOMContentLoaded', window.initColorSlider);
+window.addEventListener('load', window.initColorSlider);
+window.addEventListener('resize', window.checkColorScrollArrows);
+
+window.initColorHoverTooltip = function() {
+  if (window._tfiColorTooltipInit) return;
+  if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
+  window._tfiColorTooltipInit = true;
+
+  var tip = document.getElementById('tfiColorHoverTooltip');
+  if (!tip) {
+    tip = document.createElement('div');
+    tip.id = 'tfiColorHoverTooltip';
+    tip.className = 'tfi-color-tooltip';
+    tip.innerHTML = '<img src="" alt="" /><span class="tfi-color-tooltip-name"></span>';
+    document.body.appendChild(tip);
+  }
+  var tipImg = tip.querySelector('img');
+  var tipName = tip.querySelector('.tfi-color-tooltip-name');
+
+  function showTip(pill) {
+    if (!pill) return;
+    var colorName = pill.getAttribute('data-color-name') || (pill.querySelector('.swatch-label-text') ? pill.querySelector('.swatch-label-text').textContent.trim() : '');
+    var imgEl = pill.querySelector('.swatch-thumb-img');
+    var imgSrc = pill.getAttribute('data-tooltip-img') || pill.getAttribute('data-variant-img') || (imgEl ? imgEl.src : '');
+
+    if (!colorName && !imgSrc) return;
+    if (imgSrc) {
+      tipImg.src = imgSrc;
+      tipImg.alt = colorName;
+      tipImg.style.display = 'block';
+    } else {
+      tipImg.style.display = 'none';
+    }
+    tipName.textContent = colorName;
+
+    // Show offscreen briefly or compute placement cleanly
+    tip.classList.add('is-visible');
+    var rect = pill.getBoundingClientRect();
+    var tipW = tip.offsetWidth || 140;
+    var tipH = tip.offsetHeight || 180;
+
+    var left = rect.left + (rect.width / 2) - (tipW / 2);
+    left = Math.max(10, Math.min(left, window.innerWidth - tipW - 10));
+
+    var top = rect.top - tipH - 10;
+    if (top < 10) {
+      top = rect.bottom + 10;
+    }
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+
+  function hideTip() {
+    tip.classList.remove('is-visible');
+  }
+
+  document.addEventListener('mouseover', function(e) {
+    var pill = e.target.closest('#colorSelectorGrid .color-pill-btn');
+    if (pill) {
+      showTip(pill);
+    }
+  });
+
+  document.addEventListener('mouseout', function(e) {
+    var pill = e.target.closest('#colorSelectorGrid .color-pill-btn');
+    if (pill) {
+      var related = e.relatedTarget ? e.relatedTarget.closest('#colorSelectorGrid .color-pill-btn') : null;
+      if (related !== pill) hideTip();
+    }
+  });
+
+  window.addEventListener('scroll', hideTip, { passive: true });
+  var grid = document.getElementById('colorSelectorGrid');
+  if (grid) grid.addEventListener('scroll', hideTip, { passive: true });
+};
+window.initColorHoverTooltip();
+
+</script>

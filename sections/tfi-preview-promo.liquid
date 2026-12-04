@@ -1,0 +1,1077 @@
+{% comment %}
+  TSHIRT FACTORY INDIA — LIVE 3D LOGO PREVIEW GENERATOR SECTION
+  - Replicates interactive logo generator UX (inspired by PrintMine) with 100% custom theme styling
+  - Dark Luxury Palette: #121212 canvas, #181818 / #1E1E1E panels, #D4AF37 / #FFB300 metallic gold
+  - 100% authentic Surat mill photography (Polo, Pocket Tee, Hoodie, Floral Tee, Printed Polo, Sleepwear)
+  - Real-time scanner sweep animation, sample logo carousel, and real interactive logo upload
+  - Mobile-responsive, zero text overlap, high CTR transactional UX
+{% endcomment %}
+
+<section id="tfi-preview-promo" class="tfi-pp" aria-label="See your logo on our products in 10 seconds">
+  <div class="tfi-pp__wrap">
+    <div class="tfi-pp__card">
+
+      <!-- LEFT SIDE: COPY, 3-STEP PROCESS & CTA -->
+      <div class="tfi-pp__left">
+        <div class="tfi-pp__copy">
+          <span class="tfi-pp__tagword">Preview</span>
+          <h2 class="tfi-pp__h">
+            See your logo on our products in <span>10 seconds</span>
+          </h2>
+        </div>
+
+        <div class="tfi-pp__steps">
+          <ol>
+            <li class="tfi-pp__step">
+              <span class="tfi-pp__num">1</span>
+              <b>Upload logo</b>
+              <small>PNG, JPG, PDF or SVG — or just type your brand name.</small>
+            </li>
+            <li class="tfi-pp__step">
+              <span class="tfi-pp__num">2</span>
+              <b>Surat Mill Auto-Design</b>
+              <small>We pick the best embroidery or HD print placement.</small>
+            </li>
+            <li class="tfi-pp__step">
+              <span class="tfi-pp__num">3</span>
+              <b>Preview &amp; order</b>
+              <small>Tweak it, then get direct mill wholesale rates in one tap.</small>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tfi-pp__cta">
+          <div class="tfi-pp__btn-wrap">
+            <button type="button" class="tfi-pp__btn" id="tfiTriggerUploadBtn">
+              <span>Generate My Free Preview</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <input type="file" id="tfiUserLogoInput" accept="image/*" style="display:none;" aria-label="Upload logo for live preview">
+          </div>
+          <ul class="tfi-pp__note">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12l5 5L20 7"/>
+              </svg>
+              100% free digital proof
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12l5 5L20 7"/>
+              </svg>
+              No design skills needed
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12l5 5L20 7"/>
+              </svg>
+              Works on mobile
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: INTERACTIVE 3D MOCKUP CANVAS SIMULATOR (DARK LUXURY CONSOLE) -->
+      <div class="tfi-pp__demo">
+        <div class="tfi-app-card" id="tfiAppCard">
+          
+          <!-- MAC / BROWSER TITLE BAR -->
+          <div class="tfi-app__bar">
+            <i class="tfi-app__d r"></i>
+            <i class="tfi-app__d y"></i>
+            <i class="tfi-app__d g"></i>
+            <span>Tshirt Factory India 3D Preview</span>
+          </div>
+
+          <!-- UPLOAD STATUS BOX -->
+          <div class="tfi-app__up" id="tfiUploadBox" role="button" tabindex="0" title="Click to upload your own brand logo">
+            <div class="tfi-app__thumb" id="tfiThumbContainer">
+              <canvas id="tfiLogoThumb" width="80" height="80"></canvas>
+            </div>
+            <div class="tfi-app__file">
+              <b class="tfi-app__fn" id="tfiFileName">sunrise-foods-logo.png</b>
+              <small class="tfi-app__sm" id="tfiFileStatus">Uploaded ✓ Background removed</small>
+              <div class="tfi-app__track">
+                <div class="tfi-app__fill" id="tfiProgressBar"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROCESS STATUS INDICATOR -->
+          <div class="tfi-app__status">
+            <span class="tfi-app__dot" id="tfiStatusDot"></span>
+            <span class="tfi-app__tx" id="tfiStatusText">Done — your logo on Corporate Polos, Hoodies & Team Wear</span>
+          </div>
+
+          <!-- BEFORE / AFTER PRODUCT GRID (3x2 MOSAIC) -->
+          <div class="tfi-app__ba" id="tfiBaContainer">
+            <!-- BEFORE LAYER (PLAIN GARMENTS) -->
+            <div class="tfi-app__g tfi-app__before">
+              <span class="tfi-app__label b">Before · Plain</span>
+              <div class="tfi-app__tile">
+                <div class="tfi-app__st"><img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/3ukFUCdp_165a2deaec2847b8be15a98100b452fb.jpg?v=1792042910&width=360&format=webp" alt="Polo T-Shirt" width="180" height="180" loading="lazy"></div>
+                <div class="tfi-app__name">Polo T-Shirt</div>
+              </div>
+              <div class="tfi-app__tile">
+                <div class="tfi-app__st"><img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/2ULf4o4L_4c24d26ddbb04742b4e05c9800d44645.jpg?v=1792141064&width=360&format=webp" alt="Pocket T-Shirt" width="180" height="180" loading="lazy"></div>
+                <div class="tfi-app__name">Pocket T-Shirt</div>
+              </div>
+              <div class="tfi-app__tile">
+                <div class="tfi-app__st"><img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/8275c20a-bb15-4d91-acf2-72440968990d1696005879824DivraClothingUnisexRedHoodedSweatshirt1.jpg?v=1791959620&width=360&format=webp" alt="Hoodie" width="180" height="180" loading="lazy"></div>
+                <div class="tfi-app__name">Hoodie</div>
+              </div>
+              <div class="tfi-app__tile">
+                <div class="tfi-app__st"><img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/cff4d7c52f38414fa69325fd79279a0a.jpg?v=1792142614&width=360&format=webp" alt="Women Floral Tee" width="180" height="180" loading="lazy"></div>
+                <div class="tfi-app__name">Women's Tee</div>
+              </div>
+              <div class="tfi-app__tile">
+                <div class="tfi-app__st"><img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/Gbxt1xknHbcC7WP.jpg?v=1788240854&width=360&format=webp" alt="Quarter-Zip Polo" width="180" height="180" loading="lazy"></div>
+                <div class="tfi-app__name">Quarter-Zip Polo</div>
+              </div>
+              <div class="tfi-app__tile">
+                <div class="tfi-app__st"><img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/728a53ad8ac2438eb06bb57fc965e1bf.jpg?v=1791959415&width=360&format=webp" alt="Utility Cargo Pants" width="180" height="180" loading="lazy"></div>
+                <div class="tfi-app__name">Cargo Joggers</div>
+              </div>
+            </div>
+
+            <!-- AFTER LAYER (WITH LOGO PLACEMENT OVERLAY) -->
+            <div class="tfi-app__g tfi-app__after" id="tfiAfterGrid">
+              <span class="tfi-app__label a">After · With Logo</span>
+              <div class="tfi-app__tile">
+                <span class="tfi-app__tick"></span>
+                <div class="tfi-app__st">
+                  <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/3ukFUCdp_165a2deaec2847b8be15a98100b452fb.jpg?v=1792042910&width=360&format=webp" alt="Polo T-Shirt with Logo" width="180" height="180" loading="lazy">
+                  <canvas class="tfi-logo-badge" data-placement="polo"></canvas>
+                </div>
+                <div class="tfi-app__name">Polo T-Shirt</div>
+              </div>
+              <div class="tfi-app__tile">
+                <span class="tfi-app__tick"></span>
+                <div class="tfi-app__st">
+                  <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/2ULf4o4L_4c24d26ddbb04742b4e05c9800d44645.jpg?v=1792141064&width=360&format=webp" alt="Pocket T-Shirt with Logo" width="180" height="180" loading="lazy">
+                  <canvas class="tfi-logo-badge" data-placement="pocket"></canvas>
+                </div>
+                <div class="tfi-app__name">Pocket T-Shirt</div>
+              </div>
+              <div class="tfi-app__tile">
+                <span class="tfi-app__tick"></span>
+                <div class="tfi-app__st">
+                  <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/8275c20a-bb15-4d91-acf2-72440968990d1696005879824DivraClothingUnisexRedHoodedSweatshirt1.jpg?v=1791959620&width=360&format=webp" alt="Hoodie with Logo" width="180" height="180" loading="lazy">
+                  <canvas class="tfi-logo-badge" data-placement="hoodie"></canvas>
+                </div>
+                <div class="tfi-app__name">Hoodie</div>
+              </div>
+              <div class="tfi-app__tile">
+                <span class="tfi-app__tick"></span>
+                <div class="tfi-app__st">
+                  <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/cff4d7c52f38414fa69325fd79279a0a.jpg?v=1792142614&width=360&format=webp" alt="Women Floral Tee with Logo" width="180" height="180" loading="lazy">
+                  <canvas class="tfi-logo-badge" data-placement="women"></canvas>
+                </div>
+                <div class="tfi-app__name">Women's Tee</div>
+              </div>
+              <a href="/products/mens-quarter-zip-spread-collar-solid-polo-t-shirt-black" class="tfi-app__tile" style="text-decoration:none;color:inherit;">
+                <span class="tfi-app__tick"></span>
+                <div class="tfi-app__st">
+                  <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/Gbxt1xknHbcC7WP.jpg?v=1788240854&width=360&format=webp" alt="Quarter-Zip Polo with Logo" width="180" height="180" loading="lazy">
+                  <canvas class="tfi-logo-badge" data-placement="polo"></canvas>
+                </div>
+                <div class="tfi-app__name">Quarter-Zip Polo</div>
+              </a>
+              <a href="/products/men-regular-fit-dry-fit-training-cargos-olive" class="tfi-app__tile" style="text-decoration:none;color:inherit;">
+                <span class="tfi-app__tick"></span>
+                <div class="tfi-app__st">
+                  <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/728a53ad8ac2438eb06bb57fc965e1bf.jpg?v=1791959415&width=360&format=webp" alt="Utility Cargo Joggers with Logo" width="180" height="180" loading="lazy">
+                  <canvas class="tfi-logo-badge" data-placement="pocket"></canvas>
+                </div>
+                <div class="tfi-app__name">Cargo Joggers</div>
+              </a>
+            </div>
+
+            <!-- SCANNER SWEEP LASER LINE WITH GOLD GLOW -->
+            <span class="tfi-app__line" id="tfiSweepLine"></span>
+          </div>
+
+          <!-- CAROUSEL PAGINATION DOTS -->
+          <div class="tfi-app__dots" id="tfiDots">
+            <i class="act" data-index="0" title="Tshirt Factory India"></i>
+            <i data-index="1" title="Sunrise Foods"></i>
+            <i data-index="2" title="BlueBloom Organics"></i>
+            <i data-index="3" title="Heritage Surat Textile"></i>
+          </div>
+
+          <!-- TRY WITH YOUR LOGO CTA -->
+          <div class="tfi-app__try" id="tfiTryWithLogo">
+            <span>✨ Click here to upload your brand logo →</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+/* ==========================================================================
+   TSHIRT FACTORY INDIA — DARK LUXURY 3D PREVIEW STYLES
+   Theme Palette: #121212 Canvas | #181818 Panels | #D4AF37 Gold | #FAF8F5 Text
+   ========================================================================== */
+.tfi-pp {
+  --pp-canvas: #121212;
+  --pp-paper: #181818;
+  --pp-panel: #1e1e1e;
+  --pp-panel-dark: #141414;
+  --pp-gold: #D4AF37;
+  --pp-gold-d: #B8860B;
+  --pp-gold-light: #FFB300;
+  --pp-gold-glow: rgba(212, 175, 55, 0.22);
+  --pp-gold-border: #e8b9b2;
+  --pp-green: #25D366;
+  --pp-ink: #FAF8F5;
+  --pp-muted: #94A3B8;
+  --pp-line: rgba(255, 255, 255, 0.08);
+
+  padding: 44px 0;
+  background: var(--pp-canvas);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--pp-ink);
+  position: relative;
+  border-bottom: 1px solid var(--pp-line);
+}
+.tfi-pp * { box-sizing: border-box; }
+
+.tfi-pp__wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.tfi-pp__card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fff1f2 0%, #fff1f2 100%);
+  border: 1px solid var(--pp-gold-border);
+  box-shadow: none;
+  padding: 42px;
+  display: grid;
+  gap: 36px;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+}
+
+.tfi-pp__left,
+.tfi-pp__demo,
+.tfi-pp__copy,
+.tfi-pp__steps,
+.tfi-pp__cta {
+  position: relative;
+  min-width: 0;
+}
+
+/* Tagline word */
+.tfi-pp__tagword {
+  display: inline-block;
+  position: relative;
+  margin: 0 0 18px;
+  color: #111111;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.tfi-pp__tagword:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0.95em;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--pp-gold);
+}
+
+.tfi-pp__h {
+  margin: 0 0 24px;
+  color: #111111;
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.tfi-pp__h span {
+  color: var(--pp-gold);
+  white-space: nowrap;
+}
+
+/* 3-Step list */
+.tfi-pp__steps ol {
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.tfi-pp__step {
+  background: #fff1f2;
+  border: 1px solid #f6d4d4;
+  border-radius: 14px;
+  padding: 13px;
+  transition: border-color .2s, background .2s;
+}
+.tfi-pp__step:hover {
+  border-color: var(--pp-gold-border);
+  background: rgba(225, 29, 72, 0.06);
+}
+.tfi-pp__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff1f2 0%, #fff1f2 100%);
+  color: #111111;
+  font-size: 12.5px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.tfi-pp__step b {
+  display: block;
+  color: #111111;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.tfi-pp__step small {
+  display: block;
+  color: var(--pp-muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+/* Button & Notes */
+.tfi-pp__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #111111 0%, #111111 100%);
+  color: #ffffff !important;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none !important;
+  border: 0;
+  cursor: pointer;
+  box-shadow: none;
+  transition: transform .15s, box-shadow .2s, filter .2s;
+}
+.tfi-pp__btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: none;
+}
+.tfi-pp__note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tfi-pp__note li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--pp-muted);
+  font-size: 12.5px;
+}
+.tfi-pp__note svg {
+  width: 14px;
+  height: 14px;
+  color: var(--pp-green);
+  flex: none;
+}
+
+/* ==========================================================================
+   APP CARD & 3D MOCKUP SIMULATOR (DARK LUXURY CONSOLE)
+   ========================================================================== */
+.tfi-app-card {
+  display: block;
+  background: #fff1f2;
+  border: 1px solid var(--pp-gold-border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: none;
+  color: var(--pp-ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  text-align: left;
+}
+.tfi-app__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.tfi-app__d {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.tfi-app__d.r { background: #ff5f56; }
+.tfi-app__d.y { background: #ffbd2e; }
+.tfi-app__d.g { background: #27c93f; }
+
+.tfi-app__bar span {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pp-gold);
+  letter-spacing: .02em;
+}
+
+/* Upload progress box */
+.tfi-app__up {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1.5px dashed #e8b9b2;
+  border-radius: 14px;
+  background: rgba(225, 29, 72, 0.05);
+  min-height: 64px;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.tfi-app__up:hover {
+  border-color: var(--pp-gold);
+  background: rgba(225, 29, 72, 0.09);
+}
+.tfi-app__thumb {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 10px;
+  background: #fff1f2;
+  border: 1px solid #e8b9b2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+.tfi-app__thumb canvas {
+  width: 38px;
+  height: 38px;
+  display: block;
+}
+.tfi-app__file {
+  flex: 1;
+  min-width: 0;
+}
+.tfi-app__fn {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--pp-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tfi-app__sm {
+  display: block;
+  font-size: 11px;
+  color: var(--pp-muted);
+  line-height: 1.3;
+}
+.tfi-app__track {
+  height: 5px;
+  border-radius: 5px;
+  background: #fff1f2;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.tfi-app__fill {
+  height: 100%;
+  width: 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #fff1f2 0%, #fff1f2 100%);
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.tfi-app-card.s1 .tfi-app__fill {
+  width: 100%;
+}
+
+/* Status text */
+.tfi-app__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 11px 2px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pp-ink);
+  min-height: 20px;
+}
+.tfi-app__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pp-gold);
+  flex: none;
+  animation: tfiDotPulse 1s infinite;
+}
+.tfi-app-card.s3 .tfi-app__dot {
+  background: var(--pp-green);
+  animation: none;
+}
+@keyframes tfiDotPulse {
+  50% { opacity: 0.3; }
+}
+
+/* Before / After stage */
+.tfi-app__ba {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid #f6d4d4;
+}
+.tfi-app__label {
+  position: absolute;
+  top: 10px;
+  z-index: 10;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  padding: 4px 9px;
+  box-shadow: none;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.tfi-app__label.b {
+  left: 10px;
+  background: rgba(18, 18, 18, 0.92);
+  border: 1px solid #f6d4d4;
+  color: #111111;
+}
+.tfi-app__label.a {
+  right: 10px;
+  background: #10b981;
+  color: #000000;
+  font-weight: 900;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+}
+
+.tfi-app__g {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: #ffffff;
+  padding: 8px;
+}
+.tfi-app__tile {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #f6d4d4;
+  background: #fff1f2;
+  position: relative;
+}
+.tfi-app__st {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1/1;
+  background: #ffffff;
+  overflow: hidden;
+}
+.tfi-app__st img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tfi-app__name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 3px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  border-top: 1px solid #f6d4d4;
+  background: #fff1f2;
+  min-height: 28px;
+  color: var(--pp-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tfi-app__tick {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--pp-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/10px no-repeat;
+  z-index: 3;
+}
+
+/* After layer clip sweep */
+.tfi-app__after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 100% 0 0);
+  -webkit-clip-path: inset(0 100% 0 0);
+}
+.tfi-app-card.s2 .tfi-app__after {
+  clip-path: inset(0 0 0 0);
+  -webkit-clip-path: inset(0 0 0 0);
+  transition: clip-path 1.8s cubic-bezier(0.45, 0, 0.2, 1), -webkit-clip-path 1.8s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.tfi-app-card.s3 .tfi-app__after {
+  clip-path: inset(0 0 0 0);
+  -webkit-clip-path: inset(0 0 0 0);
+}
+
+/* Scanner sweep laser line */
+.tfi-app__line {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--pp-gold);
+  box-shadow: none;
+  opacity: 0;
+  z-index: 4;
+}
+.tfi-app__line:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background: var(--pp-gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z'/%3E%3C/svg%3E") center/14px no-repeat;
+  box-shadow: none;
+}
+.tfi-app-card.s2 .tfi-app__line {
+  opacity: 1;
+  left: 100%;
+  transition: left 1.8s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.tfi-app-card.s3 .tfi-app__line {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* Logo badge overlay on garments */
+.tfi-logo-badge {
+  position: absolute;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+.tfi-logo-badge[data-placement="polo"] {
+  left: 58%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+}
+.tfi-logo-badge[data-placement="pocket"] {
+  left: 56%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+}
+.tfi-logo-badge[data-placement="hoodie"] {
+  left: 60%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+}
+.tfi-logo-badge[data-placement="women"] {
+  left: 52%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+}
+.tfi-logo-badge[data-placement="printed"] {
+  left: 58%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+}
+.tfi-logo-badge[data-placement="cap"] {
+  left: 50%;
+  top: 43%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+}
+.tfi-logo-badge[data-placement="keychain"] {
+  left: 50%;
+  top: 53%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+}
+
+/* Dots & Try CTA */
+.tfi-app__dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.tfi-app__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: background .2s, width .2s;
+}
+.tfi-app__dots i.act {
+  background: var(--pp-gold);
+  width: 18px;
+  border-radius: 4px;
+}
+.tfi-app__try {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pp-gold);
+  cursor: pointer;
+  transition: transform .15s;
+}
+.tfi-app__try:hover {
+  transform: scale(1.02);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 989px) {
+  .tfi-pp__card {
+    padding: 32px 24px;
+    gap: 30px;
+    grid-template-columns: 1fr;
+  }
+  .tfi-pp__steps ol {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 767px) {
+  .tfi-pp { padding: 32px 0; }
+  .tfi-pp__card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    border-radius: 20px;
+    text-align: center;
+    gap: 20px;
+  }
+  .tfi-pp__tagword {
+    font-size: 28px;
+    margin: 0 auto 16px;
+  }
+  .tfi-pp__h {
+    font-size: 26px;
+    margin-bottom: 18px;
+  }
+  .tfi-pp__steps ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .tfi-pp__step {
+    padding: 10px 6px;
+  }
+  .tfi-pp__step b { font-size: 12px; }
+  .tfi-pp__step small { display: none; }
+  .tfi-pp__btn {
+    width: 100%;
+  }
+  .tfi-pp__note {
+    justify-content: center;
+  }
+  .tfi-app-card {
+    padding: 14px 12px;
+  }
+}
+</style>
+
+<script>
+// ==========================================================================
+// TSHIRT FACTORY INDIA 3D LOGO PREVIEW ENGINE
+// ==========================================================================
+(function() {
+  var card = document.getElementById('tfiAppCard');
+  if (!card) return;
+
+  var fileName = document.getElementById('tfiFileName');
+  var fileStatus = document.getElementById('tfiFileStatus');
+  var statusText = document.getElementById('tfiStatusText');
+  var thumbCanvas = document.getElementById('tfiLogoThumb');
+  var tg = thumbCanvas.getContext('2d');
+  var badges = document.querySelectorAll('.tfi-logo-badge');
+  var dots = document.querySelectorAll('#tfiDots i');
+
+  // Sample logos featuring Tshirt Factory India Official Crest as #1 ("OUR LOGO")
+  var sampleLogos = [
+    { name: 'tshirt-factory-india-crest.png', brand: 'TSHIRT FACTORY INDIA', color: '#D4AF37', isTfi: true },
+    { name: 'sunrise-foods-logo.png', brand: 'SUNRISE FOODS', color: '#ffb300', bg: '#c2410c' },
+    { name: 'bluebloom-organics.png', brand: 'BLUEBLOOM', color: '#38bdf8', bg: '#0369a1' },
+    { name: 'heritage-surat-textile.png', brand: 'HERITAGE SURAT', color: '#fbbf24', bg: '#1e293b' }
+  ];
+
+  var curIndex = 0;
+  var customImage = null;
+  var timer = null;
+
+  // Pre-load Tshirt Factory India Official Logo for 100% crisp render
+  var tfiEmblemImg = new Image();
+  tfiEmblemImg.crossOrigin = 'anonymous';
+  tfiEmblemImg.src = 'https://cdn.shopify.com/s/files/1/0269/9726/0336/t/22/assets/tfi_logo_dark_badge.png?v=1792236567';
+  tfiEmblemImg.onload = function() {
+    if (curIndex === 0 && !customImage) {
+      renderAllBadges(sampleLogos[0], null);
+    }
+  };
+
+  function drawLogoOnCanvas(ctx, size, logoObj, imgEl) {
+    ctx.clearRect(0, 0, size, size);
+
+    // CASE 1: Customer uploaded custom logo (Preserve natural aspect ratio, no squishing!)
+    if (imgEl) {
+      ctx.save();
+      var natW = imgEl.naturalWidth || imgEl.width || 100;
+      var natH = imgEl.naturalHeight || imgEl.height || 100;
+      var pad = size * 0.08;
+      var maxDim = size - pad * 2;
+      var scale = Math.min(maxDim / natW, maxDim / natH);
+      var drawW = natW * scale;
+      var drawH = natH * scale;
+      var drawX = (size - drawW) / 2;
+      var drawY = (size - drawH) / 2;
+
+      // Photorealistic fabric shadow
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.4)';
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetY = 2;
+
+      ctx.drawImage(imgEl, drawX, drawY, drawW, drawH);
+      ctx.restore();
+      return;
+    }
+
+    // CASE 2: Official Tshirt Factory India Crest ("OVER LOGO" = OUR LOGO)
+    if (logoObj && logoObj.isTfi) {
+      if (tfiEmblemImg.complete && tfiEmblemImg.naturalWidth > 0) {
+        ctx.save();
+        var pad = size * 0.06;
+        var drawDim = size - pad * 2;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+        ctx.shadowBlur = 5;
+        ctx.shadowOffsetY = 2;
+        ctx.drawImage(tfiEmblemImg, pad, pad, drawDim, drawDim);
+        ctx.restore();
+        return;
+      }
+    }
+
+    // CASE 3: Procedural Brand Samples
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(size/2, size/2, size/2 - 2, 0, Math.PI * 2);
+    ctx.fillStyle = logoObj.bg || '#111827';
+    ctx.fill();
+    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = logoObj.color || '#D4AF37';
+    ctx.stroke();
+
+    // Emblem symbol
+    ctx.fillStyle = logoObj.color || '#D4AF37';
+    ctx.beginPath();
+    ctx.arc(size/2, size * 0.42, size * 0.18, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Text label
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold ' + Math.round(size * 0.15) + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('YOUR LOGO', size/2, size * 0.72);
+    ctx.restore();
+  }
+
+  function renderAllBadges(logoObj, imgEl) {
+    drawLogoOnCanvas(tg, 80, logoObj, imgEl);
+    badges.forEach(function(b) {
+      b.width = 120;
+      b.height = 120;
+      var bCtx = b.getContext('2d');
+      drawLogoOnCanvas(bCtx, 120, logoObj, imgEl);
+    });
+  }
+
+  function playCycle(idx) {
+    curIndex = idx;
+    var logo = sampleLogos[curIndex];
+    dots.forEach(function(d, i) { d.classList.toggle('act', i === curIndex); });
+
+    // Step 0: reset
+    card.classList.remove('s1', 's2', 's3');
+    fileName.textContent = 'Upload your logo';
+    fileStatus.textContent = 'PNG, JPG, PDF or SVG';
+    statusText.textContent = 'These are plain products…';
+
+    // Step 1: Uploading
+    setTimeout(function() {
+      card.classList.add('s1');
+      if (customImage) {
+        fileName.textContent = 'custom-brand-logo.png';
+        fileStatus.textContent = 'Uploaded ✓ Background removed';
+        statusText.textContent = 'Previewing your logo on all products…';
+      } else if (logo.isTfi) {
+        fileName.textContent = 'tshirt-factory-india-crest.png';
+        fileStatus.textContent = 'Surat Mill Direct · Official Brand Crest';
+        statusText.textContent = 'Tshirt Factory India logo on Polos, Hoodies & Team Wear';
+      } else {
+        fileName.textContent = logo.name;
+        fileStatus.textContent = 'Uploaded ✓ Background removed';
+        statusText.textContent = 'Placing ' + logo.brand + ' logo on every product…';
+      }
+      renderAllBadges(logo, customImage);
+    }, 1200);
+
+    // Step 2: Background removal & sweep
+    setTimeout(function() {
+      fileStatus.textContent = 'Uploaded ✓ Background removed';
+      statusText.textContent = 'Placing your logo on every product…';
+      card.classList.add('s2');
+    }, 2400);
+
+    // Step 3: Done state
+    setTimeout(function() {
+      card.classList.add('s3');
+      card.classList.remove('s2');
+      statusText.textContent = 'Done — your logo on Corporate Polos, Hoodies & Team Wear';
+    }, 4300);
+
+    // Loop to next if not custom uploaded
+    if (!customImage) {
+      timer = setTimeout(function() {
+        playCycle((curIndex + 1) % sampleLogos.length);
+      }, 8500);
+    }
+  }
+
+  // Interactive Upload triggers
+  var triggerBtn = document.getElementById('tfiTriggerUploadBtn');
+  var tryLink = document.getElementById('tfiTryWithLogo');
+  var uploadBox = document.getElementById('tfiUploadBox');
+  var fileInput = document.getElementById('tfiUserLogoInput');
+
+  function openFilePicker(e) {
+    e.preventDefault();
+    fileInput.click();
+  }
+
+  if (triggerBtn) triggerBtn.addEventListener('click', openFilePicker);
+  if (tryLink) tryLink.addEventListener('click', openFilePicker);
+  if (uploadBox) uploadBox.addEventListener('click', openFilePicker);
+
+  if (fileInput) {
+    fileInput.addEventListener('change', function() {
+      if (this.files && this.files[0]) {
+        clearTimeout(timer);
+        var file = this.files[0];
+        var reader = new FileReader();
+        reader.onload = function(evt) {
+          var rawImg = new Image();
+          rawImg.onload = function() {
+            // Intelligent automatic background removal for white-backed JPG/PNGs
+            var cv = document.createElement('canvas');
+            cv.width = rawImg.naturalWidth;
+            cv.height = rawImg.naturalHeight;
+            var cctx = cv.getContext('2d');
+            cctx.drawImage(rawImg, 0, 0);
+            try {
+              var idata = cctx.getImageData(0, 0, cv.width, cv.height);
+              var d = idata.data;
+              var isWhiteCorner = (d[0] > 230 && d[1] > 230 && d[2] > 230) ||
+                                  (d[(cv.width - 1)*4] > 230 && d[(cv.width - 1)*4 + 1] > 230 && d[(cv.width - 1)*4 + 2] > 230);
+              if (isWhiteCorner) {
+                for (var i = 0; i < d.length; i += 4) {
+                  if (d[i] > 225 && d[i+1] > 225 && d[i+2] > 225) {
+                    d[i+3] = 0;
+                  }
+                }
+                cctx.putImageData(idata, 0, 0);
+                var processed = new Image();
+                processed.onload = function() {
+                  customImage = processed;
+                  playCycle(0);
+                };
+                processed.src = cv.toDataURL();
+                return;
+              }
+            } catch(e) {}
+            customImage = rawImg;
+            playCycle(0);
+          };
+          rawImg.src = evt.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+
+  dots.forEach(function(d) {
+    d.addEventListener('click', function() {
+      clearTimeout(timer);
+      customImage = null;
+      var i = parseInt(d.getAttribute('data-index') || '0', 10);
+      playCycle(i);
+    });
+  });
+
+  // Start preview animation
+  playCycle(0);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Live 3D Logo Preview",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading",
+      "default": "See your logo on our products in 10 seconds"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Live 3D Logo Preview"
+    }
+  ]
+}
+{% endschema %}

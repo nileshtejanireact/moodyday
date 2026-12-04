@@ -1,0 +1,86 @@
+<section class="lifeband" id="Lifeband-{{ section.id }}">
+  <div class="imgph">
+    {%- if section.settings.image != blank -%}
+      <img src="{{ section.settings.image | image_url: width: 2400 }}" alt="{{ section.settings.heading | escape }}" loading="lazy" width="1200" height="500" />
+    {%- else -%}
+      <img src="{{ 'lifestyle-banner.jpg' | asset_url }}" alt="Sacred living" loading="lazy" width="1200" height="500" />
+    {%- endif -%}
+  </div>
+  <div class="scrim" style="opacity:{{ section.settings.overlay_opacity | default: 40 | divided_by: 100.0 }}"></div>
+  <div class="inner">
+    <div class="wrap" style="text-align:{{ section.settings.text_alignment | default: 'left' }}">
+      <div class="eyebrow">{{ section.settings.eyebrow | default: 'The Art of Spiritual Living' }}</div>
+      <h2>{{ section.settings.heading | default: 'Worn at the desk, on the mat,<br>in the <span class="ital">quiet of the morning.</span>' }}</h2>
+      {% if section.settings.cta_text != blank %}
+        <a class="cta" href="{{ section.settings.cta_link | default: '/pages/story' }}">{{ section.settings.cta_text }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Lifestyle Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "The Art of Spiritual Living"
+    },
+    {
+      "type": "html",
+      "id": "heading",
+      "label": "Heading (HTML)",
+      "default": "Worn at the desk, on the mat,<br>in the <span class=\"ital\">quiet of the morning.</span>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Custom Banner Image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 10,
+      "default": 40,
+      "label": "Dark Overlay Opacity (%)"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Button Text",
+      "default": "Our story \u2192"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lifestyle Banner"
+    }
+  ]
+}
+{% endschema %}

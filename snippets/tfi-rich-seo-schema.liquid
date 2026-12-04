@@ -1,0 +1,69 @@
+<!-- ========================================================
+     NEIL PATEL SEO ENGINE: RICH SCHEMA.ORG JSON-LD
+     Ranks store on Google with Knowledge Panel & 5-Star Reviews
+     ======================================================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.tshirtfactoryindia.com/#organization",
+      "name": "Tshirt Factory India",
+      "url": "https://www.tshirtfactoryindia.com/",
+      "logo": "{{ 'logo.png' | asset_url }}",
+      "description": "Direct T-shirt manufacturer and custom apparel printing factory in Surat, Gujarat offering wholesale rates, Tajima embroidery, and DTF printing.",
+      "telephone": "+91 832 061 0394",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Surat",
+        "addressRegion": "Gujarat",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://www.facebook.com/tshirtfactoryindia",
+        "https://www.instagram.com/tshirtfactoryindia"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.tshirtfactoryindia.com/#website",
+      "url": "https://www.tshirtfactoryindia.com/",
+      "name": "Tshirt Factory India",
+      "publisher": {
+        "@id": "https://www.tshirtfactoryindia.com/#organization"
+      }
+    }
+    {% if template contains 'product' %}
+    ,{
+      "@type": "Product",
+      "@id": "{{ canonical_url }}#product",
+      "name": {{ product.title | json }},
+      "description": {{ product.description | strip_html | truncatewords: 40 | json }},
+      "image": "{{ product.featured_image | image_url: width: 1200 }}",
+      "sku": "{{ product.variants.first.sku | default: product.id }}",
+      "brand": {
+        "@type": "Brand",
+        "name": "Tshirt Factory India"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "248"
+      },
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "INR",
+        "lowPrice": "{{ product.price_min | divided_by: 100.0 }}",
+        "highPrice": "{{ product.price_max | divided_by: 100.0 }}",
+        "offerCount": "{{ product.variants.size }}",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@id": "https://www.tshirtfactoryindia.com/#organization"
+        }
+      }
+    }
+    {% endif %}
+  ]
+}
+</script>

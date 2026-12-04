@@ -1,0 +1,83 @@
+<!-- E-COMMERCE ANALYTICS & DATALAYER DISPATCHER (WITH ITEM_ID, VALUE & QUANTITY) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+
+  {% if template contains 'product' %}
+    {% assign active_v = product.selected_or_first_available_variant %}
+    window.__TFI_PDP_META = {
+      id: '{{ active_v.id }}',
+      product_id: '{{ product.id }}',
+      title: {{ product.title | json }},
+      type: {{ product.type | default: 'Apparel' | json }},
+      price: {{ active_v.price | default: product.price | divided_by: 100.0 }},
+      currency: '{{ cart.currency.iso_code | default: "INR" }}'
+    };
+
+    dataLayer.push({ ecommerce: null });
+    dataLayer.push({
+      event: 'view_item',
+      ecommerce: {
+        currency: window.__TFI_PDP_META.currency,
+        value: window.__TFI_PDP_META.price,
+        items: [{
+          item_id: window.__TFI_PDP_META.id,
+          item_name: window.__TFI_PDP_META.title,
+          item_brand: 'Tshirt Factory India',
+          item_category: window.__TFI_PDP_META.type,
+          price: window.__TFI_PDP_META.price,
+          quantity: 1
+        }]
+      }
+    });
+  {% endif %}
+
+  document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('click', function(e) {
+      var atcBtn = e.target.closest('.pdp-btn-atc, #btnSingleAddToCart, #btnBulkAdd, #qmAddToCartBtn');
+      if (atcBtn) {
+        var meta = window.__TFI_PDP_META || {};
+        var qtyEl = document.querySelector('#qtyInput, #pdpQty, input[name="quantity"]');
+        var qty = Math.max(1, parseInt(qtyEl ? qtyEl.value : '1', 10) || 1);
+        var price = Number(meta.price) || 0;
+        var title = meta.title || document.querySelector('.pdp-title')?.textContent?.trim() || 'Apparel Item';
+        var itemId = meta.id || atcBtn.dataset.variantId || meta.product_id || '';
+        var curr = (window.TFI && window.TFI.currency) ? window.TFI.currency : (meta.currency || 'INR');
+
+        dataLayer.push({ ecommerce: null });
+        dataLayer.push({
+          event: 'add_to_cart',
+          ecommerce: {
+            currency: curr,
+            value: Number((price * qty).toFixed(2)),
+            items: [{
+              item_id: itemId,
+              item_name: title,
+              item_brand: 'Tshirt Factory India',
+              item_category: meta.type || 'Apparel',
+              price: price,
+              quantity: qty
+            }]
+          }
+        });
+        return;
+      }
+
+      var chkBtn = e.target.closest('#goPay, .df-checkout-btn, form[action="/cart"] button[name="checkout"], a[href="/checkout"]');
+      if (chkBtn) {
+        var currChk = (window.TFI && window.TFI.currency) ? window.TFI.currency : 'INR';
+        var totalEl = document.querySelector('#dfTotal, #cartSubtotal, .cart-subtotal-price, [data-cart-total]');
+        var rawTotal = totalEl ? parseFloat(String(totalEl.textContent || '0').replace(/[^0-9.]/g, '')) : 0;
+
+        dataLayer.push({ ecommerce: null });
+        dataLayer.push({
+          event: 'begin_checkout',
+          ecommerce: {
+            currency: currChk,
+            value: Number.isFinite(rawTotal) ? rawTotal : 0
+          }
+        });
+      }
+    });
+  });
+</script>

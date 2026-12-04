@@ -1,0 +1,175 @@
+<div class="tfi-faq-section" id="faq">
+  <div class="tfi-faq-container">
+    <div class="tfi-faq-header">
+      <span class="tfi-faq-tag">{{ section.settings.eyebrow | default: '💡 FACTORY DIRECT FAQ · RETAIL & B2B ANSWERS' }}</span>
+      <h2 class="tfi-faq-title">{{ section.settings.heading | default: 'Frequently Asked Questions: Retail & Custom Manufacturing' }}</h2>
+      <p class="tfi-faq-subtitle">{{ section.settings.subheading | default: 'Clear answers on single-piece retail shopping, 10-piece custom private label MOQs, fabric GSM comparisons, and worldwide express dispatch.' }}</p>
+    </div>
+
+    <div class="tfi-faq-grid">
+      {% assign faq_blocks = section.blocks | where: 'type', 'faq_item' %}
+      {% if faq_blocks.size > 0 %}
+        {% for block in faq_blocks %}
+          <details class="tfi-faq-item" name="tfi-faq-accordion" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+            <summary class="tfi-faq-question">
+              <span>{{ block.settings.question }}</span>
+              <span class="tfi-faq-icon">+</span>
+            </summary>
+            <div class="tfi-faq-answer">
+              <p>{{ block.settings.answer }}</p>
+            </div>
+          </details>
+        {% endfor %}
+      {% else %}
+        <details class="tfi-faq-item" name="tfi-faq-accordion" open>
+          <summary class="tfi-faq-question"><span>What is the minimum order quantity (MOQ) at Tshirt Factory India?</span><span class="tfi-faq-icon">+</span></summary>
+          <div class="tfi-faq-answer"><p>We support both individual retail buyers and commercial fashion brands. You can order <strong>single catalog pieces (1 pc)</strong> directly from our website with zero minimums. For custom private-label manufacturing (bespoke patterns, custom dyeing, embroidery, and brand labels), our low MOQ starts at just <strong>10 pieces per design</strong>, scaling up to bulk container consignments of 50,000+ units.</p></div>
+        </details>
+        <details class="tfi-faq-item" name="tfi-faq-accordion">
+          <summary class="tfi-faq-question"><span>Where is your textile manufacturing facility located?</span><span class="tfi-faq-icon">+</span></summary>
+          <div class="tfi-faq-answer"><p>Our complete vertical manufacturing mill is located at the <strong>Ring Road Textile Market in Surat, Gujarat, India (PIN 395002)</strong>. All fabric knitting, bio-washing, precision cutting, Tajima computerized embroidery, DTF printing, and packaging happen 100% in-house under our own roof.</p></div>
+        </details>
+        <details class="tfi-faq-item" name="tfi-faq-accordion">
+          <summary class="tfi-faq-question"><span>What printing and embroidery techniques do you offer?</span><span class="tfi-faq-icon">+</span></summary>
+          <div class="tfi-faq-answer"><p>We operate Japanese <strong>Tajima multi-head computerized embroidery machines</strong>, industrial <strong>1200 DPI Direct-to-Film (DTF) printers</strong>, high-density plastisol screen printing, puff/emboss 3D printing, and discharge pigment printing. All our prints are laboratory-tested for <strong>50+ home washes</strong> without cracking, fading, or peeling.</p></div>
+        </details>
+        <details class="tfi-faq-item" name="tfi-faq-accordion">
+          <summary class="tfi-faq-question"><span>Which fabric weights (GSM) and blends are available?</span><span class="tfi-faq-icon">+</span></summary>
+          <div class="tfi-faq-answer"><p>We weave and knit a comprehensive range of premium fabrics: <strong>180 GSM super-combed bio-washed cotton</strong> (classic crew necks), <strong>220–240 GSM Lacosta pique knit</strong> (structured office polos), <strong>240 GSM heavy combed cotton</strong> (boxy oversized streetwear), and <strong>280–350 GSM French Terry &amp; fleece</strong> (heavyweight hoodies and winter sets).</p></div>
+        </details>
+        <details class="tfi-faq-item" name="tfi-faq-accordion">
+          <summary class="tfi-faq-question"><span>Do you provide custom private labeling, neck tags, and packaging?</span><span class="tfi-faq-icon">+</span></summary>
+          <div class="tfi-faq-answer"><p>Yes. We offer complete turnkey private-label packaging: custom woven or heat-transfer neck labels, embossed paper hangtags with your brand logo, barcode stickers, individual self-adhesive polybags, and master export cartons ready for Amazon FBA, retail shelves, or direct customer shipping.</p></div>
+        </details>
+        <details class="tfi-faq-item" name="tfi-faq-accordion">
+          <summary class="tfi-faq-question"><span>Do you ship worldwide to USA, Canada, UK, Australia, and UAE?</span><span class="tfi-faq-icon">+</span></summary>
+          <div class="tfi-faq-answer"><p>Yes, we dispatch international air express shipments daily to the <strong>USA, UK, Canada, Australia, UAE, and 50+ countries worldwide</strong> via DHL Express, FedEx, and Aramex. We provide full doorstep tracking, commercial export invoices, and customs clearance facilitation.</p></div>
+        </details>
+        <details class="tfi-faq-item" name="tfi-faq-accordion">
+          <summary class="tfi-faq-question"><span>How fast can I get a quotation and start production?</span><span class="tfi-faq-icon">+</span></summary>
+          <div class="tfi-faq-answer"><p>You can connect directly with our Surat factory desk via WhatsApp / Call <strong>+91 832 061 0394</strong> or email <strong>support@tshirtfactoryindia.com</strong>. Share your artwork or requirements, and our textile coordinators will provide official mill pricing within 15 minutes.</p></div>
+        </details>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<style>
+.tfi-faq-section {
+  padding: 60px 20px;
+  background: #ffffff;
+  color: #111111;
+  border-top: 1px solid #f6d4d4;
+  border-bottom: 1px solid #f6d4d4;
+}
+.tfi-faq-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.tfi-faq-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.tfi-faq-tag {
+  display: inline-block;
+  background: rgba(225, 29, 72, 0.12);
+  color: #a15b62;
+  border: 1px solid #e8b9b2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+.tfi-faq-title {
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 800;
+  color: #111111;
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+.tfi-faq-subtitle {
+  font-size: 15px;
+  color: #7c736c;
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+.tfi-faq-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tfi-faq-item {
+  background: #fff1f2;
+  border: 1px solid #f6d4d4;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.tfi-faq-item[open] {
+  border-color: #e8b9b2;
+  background: #fff1f2;
+}
+.tfi-faq-question {
+  padding: 18px 22px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111111;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  user-select: none;
+}
+.tfi-faq-question::-webkit-details-marker {
+  display: none;
+}
+.tfi-faq-icon {
+  font-size: 20px;
+  font-weight: 400;
+  color: #a15b62;
+  transition: transform 0.2s ease;
+}
+.tfi-faq-item[open] .tfi-faq-icon {
+  transform: rotate(45deg);
+}
+.tfi-faq-answer {
+  padding: 0 22px 20px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #4b443f;
+}
+.tfi-faq-answer p {
+  margin: 0;
+}
+.tfi-faq-answer strong {
+  color: #a15b62;
+}
+</style>
+
+{% schema %}
+{
+  "name": "TFI Home FAQ (GEO)",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow Badge", "default": "💡 FACTORY DIRECT FAQ · RETAIL & B2B ANSWERS" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Frequently Asked Questions: Retail & Custom Manufacturing" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Clear answers on single-piece retail shopping, 10-piece custom private label MOQs, fabric GSM comparisons, and worldwide express dispatch." }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "What is the minimum order quantity (MOQ)?" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Order 1 piece retail or custom bulk starting at 10 pieces." }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "TFI Home FAQ (GEO)" }
+  ]
+}
+{% endschema %}

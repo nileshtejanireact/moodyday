@@ -1,0 +1,261 @@
+{% assign mf_faqs = product.metafields.custom.product_faqs.value %}
+{% assign faq_blocks = section.blocks | where: 'type', 'faq_item' %}
+
+<section class="wrap block product-faq-section" style="padding-top:50px;border-top:1px solid var(--line);">
+  <div class="sechead center">
+    <span class="eyebrow" style="color:var(--brass-deep)">{{ section.settings.eyebrow }}</span>
+    <h2 style="margin:8px 0 12px 0">{{ section.settings.heading }}</h2>
+    {% if section.settings.subheading != blank %}
+      <p style="color:var(--shadow);font-size:1.02rem;max-width:42rem;margin:0 auto">{{ section.settings.subheading }}</p>
+    {% endif %}
+  </div>
+
+  <div class="faq-accordion-box">
+    {% if mf_faqs != blank and mf_faqs.size > 0 %}
+      {% for faq_entry in mf_faqs %}
+        {% assign f_parts = faq_entry | split: '|' %}
+        <div class="faq-item {% if forloop.first %}active open{% endif %}">
+          <div class="faq-summary" onclick="window.toggleProductFaq(this, event)">
+            <span class="faq-q-text">{{ f_parts.first | strip }}</span>
+            <span class="faq-icon">{% if forloop.first %}−{% else %}+{% endif %}</span>
+          </div>
+          <div class="faq-answer">
+            <p>{{ f_parts | slice: 1, 10 | join: '|' | strip }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    {% elsif faq_blocks.size > 0 %}
+      {% for block in faq_blocks %}
+        <div class="faq-item {% if forloop.first %}active open{% endif %}" {{ block.shopify_attributes }}>
+          <div class="faq-summary" onclick="window.toggleProductFaq(this, event)">
+            <span class="faq-q-text">{{ block.settings.question }}</span>
+            <span class="faq-icon">{% if forloop.first %}−{% else %}+{% endif %}</span>
+          </div>
+          <div class="faq-answer">
+            <p>{{ block.settings.answer }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="faq-item active open">
+        <div class="faq-summary" onclick="window.toggleProductFaq(this, event)">
+          <span class="faq-q-text">🏷️ What is the Minimum Order Quantity (MOQ)? Can I order 1 piece?</span>
+          <span class="faq-icon">−</span>
+        </div>
+        <div class="faq-answer">
+          <p><b>Yes, absolutely!</b> For individual retail buyers, you can order single pieces (1 to 9 pcs) with <b>no MOQ</b>. For bulk wholesale with custom logo embroidery or screen printing, direct factory tier rates start at <b>just 10 pieces</b>.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-summary" onclick="window.toggleProductFaq(this, event)">
+          <span class="faq-q-text">🎨 How do I share my brand logo and do you provide a preview first?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>You can upload your artwork directly on this product page or WhatsApp us at <b>+91 832 061 0394</b>. Before production begins, our senior design team creates a <b>100% free 1:1 scale 3D visual proof</b> for your approval.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-summary" onclick="window.toggleProductFaq(this, event)">
+          <span class="faq-q-text">🧾 Do you provide valid GST invoices for Input Tax Credit (ITC)?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p><b>Yes, 100%!</b> We issue official tax invoices with your company name and GSTIN. You can claim full <b>Input Tax Credit (ITC)</b> on all corporate uniforms, event apparel, and promotional orders.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-summary" onclick="window.toggleProductFaq(this, event)">
+          <span class="faq-q-text">⚡ What are the dispatch and delivery timelines?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Plain garments dispatch within <b>24–48 hours</b>. Custom printed or embroidered orders dispatch within <b>3–5 business days</b> from our Surat factory via Bluedart, Delhivery Express, and international air express couriers.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-summary" onclick="window.toggleProductFaq(this, event)">
+          <span class="faq-q-text">🧵 What is the fabric quality, GSM, and wash durability?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>We use premium <b>240 GSM bio-washed combed cotton</b> and luxury Lacosta matty fabrics. They are pre-shrunk, ultra-breathable, and color-fast tested for <b>50+ commercial washes</b> without fading or pilling.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-summary" onclick="window.toggleProductFaq(this, event)">
+          <span class="faq-q-text">🛡️ What is your return or reprint guarantee?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>We take full pride in our craft. If there is any manufacturing defect, printing error, or transit damage, we provide an <b>immediate 100% free reprint or full replacement</b> without questions asked.</p>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if section.settings.show_help_bar %}
+  <div class="faq-help-bar">
+    <div class="fh-left">
+      <span class="fh-icon">💬</span>
+      <div class="fh-text">
+        <b>{{ section.settings.help_heading | default: 'Need customized sizing, special fabric blend, or urgent event delivery?' }}</b>
+        <span>{{ section.settings.help_subtext | default: 'Speak directly with our Surat factory production manager on WhatsApp.' }}</span>
+      </div>
+    </div>
+    <a href="https://wa.me/{{ section.settings.whatsapp_number | default: '918320610394' }}?text={{ section.settings.whatsapp_prefill | default: 'Hi Tshirt Factory India, I have a question regarding product customization.' | url_param_escape }}" target="_blank" rel="noopener" class="fh-btn">
+      {{ section.settings.help_btn_text | default: 'Chat on WhatsApp →' }}
+    </a>
+  </div>
+  {% endif %}
+</section>
+
+<style>
+.faq-accordion-box {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  max-width: 860px !important;
+  margin: 28px auto 0 auto !important;
+}
+.faq-item {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  transition: all 0.2s ease !important;
+  box-shadow: none !important;
+}
+.faq-item.active,
+.faq-item.open {
+  background: #ffffff !important;
+  border-color: #e8b9b2 !important;
+  box-shadow: none !important;
+}
+.faq-summary {
+  padding: 18px 22px !important;
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  color: #111111 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  user-select: none !important;
+  gap: 12px !important;
+  transition: background 0.2s ease !important;
+}
+.faq-summary:hover {
+  background: rgba(225, 29, 72, 0.05) !important;
+}
+.faq-q-text {
+  flex: 1 !important;
+  color: #111111 !important;
+  font-weight: 700 !important;
+}
+.faq-icon {
+  color: #e11d48 !important;
+  font-size: 1.35rem !important;
+  font-weight: 800 !important;
+  transition: color 0.2s ease !important;
+  flex-shrink: 0 !important;
+}
+.faq-item.active .faq-icon,
+.faq-item.open .faq-icon {
+  color: #e11d48 !important;
+}
+.faq-answer {
+  display: none !important;
+  padding: 0 22px 20px 22px !important;
+  font-size: 0.92rem !important;
+  color: #4b443f !important;
+  line-height: 1.7 !important;
+  border-top: 1px dashed #f6d4d4 !important;
+  padding-top: 16px !important;
+  background: transparent !important;
+}
+.faq-item.active .faq-answer,
+.faq-item.open .faq-answer {
+  display: block !important;
+}
+.faq-answer p {
+  color: #4b443f !important;
+  margin: 0 !important;
+  line-height: 1.7 !important;
+  font-size: 0.92rem !important;
+}
+.faq-answer p b,
+.faq-answer p strong {
+  color: #111111 !important;
+  font-weight: 800 !important;
+}
+</style>
+
+<script>
+window.toggleProductFaq = function(summaryEl, e) {
+  if (e) {
+    if (typeof e.stopPropagation === 'function') e.stopPropagation();
+    if (typeof e.preventDefault === 'function') e.preventDefault();
+  }
+  if (!summaryEl) return;
+  var item = summaryEl.closest('.faq-item');
+  if (!item) return;
+
+  var container = item.closest('.faq-accordion-box') || item.parentElement;
+  var wasActive = item.classList.contains('active') || item.classList.contains('open');
+
+  // Exclusive single open: Close all other items in container
+  if (container) {
+    var allItems = container.querySelectorAll('.faq-item');
+    allItems.forEach(function(sib) {
+      if (sib !== item) {
+        sib.classList.remove('active', 'open');
+        var sibIcon = sib.querySelector('.faq-icon');
+        if (sibIcon) sibIcon.textContent = '+';
+      }
+    });
+  }
+
+  // Toggle the clicked item
+  if (wasActive) {
+    item.classList.remove('active', 'open');
+    var icon = item.querySelector('.faq-icon');
+    if (icon) icon.textContent = '+';
+  } else {
+    item.classList.add('active', 'open');
+    var icon = item.querySelector('.faq-icon');
+    if (icon) icon.textContent = '−';
+  }
+};
+</script>
+
+{% schema %}
+{
+  "name": "Product FAQ",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "FREQUENTLY ASKED QUESTIONS" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Everything You Need to Know Before Ordering" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Have questions about fabric, custom printing, GST invoices, or sample orders? We've got answers." },
+    { "type": "header", "content": "WhatsApp Help Bar" },
+    { "type": "checkbox", "id": "show_help_bar", "label": "Show WhatsApp Help Bar", "default": true },
+    { "type": "text", "id": "help_heading", "label": "Help Bar Heading", "default": "Need customized sizing, special fabric blend, or urgent event delivery?" },
+    { "type": "text", "id": "help_subtext", "label": "Help Bar Subtext", "default": "Speak directly with our Surat factory production manager on WhatsApp." },
+    { "type": "text", "id": "help_btn_text", "label": "Help Button Label", "default": "Chat on WhatsApp →" },
+    { "type": "text", "id": "whatsapp_number", "label": "WhatsApp Number", "default": "918320610394" },
+    { "type": "text", "id": "whatsapp_prefill", "label": "WhatsApp Pre-filled Message", "default": "Hi Tshirt Factory India, I have a question regarding product customization." }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Question & Answer",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "🏷️ What is the Minimum Order Quantity (MOQ)?" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "You can order 1 piece retail with no MOQ, or start bulk wholesale at 10 pieces." }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Product FAQ" }
+  ]
+}
+{% endschema %}

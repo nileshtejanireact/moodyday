@@ -1,0 +1,281 @@
+<section class="block bespoke-banner-section" id="Bespoke-{{ section.id }}">
+  <div class="bespoke-container">
+    <div class="bespoke-bg-media">
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 2400 }}" 
+             alt="{{ section.settings.heading | escape }}" 
+             loading="lazy" 
+             width="1800" 
+             height="800">
+      {%- else -%}
+        <img src="{{ section.settings.fallback_image | default: 'https://cdn.shopify.com/s/files/1/0269/9726/0336/collections/custom-printed-t-shirts-collection-banner.png?v=1786945102' }}" 
+             alt="Custom Printing & Corporate Uniforms" 
+             loading="lazy" 
+             width="1800" 
+             height="800">
+      {%- endif -%}
+      <div class="bespoke-overlay"></div>
+    </div>
+
+    <div class="bespoke-content reveal in">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="bespoke-eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      
+      {%- if section.settings.heading != blank -%}
+        <h2 class="bespoke-heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.subtitle != blank -%}
+        <p class="bespoke-subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.button_text != blank -%}
+        <div class="bespoke-cta-wrap">
+          <a href="{{ section.settings.button_link | default: '/collections/custom-printed-t-shirts' }}" class="bespoke-btn">
+            {{ section.settings.button_text }}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .bespoke-banner-section {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .bespoke-container {
+    position: relative;
+    width: 100%;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px;
+    box-sizing: border-box;
+  }
+
+  .bespoke-bg-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .bespoke-bg-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .bespoke-banner-section:hover .bespoke-bg-media img {
+    transform: scale(1.02);
+  }
+
+  /* High-Contrast Rich Dark Overlay to ensure 100% readability over white t-shirts */
+  .bespoke-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg, 
+      rgba(10, 14, 20, 0.78) 0%, 
+      rgba(10, 14, 20, 0.70) 50%, 
+      rgba(10, 14, 20, 0.84) 100%
+    );
+    z-index: 2;
+  }
+
+  /* Glassmorphism Frosted Content Container for 100% Text Clarity */
+  .bespoke-content {
+    position: relative;
+    z-index: 3;
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    color: #111111;
+    background: rgba(12, 16, 24, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 44px 48px;
+    border-radius: 18px;
+    border: 1px solid #e8b9b2;
+    box-shadow: none;
+  }
+
+  /* High-Visibility Gold Eyebrow Badge */
+  .bespoke-eyebrow {
+    font-family: var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #a15b62;
+    background: rgba(225, 29, 72, 0.12);
+    border: 1px solid #e8b9b2;
+    padding: 6px 18px;
+    border-radius: 30px;
+    display: inline-block;
+    margin: 0;
+    text-shadow: none;
+  }
+
+  /* Bold, Crisp Heading */
+  .bespoke-heading {
+    font-family: var(--serif, 'Cinzel', serif);
+    font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111111;
+    margin: 0;
+    letter-spacing: 0.02em;
+    text-shadow: none;
+  }
+
+  /* 100% Clear High-Contrast Subtitle (Fixes Low Contrast Issue) */
+  .bespoke-subtitle {
+    font-family: var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+    font-weight: 500;
+    line-height: 1.65;
+    color: #111111 !important;
+    opacity: 1 !important;
+    margin: 0;
+    max-width: 640px;
+    text-shadow: none;
+  }
+
+  .bespoke-cta-wrap {
+    margin-top: 10px;
+  }
+
+  /* High-Converting Factory Quote Button */
+  .bespoke-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 200px;
+    padding: 14px 40px;
+    border-radius: 40px;
+    border: 1px solid #e8b9b2;
+    background: #111111;
+    color: #0C1016 !important;
+    font-family: var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    box-shadow: none;
+  }
+
+  .bespoke-btn:hover {
+    background: #FFFFFF;
+    color: #0C1016 !important;
+    border-color: #FFFFFF;
+    box-shadow: none;
+    transform: translateY(-2px);
+  }
+
+  /* Responsive Mobile Layout */
+  @media (max-width: 768px) {
+    .bespoke-container {
+      min-height: 480px;
+      padding: 48px 16px;
+    }
+
+    .bespoke-content {
+      padding: 32px 20px;
+      border-radius: 14px;
+      gap: 14px;
+    }
+
+    .bespoke-heading {
+      font-size: 1.95rem;
+    }
+
+    .bespoke-subtitle {
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    .bespoke-btn {
+      width: 100%;
+      min-width: unset;
+      padding: 13px 28px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Bespoke Masterpiece",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "B2B & BULK MANUFACTURING"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Custom Printing & Corporate Uniforms"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Order 50 to 50,000+ pieces with custom DTF, screen printing, or high-density embroidery at direct factory rates."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "GET FACTORY QUOTE"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "fallback_image",
+      "label": "Direct Fallback Image URL",
+      "default": "https://cdn.shopify.com/s/files/1/0269/9726/0336/collections/custom-printed-t-shirts-collection-banner.png?v=1786945102"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bespoke Masterpiece Banner"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,197 @@
+<footer>
+  <div class="wrap">
+    <div class="ftop">
+      <div>
+        <div class="fbrand">{{ shop.name }}</div>
+        <div class="ftag">{{ section.settings.brand_tagline | default: 'Bulk Custom T-Shirts & Apparel Manufacturer · Surat, Gujarat' }}</div>
+        <p>{{ section.settings.brand_description | default: 'Premium direct manufacturer for custom printed t-shirts, polo shirts, hoodies & corporate gift hampers across India, UK, USA, UAE & 50+ countries.' }}</p>
+
+        {% if section.settings.show_social_icons %}
+        <div class="footer-social-row">
+          {% if section.settings.social_instagram != blank %}<a class="fs-icon-btn" href="{{ section.settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram" title="Follow us on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>{% endif %}
+          {% if section.settings.social_linkedin != blank %}<a class="fs-icon-btn" href="{{ section.settings.social_linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="Connect on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45c-.89 0-1.61.72-1.61 1.61 0 .88.72 1.6 1.61 1.6.89 0 1.62-.72 1.62-1.6 0-.89-.73-1.61-1.62-1.61Z"/></svg></a>{% endif %}
+          {% if section.settings.map_url != blank %}<a class="fs-icon-btn" href="{{ section.settings.map_url }}" target="_blank" rel="noopener" aria-label="Google Maps" title="Visit our Surat Factory on Google Maps"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></a>{% endif %}
+          {% if section.settings.social_youtube != blank %}<a class="fs-icon-btn" href="{{ section.settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube" title="Watch on YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>{% endif %}
+          {% if section.settings.social_facebook != blank %}<a class="fs-icon-btn" href="{{ section.settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook" title="Like us on Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>{% endif %}
+          {% if section.settings.social_x != blank %}<a class="fs-icon-btn" href="{{ section.settings.social_x }}" target="_blank" rel="noopener" aria-label="Twitter X" title="Follow us on X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>{% endif %}
+          {% if section.settings.social_pinterest != blank %}<a class="fs-icon-btn" href="{{ section.settings.social_pinterest }}" target="_blank" rel="noopener" aria-label="Pinterest" title="Follow us on Pinterest"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345-.09.375-.291 1.199-.334 1.357-.057.241-.188.291-.437.175-1.644-.766-2.67-3.169-2.67-5.1 0-4.156 3.019-7.974 8.709-7.974 4.572 0 8.127 3.259 8.127 7.615 0 4.544-2.864 8.2-6.839 8.2-1.336 0-2.592-.695-3.02-1.513l-.824 3.143c-.298 1.147-1.107 2.583-1.648 3.461 1.258.388 2.59.598 3.972.598 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg></a>{% endif %}
+          {% if section.settings.whatsapp_number != blank %}<a class="fs-icon-btn" href="https://wa.me/{{ section.settings.whatsapp_number }}" target="_blank" rel="noopener" aria-label="WhatsApp" title="Chat on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/></svg></a>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="col">
+        <h4 class="f-col-title" style="font-size:1rem;font-weight:700;color:#111111;margin-bottom:14px;">{{ section.settings.col1_title | default: 'Apparel Styles' }}</h4>
+        {% if section.settings.col1_menu != blank and linklists[section.settings.col1_menu].links.size > 0 %}
+          {% for link in linklists[section.settings.col1_menu].links %}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {% endfor %}
+        {% else %}
+          <a href="/collections/polo-t-shirt">Lacosta Polo T-Shirts</a>
+          <a href="/collections/corporate-promotional-t-shirts">Corporate Uniforms</a>
+          <a href="/collections/cotton-round-neck-tshirt">Mandarin &amp; Round Neck</a>
+          <a href="/collections/mens-hoodies-sweatshirts">Premium Cotton Hoodies</a>
+          <a href="/collections/all">Complete Catalog (120+ Styles)</a>
+        {% endif %}
+      </div>
+
+      <div class="col">
+        <h4 class="f-col-title" style="font-size:1rem;font-weight:700;color:#111111;margin-bottom:14px;">{{ section.settings.col2_title | default: 'Manufacturing & Services' }}</h4>
+        {% if section.settings.col2_menu != blank and linklists[section.settings.col2_menu].links.size > 0 %}
+          {% for link in linklists[section.settings.col2_menu].links %}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {% endfor %}
+        {% else %}
+          <a href="/pages/fabric-gsm-guide">🧵 Fabric &amp; GSM Master Guide</a>
+          <a href="/pages/newsroom">📰 Press &amp; Factory Newsroom</a>
+          <a href="/#estimator">Bulk Price Estimator</a>
+          <a href="/#factory">Fabric Options (240 GSM Combed)</a>
+          <a href="/#factory">Japanese Tajima 3D Embroidery</a>
+          <a href="/#factory">High Definition DTF Printing</a>
+          <a href="https://wa.me/{{ section.settings.whatsapp_number | default: '918320610394' }}">Direct WhatsApp Support</a>
+        {% endif %}
+      </div>
+
+      <div class="col">
+        <h4 class="f-col-title" style="font-size:1rem;font-weight:700;color:#111111;margin-bottom:14px;">{{ section.settings.col3_title | default: 'Direct Factory Support' }}</h4>
+        <a href="mailto:{{ section.settings.support_email | default: 'support@tshirtfactoryindia.com' }}">{{ section.settings.support_email | default: 'support@tshirtfactoryindia.com' }}</a>
+        <a href="https://wa.me/{{ section.settings.whatsapp_number | default: '918320610394' }}">{{ section.settings.phone_display | default: '+91 832 061 0394 (WhatsApp & Call)' }}</a>
+        <div style="margin-top:12px;font-size:0.8rem;line-height:1.55;color:#3f3a36;">
+          <div style="margin:0 0 10px;padding:10px 12px;background:#ffffff;border:1px solid #f6d4d4;border-left:3px solid #a15b62;border-radius:6px;">
+            <b style="color:#a15b62;display:block;margin-bottom:2px;font-size:0.84rem;">📍 Corporate Office &amp; Center:</b>
+            <span style="color:#3f3a36;display:block;line-height:1.45;">{{ section.settings.office_address | default: '16, Anthem Business Park-3, Anthem Circle, Puna Valthan Canel Road, Surat - 395013' }}</span>
+            {% if section.settings.map_url != blank %}
+            <a href="{{ section.settings.map_url }}" target="_blank" rel="noopener" style="color:#a15b62;display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-weight:700;font-size:0.78rem;text-decoration:none;">
+              🗺️ Open Corporate Office in Google Maps ➔
+            </a>
+            {% endif %}
+          </div>
+          <p style="margin:0 0 8px;"><b style="color:#111111;display:block;margin-bottom:2px;">🏭 Factory Manufacturing Unit:</b>{{ section.settings.factory_address | default: '40 to 43 Sukhvihar Industrial, Parab, Gam Umbhel, Gujarat 394325' }}</p>
+          <p style="margin:0;"><b style="color:#111111;display:block;margin-bottom:2px;">🏬 Retail Store &amp; Branch:</b>{{ section.settings.retail_address | default: 'M.K. Complex, 104, Varachha Main Rd, Hirabag Circle, Surat 395006' }}</p>
+        </div>
+      </div>
+    </div>
+
+    {% if section.settings.show_map_card %}
+    <div class="footer-map-section" style="margin-top:28px;margin-bottom:24px;background:#ffffff;border:1px solid #f6d4d4;border-radius:12px;overflow:hidden;box-shadow: none;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:0;">
+        <div style="padding:24px 28px;display:flex;flex-direction:column;justify-content:center;">
+          <span style="color:#a15b62;font-weight:700;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;display:inline-flex;align-items:center;gap:6px;">
+            {{ section.settings.map_badge | default: '📍 Corporate Office & Center (Google Maps)' }}
+          </span>
+          <h4 style="color:#111111;font-size:1.2rem;margin:0 0 8px;font-weight:700;letter-spacing:-0.01em;">
+            {{ section.settings.map_heading | default: 'Tshirt Factory India · Anthem Business Park-3' }}
+          </h4>
+          <p style="color:#3f3a36;font-size:0.92rem;line-height:1.6;margin:0 0 14px;">
+            {{ section.settings.office_address | default: '16, Anthem Business Park-3, Anthem Circle, Puna Valthan Canel Road, Surat, Gujarat – 395013' }}
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;font-size:0.85rem;color:#3f3a36;">
+            <span>🕒 {{ section.settings.business_hours | default: 'Mon – Sat: 9:30 AM – 7:30 PM' }}</span>
+            <span>📞 <a href="https://wa.me/{{ section.settings.whatsapp_number | default: '918320610394' }}" style="color:#111111;text-decoration:none;font-weight:600;">{{ section.settings.phone_short | default: '+91 832 061 0394' }}</a></span>
+          </div>
+          <div>
+            <a href="{{ section.settings.map_url | default: 'https://maps.app.goo.gl/PMoZEgxi4xmZXogJA' }}" class="footer-map-btn" target="_blank" rel="noopener" style="background:#111111;color:#ffffff;padding:10px 20px;border-radius:24px;font-weight:700;font-size:0.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow: none;transition:all 0.2s ease;">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+              Get Directions to Corporate Office &amp; Center
+            </a>
+          </div>
+        </div>
+        <div style="min-height:220px;position:relative;background:#ffffff;">
+          <iframe
+            title="Tshirt Factory India Google Map Location"
+            src="https://maps.google.com/maps?q={{ section.settings.map_embed_query | default: '16,+Anthem+Business+Park-3,+Anthem+Circle,+Puna+Valthan+Canel+Road,+Surat+-+395013' }}&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            width="100%"
+            height="100%"
+            style="border:0;display:block;min-height:220px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if section.settings.show_seo_footprint %}
+    <div class="footer-seo-footprint">
+      <div class="f-seo-col">
+        <span class="f-seo-title">{{ section.settings.india_footprint_title | default: '🇮🇳 PAN-INDIA DIRECT FACTORY DISPATCH:' }}</span>
+        <p class="f-seo-text">{{ section.settings.india_footprint_cities | default: 'Surat Textile Hub ➔ Delhi NCR · Gurgaon · Noida · Mumbai · Bangalore · Pune · Hyderabad · Chennai · Kolkata · Ahmedabad · Lucknow · Jaipur · Kanpur · Chandigarh · Panipat · Okhla · Manesar.' }}</p>
+      </div>
+      <div class="f-seo-col">
+        <span class="f-seo-title">{{ section.settings.global_footprint_title | default: '🌍 WORLDWIDE EXPRESS AIR CARGO EXPORT:' }}</span>
+        <p class="f-seo-text">{{ section.settings.global_footprint_cities | default: 'Auckland (New Zealand) · Vancouver & Toronto (Canada) · London & Manchester (UK) · Dubai & Abu Dhabi (UAE) · California & New York (USA) · Sydney & Melbourne (Australia).' }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="footer-legal-links" style="margin-top:16px;padding-top:14px;border-top:1px solid #f6d4d4;display:flex;flex-wrap:wrap;gap:18px;justify-content:center;font-size:0.82rem;color:#3f3a36;">
+      {% if section.settings.legal_menu != blank and linklists[section.settings.legal_menu].links.size > 0 %}
+        {% for link in linklists[section.settings.legal_menu].links %}
+          <a href="{{ link.url }}" style="color:#111111;text-decoration:none;">{{ link.title }}</a>
+          {% unless forloop.last %}<span style="color:#7c736c;">·</span>{% endunless %}
+        {% endfor %}
+      {% else %}
+        <a href="/policies/terms-of-service" style="color:#111111;text-decoration:none;">Terms of Service</a><span style="color:#7c736c;">·</span>
+        <a href="/policies/privacy-policy" style="color:#111111;text-decoration:none;">Privacy Policy</a><span style="color:#7c736c;">·</span>
+        <a href="/policies/refund-policy" style="color:#111111;text-decoration:none;">Refund &amp; Return Policy</a><span style="color:#7c736c;">·</span>
+        <a href="/policies/shipping-policy" style="color:#111111;text-decoration:none;">Shipping &amp; Delivery Policy</a><span style="color:#7c736c;">·</span>
+        <a href="/pages/contact-us" style="color:#111111;text-decoration:none;">Contact Us</a>
+      {% endif %}
+    </div>
+
+    <div class="fbot">
+      <span>© {{ 'now' | date: "%Y" }} {{ shop.name }}. All rights reserved.</span>
+      <span>{{ section.settings.bottom_right_note | default: '100% Direct Factory Manufacturer · Full GST Tax Credit Enabled' }}</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "brand_tagline", "label": "Brand Tagline", "default": "Bulk Custom T-Shirts & Apparel Manufacturer · Surat, Gujarat" },
+    { "type": "textarea", "id": "brand_description", "label": "Brand Summary", "default": "Premium direct manufacturer for custom printed t-shirts, polo shirts, hoodies & corporate gift hampers across India, UK, USA, UAE & 50+ countries." },
+    { "type": "header", "content": "Navigation Columns" },
+    { "type": "text", "id": "col1_title", "label": "Column 1 Heading", "default": "Apparel Styles" },
+    { "type": "link_list", "id": "col1_menu", "label": "Column 1 Menu (Shopify Navigation)" },
+    { "type": "text", "id": "col2_title", "label": "Column 2 Heading", "default": "Manufacturing & Services" },
+    { "type": "link_list", "id": "col2_menu", "label": "Column 2 Menu (Shopify Navigation)" },
+    { "type": "link_list", "id": "legal_menu", "label": "Legal Policies Menu (Optional)" },
+    { "type": "header", "content": "Contact & Addresses" },
+    { "type": "text", "id": "col3_title", "label": "Column 3 Heading", "default": "Direct Factory Support" },
+    { "type": "text", "id": "support_email", "label": "Support Email", "default": "support@tshirtfactoryindia.com" },
+    { "type": "text", "id": "whatsapp_number", "label": "WhatsApp Number (digits only)", "default": "918320610394" },
+    { "type": "text", "id": "phone_short", "label": "Short Phone Label", "default": "+91 832 061 0394" },
+    { "type": "text", "id": "phone_display", "label": "Column Phone Link Text", "default": "+91 832 061 0394 (WhatsApp & Call)" },
+    { "type": "textarea", "id": "office_address", "label": "Corporate Office Address", "default": "16, Anthem Business Park-3, Anthem Circle, Puna Valthan Canel Road, Surat - 395013" },
+    { "type": "textarea", "id": "factory_address", "label": "Factory Manufacturing Unit", "default": "40 to 43 Sukhvihar Industrial, Parab, Gam Umbhel, Gujarat 394325" },
+    { "type": "textarea", "id": "retail_address", "label": "Retail Store Address", "default": "M.K. Complex, 104, Varachha Main Rd, Hirabag Circle, Surat 395006" },
+    { "type": "text", "id": "business_hours", "label": "Business Hours", "default": "Mon – Sat: 9:30 AM – 7:30 PM" },
+    { "type": "header", "content": "Google Map & Socials" },
+    { "type": "checkbox", "id": "show_map_card", "label": "Show Google Map Card", "default": true },
+    { "type": "text", "id": "map_badge", "label": "Map Eyebrow", "default": "📍 Corporate Office & Center (Google Maps)" },
+    { "type": "text", "id": "map_heading", "label": "Map Title", "default": "Tshirt Factory India · Anthem Business Park-3" },
+    { "type": "text", "id": "map_url", "label": "Google Maps Link", "default": "https://maps.app.goo.gl/PMoZEgxi4xmZXogJA" },
+    { "type": "text", "id": "map_embed_query", "label": "Google Map Query", "default": "16,+Anthem+Business+Park-3,+Anthem+Circle,+Puna+Valthan+Canel+Road,+Surat+-+395013" },
+    { "type": "checkbox", "id": "show_social_icons", "label": "Show Social Icons", "default": true },
+    { "type": "text", "id": "social_instagram", "label": "Instagram URL", "default": "https://www.instagram.com/tshirtfactoryindiaonline/" },
+    { "type": "text", "id": "social_linkedin", "label": "LinkedIn URL", "default": "https://www.linkedin.com/company/tshirt-factory-india" },
+    { "type": "text", "id": "social_youtube", "label": "YouTube URL", "default": "https://www.youtube.com/@TSHIRTFACTORY-india" },
+    { "type": "text", "id": "social_facebook", "label": "Facebook URL", "default": "https://www.facebook.com/TshirtFactoryIndiaOnline/" },
+    { "type": "text", "id": "social_x", "label": "X (Twitter) URL", "default": "https://x.com/tshirtfactoryin" },
+    { "type": "text", "id": "social_pinterest", "label": "Pinterest URL", "default": "https://in.pinterest.com/tshirtfactoryindia007/" },
+    { "type": "header", "content": "SEO Footprint & Bottom Note" },
+    { "type": "checkbox", "id": "show_seo_footprint", "label": "Show Dispatch Cities Bar", "default": true },
+    { "type": "text", "id": "india_footprint_title", "label": "India Bar Heading", "default": "🇮🇳 PAN-INDIA DIRECT FACTORY DISPATCH:" },
+    { "type": "textarea", "id": "india_footprint_cities", "label": "India Dispatch Cities", "default": "Surat Textile Hub ➔ Delhi NCR · Gurgaon · Noida · Mumbai · Bangalore · Pune · Hyderabad · Chennai · Kolkata · Ahmedabad · Lucknow · Jaipur · Kanpur · Chandigarh · Panipat · Okhla · Manesar." },
+    { "type": "text", "id": "global_footprint_title", "label": "Global Bar Heading", "default": "🌍 WORLDWIDE EXPRESS AIR CARGO EXPORT:" },
+    { "type": "textarea", "id": "global_footprint_cities", "label": "Global Export Destinations", "default": "Auckland (New Zealand) · Vancouver & Toronto (Canada) · London & Manchester (UK) · Dubai & Abu Dhabi (UAE) · California & New York (USA) · Sydney & Melbourne (Australia)." },
+    { "type": "text", "id": "bottom_right_note", "label": "Bottom Right Text", "default": "100% Direct Factory Manufacturer · Full GST Tax Credit Enabled" }
+  ],
+  "presets": [
+    { "name": "Footer" }
+  ]
+}
+{% endschema %}

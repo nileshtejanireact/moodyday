@@ -1,0 +1,463 @@
+<section class="block festival-section" id="festivals">
+  <div class="wrap">
+    
+    <!-- REGION TOGGLE SWITCHER (FOLLOWING NEIL PATEL INTERNATIONAL SEO) -->
+    <div class="fest-region-toggle-bar" style="display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap;">
+      <span style="font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--shadow);font-weight:600;">Event Catalog Mode:</span>
+      <div style="display:inline-flex;background:#fff1f2;padding:4px;border-radius:30px;border:1px solid #e8b9b2;">
+        <button type="button" class="fest-reg-btn active" id="btn-fest-in" onclick="switchFestivalRegion('in')" style="padding:6px 16px;border-radius:20px;border:none;background:var(--brass-deep,#fff1f2);color:#111111;font-size:0.8rem;font-weight:700;cursor:pointer;transition:all 0.3s;">
+          🇮🇳 India (Domestic Festivals)
+        </button>
+        <button type="button" class="fest-reg-btn" id="btn-fest-intl" onclick="switchFestivalRegion('intl')" style="padding:6px 16px;border-radius:20px;border:none;background:transparent;color:#7c736c;font-size:0.8rem;font-weight:700;cursor:pointer;transition:all 0.3s;">
+          🌍 Global (European & Western Events)
+        </button>
+      </div>
+    </div>
+
+    <!-- 1A. INDIAN DOMESTIC HEADER -->
+    <div class="sechead center" id="fest-head-in">
+      <span class="eyebrow">{{ section.settings.eyebrow | default: "CELEBRATIONS & TRADITIONS · SURAT FACTORY DIRECT" }}</span>
+      <h2>{{ section.settings.heading | default: "Custom Festival & Occasion Printing on Any Fabric" }}</h2>
+      <p style="color:var(--shadow);font-size:1.02rem;max-width:40rem;margin:10px auto 0">{{ section.settings.subheading | default: "From baby showers (Shrimant / Godh Bharai) and Navratri Garba mandlis to wedding squads and corporate festivals — get custom printed t-shirts, festive silk kurtas, and custom fabrics." }}</p>
+    </div>
+
+    <!-- 1B. INTERNATIONAL / EUROPEAN HEADER -->
+    <div class="sechead center" id="fest-head-intl" style="display:none;">
+      <span class="eyebrow" style="color:var(--brass-deep,#a15b62)">GLOBAL EVENT MERCHANDISE · WORLDWIDE WHOLESALE EXPORT</span>
+      <h2>Custom Apparel for European & Global Festivals, Events & Holiday Seasons</h2>
+      <p style="color:var(--shadow);font-size:1.02rem;max-width:44rem;margin:10px auto 0">Manufactured direct from our Surat textile manufacturing facility for European, UK & US brands. From Christmas holiday drops and Halloween streetwear to summer music festivals, sports marathons, and corporate summits — worldwide DHL/FedEx doorstep delivery.</p>
+    </div>
+
+    <!-- ========================================================
+         GRID 1: INDIAN DOMESTIC FESTIVALS (8 CARDS)
+         ======================================================== -->
+    <div class="festival-grid" id="grid-festivals-in">
+      <!-- CARD 1: BABY SHOWER / SHRIMANT -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">👶</span>
+          <span class="fest-tag">FAMILY SPECIAL</span>
+        </div>
+        <h3>Baby Shower & Shrimant</h3>
+        <p>Mom-to-Be & Dad-to-Be custom printed t-shirts, Godh Bharai family matching sets, newborn naming ceremony (Naamkaran) & 1st birthday theme apparel.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> Bio-Wash Cotton Tees & Family Matching Sets
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20want%20custom%20prints%20for%20Baby%20Shower%20/%20Shrimant." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order Baby Shower Prints →</span>
+          <small>1 Pc (Retail) or Family Combos</small>
+        </a>
+      </div>
+
+      <!-- CARD 2: NAVRATRI & GARBA -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">💃</span>
+          <span class="fest-tag">GUJARAT SPECIAL</span>
+        </div>
+        <h3>Navratri & Garba Mandlis</h3>
+        <p>All-over printed Garba fabrics, Kediya custom printing, Dandiya night team group jerseys with mandli names, and lightweight festive rayon kurtas.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> All-Over Reactive Prints & Mandli Jerseys
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20want%20custom%20prints%20for%20Navratri%20Garba%20Group." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order Navratri Prints →</span>
+          <small>Group Discount Available</small>
+        </a>
+      </div>
+
+      <!-- CARD 3: WEDDING FUNCTIONS -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">💍</span>
+          <span class="fest-tag">WEDDING SQUAD</span>
+        </div>
+        <h3>Weddings: Haldi, Mehendi & Baraat</h3>
+        <p>"Team Groom" & "Team Bride" polo t-shirts, sunshine Haldi yellow kurtas, Mehendi botanical green printed fabrics, and Baraati safas.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> Bride/Groom Squad Polos & Haldi Kurtas
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20want%20custom%20prints%20for%20Wedding%20Haldi/Mehendi/Squad." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order Wedding Prints →</span>
+          <small>Custom Names & Dates Printed</small>
+        </a>
+      </div>
+
+      <!-- CARD 4: DIWALI & CORPORATE FESTIVE -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">🪔</span>
+          <span class="fest-tag">FESTIVE & GIFTS</span>
+        </div>
+        <h3>Diwali & Corporate Gifting</h3>
+        <p>Luxury embroidered silk blend kurtas, gold-foil festive t-shirts for corporate employee gifting, and custom branded festival hampers with GST invoices.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> Silk Blend Kurtas & Embroidered Polos
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20want%20custom%20Diwali%20Corporate%20Gifting%20Prints." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order Diwali Prints →</span>
+          <small>100% Valid GST ITC Invoice</small>
+        </a>
+      </div>
+
+      <!-- CARD 5: GANESH UTSAV & JANMASHTAMI -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">🐘</span>
+          <span class="fest-tag">UTSAV SPECIAL</span>
+        </div>
+        <h3>Ganesh Utsav & Janmashtami</h3>
+        <p>Ganesh Yuvak Mandal custom t-shirts, Govinda Pathak athletic dry-fit jerseys, and temple trust volunteer uniforms with front & back HD prints.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> Quick-Dry Sports Mesh & Mandal Tees
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20want%20custom%20Ganesh%20Mandal%20/%20Govinda%20Pathak%20T-Shirts." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order Mandal Prints →</span>
+          <small>Bulk 20 to 500+ Pcs</small>
+        </a>
+      </div>
+
+      <!-- CARD 6: HOLI COLOR FESTIVAL -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">🎨</span>
+          <span class="fest-tag">COLOR FEST</span>
+        </div>
+        <h3>Holi & Dhuleti Party T-Shirts</h3>
+        <p>Crisp 100% white cotton t-shirts with vibrant waterproof color splash typography, party slogans, resort pool party group prints, and corporate Holi fests.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> Pure White 180 GSM Cotton with HD DTF
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20want%20custom%20Holi%20Party%20T-Shirts." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order Holi Prints →</span>
+          <small>Fast 24-Hr Dispatch</small>
+        </a>
+      </div>
+
+      <!-- CARD 7: PATRIOTIC CELEBRATIONS -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">🇮🇳</span>
+          <span class="fest-tag">PATRIOTIC</span>
+        </div>
+        <h3>Independence & Republic Day</h3>
+        <p>Tricolor polo t-shirts with saffron, white and green collar rib tipping, corporate patriotic employee uniforms, and school/college parade apparel.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> Tricolor Collar Rib Polos & Tees
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20want%20Tricolor%20Patriotic%20T-Shirts." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order Patriotic Prints →</span>
+          <small>Direct Surat Factory Rates</small>
+        </a>
+      </div>
+
+      <!-- CARD 8: COLLEGE & STARTUP FESTS -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">🎓</span>
+          <span class="fest-tag">COLLEGE & CORPORATE</span>
+        </div>
+        <h3>College Fests & Sports Days</h3>
+        <p>College department hoodies, batch graduation jerseys, marathon running t-shirts, inter-corporate cricket jerseys, and hackathon team kits.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> Heavyweight Fleece Hoodies & Active Jerseys
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20want%20custom%20College%20Fest%20/%20Marathon%20T-Shirts." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order College Fest Prints →</span>
+          <small>Free 3D Mockup Before Printing</small>
+        </a>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         GRID 2: EUROPEAN & GLOBAL FESTIVALS / SEASONS (8 CARDS)
+         ======================================================== -->
+    <div class="festival-grid" id="grid-festivals-intl" style="display:none;">
+      
+      <!-- CARD 1: CHRISTMAS & WINTER HOLIDAYS -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">🎄</span>
+          <span class="fest-tag">WINTER HOLIDAYS</span>
+        </div>
+        <h3>Christmas & Holiday Season</h3>
+        <p>Custom printed holiday sweatshirts, novelty Christmas jumpers, family matching holiday pyjama sets, and corporate year-end staff appreciation apparel.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> 320 GSM Brushed Fleece & Combed Cotton Sets
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20need%20custom%20apparel%20for%20Christmas%20/%20Holiday%20Season%20wholesale." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order Christmas Apparel →</span>
+          <small>Worldwide DHL Express Shipping</small>
+        </a>
+      </div>
+
+      <!-- CARD 2: HALLOWEEN & FALL STREETWEAR -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">🎃</span>
+          <span class="fest-tag">FALL STREETWEAR</span>
+        </div>
+        <h3>Halloween & Autumn Drops</h3>
+        <p>Glow-in-the-dark graphic prints, vintage washed spooky streetwear t-shirts, gothic oversized drop-shoulder hoodies, and themed party merchandise.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> 240 GSM Waffle & Heavyweight Jet Black Tees
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20want%20custom%20Halloween%20Streetwear%20wholesale." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order Halloween Prints →</span>
+          <small>Glow / Puff / Neon DTF Printing</small>
+        </a>
+      </div>
+
+      <!-- CARD 3: SUMMER MUSIC FESTIVALS & CONCERTS -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">🎪</span>
+          <span class="fest-tag">MUSIC & CONCERTS</span>
+        </div>
+        <h3>Summer Festivals & Open Airs</h3>
+        <p>Bohemian tie-dye tees, official band merchandise, oversized festival drop-shoulder cuts, and VIP tour crew jackets with custom woven neck labels.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> Vintage Acid-Wash & 100% Breathable Cotton
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20need%20custom%20Summer%20Music%20Festival%20merch." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order Festival Merch →</span>
+          <small>Custom Brand Relabeling</small>
+        </a>
+      </div>
+
+      <!-- CARD 4: ST. PATRICK'S DAY & SPRING -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">☘️</span>
+          <span class="fest-tag">SPRING SPECIAL</span>
+        </div>
+        <h3>St. Patrick’s Day & Parades</h3>
+        <p>Kelly green custom printed t-shirts, Celtic typography pub crawl squad tees, hospitality event uniforms, and parade group matching tops.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> Vibrant Green 180 GSM Ring-Spun Cotton
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20need%20St.%20Patrick%20Day%20custom%20t-shirts." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order St. Patrick Prints →</span>
+          <small>Direct Factory MOQ 10 Pcs</small>
+        </a>
+      </div>
+
+      <!-- CARD 5: OKTOBERFEST & BEER FESTIVALS -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">🍺</span>
+          <span class="fest-tag">BEER FESTIVALS</span>
+        </div>
+        <h3>Oktoberfest & Brewery Merch</h3>
+        <p>Bavarian heritage graphic t-shirts, beer hall staff polo uniforms, custom printed canvas aprons, and branded brewery taproom retail merchandise.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> Matty Pique Polos & Heavyweight Cotton
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20need%20Oktoberfest%20Brewery%20merchandise." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order Brewery Prints →</span>
+          <small>Commercial Wash-Resistant Prints</small>
+        </a>
+      </div>
+
+      <!-- CARD 6: BACHELOR & BACHELORETTE TRIPS -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">💍</span>
+          <span class="fest-tag">SQUAD TRIPS</span>
+        </div>
+        <h3>Stag & Hen Parties (Bachelor / Bachelorette)</h3>
+        <p>"Groom Squad" & "Bride Tribe" matching oversized tees, weekend destination getaway co-ord sets with custom names, nicknames, and trip locations.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> 4-Way Lycra & Pastel Drop-Shoulder Tees
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20want%20custom%20Bachelor%20/%20Bachelorette%20squad%20tees." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order Squad Trip Tees →</span>
+          <small>Fast Global Air Dispatch</small>
+        </a>
+      </div>
+
+      <!-- CARD 7: MARATHONS, RACES & SPORTS DAYS -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">🏃</span>
+          <span class="fest-tag">ATHLETIC EVENTS</span>
+        </div>
+        <h3>Marathons, Charity Runs & Sports Events</h3>
+        <p>High-performance moisture-wicking raglan t-shirts, finisher race tops with high-visibility reflective prints, and volunteer event jerseys.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> 100% Quick-Dry Micro-Mesh & Raglan Cuts
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20need%20Marathon%20/%20Charity%20Run%20technical%20jerseys." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order Athletic Race Tops →</span>
+          <small>Volume Tiers for 50–5,000+ Pcs</small>
+        </a>
+      </div>
+
+      <!-- CARD 8: CORPORATE SUMMITS & TECH HACKATHONS -->
+      <div class="fest-card">
+        <div class="fest-top">
+          <span class="fest-icon">🏢</span>
+          <span class="fest-tag">B2B SUMMITS</span>
+        </div>
+        <h3>Corporate Summits & Tech Conferences</h3>
+        <p>Premium mercerized pique collar polos with Tajima 3D embroidery, tech hackathon organizer hoodies, and premium branded employee welcome kits.</p>
+        <div class="fest-popular">
+          <b>Popular:</b> Japanese Tajima 3D Embroidery & Pique Knits
+        </div>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20need%20Corporate%20Summit%20/%20Conference%20apparel." target="_blank" rel="noopener" class="fest-cta-btn">
+          <span>Order Corporate Apparel →</span>
+          <small>Custom Labelling & Export Packaging</small>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- 3A. DOMESTIC FABRIC BANNER -->
+    <div class="fest-fabric-banner" id="fest-banner-in">
+      <div class="ffb-copy">
+        <span class="eyebrow" style="color:#a15b62">SURAT DIRECT TEXTILE MILL TECHNOLOGY</span>
+        <h3>Printing on ANY Fabric: Cotton, Silk, Rayon, Satin, Georgette & More</h3>
+        <p>Whether you need finished ready-to-wear garments or custom printed fabric rolls/meters — we provide Japanese Tajima 3D embroidery, HD Direct-to-Film (DTF), reactive digital printing, and rotary screen printing.</p>
+      </div>
+      <div class="ffb-actions">
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20need%20custom%20fabric/garment%20printing%20for%20my%20event." target="_blank" rel="noopener" class="pdp-btn-wa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/></svg>
+          Chat on WhatsApp for Fabric Quote →
+        </a>
+      </div>
+    </div>
+
+    <!-- 3B. INTERNATIONAL B2B EXPORT BANNER -->
+    <div class="fest-fabric-banner" id="fest-banner-intl" style="display:none;background:linear-gradient(135deg,#fff1f2 0%,#fdeae2 100%);border-color:#e8b9b2;">
+      <div class="ffb-copy">
+        <span class="eyebrow" style="color:#a15b62">DIRECT SURAT EXPORT MANUFACTURING FOR GLOBAL BRANDS</span>
+        <h3>Private Label Manufacturing, Custom Tags & Worldwide Doorstep Delivery</h3>
+        <p>Supplying clothing brands, boutique retailers, and corporate clients across the UK, Europe, USA, Canada & UAE. We offer custom neck labels, hang tags, barcode stickers, eco-polybag packaging, and express DHL/FedEx air freight with full customs clearance.</p>
+      </div>
+      <div class="ffb-actions">
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20am%20an%20international%20buyer%20looking%20for%20wholesale%20apparel%20export." target="_blank" rel="noopener" class="pdp-btn-wa" style="background:#fff1f2;color:#111111;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/></svg>
+          Get Global Export Quote on WhatsApp →
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function() {
+  function detectRegion() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('region') === 'in' || params.get('intl') === '0') return 'in';
+    if (params.get('region') === 'eu' || params.get('region') === 'intl' || params.get('intl') === '1') return 'intl';
+
+    if (typeof window.TFI_IS_DOMESTIC !== 'undefined') {
+      if (window.TFI_IS_DOMESTIC === false) return 'intl';
+      if (window.TFI_IS_DOMESTIC === true) return 'in';
+    }
+
+    var saved = localStorage.getItem('tfi_fest_region');
+    if (saved) return saved;
+
+    if (window.Shopify && window.Shopify.country && window.Shopify.country !== 'IN') {
+      return 'intl';
+    }
+
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (tz && !tz.includes('Calcutta') && !tz.includes('Kolkata')) {
+        return 'intl';
+      }
+    } catch (e) {}
+
+    return 'in';
+  }
+
+  window.switchFestivalRegion = function(region) {
+    localStorage.setItem('tfi_fest_region', region);
+    var inHead = document.getElementById('fest-head-in');
+    var intlHead = document.getElementById('fest-head-intl');
+    var inGrid = document.getElementById('grid-festivals-in');
+    var intlGrid = document.getElementById('grid-festivals-intl');
+    var inBanner = document.getElementById('fest-banner-in');
+    var intlBanner = document.getElementById('fest-banner-intl');
+    var btnIn = document.getElementById('btn-fest-in');
+    var btnIntl = document.getElementById('btn-fest-intl');
+
+    if (region === 'intl') {
+      if (inHead) inHead.style.display = 'none';
+      if (intlHead) intlHead.style.display = 'block';
+      if (inGrid) inGrid.style.display = 'none';
+      if (intlGrid) intlGrid.style.display = 'grid';
+      if (inBanner) inBanner.style.display = 'none';
+      if (intlBanner) intlBanner.style.display = 'flex';
+      
+      if (btnIn) {
+        btnIn.classList.remove('active');
+        btnIn.style.background = 'transparent';
+        btnIn.style.color = '#94a3b8';
+      }
+      if (btnIntl) {
+        btnIntl.classList.add('active');
+        btnIntl.style.background = 'var(--brass-deep, #d4af37)';
+        btnIntl.style.color = '#121212';
+      }
+    } else {
+      if (inHead) inHead.style.display = 'block';
+      if (intlHead) intlHead.style.display = 'none';
+      if (inGrid) inGrid.style.display = 'grid';
+      if (intlGrid) intlGrid.style.display = 'none';
+      if (inBanner) inBanner.style.display = 'flex';
+      if (intlBanner) intlBanner.style.display = 'none';
+
+      if (btnIn) {
+        btnIn.classList.add('active');
+        btnIn.style.background = 'var(--brass-deep, #d4af37)';
+        btnIn.style.color = '#121212';
+      }
+      if (btnIntl) {
+        btnIntl.classList.remove('active');
+        btnIntl.style.background = 'transparent';
+        btnIntl.style.color = '#94a3b8';
+      }
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var region = detectRegion();
+    window.switchFestivalRegion(region);
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Festival Custom Printing",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "CELEBRATIONS & TRADITIONS · SURAT FACTORY DIRECT"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Custom Festival & Occasion Printing on Any Fabric"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "From baby showers (Shrimant / Godh Bharai) and Navratri Garba mandlis to wedding squads and corporate festivals — get custom printed t-shirts, festive silk kurtas, and custom fabrics."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Festival Custom Printing"
+    }
+  ]
+}
+{% endschema %}

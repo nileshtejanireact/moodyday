@@ -1,0 +1,1925 @@
+<!-- ========================================================
+     SCOPED ZERO-OVERLAP STYLES
+     ======================================================== -->
+<style>
+  /* Header Base Container */
+  .tfi-header-nav {
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1000 !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #e8b9b2 !important;
+    box-shadow: 0 2px 10px rgba(17, 17, 17, 0.04) !important;
+    height: 72px !important;
+    box-sizing: border-box !important;
+  }
+  .tfi-nav-container {
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+    height: 100% !important;
+    padding: 0 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Brand Lockup */
+  .tfi-brand-lockup {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    text-decoration: none !important;
+    flex-shrink: 0 !important;
+  }
+  .tfi-brand-icon {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    overflow: hidden !important;
+  }
+  .tfi-brand-icon.small {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .tfi-logo-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    display: block !important;
+    border-radius: 50% !important;
+  }
+  .tfi-brand-text {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    line-height: 1.15 !important;
+  }
+  .tfi-brand-title {
+    font-size: 1.18rem !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+    letter-spacing: 0.02em !important;
+    white-space: nowrap !important;
+  }
+  .tfi-brand-tag {
+    font-size: 0.56rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.16em !important;
+    color: #e11d48 !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+  }
+
+  /* Desktop Menu Links - Aligned Left directly after Brand Logo */
+  .tfi-desktop-menu {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    height: 100% !important;
+    margin: 0 !important;
+    margin-left: 32px !important;
+    margin-right: auto !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    position: static !important;
+  }
+  @media (max-width: 768px) {
+    .tfi-desktop-menu { display: none !important; }
+  }
+
+  .tfi-nav-item {
+    position: static !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+  }
+  .tfi-nav-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 10px 14px !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    color: #4b443f !important;
+    text-decoration: none !important;
+    border-radius: 6px !important;
+    white-space: nowrap !important;
+    transition: all 0.2s ease !important;
+    box-sizing: border-box !important;
+  }
+  .tfi-nav-link:hover, .tfi-nav-item:hover .tfi-nav-link {
+    color: #e11d48 !important;
+    background: #fff1f2 !important;
+  }
+  .tfi-chevron {
+    transition: transform 0.25s ease !important;
+    stroke: currentColor !important;
+    flex-shrink: 0 !important;
+  }
+  .tfi-nav-item:hover .tfi-chevron {
+    transform: rotate(180deg) !important;
+  }
+
+  /* Sale Link */
+  .tfi-sale-btn {
+    padding: 6px 8px !important;
+  }
+  .tfi-sale-pill {
+    background: linear-gradient(135deg, #FF4757, #111111) !important;
+    color: #ffffff !important;
+    font-size: 0.74rem !important;
+    font-weight: 800 !important;
+    padding: 4px 10px !important;
+    border-radius: 20px !important;
+    letter-spacing: 0.05em !important;
+    box-shadow: none !important;
+    animation: tfiSalePulse 2s infinite ease-in-out !important;
+  }
+  @keyframes tfiSalePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  /* Full Mega Menu Dropdown */
+  .tfi-mega-dropdown {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background: #fff1f2 !important;
+    border-top: 1px solid #e8b9b2 !important;
+    border-bottom: 1px solid #e8b9b2 !important;
+    box-shadow: 0 10px 28px rgba(17, 17, 17, 0.10) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s ease !important;
+    transform: translateY(6px) !important;
+    z-index: 9999 !important;
+    box-sizing: border-box !important;
+  }
+  .tfi-mega-dropdown::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -14px !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 14px !important;
+    background: transparent !important;
+  }
+  .tfi-nav-item.tfi-has-mega:hover .tfi-mega-dropdown {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+  }
+  .tfi-mega-inner {
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: 28px 24px !important;
+    box-sizing: border-box !important;
+  }
+  .tfi-mega-grid-4 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1fr 1.25fr !important;
+    gap: 28px !important;
+  }
+  .tfi-mega-grid-3 {
+    display: grid !important;
+    grid-template-columns: 1.1fr 1.1fr 1.3fr !important;
+    gap: 32px !important;
+  }
+
+  .tfi-mega-col {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  .tfi-col-title {
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em !important;
+    color: #e11d48 !important;
+    text-transform: uppercase !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid #f6d4d4 !important;
+    margin-bottom: 4px !important;
+  }
+  .tfi-mega-col a {
+    font-size: 0.82rem !important;
+    font-weight: 500 !important;
+    color: #4b443f !important;
+    text-decoration: none !important;
+    padding: 6px 8px !important;
+    border-radius: 4px !important;
+    transition: all 0.2s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+  .tfi-mega-col a:hover {
+    color: #111111 !important;
+    background: rgba(255, 107, 53, 0.15) !important;
+    transform: translateX(4px) !important;
+  }
+  .tfi-explore-btn {
+    color: #e11d48 !important;
+    font-weight: 700 !important;
+    margin-top: 6px !important;
+  }
+
+  /* Badge Pills */
+  .tfi-badge-pill {
+    font-size: 0.65rem !important;
+    font-weight: 700 !important;
+    padding: 2px 6px !important;
+    border-radius: 10px !important;
+    text-transform: uppercase !important;
+    flex-shrink: 0 !important;
+  }
+  .tfi-badge-pill.gold {
+    background: rgba(212, 175, 55, 0.25) !important;
+    color: #ffffff !important;
+    border: 1px solid #e8b9b2 !important;
+  }
+
+  /* Spotlight Promo Cards */
+  .tfi-promo-card {
+    background: linear-gradient(145deg, #fdeae2 0%, #fff1f2 100%) !important;
+    border: 1px solid #e8b9b2 !important;
+    border-radius: 10px !important;
+    padding: 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+  }
+  .tfi-promo-card.tfi-b2b-card {
+    border-color: rgba(37, 211, 102, 0.4) !important;
+    background: linear-gradient(145deg, #fff1f2 0%, #fff1f2 100%) !important;
+  }
+  .tfi-promo-badge {
+    font-size: 0.68rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.05em !important;
+    color: #e11d48 !important;
+    background: rgba(255, 107, 53, 0.18) !important;
+    padding: 3px 8px !important;
+    border-radius: 4px !important;
+    align-self: flex-start !important;
+  }
+  .tfi-promo-badge.b2b-badge {
+    background: #ecfdf5 !important;
+    color: #15803d !important;
+  }
+  .tfi-promo-card h5 {
+    font-size: 0.94rem !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+    margin: 0 !important;
+  }
+  .tfi-promo-card p {
+    font-size: 0.76rem !important;
+    color: #7c736c !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+  }
+  .tfi-promo-price {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 8px !important;
+    margin: 2px 0 !important;
+  }
+  .tfi-p-now {
+    font-size: 1.15rem !important;
+    font-weight: 900 !important;
+    color: #e11d48 !important;
+  }
+  .tfi-p-was {
+    font-size: 0.78rem !important;
+    color: #7c736c !important;
+    text-decoration: line-through !important;
+  }
+  
+  /* High-Contrast Mega Menu Promo Buttons (Men, Women, Kids & B2B) */
+  .tfi-mega-col .tfi-promo-card a.tfi-promo-btn,
+  .tfi-promo-card a.tfi-promo-btn,
+  .tfi-promo-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #111111 !important;
+    color: #FFFFFF !important;
+    font-size: 0.88rem !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+    padding: 11px 18px !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    margin-top: 10px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    letter-spacing: 0.03em !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+    border: none !important;
+  }
+  .tfi-mega-col .tfi-promo-card a.tfi-promo-btn:hover,
+  .tfi-promo-card a.tfi-promo-btn:hover,
+  .tfi-promo-btn:hover {
+    background: #111111 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px) !important;
+    box-shadow: none !important;
+  }
+  .tfi-mega-col .tfi-promo-card a.tfi-promo-btn.tfi-wa-btn,
+  .tfi-promo-card a.tfi-promo-btn.tfi-wa-btn,
+  .tfi-promo-btn.tfi-wa-btn {
+    background: #111111 !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+  }
+  .tfi-mega-col .tfi-promo-card a.tfi-promo-btn.tfi-wa-btn:hover,
+  .tfi-promo-btn.tfi-wa-btn:hover {
+    background: #111111 !important;
+    color: #FFFFFF !important;
+  }
+
+  .tfi-promo-btn {
+    display: inline-block !important;
+    background: #111111 !important;
+    color: #FFFFFF !important;
+    font-size: 0.80rem !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    padding: 9px 14px !important;
+    border-radius: 6px !important;
+    text-decoration: none !important;
+    margin-top: 4px !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+  .tfi-promo-btn:hover {
+    background: #111111 !important;
+  }
+  .tfi-promo-btn.tfi-wa-btn {
+    background: #111111 !important;
+  }
+  .tfi-promo-btn.tfi-wa-btn:hover {
+    background: #111111 !important;
+  }
+
+  
+  /* Ensure full-width mega menu has position: static, while simple drop has position: relative */
+  .tfi-nav-item {
+    position: static !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+  }
+  .tfi-nav-item.tfi-has-mega {
+    position: static !important;
+  }
+  .tfi-nav-item.tfi-has-simple-drop {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+  }
+  .tfi-nav-item.tfi-domestic-only,
+  html.tfi-domestic .tfi-nav-item.tfi-domestic-only {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+  }
+
+  /* Simple Dropdown for Festivals */
+  .tfi-nav-item.tfi-has-simple-drop {
+    position: relative !important;
+  }
+
+  .tfi-simple-dropdown {
+    position: absolute !important;
+    top: 100% !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    min-width: 290px !important;
+    background: #fff1f2 !important;
+    border: 1px solid #e8b9b2 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 10px 28px rgba(17, 17, 17, 0.10) !important;
+    padding: 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease !important;
+    z-index: 10000 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Mouse bridge so hover never breaks */
+  .tfi-simple-dropdown::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -16px !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 16px !important;
+    background: transparent !important;
+    display: block !important;
+  }
+
+  .tfi-nav-item.tfi-has-simple-drop:hover .tfi-simple-dropdown,
+  .tfi-nav-item.tfi-has-simple-drop:focus-within .tfi-simple-dropdown,
+  .tfi-simple-dropdown:hover {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateX(-50%) translateY(0) !important;
+  }
+
+  .tfi-simple-dropdown a {
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    color: #4b443f !important;
+    text-decoration: none !important;
+    padding: 10px 14px !important;
+    border-radius: 6px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    transition: all 0.2s ease !important;
+    white-space: nowrap !important;
+  }
+
+  .tfi-simple-dropdown a:hover {
+    color: #111111 !important;
+    background: rgba(255, 107, 53, 0.18) !important;
+    padding-left: 18px !important;
+  }
+
+  /* Tools Col & Cart */
+  .tfi-nav-tools {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex-shrink: 0 !important;
+  }
+  .tfi-cart-btn {
+    position: relative !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 50% !important;
+    width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    color: #111111 !important;
+    transition: all 0.2s ease !important;
+    padding: 0 !important;
+  }
+  .tfi-cart-btn:hover {
+    background: #f5f5f5 !important;
+    color: #111111 !important;
+    transform: scale(1.05) !important;
+  }
+  
+  @keyframes tfiBadgePop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.38); }
+    100% { transform: scale(1); }
+  }
+  .tfi-cart-badge.pop {
+    animation: tfiBadgePop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  }
+  .tfi-cart-badge {
+    transition: transform 0.2s ease, background-color 0.2s ease !important;
+  }
+  .tfi-cart-badge {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    background: #111111 !important;
+    color: #ffffff !important;
+    font-size: 0.66rem !important;
+    font-weight: 700 !important;
+    width: 17px !important;
+    height: 17px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: none !important;
+  }
+  .tfi-burger-btn {
+    display: none !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 5px !important;
+    background: transparent !important;
+    border: none !important;
+    width: 42px !important;
+    height: 42px !important;
+    padding: 8px !important;
+    cursor: pointer !important;
+    border-radius: 8px !important;
+  }
+  @media (max-width: 768px) {
+    .tfi-burger-btn { display: flex !important; }
+  }
+  .tfi-bb-bar {
+    width: 24px !important;
+    height: 2px !important;
+    background: #ffffff !important;
+    border-radius: 2px !important;
+  }
+
+  /* Mobile Drawer & Backdrop */
+  .tfi-mob-backdrop, #mobileNavBackdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(0,0,0,0.75) !important;
+    z-index: 10000 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: all 0.3s ease !important;
+    backdrop-filter: blur(4px) !important;
+    pointer-events: none !important;
+  }
+  .tfi-mob-backdrop.open, .tfi-mob-backdrop.active,
+  #mobileNavBackdrop.open, #mobileNavBackdrop.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  .tfi-mob-drawer, #mobileNavDrawer {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 86vw !important;
+    max-width: 380px !important;
+    background: #fff1f2 !important;
+    border-right: 1px solid #e8b9b2 !important;
+    z-index: 10001 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transform: translateX(-100%) !important;
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+  .tfi-mob-drawer.open, .tfi-mob-drawer.active,
+  #mobileNavDrawer.open, #mobileNavDrawer.active {
+    transform: translateX(0) !important;
+  }
+  .tfi-mob-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 16px !important;
+    background: #fff1f2 !important;
+    border-bottom: 1px solid #e8b9b2 !important;
+  }
+  .tfi-mob-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .tfi-mob-brand-name {
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+    display: block !important;
+  }
+  .tfi-mob-brand-sub {
+    font-size: 0.65rem !important;
+    color: #e11d48 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    display: block !important;
+  }
+  .tfi-mob-close {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: none !important;
+    color: #111111 !important;
+    font-size: 1.1rem !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .tfi-mob-search-wrap {
+    padding: 12px 16px !important;
+    background: #fff1f2 !important;
+    border-bottom: 1px solid #f6d4d4 !important;
+  }
+  .tfi-mob-search-box {
+    display: flex !important;
+    background: #fdeae2 !important;
+    border: 1px solid #e8b9b2 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+  }
+  .tfi-mob-search-input {
+    flex: 1 !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 10px 12px !important;
+    color: #111111 !important;
+    font-size: 0.84rem !important;
+    outline: none !important;
+  }
+  .tfi-mob-search-btn {
+    background: #111111 !important;
+    border: none !important;
+    padding: 0 14px !important;
+    cursor: pointer !important;
+  }
+  .tfi-mob-body {
+    flex: 1 !important;
+    overflow-y: auto !important;
+    padding: 12px 16px !important;
+  }
+
+  /* Accordions inside Mobile Drawer */
+  .tfi-mob-acc {
+    border-bottom: 1px solid #f6d4d4 !important;
+    overflow: hidden !important;
+  }
+  .tfi-mob-acc-trigger {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 15px 4px !important;
+    background: transparent !important;
+    border: none !important;
+    color: #111111 !important;
+    font-size: 0.94rem !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    text-align: left !important;
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    user-select: none !important;
+  }
+  .tfi-mob-acc-trigger * {
+    pointer-events: none !important;
+  }
+  .tfi-mat-label {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    pointer-events: none !important;
+  }
+  .tfi-mob-acc-icon {
+    color: #e11d48 !important;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease !important;
+    flex-shrink: 0 !important;
+    pointer-events: none !important;
+    transform: rotate(0deg) !important;
+  }
+  .tfi-mob-acc.open .tfi-mob-acc-icon,
+  .tfi-mob-acc.active .tfi-mob-acc-icon {
+    transform: rotate(180deg) !important;
+    color: #e11d48 !important;
+  }
+  .tfi-mob-acc-panel {
+    display: none !important;
+    padding: 4px 0 14px 10px !important;
+  }
+  .tfi-mob-acc.open .tfi-mob-acc-panel,
+  .tfi-mob-acc.active .tfi-mob-acc-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+
+  .tfi-mob-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 9px 12px !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    color: #4b443f !important;
+    background: #fff1f2 !important;
+    transition: all 0.2s ease !important;
+  }
+  .tfi-mob-link:hover, .tfi-mob-link:active {
+    background: rgba(255, 107, 53, 0.15) !important;
+    transform: translateX(4px) !important;
+  }
+  .tfi-mob-link b {
+    display: block !important;
+    font-size: 0.84rem !important;
+    color: #111111 !important;
+  }
+  .tfi-mob-link small {
+    display: block !important;
+    font-size: 0.70rem !important;
+    color: #7c736c !important;
+  }
+  .tfi-mob-link-all {
+    display: block !important;
+    background: rgba(255, 107, 53, 0.18) !important;
+    color: #e11d48 !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+    padding: 11px !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    margin-top: 6px !important;
+    font-size: 0.82rem !important;
+    transition: background 0.2s ease !important;
+  }
+  .tfi-mob-link-all:hover, .tfi-mob-link-all:active {
+    background: #111111 !important;
+    color: #ffffff !important;
+  }
+
+  /* Quick Nav Links */
+  .tfi-mob-quick-links {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    margin-top: 14px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid #f6d4d4 !important;
+  }
+  .tfi-mob-quick-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 10px 12px !important;
+    background: #fff1f2 !important;
+    border-radius: 6px !important;
+    text-decoration: none !important;
+    color: #4b443f !important;
+    font-size: 0.84rem !important;
+  }
+  .tfi-mob-quick-item.highlight-sale {
+    background: rgba(255, 71, 87, 0.15) !important;
+    border: 1px solid rgba(255, 71, 87, 0.35) !important;
+    color: #111111 !important;
+  }
+  .tfi-mq-tag {
+    background: #111111 !important;
+    color: #FFFFFF !important;
+    font-size: 0.65rem !important;
+    font-weight: 800 !important;
+    padding: 2px 8px !important;
+    border-radius: 12px !important;
+  }
+
+  /* Info Box */
+  .tfi-mob-infobox {
+    margin-top: 16px !important;
+    background: #fff1f2 !important;
+    border: 1px solid #e8b9b2 !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+  }
+  .tfi-mi-title {
+    font-size: 0.74rem !important;
+    font-weight: 800 !important;
+    color: #e11d48 !important;
+    display: block !important;
+    margin-bottom: 8px !important;
+  }
+  .tfi-mi-row {
+    font-size: 0.72rem !important;
+    line-height: 1.35 !important;
+    color: #7c736c !important;
+    margin-bottom: 6px !important;
+  }
+  .tfi-mi-row b {
+    color: #111111 !important;
+    display: block !important;
+  }
+
+  /* Drawer Footer Actions */
+  .tfi-mob-footer {
+    padding: 12px 16px !important;
+    background: #1A1A1A !important;
+    border-top: 1px solid rgba(212, 175, 55, 0.25) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  .tfi-mob-wa-btn, .tfi-mob-call-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 10px !important;
+    border-radius: 6px !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+  }
+  .tfi-mob-wa-btn {
+    background: #15803d !important;
+    color: #FFFFFF !important;
+  }
+  .tfi-mob-call-btn {
+    background: #fff1f2 !important;
+    color: #111111 !important;
+    border: 1px solid #f6d4d4 !important;
+  }
+
+  /* Search Button & Dropdown Styles */
+  .tfi-search-btn {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 50% !important;
+    width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    color: #111111 !important;
+    transition: all 0.2s ease !important;
+    padding: 0 !important;
+  }
+  .tfi-search-btn:hover {
+    background: #f5f5f5 !important;
+    color: #111111 !important;
+    transform: scale(1.05) !important;
+  }
+  .tfi-header-search-bar {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: #fff1f2 !important;
+    border-bottom: 1px solid #e8b9b2 !important;
+    padding: 12px 20px !important;
+    box-shadow: 0 10px 28px rgba(17, 17, 17, 0.10) !important;
+    z-index: 999 !important;
+  }
+  .tfi-hsearch-form {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 600px !important;
+    margin: 0 auto !important;
+    background: #fdeae2 !important;
+    border: 1px solid #e8b9b2 !important;
+    border-radius: 8px !important;
+    padding: 8px 14px !important;
+    box-sizing: border-box !important;
+  }
+  .tfi-hsearch-form svg { color: #a15b62 !important; flex-shrink: 0 !important; }
+  .tfi-hsearch-input {
+    flex: 1 !important;
+    background: transparent !important;
+    border: none !important;
+    color: #111111 !important;
+    font-size: 14px !important;
+    outline: none !important;
+  }
+  .tfi-hsearch-submit {
+    background: #111111 !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 6px 14px !important;
+    cursor: pointer !important;
+  }
+  .tfi-hsearch-close {
+    background: transparent !important;
+    color: #7c736c !important;
+    border: none !important;
+    font-size: 18px !important;
+    cursor: pointer !important;
+    padding: 4px 8px !important;
+  }
+  .tfi-hsearch-close:hover { color: #111111 !important; }
+  
+
+  /* Perfect Mobile Responsive Spacing (Search + Cart + Burger) */
+  @media (max-width: 768px) {
+    .tfi-nav-container {
+      padding: 0 10px !important;
+      gap: 6px !important;
+    }
+    .tfi-brand-lockup {
+      gap: 8px !important;
+      max-width: calc(100% - 130px) !important;
+    }
+    .tfi-brand-icon {
+      width: 32px !important;
+      height: 32px !important;
+    }
+    .tfi-brand-title {
+      font-size: 0.90rem !important;
+      letter-spacing: 0.01em !important;
+    }
+    .tfi-brand-tag {
+      font-size: 0.50rem !important;
+      letter-spacing: 0.10em !important;
+    }
+    .tfi-nav-tools {
+      gap: 6px !important;
+      flex-shrink: 0 !important;
+    }
+    .tfi-search-btn, .tfi-cart-btn, .tfi-burger-btn {
+      width: 36px !important;
+      height: 36px !important;
+      flex-shrink: 0 !important;
+    }
+    .tfi-bb-bar {
+      width: 16px !important;
+      height: 2px !important;
+      background: #111111 !important;
+    }
+  }
+
+  .tfi-burger-btn {
+    display: none !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 4px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 50% !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    transition: all 0.2s ease !important;
+  }
+  .tfi-burger-btn:hover {
+    background: #f5f5f5 !important;
+    transform: scale(1.05) !important;
+  }
+  @media (max-width: 768px) {
+    .tfi-burger-btn {
+      display: flex !important;
+    }
+  }
+  .tfi-bb-bar {
+    width: 18px !important;
+    height: 2px !important;
+    background: #111111 !important;
+    border-radius: 2px !important;
+  }
+  
+.tfi-promo-title { display:block; font-size:14px; font-weight:700; color:#111111; margin:4px 0 2px; line-height:1.3; }
+
+  /* STRICT DESKTOP VS MOBILE SEPARATION: NEVER SHOW MOBILE MENU ON DESKTOP */
+  @media (min-width: 769px) {
+    .tfi-desktop-menu, #tfiDesktopMenu {
+      display: flex !important;
+      visibility: visible !important;
+    }
+    .tfi-burger-btn, #burgerToggleBtn, .burger, .burger-btn {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    #mobileNavDrawer, #mobileNavBackdrop, .tfi-mob-drawer, .tfi-mob-backdrop {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: translateX(-100%) !important;
+    }
+  }
+  @media (max-width: 768px) {
+    .tfi-desktop-menu, #tfiDesktopMenu {
+      display: none !important;
+    }
+    .tfi-burger-btn, #burgerToggleBtn {
+      display: flex !important;
+    }
+  }
+
+
+  .tfi-mob-bulk-link, .tfi-mob-bulk-link b, .tfi-mob-bulk-link span {
+    color: #111111 !important;
+    -webkit-text-fill-color: #111111 !important;
+  }
+
+
+  /* Custom Dynamic Logo Sizing Support */
+  .tfi-brand-icon.tfi-custom-logo-wrap {
+    width: auto !important;
+    height: auto !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+  .tfi-brand-icon.tfi-custom-logo-wrap img {
+    height: auto !important;
+    max-height: 52px !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+</style>
+
+<header class="tfi-header-nav" id="tfiHeaderNav">
+  <div class="tfi-nav-container">
+    
+    <!-- LEFT: DYNAMIC BRAND LOGO -->
+    <a aria-label="{{ section.settings.brand_name | default: shop.name | escape }}" class="tfi-brand-lockup" href="{{ routes.root_url }}">
+      <div class="tfi-brand-icon {% if section.settings.logo != blank %}tfi-custom-logo-wrap{% endif %}">
+        {% if section.settings.logo != blank %}
+          {% assign logo_w = section.settings.logo_width | default: 44 %}
+          {% assign logo_w_2x = logo_w | times: 2 %}
+          <img src="{{ section.settings.logo | image_url: width: logo_w_2x }}" alt="{{ section.settings.logo.alt | default: section.settings.brand_name | default: shop.name | escape }}" style="width:{{ logo_w }}px;max-width:{{ logo_w }}px;" class="tfi-logo-img" loading="eager" fetchpriority="high" decoding="sync">
+        {% else %}
+          <img src="{{ 'tfi-logo.png' | asset_url }}" alt="{{ section.settings.brand_name | default: shop.name | escape }}" width="44" height="44" class="tfi-logo-img" loading="eager" fetchpriority="high" decoding="sync">
+        {% endif %}
+      </div>
+      {% if section.settings.show_brand_text %}
+      <div class="tfi-brand-text">
+        <span class="tfi-brand-title">{{ section.settings.brand_name | default: shop.name }}</span>
+        {% if section.settings.brand_tagline != blank %}
+          <span class="tfi-brand-tag">{{ section.settings.brand_tagline }}</span>
+        {% endif %}
+      </div>
+      {% endif %}
+    </a>
+    
+    <!-- CENTER: DESKTOP CATEGORY-FIRST NAVIGATION (ZERO OVERLAP) -->
+    <nav class="tfi-desktop-menu" id="tfiDesktopMenu">
+      {% assign selected_menu = linklists[section.settings.main_menu] %}
+      {% if section.settings.main_menu != blank and selected_menu.links.size > 0 %}
+        {% for link in selected_menu.links %}
+          {% assign has_grandchildren = false %}
+          {% for child in link.links %}
+            {% if child.links.size > 0 %}{% assign has_grandchildren = true %}{% break %}{% endif %}
+          {% endfor %}
+
+          {% if has_grandchildren %}
+            <div class="tfi-nav-item tfi-has-mega">
+              <a class="tfi-nav-link" href="{{ link.url }}">
+                <span>{{ link.title }}</span>
+                <svg class="tfi-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </a>
+              <div class="tfi-mega-dropdown">
+                <div class="tfi-mega-inner">
+                  <div class="tfi-mega-grid-dynamic" style="display:grid !important; grid-template-columns: repeat({{ link.links.size | at_least: 1 }}, minmax(200px, 1fr)) !important; gap: 32px !important;">
+                    {% for child in link.links %}
+                      <div class="tfi-mega-col">
+                        <a href="{{ child.url }}" class="tfi-col-title" style="text-decoration:none;">{{ child.title }}</a>
+                        {% for grand in child.links %}
+                          <a href="{{ grand.url }}">{{ grand.title }}</a>
+                        {% endfor %}
+                      </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% elsif link.links.size > 0 %}
+            <div class="tfi-nav-item tfi-has-simple-drop">
+              <a class="tfi-nav-link" href="{{ link.url }}">
+                <span>{{ link.title }}</span>
+                <svg class="tfi-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+              </a>
+              <div class="tfi-simple-dropdown">
+                {% for child in link.links %}
+                  <a href="{{ child.url }}">{{ child.title }}</a>
+                {% endfor %}
+              </div>
+            </div>
+          {% else %}
+            <div class="tfi-nav-item">
+              <a class="tfi-nav-link" href="{{ link.url }}"><span>{{ link.title }}</span></a>
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+
+      
+      <!-- 1. MEN MEGA MENU -->
+      <div class="tfi-nav-item tfi-has-mega">
+        <a class="tfi-nav-link" href="/collections/mens-clothes">
+          <span>MEN</span>
+          <svg class="tfi-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="tfi-mega-dropdown">
+          <div class="tfi-mega-inner">
+            <div class="tfi-mega-grid-4">
+              <!-- COL 1: POLO T-SHIRTS -->
+              <div class="tfi-mega-col">
+                <span class="tfi-col-title">👔 Polo T-Shirts</span>
+                <a href="/collections/lacosta-polo-tshirt">🌟 Lacosta Solid Polos (240 GSM)</a>
+                <a href="/collections/printed-polo-tshirt">🎨 All-Over Printed Polos</a>
+                <a href="/collections/quarter-zip-polos">⚡ Quarter-Zip Spread Collar Polos</a>
+                <a href="/collections/knit-collar-tshirt">👔 Knit Collar Designer Polos</a>
+                <a href="/collections/polo-t-shirt" class="tfi-explore-btn">Explore All Polos →</a>
+              </div>
+
+              <!-- COL 2: ETHNIC, CASUAL & ACTIVEWEAR -->
+              <div class="tfi-mega-col">
+                <span class="tfi-col-title">���� Oversized, Casual & Ethnic</span>
+                <a href="/collections/mens-oversized-t-shirts">🔥 Men's Oversized T-Shirts (3D Waffle) <span class="tfi-badge-pill gold">Viral</span></a>
+                <a href="/collections/mens-festive-kurtas">🪔 Embroidered Thread Work Kurtas <span class="tfi-badge-pill gold">New</span></a>
+                <a href="/collections/mens-festive-kurtas">🪔 Jacquard Silk Festive Kurtas <span class="tfi-badge-pill gold">Hot</span></a>
+                <a href="/collections/mens-hoodies-sweatshirts">🧥 Men's Fleece Hoodies (5 Colors) <span class="tfi-badge-pill gold">New</span></a>
+                <a href="/collections/cotton-round-neck-tshirt">✨ Pure Cotton Round Neck Tees</a>
+                <a href="/collections/cotton-round-neck-tshirt">🍷 Mandarin Collar Cotton Tees</a>
+                <a href="/collections/gym-activewear">🏋️ Raglan Athletic Gym Tees</a>
+                <a href="/collections/mens-clothes" class="tfi-explore-btn">View All Men's Tops →</a>
+              </div>
+
+              <!-- COL 3: BOTTOMS & SLEEPWEAR -->
+              <div class="tfi-mega-col">
+                <span class="tfi-col-title">🌙 Bottoms & Loungewear</span>
+                <a href="/collections/mens-night-suit-india">🌙 2-Piece Cotton Night Suits</a>
+                <a href="/collections/mens-track-pants">👖 Cargo Multi-Pocket Track Pants</a>
+                <a href="/products/mens-solid-track-pants-black">👖 Men's Solid Track Pants <span class="tfi-badge-pill gold">New</span></a>
+                <a href="/collections/mens-clothes">⚡ FOMA High-Stretch Pants</a>
+                <a href="/collections/mens-clothes">🩳 100% Cotton Boxer Shorts</a>
+                <a href="/collections/mens-clothes" class="tfi-explore-btn">View All Men's Bottoms →</a>
+              </div>
+
+              <!-- COL 4: SPOTLIGHT PROMO CARD -->
+              <div class="tfi-mega-col tfi-promo-col">
+                <div class="tfi-promo-card">
+                  <span class="tfi-promo-badge">🪔 FESTIVE BESTSELLER</span>
+                  <strong class="tfi-promo-title">Men's Jacquard Silk Kurta</strong>
+                  <p>Intricate self-weave direct from Surat mills. No MOQ single piece or bulk wholesale.</p>
+                  <div class="tfi-promo-price">
+                    <span class="tfi-p-now">₹399</span>
+                    <span class="tfi-p-was">₹1,499</span>
+                  </div>
+                  <a href="/collections/mens-festive-kurtas" class="tfi-promo-btn">Shop Men's Festive →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+            <!-- 2. WOMEN MEGA MENU -->
+      <div class="tfi-nav-item tfi-has-mega">
+        <a class="tfi-nav-link" href="/collections/women-clothes">
+          <span>WOMEN</span>
+          <svg class="tfi-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="tfi-mega-dropdown">
+          <div class="tfi-mega-inner">
+            <div class="tfi-mega-grid-4">
+              <!-- COL 1: NIGHT SUITS & CO-ORD SETS -->
+              <div class="tfi-mega-col">
+                <span class="tfi-col-title">🌙 Night Suits & Co-Ords</span>
+                <a href="/collections/womens-night-suits">🌙 Cotton Top & Shorts Sets <span class="tfi-badge-pill gold">8 Colors</span></a>
+                <a href="/collections/womens-coord-sets">⚡ Colourblocked Co-ord Sets <span class="tfi-badge-pill gold">Trending</span></a>
+                <a href="/collections/womens-night-suits">🩳 2-Piece Western Loungewear</a>
+                <a href="/collections/womens-coord-sets">👖 T-Shirt with Relaxed Trousers</a>
+                <a href="/collections/womens-night-suits" class="tfi-explore-btn">Explore All Co-Ord Sets →</a>
+              </div>
+
+              <!-- COL 2: NEW GRAPHIC & RHINESTONE T-SHIRTS -->
+              <div class="tfi-mega-col">
+                <span class="tfi-col-title">💎 Casual & Graphic Tees</span>
+                <a href="/products/women-s-casual-round-neck-rhinestone-t-shirt">💎 Casual Rhinestone Round Neck Tee <span class="tfi-badge-pill gold">New</span></a>
+                <a href="/products/women-s-greek-typography-round-neck-t-shirt-black">🏛️ Greek Typography Graphic Tee <span class="tfi-badge-pill gold">Hot</span></a>
+                <a href="/collections/women-clothes">✨ 100% Bio-Wash Combed Cotton Tees</a>
+                <a href="/collections/women-clothes" class="tfi-explore-btn">Explore All Women's Tees →</a>
+              </div>
+
+              <!-- COL 3: BOTTOMS & OUTERWEAR -->
+              <div class="tfi-mega-col">
+                <span class="tfi-col-title">👖 Bottoms, Hoodies & Sweatshirts</span>
+                <a href="/collections/womens-track-pants">✨ High-Waist Wide-Leg Track Pants <span class="tfi-badge-pill gold">Viral</span></a>
+                <a href="/collections/womens-bell-bottom-pants">👖 4-Way Stretch Flared Bell Bottoms</a>
+                <a href="/collections/womens-hoodies">🧥 Full Sleeve Hooded Sweatshirts <span class="tfi-badge-pill gold">16 Colors</span></a>
+                <a href="/collections/womens-hoodies">✨ Cross-Front Cropped Hoodies</a>
+                <a href="/collections/womens-track-pants" class="tfi-explore-btn">View All Women's Bottoms →</a>
+              </div>
+
+              <!-- COL 4: SPOTLIGHT PROMO CARD -->
+              <div class="tfi-mega-col tfi-promo-col">
+                <div class="tfi-promo-card">
+                  <span class="tfi-promo-badge">🌙 NEW CO-ORD ARRIVAL</span>
+                  <strong class="tfi-promo-title">Women's Printed Shorts Set</strong>
+                  <p>100% Breathable Combed Cotton with two functional pockets in 8 vibrant colorways.</p>
+                  <div class="tfi-promo-price">
+                    <span class="tfi-p-now">₹799</span>
+                    <span class="tfi-p-was">₹1,999</span>
+                  </div>
+                  <a href="/collections/womens-night-suits" class="tfi-promo-btn">Shop Night Suits →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. KIDS MEGA MENU -->
+      <div class="tfi-nav-item tfi-has-mega">
+        <a class="tfi-nav-link" href="/collections/kids-wear">
+          <span>KIDS</span>
+          <svg class="tfi-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="tfi-mega-dropdown">
+          <div class="tfi-mega-inner">
+            <div class="tfi-mega-grid-3">
+              <!-- COL 1: POLO & CO-ORD SETS -->
+              <div class="tfi-mega-col">
+                <span class="tfi-col-title">🧒 Co-Ord Sets & Polos</span>
+                <a href="/collections/kids-wear">🎨 Boys Abstract Print Polo & Shorts Sets <span class="tfi-badge-pill gold">Popular</span></a>
+                <a href="/collections/kids-wear">☀️ Summer Breathable Cotton Co-Ords</a>
+                <a href="/collections/kids-wear" class="tfi-explore-btn">View All Kids Sets →</a>
+              </div>
+
+              <!-- COL 2: SHORTS & ESSENTIALS -->
+              <div class="tfi-mega-col">
+                <span class="tfi-col-title">🧥 Winter Fleece & Shorts</span>
+                <a href="/products/kids-hooded-sweatshirt-navy-blue">🧥 Unisex Solid Hooded Sweatshirts <span class="tfi-badge-pill gold">5 Colors</span></a>
+                <a href="/collections/kids-wear">🧸 Boys & Girls 100% Cotton Shorts</a>
+                <a href="/collections/kids-wear">🩳 Kids Everyday Boxer Shorts</a>
+                <a href="/collections/kids-wear" class="tfi-explore-btn">Explore Kids Essentials →</a>
+              </div>
+
+              <!-- COL 3: SPOTLIGHT PROMO CARD -->
+              <div class="tfi-mega-col tfi-promo-col">
+                <div class="tfi-promo-card">
+                  <span class="tfi-promo-badge">🧸 100% PURE COTTON</span>
+                  <strong class="tfi-promo-title">Kids Polo & Shorts Co-Ord</strong>
+                  <p>Skin-safe, anti-rash combed cotton built for all-day active comfort.</p>
+                  <div class="tfi-promo-price">
+                    <span class="tfi-p-now">₹599</span>
+                    <span class="tfi-p-was">₹1,499</span>
+                  </div>
+                  <a href="/collections/kids-wear" class="tfi-promo-btn">Shop Kids Collection →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+            <!-- 4. FESTIVALS & OCCASIONS -->
+      <div class="tfi-nav-item tfi-has-simple-drop tfi-domestic-only">
+        <a class="tfi-nav-link" href="/#festivals">
+          <span>🪔 FESTIVALS</span>
+          <svg class="tfi-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="tfi-simple-dropdown">
+          <a href="/collections/mens-festive-kurtas">🪔 Men's Festive Silk Kurtas <span class="tfi-badge-pill gold">Hot</span></a>
+          <a href="/collections/diwali-t-shirts">🪔 Diwali Festival T-Shirts</a>
+          <a href="/collections/navratri-t-shirts">💃 Navratri & Garba Collection</a>
+          <a href="/collections/holi-t-shirts">🎨 Holi Organic Print Tees</a>
+          <a href="/collections/raksha-bandhan-t-shirts">🧵 Raksha Bandhan Celebration Tees</a>
+          <a href="/collections/christmas-t-shirts">🎄 Christmas & New Year Collection</a>
+          <a href="/#festivals" class="tfi-explore-btn">Explore All Festival Apparel →</a>
+        </div>
+      </div>
+
+
+
+    
+      {% endif %}
+
+      {% if section.settings.show_bulk_btn %}
+      <div class="tfi-nav-item">
+        {% assign bulk_default_url = 'https://wa.me/' | append: section.settings.whatsapp_number | default: '918320610394' | append: '?text=Hi%20Tshirt%20Factory%20India,%20I%20want%20to%20inquire%20about%20a%20bulk%20order.' %}
+        <a class="tfi-nav-link tfi-nav-bulk-cta" href="{{ section.settings.bulk_btn_url | default: bulk_default_url }}" {% if section.settings.bulk_btn_url == blank %}target="_blank" rel="noopener"{% endif %} style="background:#fdeae2;border:1px solid #e8b9b2;color:#a15b62 !important;padding:6px 14px;border-radius:20px;font-size:0.78rem;font-weight:800;letter-spacing:0.04em;display:inline-flex;align-items:center;gap:5px;transition:all 0.2s ease;">
+          <span>{{ section.settings.bulk_btn_label | default: '📦 BULK ORDERS' }}</span>
+        </a>
+      </div>
+      {% endif %}
+    </nav>
+
+    <!-- RIGHT: TOOLS (SEARCH, CART & MOBILE BURGER MENU) -->
+    <div class="tfi-nav-tools">
+      <!-- 1. SEARCH BUTTON (DESKTOP & MOBILE) -->
+      <button type="button" class="tfi-search-btn" onclick="window.toggleHeaderSearch()" aria-label="Search Products" title="Search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+
+      <!-- 2. CART BUTTON (DESKTOP & MOBILE) -->
+      <button type="button" class="tfi-cart-btn" id="openCart" onclick="window.openCart()" aria-label="Open Shopping Cart" title="Shopping Cart">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="tfi-cart-badge count" id="count">{{ cart.item_count }}</span>
+      </button>
+
+      <!-- 3. MOBILE BURGER BUTTON (VISIBLE ON MOBILE ONLY) -->
+      <button type="button" class="tfi-burger-btn" id="burgerToggleBtn" onclick="window.toggleMobileDrawer()" aria-label="Toggle Mobile Menu" title="Menu">
+        <span class="tfi-bb-bar"></span>
+        <span class="tfi-bb-bar"></span>
+        <span class="tfi-bb-bar"></span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- DROPDOWN SEARCH BAR (EXPANDS ON CLICK OF SEARCH ICON) -->
+  <div id="headerSearchModal" class="tfi-header-search-bar" style="display:none;position:absolute;top:100%;left:0;right:0;background:#fff1f2;border-bottom:2px solid #e8b9b2;padding:14px 20px;box-shadow: none;z-index:999999;">
+    <div style="max-width:800px;margin:0 auto;display:flex;align-items:center;gap:10px;">
+      <form action="/search" method="get" style="flex:1;display:flex;align-items:center;gap:12px;background:#fdeae2;border:1.5px solid #e8b9b2;border-radius:8px;padding:8px 16px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" name="q" id="headerSearchInput" aria-label="Search store products" placeholder="{{ section.settings.search_placeholder | default: 'Search polo t-shirts, kurtas, track pants, night suits, hoodies...' | escape }}" style="flex:1;background:transparent;border:none;color:#111111;font-size:15px;outline:none;font-weight:500;" autofocus autocomplete="off" />
+        <button type="submit" aria-label="Search store products" style="background:#111111;color:#ffffff;font-weight:800;font-size:13px;border:none;border-radius:6px;padding:8px 18px;cursor:pointer;letter-spacing:0.5px;">SEARCH</button>
+      </form>
+      <button type="button" onclick="window.toggleHeaderSearch()" style="background:#fdeae2;border:1px solid #f6d4d4;color:#111111;border-radius:50%;width:38px;height:38px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;" aria-label="Close search">✕</button>
+    </div>
+  </div>
+
+</header>
+
+<!-- ========================================================
+     MOBILE NAVIGATION DRAWER (100% RELIABLE ACCORDION TOGGLE)
+     ======================================================== -->
+<div id="mobileNavBackdrop" class="tfi-mob-backdrop" onclick="window.closeMobileDrawer()"></div>
+
+<div id="mobileNavDrawer" class="tfi-mob-drawer">
+  <!-- DRAWER HEADER -->
+  <div class="tfi-mob-header">
+    <div class="tfi-mob-brand">
+      <div class="tfi-brand-icon small {% if section.settings.logo != blank %}tfi-custom-logo-wrap{% endif %}">
+        {% if section.settings.logo != blank %}
+          <img src="{{ section.settings.logo | image_url: width: 120 }}" alt="{{ section.settings.brand_name | default: shop.name | escape }}" style="width:36px;max-width:72px;" class="tfi-logo-img" loading="lazy">
+        {% else %}
+          <img src="{{ 'tfi-logo.png' | asset_url }}" alt="{{ section.settings.brand_name | default: shop.name | escape }}" width="36" height="36" class="tfi-logo-img" loading="lazy">
+        {% endif %}
+      </div>
+      <div>
+        <span class="tfi-mob-brand-name">{{ section.settings.brand_name | default: shop.name }}</span>
+        <small class="tfi-mob-brand-sub">{{ section.settings.mob_drawer_sub | default: 'Direct Surat Mill' }}</small>
+      </div>
+    </div>
+    <button type="button" class="tfi-mob-close" onclick="window.closeMobileDrawer()" aria-label="Close Menu">✕</button>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div class="tfi-mob-search-wrap">
+    <form action="/search" method="get" class="tfi-mob-search-box">
+      <input type="text" name="q" aria-label="Search store products" placeholder="{{ section.settings.search_placeholder | default: 'Search kurtas, polos, track pants, gym tees...' | escape }}" class="tfi-mob-search-input" />
+      <button type="submit" class="tfi-mob-search-btn" aria-label="Search">🔍</button>
+    </form>
+  </div>
+
+  <!-- DRAWER BODY ACCORDIONS -->
+  <div class="tfi-mob-body">
+    {% assign selected_menu = linklists[section.settings.main_menu] %}
+    {% if section.settings.main_menu != blank and selected_menu.links.size > 0 %}
+      {% for link in selected_menu.links %}
+        {% if link.links.size > 0 %}
+          <div class="tfi-mob-acc {% if forloop.first %}open active{% endif %}" id="mobAccDyn{{ forloop.index }}">
+            <button type="button" class="tfi-mob-acc-trigger" aria-label="Toggle {{ link.title | escape }}" onclick="window.toggleMobAccordion('mobAccDyn{{ forloop.index }}', event)">
+              <span class="tfi-mat-label">{{ link.title }}</span>
+              <svg class="tfi-mob-acc-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="tfi-mob-acc-panel">
+              {% for child in link.links %}
+                {% if child.links.size > 0 %}
+                  <div style="padding:8px 12px 4px;font-size:0.72rem;font-weight:800;color:#a15b62;text-transform:uppercase;letter-spacing:0.06em;">{{ child.title }}</div>
+                  {% for grand in child.links %}
+                    <a href="{{ grand.url }}" class="tfi-mob-link" onclick="window.closeMobileDrawer()"><div><b>{{ grand.title }}</b></div></a>
+                  {% endfor %}
+                {% else %}
+                  <a href="{{ child.url }}" class="tfi-mob-link" onclick="window.closeMobileDrawer()"><div><b>{{ child.title }}</b></div></a>
+                {% endif %}
+              {% endfor %}
+              <a href="{{ link.url }}" class="tfi-mob-link-all" onclick="window.closeMobileDrawer()">View All {{ link.title }} →</a>
+            </div>
+          </div>
+        {% else %}
+          <div class="tfi-mob-quick-links" style="padding-top:4px;padding-bottom:4px;">
+            <a href="{{ link.url }}" class="tfi-mob-quick-item" onclick="window.closeMobileDrawer()"><b>{{ link.title }}</b></a>
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      {% if section.settings.show_bulk_btn %}
+      <div style="padding: 8px 16px;">
+        {% assign bulk_default_url = 'https://wa.me/' | append: section.settings.whatsapp_number | default: '918320610394' | append: '?text=Hi%20Tshirt%20Factory%20India,%20I%20want%20to%20inquire%20about%20a%20bulk%20order.' %}
+        <a href="{{ section.settings.bulk_btn_url | default: bulk_default_url }}" {% if section.settings.bulk_btn_url == blank %}target="_blank" rel="noopener"{% endif %} class="tfi-mob-quick-item tfi-mob-bulk-link" style="background:#fff1f2 !important;border:1px solid #f6d4d4 !important;border-radius:10px !important;padding:12px 14px !important;display:flex !important;align-items:center !important;justify-content:space-between !important;text-decoration:none !important;color:#111111 !important;">
+          <span style="display:flex;align-items:center;gap:10px;">
+            <b style="font-size:14px;color:#111111 !important;font-weight:700;">{{ section.settings.bulk_btn_label | default: '📦 Bulk Orders & Inquiries' }}</b>
+          </span>
+          <span style="font-size:11px;font-weight:700;background:#ffffff !important;border:1px solid #f6d4d4;color:#111111 !important;padding:4px 8px;border-radius:6px;">DIRECT</span>
+        </a>
+      </div>
+      {% endif %}
+
+      {% if section.settings.mob_quick_menu != blank and linklists[section.settings.mob_quick_menu].links.size > 0 %}
+      <div class="tfi-mob-quick-links">
+        {% for qlink in linklists[section.settings.mob_quick_menu].links %}
+          <a href="{{ qlink.url }}" class="tfi-mob-quick-item" onclick="window.closeMobileDrawer()"><span>{{ qlink.title }}</span></a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if section.settings.mob_trust_text != blank %}
+      <div class="tfi-mob-infobox" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin:12px 16px;">
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#334155;">
+          <span>✨</span>
+          <span>{{ section.settings.mob_trust_text }}</span>
+        </div>
+      </div>
+      {% endif %}
+    {% else %}
+
+    
+    <!-- ACCORDION 1: MEN -->
+    <div class="tfi-mob-acc open active" id="mobAccMen">
+      <button type="button" class="tfi-mob-acc-trigger" aria-label="Toggle Men collections" onclick="window.toggleMobAccordion('mobAccMen', event)">
+        <span class="tfi-mat-label">👨 Men's Fashion & Polos</span>
+        <svg class="tfi-mob-acc-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="tfi-mob-acc-panel">
+        <a href="/collections/mens-oversized-t-shirts" class="tfi-mob-link" onclick="window.closeMobileDrawer()" style="background:rgba(225, 29, 72,0.08);border-left:3px solid #e8b9b2;">
+          <span class="tfi-ml-icon">🔥</span>
+          <div>
+            <b>Men's Oversized T-Shirts <span class="tfi-badge-pill gold" style="font-size:0.62rem;padding:1px 6px;">Viral</span></b>
+            <small>3D Textured Waffle Drop-Shoulder Tees</small>
+          </div>
+        </a>
+        <a href="/collections/lacosta-polo-tshirt" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">👔</span>
+          <div>
+            <b>Lacosta Solid Polos</b>
+            <small>240 GSM Heavyweight Matty Cotton</small>
+          </div>
+        </a>
+        <a href="/collections/printed-polo-tshirt" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">🎨</span>
+          <div>
+            <b>All-Over Printed Polos</b>
+            <small>8+ Colorways · HD Color-Lock</small>
+          </div>
+        </a>
+        <a href="/collections/quarter-zip-polos" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">⚡</span>
+          <div>
+            <b>Quarter-Zip Polos</b>
+            <small>Spread Collar & Metallic Zipper</small>
+          </div>
+        </a>
+        <a href="/collections/mens-festive-kurtas" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">🪔</span>
+          <div>
+            <b>Festive & Embroidered Kurtas <span class="tfi-badge-pill gold" style="font-size:0.62rem;padding:1px 6px;">New Work</span></b>
+            <small>Ethnic Thread Embroidery & Silk Kurtas</small>
+          </div>
+        </a>
+        <a href="/collections/cotton-round-neck-tshirt" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">✨</span>
+          <div>
+            <b>Mandarin & Round Neck Tees</b>
+            <small>100% Combed Compact Cotton</small>
+          </div>
+        </a>
+        <a href="/collections/gym-activewear" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">🏋️</span>
+          <div>
+            <b>Gym & Activewear</b>
+            <small>Raglan Athletic Micro-Mesh</small>
+          </div>
+        </a>
+        <a href="/products/mens-solid-track-pants-black" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">👖</span>
+          <div>
+            <b>Solid Regular Fit Track Pants <span class="tfi-badge-pill gold" style="font-size:0.62rem;padding:1px 6px;">New</span></b>
+            <small>4-Way Stretch · Zipper Pockets (₹499)</small>
+          </div>
+        </a>
+        <a href="/collections/mens-night-suit-india" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">🌙</span>
+          <div>
+            <b>Men's 2-Piece Night Suits</b>
+            <small>Combed Cotton Loungewear Sets</small>
+          </div>
+        </a>
+        <a href="/collections/mens-clothes" class="tfi-mob-link-all" onclick="window.closeMobileDrawer()">
+          View All Men's Collection →
+        </a>
+      </div>
+    </div>
+
+    <!-- ACCORDION 2: WOMEN -->
+    <div class="tfi-mob-acc" id="mobAccWomen">
+      <button type="button" class="tfi-mob-acc-trigger" aria-label="Toggle Women collections" onclick="window.toggleMobAccordion('mobAccWomen', event)">
+        <span class="tfi-mat-label">👩 Women's Tees, Bottoms & Hoodies</span>
+        <svg class="tfi-mob-acc-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="tfi-mob-acc-panel">
+        <a href="/collections/womens-night-suits" class="tfi-mob-link" onclick="window.closeMobileDrawer()" style="background:rgba(225, 29, 72,0.08);border-left:3px solid #e8b9b2;">
+          <span class="tfi-ml-icon">🌙</span>
+          <div>
+            <b>Night Suits & Shorts Sets <span class="tfi-badge-pill gold" style="font-size:0.62rem;padding:1px 6px;">New · 8 Colors</span></b>
+            <small>100% Bio-Wash Cotton Co-ords · ₹799</small>
+          </div>
+        </a>
+        <a href="/collections/womens-coord-sets" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">⚡</span>
+          <div>
+            <b>Colourblocked Co-ord Sets <span class="tfi-badge-pill gold" style="font-size:0.62rem;padding:1px 6px;">Trending</span></b>
+            <small>T-Shirt with Relaxed Trousers · ₹699</small>
+          </div>
+        </a>
+        <a href="/products/women-s-casual-round-neck-rhinestone-t-shirt" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">💎</span>
+          <div>
+            <b>Casual Rhinestone T-Shirt <span class="tfi-badge-pill gold" style="font-size:0.62rem;padding:1px 6px;">New</span></b>
+            <small>100% Bio-Wash Combed Cotton · ���499</small>
+          </div>
+        </a>
+        <a href="/products/women-s-greek-typography-round-neck-t-shirt-black" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">🏛️</span>
+          <div>
+            <b>Greek Typography Graphic Tee <span class="tfi-badge-pill gold" style="font-size:0.62rem;padding:1px 6px;">Hot</span></b>
+            <small>Surat Mill Heavyweight Cotton · ₹499</small>
+          </div>
+        </a>
+        <a href="/collections/womens-track-pants" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">👖</span>
+          <div>
+            <b>Wide-Leg Track Pants</b>
+            <small>4-Way Interlock Stretch · High Waist</small>
+          </div>
+        </a>
+        <a href="/collections/womens-bell-bottom-pants" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">✨</span>
+          <div>
+            <b>Flared Bell Bottom Pants</b>
+            <small>Stretch Fit Bootcut Trousers</small>
+          </div>
+        </a>
+        <a href="/collections/womens-hoodies" class="tfi-mob-link" onclick="window.closeMobileDrawer()" style="background:rgba(225, 29, 72,0.06);border-left:3px solid #e8b9b2;">
+          <span class="tfi-ml-icon">🧥</span>
+          <div>
+            <b>Hoodies & Sweatshirts <span class="tfi-badge-pill gold" style="font-size:0.62rem;padding:1px 6px;">16 Colors</span></b>
+            <small>Fleece Full Sleeve Hooded Pullovers · ₹499</small>
+          </div>
+        </a>
+        <a href="/collections/womens-hoodies" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">✨</span>
+          <div>
+            <b>Cross-Front Cropped Hoodies</b>
+            <small>Cotton Stretch Active Tops</small>
+          </div>
+        </a>
+        <a href="/collections/women-clothes" class="tfi-mob-link-all" onclick="window.closeMobileDrawer()">
+          View All Women's Collection →
+        </a>
+      </div>
+    </div>
+
+    <!-- ACCORDION 3: KIDS -->
+    <div class="tfi-mob-acc" id="mobAccKids">
+      <button type="button" class="tfi-mob-acc-trigger" aria-label="Toggle Kids collections" onclick="window.toggleMobAccordion('mobAccKids', event)">
+        <span class="tfi-mat-label">🧒 Kids Wear & Co-Ords</span>
+        <svg class="tfi-mob-acc-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="tfi-mob-acc-panel">
+        <a href="/products/kids-hooded-sweatshirt-navy-blue" class="tfi-mob-link" onclick="window.closeMobileDrawer()" style="background:rgba(225, 29, 72,0.08);border-left:3px solid #e8b9b2;">
+          <span class="tfi-ml-icon">🧥</span>
+          <div>
+            <b>Kids Solid Hooded Sweatshirts <span class="tfi-badge-pill gold" style="font-size:0.62rem;padding:1px 6px;">New · 5 Colors</span></b>
+            <small>280+ GSM Warm Fleece Pullovers · ₹449</small>
+          </div>
+        </a>
+        <a href="/collections/kids-wear" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">🎨</span>
+          <div>
+            <b>Abstract Polo & Shorts Sets</b>
+            <small>Matching 2-Piece Outfits (2-10 Yrs)</small>
+          </div>
+        </a>
+        <a href="/collections/kids-wear" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">🩳</span>
+          <div>
+            <b>Everyday Cotton Shorts</b>
+            <small>100% Breathable Combed Cotton</small>
+          </div>
+        </a>
+        <a href="/collections/kids-wear" class="tfi-mob-link-all" onclick="window.closeMobileDrawer()">
+          View All Kids Wear →
+        </a>
+      </div>
+    </div>
+
+    <!-- QUICK LINK: BULK ORDERS -->
+    <div style="padding: 0 16px 8px;">
+      <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20want%20to%20inquire%20about%20a%20bulk%20order." target="_blank" rel="noopener" class="tfi-mob-quick-item tfi-mob-bulk-link" style="background:#fff1f2 !important;border:1px solid #f6d4d4 !important;border-radius:10px !important;padding:12px 14px !important;display:flex !important;align-items:center !important;justify-content:space-between !important;text-decoration:none !important;color:#111111 !important;">
+        <span style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:18px;">📦</span>
+          <b style="font-size:14px;color:#111111 !important;font-weight:700;">Bulk Orders & Inquiries</b>
+        </span>
+        <span style="font-size:11px;font-weight:700;background:#ffffff;border:1px solid #f6d4d4;color:#111111;padding:4px 8px;border-radius:6px;">DIRECT</span>
+      </a>
+    </div>
+
+    <!-- ACCORDION 5: FESTIVALS -->
+    <div class="tfi-mob-acc" id="mobAccFestivals">
+      <button type="button" class="tfi-mob-acc-trigger" aria-label="Toggle Festival collections" onclick="window.toggleMobAccordion('mobAccFestivals', event)">
+        <span class="tfi-mat-label">🪔 Festivals & Occasions</span>
+        <svg class="tfi-mob-acc-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+      <div class="tfi-mob-acc-panel">
+        <a href="/collections/mens-festive-kurtas" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">🪔</span>
+          <div>
+            <b>Men's Festive Silk Kurtas</b>
+            <small>Direct Mill Pricing (₹399)</small>
+          </div>
+        </a>
+        <a href="/collections/diwali-t-shirts" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">🪔</span>
+          <div>
+            <b>Diwali Festival Tees</b>
+            <small>Golden Shimmer Prints</small>
+          </div>
+        </a>
+        <a href="/collections/navratri-t-shirts" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">💃</span>
+          <div>
+            <b>Navratri & Garba Collection</b>
+            <small>Vibrant Traditional Patterns</small>
+          </div>
+        </a>
+        <a href="/collections/holi-t-shirts" class="tfi-mob-link" onclick="window.closeMobileDrawer()">
+          <span class="tfi-ml-icon">🎨</span>
+          <div>
+            <b>Holi Celebration Tees</b>
+            <small>Colorfast Cotton</small>
+          </div>
+        </a>
+        <a href="/#festivals" class="tfi-mob-link-all" onclick="window.closeMobileDrawer()">
+          Explore All Festival Apparel ��
+        </a>
+      </div>
+    </div>
+
+    <!-- DIRECT QUICK LINKS -->
+    <div class="tfi-mob-quick-links">
+      <a href="/collections/mens-oversized-t-shirts" class="tfi-mob-quick-item" onclick="window.closeMobileDrawer()" style="background:rgba(225, 29, 72,0.1);border-color:#e8b9b2;">
+        <span class="tfi-mq-icon">👕</span>
+        <b>Oversized T-Shirts Collection</b>
+        <span class="tfi-mq-tag" style="background:#111111;color:#ffffff;">TRENDING</span>
+      </a>
+
+      <a href="/collections/sale" class="tfi-mob-quick-item highlight-sale" onclick="window.closeMobileDrawer()">
+        <span class="tfi-mq-icon">🔥</span>
+        <b>Factory Clearance Sale</b>
+        <span class="tfi-mq-tag">UP TO 70% OFF</span>
+      </a>
+
+      <a href="/#products" class="tfi-mob-quick-item" onclick="window.closeMobileDrawer()">
+        <span class="tfi-mq-icon">🌟</span>
+        <span>Top Bestsellers</span>
+      </a>
+
+      <a href="/#factoryVideos" class="tfi-mob-quick-item" onclick="window.closeMobileDrawer()">
+        <span class="tfi-mq-icon">🏭</span>
+        <span>Surat Factory Tour & Videos</span>
+      </a>
+
+      <a href="/#guarantee" class="tfi-mob-quick-item" onclick="window.closeMobileDrawer()">
+        <span class="tfi-mq-icon">🛡</span>
+        <span>Factory Direct Guarantee</span>
+      </a>
+
+      <a href="/blogs/news" class="tfi-mob-quick-item" onclick="window.closeMobileDrawer()">
+        <span class="tfi-mq-icon">📖</span>
+        <span>Fabric Guides & Industry Blogs</span>
+      </a>
+
+      <a href="/pages/fabric-gsm-guide" class="tfi-mob-quick-item" onclick="window.closeMobileDrawer()">
+        <span>🧵 Fabric & GSM Guide</span>
+        <span class="tfi-badge-pill gold" style="margin-left:auto;font-size:0.65rem;">MILL SPECS</span>
+      </a>
+      <a href="/pages/newsroom" class="tfi-mob-quick-item" onclick="window.closeMobileDrawer()">
+        <span>📰 Press & Newsroom</span>
+        <span class="tfi-badge-pill gold" style="margin-left:auto;font-size:0.65rem;">PR & MEDIA</span>
+      </a>
+      <a href="/pages/about-us" class="tfi-mob-quick-item" onclick="window.closeMobileDrawer()">
+        <span class="tfi-mq-icon">🏢</span>
+        <span>About Tshirt Factory India</span>
+      </a>
+    </div>
+
+    <!-- CLEAN FASHION TRUST BOX -->
+    <div class="tfi-mob-infobox" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin:12px 16px;">
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#334155;">
+        <span>✨</span>
+        <span><b>Factory-Direct Fashion:</b> Pan-India Delivery · Cash on Delivery · 7-Day Easy Exchange</span>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+<!-- DRAWER FOOTER BUTTONS -->
+  <div class="tfi-mob-footer">
+    <a href="https://wa.me/{{ section.settings.whatsapp_number | default: '918320610394' }}?text=Hi%20Tshirt%20Factory%20India,%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener" class="tfi-mob-wa-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/></svg>
+      Chat with Factory on WhatsApp
+    </a>
+    <a href="tel:{{ section.settings.phone_display | default: '+918320610394' | remove: ' ' }}" class="tfi-mob-call-btn">
+      📞 Call Factory: {{ section.settings.phone_display | default: '+91 832 061 0394' }}
+    </a>
+  </div>
+</div>
+
+
+<script>
+  window.toggleMobileDrawer = function() {
+    if (window.innerWidth > 768) return; // Strict guard: never open mobile drawer on desktop screens
+    var drawer = document.getElementById('mobileNavDrawer');
+    var backdrop = document.getElementById('mobileNavBackdrop');
+    if (drawer) {
+      var isOpen = drawer.classList.contains('open') || drawer.classList.contains('active');
+      if (isOpen) {
+        drawer.classList.remove('open', 'active');
+        if (backdrop) backdrop.classList.remove('open', 'active');
+        document.body.style.overflow = '';
+      } else {
+        drawer.classList.add('open', 'active');
+        if (backdrop) backdrop.classList.add('open', 'active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+  };
+
+  window.closeMobileDrawer = function() {
+    var drawer = document.getElementById('mobileNavDrawer');
+    var backdrop = document.getElementById('mobileNavBackdrop');
+    if (drawer) drawer.classList.remove('open', 'active');
+    if (backdrop) backdrop.classList.remove('open', 'active');
+    document.body.style.overflow = '';
+  };
+
+  window.toggleMobAccordion = function(accId, e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    var acc = document.getElementById(accId);
+    if (!acc && typeof accId === 'string') {
+      acc = document.querySelector('.' + accId) || document.getElementById('mob-acc-' + accId);
+    }
+    if (acc) {
+      var isCurrentlyOpen = acc.classList.contains('open') || acc.classList.contains('active');
+      // CLOSE ALL OTHER MOBILE DRAWER ACCORDIONS FIRST
+      document.querySelectorAll('.tfi-mob-acc').forEach(function(other) {
+        if (other !== acc) {
+          other.classList.remove('open', 'active');
+        }
+      });
+
+      if (isCurrentlyOpen) {
+        acc.classList.remove('open', 'active');
+      } else {
+        acc.classList.add('open', 'active');
+      }
+    }
+  };
+</script>
+
+<script>
+
+  // STRICT JAVASCRIPT SCREEN SIZE CONTROLLER (ZERO MOBILE MENU ON DESKTOP)
+  (function() {
+    function applyResponsiveNav() {
+      var isDesktop = window.innerWidth > 768;
+      var deskMenu = document.getElementById('tfiDesktopMenu');
+      var burgerBtn = document.getElementById('burgerToggleBtn');
+      var drawer = document.getElementById('mobileNavDrawer');
+      var backdrop = document.getElementById('mobileNavBackdrop');
+
+      if (isDesktop) {
+        if (deskMenu) deskMenu.style.setProperty('display', 'flex', 'important');
+        if (burgerBtn) burgerBtn.style.setProperty('display', 'none', 'important');
+        if (drawer) {
+          drawer.style.setProperty('display', 'none', 'important');
+          drawer.classList.remove('open', 'active');
+        }
+        if (backdrop) {
+          backdrop.style.setProperty('display', 'none', 'important');
+          backdrop.classList.remove('open', 'active');
+        }
+        document.body.style.overflow = '';
+      } else {
+        if (deskMenu) deskMenu.style.setProperty('display', 'none', 'important');
+        if (burgerBtn) burgerBtn.style.setProperty('display', 'flex', 'important');
+        if (drawer) drawer.style.removeProperty('display');
+        if (backdrop) backdrop.style.removeProperty('display');
+      }
+    }
+
+    window.addEventListener('resize', applyResponsiveNav);
+    window.addEventListener('DOMContentLoaded', applyResponsiveNav);
+    applyResponsiveNav();
+  })();
+
+    window.toggleHeaderSearch = function() {
+      var bar = document.getElementById('headerSearchModal');
+      if (!bar) {
+        window.location.href = '/search';
+        return;
+      }
+      var isVisible = (bar.style.display === 'block');
+      if (isVisible) {
+        bar.style.display = 'none';
+      } else {
+        bar.style.display = 'block';
+        setTimeout(function() {
+          var input = document.getElementById('headerSearchInput');
+          if (input) input.focus();
+        }, 80);
+      }
+    };
+  </script>
+
+{% schema %}
+{
+  "name": "Header & Navigation",
+  "settings": [
+    { "type": "header", "content": "Brand Logo & Identity" },
+    { "type": "image_picker", "id": "logo", "label": "Custom Logo Image (Replaces default logo)" },
+    { "type": "range", "id": "logo_width", "label": "Logo Width (px)", "min": 28, "max": 200, "step": 2, "default": 44 },
+    { "type": "checkbox", "id": "show_brand_text", "label": "Show Brand Name Text Next to Logo", "default": true },
+    { "type": "text", "id": "brand_name", "label": "Brand Name", "default": "Tshirt Factory India" },
+    { "type": "text", "id": "brand_tagline", "label": "Brand Tagline", "default": "DIRECT FACTORY · SURAT" },
+    { "type": "header", "content": "Dynamic Shopify Menus" },
+    { "type": "link_list", "id": "main_menu", "label": "Main Menu (Shopify Admin -> Content -> Menus)" },
+    { "type": "link_list", "id": "mob_quick_menu", "label": "Mobile Quick Links Menu (Optional)" },
+    { "type": "header", "content": "Bulk Orders CTA & Contact" },
+    { "type": "checkbox", "id": "show_bulk_btn", "label": "Show Bulk Orders Pill Button", "default": true },
+    { "type": "text", "id": "bulk_btn_label", "label": "Bulk Button Label", "default": "📦 BULK ORDERS" },
+    { "type": "url", "id": "bulk_btn_url", "label": "Bulk Button URL (Blank = WhatsApp)" },
+    { "type": "text", "id": "whatsapp_number", "label": "WhatsApp Number (digits only)", "default": "918320610394" },
+    { "type": "text", "id": "phone_display", "label": "Factory Phone Display", "default": "+91 832 061 0394" },
+    { "type": "header", "content": "Search & Mobile Drawer" },
+    { "type": "text", "id": "search_placeholder", "label": "Search Placeholder Text", "default": "Search polo t-shirts, kurtas, track pants, night suits, hoodies..." },
+    { "type": "text", "id": "mob_drawer_sub", "label": "Mobile Drawer Subtitle", "default": "Direct Surat Mill" },
+    { "type": "text", "id": "mob_trust_text", "label": "Mobile Drawer Trust Banner", "default": "Factory-Direct Fashion: Pan-India Delivery · COD · 7-Day Exchange" }
+  ]
+}
+{% endschema %}
+<style>
+  .tfi-mob-search-btn { background: #111111 !important; color: #ffffff !important; }
+  .tfi-mob-search-btn svg { color: #ffffff !important; stroke: #ffffff !important; }
+  .tfi-mob-footer, .tfi-mob-actions {
+    background: #ffffff !important;
+    border-top: 1px solid #f6d4d4 !important;
+  }
+  .tfi-mob-wa-btn {
+    background: #15803d !important;
+    color: #ffffff !important;
+  }
+  .tfi-mob-call-btn, .tfi-mob-actions a:not(.tfi-mob-wa-btn) {
+    background: #fff1f2 !important;
+    color: #111111 !important;
+    border: 1px solid #f6d4d4 !important;
+  }
+</style>

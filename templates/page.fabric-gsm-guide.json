@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "tfi-fabric-gsm-guide",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

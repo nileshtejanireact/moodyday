@@ -1,0 +1,471 @@
+<!-- ========================================================
+     TSHIRT FACTORY INDIA — MANUFACTURING & B2B SOLUTIONS
+     Fully Modular Shopify OS 2.0 Section with Editable Blocks
+     ======================================================== -->
+
+<section class="tfi-solutions-section" id="tfiSolutionsSection">
+  <div class="tfi-solutions-container">
+
+    <!-- HEADER -->
+    <div class="tfi-solutions-header">
+      {% if section.settings.badge != blank %}
+        <span class="tfi-solutions-badge">{{ section.settings.badge }}</span>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="tfi-solutions-title">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.subheading != blank %}
+        <p class="tfi-solutions-subtitle">{{ section.settings.subheading }}</p>
+      {% endif %}
+    </div>
+
+    <!-- 4-COLUMN MODULAR CARDS GRID -->
+    <div class="tfi-solutions-grid">
+      {% for block in section.blocks %}
+        <div class="tfi-sol-card" {{ block.shopify_attributes }}>
+          <div class="tfi-sol-img-wrap">
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title | escape }}" class="tfi-sol-img" loading="lazy">
+            {% elsif block.settings.image_url != blank %}
+              <img src="{{ block.settings.image_url }}" alt="{{ block.settings.title | escape }}" class="tfi-sol-img" loading="lazy">
+            {% else %}
+              <div class="tfi-sol-img-placeholder"></div>
+            {% endif %}
+            {% if block.settings.badge != blank %}
+              <span class="tfi-sol-tag">{{ block.settings.badge }}</span>
+            {% endif %}
+          </div>
+          <div class="tfi-sol-body">
+            {% if block.settings.title != blank %}
+              <h3 class="tfi-sol-card-title">{{ block.settings.title }}</h3>
+            {% endif %}
+            <ul class="tfi-sol-checklist">
+              {% if block.settings.bullet_1 != blank %}<li><span class="tfi-chk">✓</span> {{ block.settings.bullet_1 }}</li>{% endif %}
+              {% if block.settings.bullet_2 != blank %}<li><span class="tfi-chk">✓</span> {{ block.settings.bullet_2 }}</li>{% endif %}
+              {% if block.settings.bullet_3 != blank %}<li><span class="tfi-chk">✓</span> {{ block.settings.bullet_3 }}</li>{% endif %}
+              {% if block.settings.bullet_4 != blank %}<li><span class="tfi-chk">✓</span> {{ block.settings.bullet_4 }}</li>{% endif %}
+            </ul>
+            {% assign card_url = block.settings.link_url | default: '/pages/bulk-orders' %}
+            {% if block.settings.link_text != blank %}
+              <a href="{{ card_url }}" class="tfi-sol-card-btn">{{ block.settings.link_text }}</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- BOTTOM ACTION CTAs -->
+    {% if section.settings.show_actions %}
+      <div class="tfi-solutions-actions">
+        {% if section.settings.whatsapp_text != blank %}
+          {% assign clean_wa = section.settings.whatsapp_number | default: '918320610394' | strip %}
+          <a href="https://api.whatsapp.com/send?phone={{ clean_wa }}&text={{ 'Hi, I want to discuss B2B Manufacturing Solutions for my brand' | url_encode }}" target="_blank" class="tfi-sol-btn whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.541 1.961.82 2.796.82 3.183 0 5.768-2.587 5.769-5.766.001-3.182-2.585-5.767-5.77-5.767zm0-2.172c4.418 0 8 3.582 8 8 0 1.62-.486 3.129-1.321 4.394l1.321 4.82-4.939-1.296c-1.217.76-2.65 1.201-4.183 1.201-4.418 0-8-3.582-8-8 0-4.418 3.582-8 8-8z"/></svg>
+            <span>{{ section.settings.whatsapp_text }}</span>
+          </a>
+        {% endif %}
+        {% assign btn_quote_url = section.settings.quote_url | default: '/pages/bulk-orders' %}
+        {% if section.settings.quote_text != blank %}
+          <a href="{{ btn_quote_url }}" class="tfi-sol-btn email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>{{ section.settings.quote_text }}</span>
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  .tfi-solutions-section {
+    background: #ffffff;
+    color: #111111;
+    padding: 70px 20px;
+    border-top: 1px solid #f6d4d4;
+    border-bottom: 1px solid #f6d4d4;
+    position: relative;
+  }
+  .tfi-solutions-container {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .tfi-solutions-header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 44px auto;
+  }
+  .tfi-solutions-badge {
+    display: inline-block;
+    background: rgba(255, 85, 0, 0.12);
+    color: #e11d48;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(255, 85, 0, 0.25);
+    text-transform: uppercase;
+  }
+  .tfi-solutions-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #111111;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px 0;
+    line-height: 1.2;
+  }
+  .tfi-solutions-subtitle {
+    font-size: 1.05rem;
+    color: #7c736c;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .tfi-solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-bottom: 40px;
+  }
+  .tfi-sol-card {
+    background: #fff1f2;
+    border: 1px solid #f6d4d4;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .tfi-sol-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 85, 0, 0.4);
+    box-shadow: none;
+  }
+  .tfi-sol-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 170px;
+    overflow: hidden;
+    background: #fff1f2;
+  }
+  .tfi-sol-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .tfi-sol-card:hover .tfi-sol-img {
+    transform: scale(1.05);
+  }
+  .tfi-sol-tag {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(15, 15, 15, 0.88);
+    backdrop-filter: blur(6px);
+    color: #e11d48;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 183, 3, 0.3);
+  }
+  .tfi-sol-body {
+    padding: 22px 20px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .tfi-sol-card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111111;
+    margin: 0 0 16px 0;
+    letter-spacing: 0.02em;
+  }
+  .tfi-sol-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    flex: 1;
+  }
+  .tfi-sol-checklist li {
+    font-size: 0.86rem;
+    color: #4b443f;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.45;
+  }
+  .tfi-chk {
+    color: #22c55e;
+    font-weight: 800;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+  .tfi-sol-card-btn {
+    display: inline-block;
+    padding: 10px 14px;
+    background: #fff1f2;
+    border: 1px solid #f6d4d4;
+    border-radius: 6px;
+    color: #e11d48;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .tfi-sol-card-btn:hover {
+    background: #111111;
+    color: #ffffff;
+    border-color: #ff5500;
+  }
+  .tfi-solutions-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .tfi-sol-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 26px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .tfi-sol-btn:hover {
+    transform: translateY(-2px);
+  }
+  .tfi-sol-btn.whatsapp {
+    background: #25D366;
+    color: #ffffff;
+    box-shadow: none;
+  }
+  .tfi-sol-btn.email {
+    background: #fff1f2;
+    color: #111111;
+    border: 1px solid #f6d4d4;
+    box-shadow: none;
+  }
+  .tfi-sol-btn.email:hover {
+    border-color: #ff5500;
+    color: #e11d48;
+  }
+
+  @media (max-width: 1024px) {
+    .tfi-solutions-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+  }
+  @media (max-width: 640px) {
+    .tfi-solutions-section {
+      padding: 50px 16px;
+    }
+    .tfi-solutions-grid {
+      grid-template-columns: 1fr;
+    }
+    .tfi-solutions-title {
+      font-size: 1.7rem;
+    }
+    .tfi-solutions-actions {
+      flex-direction: column;
+    }
+    .tfi-sol-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "B2B Solutions Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Top Eyebrow Badge",
+      "default": "🏭 FULL-STACK APPAREL SOLUTIONS · DIRECT SURAT MILL"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "OUR MANUFACTURING SOLUTIONS"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Section Subtitle",
+      "default": "Comprehensive B2B production, custom decoration, and global export logistics engineered for modern clothing labels."
+    },
+    {
+      "type": "header",
+      "content": "Action Buttons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_actions",
+      "label": "Show Bottom Action Buttons",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_text",
+      "label": "WhatsApp Button Text",
+      "default": "CHAT ON WHATSAPP FACTORY FLOOR"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp Phone Number (with Country Code)",
+      "default": "918320610394"
+    },
+    {
+      "type": "text",
+      "id": "quote_text",
+      "label": "Quote Button Text",
+      "default": "REQUEST B2B FACTORY QUOTE"
+    },
+    {
+      "type": "url",
+      "id": "quote_url",
+      "label": "Quote Button URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "solution_card",
+      "name": "Solution Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image"
+        },
+        {
+          "type": "text",
+          "id": "image_url",
+          "label": "Card Image URL (Fallback)",
+          "default": "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge Text",
+          "default": "★ Low 50 Pc MOQ"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "PRIVATE LABEL & OEM"
+        },
+        {
+          "type": "text",
+          "id": "bullet_1",
+          "label": "Bullet Point 1",
+          "default": "Custom Woven & Heat-Transfer Labels"
+        },
+        {
+          "type": "text",
+          "id": "bullet_2",
+          "label": "Bullet Point 2",
+          "default": "Custom Barcoded Hangtags & Badging"
+        },
+        {
+          "type": "text",
+          "id": "bullet_3",
+          "label": "Bullet Point 3",
+          "default": "Streetwear Drop-Shoulder & Boxy Fits"
+        },
+        {
+          "type": "text",
+          "id": "bullet_4",
+          "label": "Bullet Point 4",
+          "default": "100% Brand Anonymity & White Labeling"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Button Label",
+          "default": "Explore Private Label →"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Button Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "B2B Solutions Grid",
+      "blocks": [
+        {
+          "type": "solution_card",
+          "settings": {
+            "title": "PRIVATE LABEL & OEM",
+            "badge": "★ Low 50 Pc MOQ",
+            "image_url": "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80",
+            "bullet_1": "Custom Woven & Heat-Transfer Labels",
+            "bullet_2": "Custom Barcoded Hangtags & Badging",
+            "bullet_3": "Streetwear Drop-Shoulder & Boxy Fits",
+            "bullet_4": "100% Brand Anonymity & White Labeling",
+            "link_text": "Explore Private Label →"
+          }
+        },
+        {
+          "type": "solution_card",
+          "settings": {
+            "title": "PRINTING & EMBROIDERY",
+            "badge": "🎨 50+ Wash Durability",
+            "image_url": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80",
+            "bullet_1": "High-Definition Stretchable DTF Transfers",
+            "bullet_2": "Plastisol & Water-Based Screen Printing",
+            "bullet_3": "Japanese Tajima 12-Needle 3D Embroidery",
+            "bullet_4": "High-Density 3D Puff & Silicone Prints",
+            "link_text": "View Printing Specs →"
+          }
+        },
+        {
+          "type": "solution_card",
+          "settings": {
+            "title": "MILL BULK PRODUCTION",
+            "badge": "🧵 100% Combed Cotton",
+            "image_url": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80",
+            "bullet_1": "180, 240, 260 GSM French Terry",
+            "bullet_2": "Heavyweight 380 GSM Winter Fleece",
+            "bullet_3": "In-Line 5-Stage AQL 2.5 Quality Check",
+            "bullet_4": "Fast 24–48h Dispatch on Mill Blanks",
+            "link_text": "Explore Fabric Guide →"
+          }
+        },
+        {
+          "type": "solution_card",
+          "settings": {
+            "title": "PACKAGING & LOGISTICS",
+            "badge": "✈️ Express Air Logistics",
+            "image_url": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80",
+            "bullet_1": "Custom Frosted Branded Zipper Bags",
+            "bullet_2": "EAN/UPC Barcode & Retail SKU Tagging",
+            "bullet_3": "Express Air Cargo to USA, UK & UAE (3–6 Days)",
+            "bullet_4": "Official IEC Invoicing & DDP Customs",
+            "link_text": "Get Wholesale Quote →"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

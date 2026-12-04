@@ -1,2623 +1,834 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "collection_menu_bar_fzRgn7": {
-      "type": "collection-menu-bar",
-      "name": "Collection menu bar",
-      "settings": {
-        "menu": "collection-bar",
-        "heading": "",
-        "heading_size": "h3",
-        "show_on": "mobile",
-        "section_width": "max-w-page",
-        "color_scheme": "",
-        "spacing_top": "1",
-        "spacing_bottom": "0"
-      }
-    },
-    "hero_banner_VNj3YW": {
-      "type": "hero-banner",
+    "hero_split": {
+      "type": "hero-split",
       "blocks": {
-        "slide_XNQA3d": {
-          "type": "slide",
-          "name": "LC",
+        "tag_1": {
+          "type": "search_tag",
           "settings": {
-            "banner_layout": "hero-banner--full",
-            "color_scheme": "scheme-1",
-            "header_menu_text_color": "#ffffff",
-            "heading": "",
-            "subheading": "",
-            "subheading_link": "",
-            "text": "",
-            "bullet_text": "",
-            "show_stars_icon": true,
-            "ratings_text": "",
-            "html_code": "",
-            "custom_liquid": "",
-            "textarea": "",
-            "custom_css": "",
-            "scrolling_text": "",
-            "scroll_speed": 2,
-            "floating_richtext": "",
-            "floating_richtext_top": 10,
-            "floating_richtext_left": 10,
-            "floating_richtext_top_mobile": 10,
-            "floating_richtext_left_mobile": 10,
-            "button_link_1": "shopify://collections/menu",
-            "button_link_1_type": "card",
-            "button_label_1": "",
-            "button_style_1": "button--filled",
-            "button_link_2": "/",
-            "button_label_2": "",
-            "button_style_2": "button--outlined",
-            "button_classes": "",
-            "border_radius": 50,
-            "enable_dynamic_buttons_position": false,
-            "buttons_top_desktop": 80,
-            "buttons_left_desktop": 50,
-            "buttons_top_mobile": 80,
-            "buttons_left_mobile": 50,
-            "content_width_desktop": 60,
-            "content_position": "center",
-            "content_alignment": "center",
-            "video": "shopify://files/videos/BF-Website-Banner-Desktop_0ab3277d-55ef-463e-a85e-576326a91be6.mp4",
-            "video_external": "",
-            "show_controls_on_video": false,
-            "enable_media_overlay_desktop": false,
-            "content_width_mobile": 100,
-            "content_position_mobile": "center",
-            "content_alignment_mobile": "center",
-            "image_mobile": "shopify://shop_images/BF-Website-Banner-Mobile.gif",
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "enable_media_overlay_mobile": false,
-            "enable_custom_font_size": false,
-            "heading_size_desktop": 30,
-            "heading_size_mobile": 24,
-            "subheading_size_desktop": 15,
-            "subheading_size_mobile": 14,
-            "text_size_desktop": 15,
-            "text_size_mobile": 14,
-            "btn_size_desktop": 15,
-            "btn_size_mobile": 14,
-            "scrolling_size_desktop": 24,
-            "scrolling_size_mobile": 22,
-            "floating_richtext_font_size": 14,
-            "floating_richtext_font_size_mobile": 14,
-            "enable_custom_colors": false,
-            "color_background": "",
-            "gradient_background": "",
-            "color_secondary_background": "",
-            "color_heading": "",
-            "color_foreground": "",
-            "color_secondary_text": "",
-            "color_border": "",
-            "color_stars": "",
-            "scrolling_text_color": "#000000",
-            "floating_richtext_color": "#000000",
-            "floating_richtext_bg": "rgba(0,0,0,0)",
-            "color_button_background": "",
-            "color_button_text": "",
-            "color_button_border": "",
-            "color_button_hover_background": "",
-            "color_button_hover_text": "",
-            "color_button_hover_border": "",
-            "color_secondary_button_background": "",
-            "color_secondary_button_text": "",
-            "color_secondary_button_border": "",
-            "color_secondary_button_hover_background": "",
-            "color_secondary_button_hover_text": "",
-            "color_secondary_button_hover_border": ""
+            "title": "Polo T-Shirts",
+            "tag_query": "Polo"
           }
         },
-        "slide_xHAxNd": {
-          "type": "slide",
-          "name": "LC",
-          "disabled": true,
+        "tag_2": {
+          "type": "search_tag",
           "settings": {
-            "banner_layout": "hero-banner--full",
-            "color_scheme": "scheme-1",
-            "header_menu_text_color": "#ffffff",
-            "heading": "",
-            "subheading": "",
-            "subheading_link": "",
-            "text": "",
-            "bullet_text": "",
-            "show_stars_icon": true,
-            "ratings_text": "",
-            "html_code": "",
-            "custom_liquid": "",
-            "textarea": "",
-            "custom_css": "",
-            "scrolling_text": "",
-            "scroll_speed": 2,
-            "floating_richtext": "",
-            "floating_richtext_top": 10,
-            "floating_richtext_left": 10,
-            "floating_richtext_top_mobile": 10,
-            "floating_richtext_left_mobile": 10,
-            "button_link_1": "shopify://collections/nail-sets",
-            "button_link_1_type": "card",
-            "button_label_1": "",
-            "button_style_1": "button--filled",
-            "button_link_2": "/",
-            "button_label_2": "",
-            "button_style_2": "button--outlined",
-            "button_classes": "",
-            "border_radius": 50,
-            "enable_dynamic_buttons_position": false,
-            "buttons_top_desktop": 80,
-            "buttons_left_desktop": 50,
-            "buttons_top_mobile": 80,
-            "buttons_left_mobile": 50,
-            "content_width_desktop": 60,
-            "content_position": "center",
-            "content_alignment": "center",
-            "video": "shopify://files/videos/SMB-2025-SEP-EBF-WebsiteBanner-D-AU-v2.mp4",
-            "video_external": "",
-            "show_controls_on_video": false,
-            "enable_media_overlay_desktop": false,
-            "content_width_mobile": 100,
-            "content_position_mobile": "center",
-            "content_alignment_mobile": "center",
-            "video_mobile": "shopify://files/videos/SMB-2025-SEP-EBF-WebsiteBanner-M-AU-v2.mp4",
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "enable_media_overlay_mobile": false,
-            "enable_custom_font_size": false,
-            "heading_size_desktop": 30,
-            "heading_size_mobile": 24,
-            "subheading_size_desktop": 15,
-            "subheading_size_mobile": 14,
-            "text_size_desktop": 15,
-            "text_size_mobile": 14,
-            "btn_size_desktop": 15,
-            "btn_size_mobile": 14,
-            "scrolling_size_desktop": 24,
-            "scrolling_size_mobile": 22,
-            "floating_richtext_font_size": 14,
-            "floating_richtext_font_size_mobile": 14,
-            "enable_custom_colors": false,
-            "color_background": "",
-            "gradient_background": "",
-            "color_secondary_background": "",
-            "color_heading": "",
-            "color_foreground": "",
-            "color_secondary_text": "",
-            "color_border": "",
-            "color_stars": "",
-            "scrolling_text_color": "#000000",
-            "floating_richtext_color": "#000000",
-            "floating_richtext_bg": "rgba(0,0,0,0)",
-            "color_button_background": "",
-            "color_button_text": "",
-            "color_button_border": "",
-            "color_button_hover_background": "",
-            "color_button_hover_text": "",
-            "color_button_hover_border": "",
-            "color_secondary_button_background": "",
-            "color_secondary_button_text": "",
-            "color_secondary_button_border": "",
-            "color_secondary_button_hover_background": "",
-            "color_secondary_button_hover_text": "",
-            "color_secondary_button_hover_border": ""
+            "title": "Oversized Tees",
+            "tag_query": "Oversized"
           }
         },
-        "slide_rgVLCm": {
-          "type": "slide",
-          "disabled": true,
+        "tag_3": {
+          "type": "search_tag",
           "settings": {
-            "banner_layout": "hero-banner--full",
-            "color_scheme": "scheme-1",
-            "header_menu_text_color": "#ffffff",
-            "heading": "",
-            "subheading": "",
-            "subheading_link": "",
-            "text": "",
-            "bullet_text": "",
-            "show_stars_icon": true,
-            "ratings_text": "",
-            "html_code": "",
-            "custom_liquid": "",
-            "textarea": "",
-            "custom_css": "",
-            "scrolling_text": "",
-            "scroll_speed": 2,
-            "floating_richtext": "",
-            "floating_richtext_top": 10,
-            "floating_richtext_left": 10,
-            "floating_richtext_top_mobile": 10,
-            "floating_richtext_left_mobile": 10,
-            "button_link_1": "shopify://collections/new-arrivals",
-            "button_link_1_type": "card",
-            "button_label_1": "",
-            "button_style_1": "button--filled",
-            "button_link_2": "/",
-            "button_label_2": "",
-            "button_style_2": "button--outlined",
-            "button_classes": "",
-            "border_radius": 50,
-            "enable_dynamic_buttons_position": false,
-            "buttons_top_desktop": 80,
-            "buttons_left_desktop": 50,
-            "buttons_top_mobile": 80,
-            "buttons_left_mobile": 50,
-            "content_width_desktop": 60,
-            "content_position": "center",
-            "content_alignment": "center",
-            "video": "shopify://files/videos/SMB-2025-SEP-EBF-WebsiteBanner-D-AU (1).mp4",
-            "video_external": "",
-            "show_controls_on_video": false,
-            "enable_media_overlay_desktop": false,
-            "content_width_mobile": 100,
-            "content_position_mobile": "center",
-            "content_alignment_mobile": "center",
-            "video_mobile": "shopify://files/videos/BF-Website-Banner-Mobile.mp4",
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "enable_media_overlay_mobile": false,
-            "enable_custom_font_size": false,
-            "heading_size_desktop": 30,
-            "heading_size_mobile": 24,
-            "subheading_size_desktop": 15,
-            "subheading_size_mobile": 14,
-            "text_size_desktop": 15,
-            "text_size_mobile": 14,
-            "btn_size_desktop": 15,
-            "btn_size_mobile": 14,
-            "scrolling_size_desktop": 24,
-            "scrolling_size_mobile": 22,
-            "floating_richtext_font_size": 14,
-            "floating_richtext_font_size_mobile": 14,
-            "enable_custom_colors": false,
-            "color_background": "",
-            "gradient_background": "",
-            "color_secondary_background": "",
-            "color_heading": "",
-            "color_foreground": "",
-            "color_secondary_text": "",
-            "color_border": "",
-            "color_stars": "",
-            "scrolling_text_color": "#000000",
-            "floating_richtext_color": "#000000",
-            "floating_richtext_bg": "rgba(0,0,0,0)",
-            "color_button_background": "",
-            "color_button_text": "",
-            "color_button_border": "",
-            "color_button_hover_background": "",
-            "color_button_hover_text": "",
-            "color_button_hover_border": "",
-            "color_secondary_button_background": "",
-            "color_secondary_button_text": "",
-            "color_secondary_button_border": "",
-            "color_secondary_button_hover_background": "",
-            "color_secondary_button_hover_text": "",
-            "color_secondary_button_hover_border": ""
+            "title": "Winter Hoodies",
+            "tag_query": "Hoodie"
           }
         },
-        "slide_78NkN4": {
-          "type": "slide",
-          "disabled": true,
+        "tag_4": {
+          "type": "search_tag",
           "settings": {
-            "banner_layout": "hero-banner--full",
-            "color_scheme": "scheme-1",
-            "header_menu_text_color": "#ffffff",
-            "heading": "",
-            "subheading": "",
-            "subheading_link": "",
-            "text": "",
-            "bullet_text": "",
-            "show_stars_icon": true,
-            "ratings_text": "",
-            "html_code": "",
-            "custom_liquid": "",
-            "textarea": "",
-            "custom_css": "",
-            "scrolling_text": "",
-            "scroll_speed": 2,
-            "floating_richtext": "",
-            "floating_richtext_top": 10,
-            "floating_richtext_left": 10,
-            "floating_richtext_top_mobile": 10,
-            "floating_richtext_left_mobile": 10,
-            "button_link_1": "https://sistaco.com/collections/new-arrivals-1",
-            "button_link_1_type": "card",
-            "button_label_1": "",
-            "button_style_1": "button--filled",
-            "button_link_2": "/",
-            "button_label_2": "",
-            "button_style_2": "button--outlined",
-            "button_classes": "",
-            "border_radius": 50,
-            "enable_dynamic_buttons_position": false,
-            "buttons_top_desktop": 80,
-            "buttons_left_desktop": 50,
-            "buttons_top_mobile": 80,
-            "buttons_left_mobile": 50,
-            "content_width_desktop": 60,
-            "content_position": "center",
-            "content_alignment": "center",
-            "image": "shopify://shop_images/SMB-2025-AUG-ProductLaunch-WebsiteBanners-D.png",
-            "video_external": "",
-            "show_controls_on_video": false,
-            "enable_media_overlay_desktop": false,
-            "content_width_mobile": 100,
-            "content_position_mobile": "center",
-            "content_alignment_mobile": "center",
-            "image_mobile": "shopify://shop_images/SMB-2025-AUG-ProductLaunch-WebsiteBanners-M.png",
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "enable_media_overlay_mobile": false,
-            "enable_custom_font_size": false,
-            "heading_size_desktop": 30,
-            "heading_size_mobile": 24,
-            "subheading_size_desktop": 15,
-            "subheading_size_mobile": 14,
-            "text_size_desktop": 15,
-            "text_size_mobile": 14,
-            "btn_size_desktop": 15,
-            "btn_size_mobile": 14,
-            "scrolling_size_desktop": 24,
-            "scrolling_size_mobile": 22,
-            "floating_richtext_font_size": 14,
-            "floating_richtext_font_size_mobile": 14,
-            "enable_custom_colors": false,
-            "color_background": "",
-            "gradient_background": "",
-            "color_secondary_background": "",
-            "color_heading": "",
-            "color_foreground": "",
-            "color_secondary_text": "",
-            "color_border": "",
-            "color_stars": "",
-            "scrolling_text_color": "#000000",
-            "floating_richtext_color": "#000000",
-            "floating_richtext_bg": "rgba(0,0,0,0)",
-            "color_button_background": "",
-            "color_button_text": "",
-            "color_button_border": "",
-            "color_button_hover_background": "",
-            "color_button_hover_text": "",
-            "color_button_hover_border": "",
-            "color_secondary_button_background": "",
-            "color_secondary_button_text": "",
-            "color_secondary_button_border": "",
-            "color_secondary_button_hover_background": "",
-            "color_secondary_button_hover_text": "",
-            "color_secondary_button_hover_border": ""
+            "title": "Women's Co-ords",
+            "tag_query": "Co-ord"
           }
         },
-        "slide_gaUDLj": {
-          "type": "slide",
-          "disabled": true,
+        "tag_5": {
+          "type": "search_tag",
           "settings": {
-            "banner_layout": "hero-banner--full",
-            "color_scheme": "scheme-1",
-            "header_menu_text_color": "#ffffff",
-            "heading": "",
-            "subheading": "",
-            "subheading_link": "",
-            "text": "",
-            "bullet_text": "",
-            "show_stars_icon": true,
-            "ratings_text": "",
-            "html_code": "",
-            "custom_liquid": "",
-            "textarea": "",
-            "custom_css": "",
-            "scrolling_text": "",
-            "scroll_speed": 2,
-            "floating_richtext": "",
-            "floating_richtext_top": 10,
-            "floating_richtext_left": 10,
-            "floating_richtext_top_mobile": 10,
-            "floating_richtext_left_mobile": 10,
-            "button_link_1": "shopify://products/nail-sets-kit",
-            "button_link_1_type": "card",
-            "button_label_1": "",
-            "button_style_1": "button--filled",
-            "button_link_2": "/",
-            "button_label_2": "",
-            "button_style_2": "button--outlined",
-            "button_classes": "",
-            "border_radius": 50,
-            "enable_dynamic_buttons_position": false,
-            "buttons_top_desktop": 80,
-            "buttons_left_desktop": 50,
-            "buttons_top_mobile": 80,
-            "buttons_left_mobile": 50,
-            "content_width_desktop": 60,
-            "content_position": "center",
-            "content_alignment": "center",
-            "video": "shopify://files/videos/AU_desktop_1df0983b-1f8b-4ed2-83d6-9a851da65b2b.mp4",
-            "video_external": "",
-            "show_controls_on_video": false,
-            "enable_media_overlay_desktop": false,
-            "content_width_mobile": 100,
-            "content_position_mobile": "center",
-            "content_alignment_mobile": "center",
-            "video_mobile": "shopify://files/videos/AU_mobile_3f8319df-9789-4703-966b-ca45bbe8da32.mp4",
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "enable_media_overlay_mobile": false,
-            "enable_custom_font_size": false,
-            "heading_size_desktop": 30,
-            "heading_size_mobile": 24,
-            "subheading_size_desktop": 15,
-            "subheading_size_mobile": 14,
-            "text_size_desktop": 15,
-            "text_size_mobile": 14,
-            "btn_size_desktop": 15,
-            "btn_size_mobile": 14,
-            "scrolling_size_desktop": 24,
-            "scrolling_size_mobile": 22,
-            "floating_richtext_font_size": 14,
-            "floating_richtext_font_size_mobile": 14,
-            "enable_custom_colors": false,
-            "color_background": "",
-            "gradient_background": "",
-            "color_secondary_background": "",
-            "color_heading": "",
-            "color_foreground": "",
-            "color_secondary_text": "",
-            "color_border": "",
-            "color_stars": "",
-            "scrolling_text_color": "#000000",
-            "floating_richtext_color": "#000000",
-            "floating_richtext_bg": "rgba(0,0,0,0)",
-            "color_button_background": "",
-            "color_button_text": "",
-            "color_button_border": "",
-            "color_button_hover_background": "",
-            "color_button_hover_text": "",
-            "color_button_hover_border": "",
-            "color_secondary_button_background": "",
-            "color_secondary_button_text": "",
-            "color_secondary_button_border": "",
-            "color_secondary_button_hover_background": "",
-            "color_secondary_button_hover_text": "",
-            "color_secondary_button_hover_border": ""
+            "title": "Night Suits",
+            "tag_query": "Night Suit"
           }
         },
-        "slide_GMFEhi": {
+        "hero_slide_men": {
           "type": "slide",
-          "disabled": true,
           "settings": {
-            "banner_layout": "hero-banner--full",
-            "color_scheme": "scheme-1",
-            "header_menu_text_color": "#ffffff",
-            "heading": "",
-            "subheading": "",
-            "subheading_link": "",
-            "text": "",
-            "bullet_text": "",
-            "show_stars_icon": false,
-            "ratings_text": "",
-            "html_code": "",
-            "custom_liquid": "",
-            "textarea": "",
-            "custom_css": "p strong {\ncolor: #CBA078;\n}",
-            "scrolling_text": "",
-            "scroll_speed": 2,
-            "floating_richtext": "",
-            "floating_richtext_top": 10,
-            "floating_richtext_left": 10,
-            "floating_richtext_top_mobile": 10,
-            "floating_richtext_left_mobile": 10,
-            "button_link_1": "shopify://products/nail-sets-kit",
-            "button_link_1_type": "card",
-            "button_label_1": "",
-            "button_style_1": "button--filled",
-            "button_link_2": "/",
-            "button_label_2": "",
-            "button_style_2": "button--outlined",
-            "button_classes": "button--full",
-            "border_radius": 0,
-            "enable_dynamic_buttons_position": true,
-            "buttons_top_desktop": 68,
-            "buttons_left_desktop": 50,
-            "buttons_top_mobile": 85,
-            "buttons_left_mobile": 50,
-            "content_width_desktop": 58,
-            "content_position": "top-left",
-            "content_alignment": "center",
-            "video": "shopify://files/videos/AU_desktop.mp4",
-            "video_external": "",
-            "show_controls_on_video": false,
-            "enable_media_overlay_desktop": false,
-            "content_width_mobile": 100,
-            "content_position_mobile": "start",
-            "content_alignment_mobile": "center",
-            "video_mobile": "shopify://files/videos/AU_mobile.mp4",
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "enable_media_overlay_mobile": false,
-            "enable_custom_font_size": true,
-            "heading_size_desktop": 38,
-            "heading_size_mobile": 24,
-            "subheading_size_desktop": 15,
-            "subheading_size_mobile": 14,
-            "text_size_desktop": 24,
-            "text_size_mobile": 18,
-            "btn_size_desktop": 16,
-            "btn_size_mobile": 14,
-            "scrolling_size_desktop": 24,
-            "scrolling_size_mobile": 22,
-            "floating_richtext_font_size": 18,
-            "floating_richtext_font_size_mobile": 14,
-            "enable_custom_colors": true,
-            "color_background": "",
-            "gradient_background": "",
-            "color_secondary_background": "",
-            "color_heading": "",
-            "color_foreground": "",
-            "color_secondary_text": "",
-            "color_border": "",
-            "color_stars": "",
-            "scrolling_text_color": "#000000",
-            "floating_richtext_color": "#000000",
-            "floating_richtext_bg": "rgba(0,0,0,0)",
-            "color_button_background": "#cba078",
-            "color_button_text": "#000000",
-            "color_button_border": "#cba078",
-            "color_button_hover_background": "#cba078",
-            "color_button_hover_text": "#000000",
-            "color_button_hover_border": "#cba078",
-            "color_secondary_button_background": "",
-            "color_secondary_button_text": "",
-            "color_secondary_button_border": "",
-            "color_secondary_button_hover_background": "",
-            "color_secondary_button_hover_text": "",
-            "color_secondary_button_hover_border": ""
+            "fallback_image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/t\/25\/assets\/tfi-banner-men.jpg?v=1795860004",
+            "badge": "",
+            "link": "\/collections\/mens-oversized-t-shirts"
           }
         },
-        "slide_FfKwtL": {
+        "hero_slide_women": {
           "type": "slide",
-          "disabled": true,
           "settings": {
-            "banner_layout": "hero-banner--full",
-            "color_scheme": "scheme-2",
-            "header_menu_text_color": "#ffffff",
-            "heading": "<h1><strong>NEW!<br/>SUSTAINABLE</strong></h1><h1><strong>PRESS-ON NAILS</strong></h1>",
-            "subheading": "",
-            "subheading_link": "",
-            "text": "<p><strong>NOW </strong>with 3D Patterns & Textures + Special Cats Eye Magic</p>",
-            "bullet_text": "",
-            "show_stars_icon": false,
-            "ratings_text": "",
-            "html_code": "",
-            "custom_liquid": "",
-            "textarea": "",
-            "custom_css": ".hero__floating-richtext {\ntext-align: center;\nborder: 2px dashed #BD6B75;\n}",
-            "scrolling_text": "",
-            "scroll_speed": 8,
-            "floating_richtext": "+ <span><b>NEW</b></span> & Easy Press-On Nail Removal:<br><b>The Ease-Away Pen</b>",
-            "floating_richtext_top": 20,
-            "floating_richtext_left": 60,
-            "floating_richtext_top_mobile": 60,
-            "floating_richtext_left_mobile": 46,
-            "button_link_1": "shopify://collections/press-on-nails",
-            "button_link_1_type": "card",
-            "button_label_1": "<strong>SHOP NOW</strong>",
-            "button_style_1": "button--filled",
-            "button_link_2": "",
-            "button_label_2": "",
-            "button_style_2": "button--outlined",
-            "button_classes": "button--full",
-            "border_radius": 50,
-            "enable_dynamic_buttons_position": false,
-            "buttons_top_desktop": 80,
-            "buttons_left_desktop": 50,
-            "buttons_top_mobile": 80,
-            "buttons_left_mobile": 50,
-            "content_width_desktop": 34,
-            "content_position": "middle-left",
-            "content_alignment": "start",
-            "image": "shopify://shop_images/D.jpg",
-            "video_external": "",
-            "show_controls_on_video": false,
-            "enable_media_overlay_desktop": false,
-            "content_width_mobile": 100,
-            "content_position_mobile": "start",
-            "content_alignment_mobile": "center",
-            "image_mobile": "shopify://shop_images/M.jpg",
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "enable_media_overlay_mobile": false,
-            "enable_custom_font_size": true,
-            "heading_size_desktop": 38,
-            "heading_size_mobile": 24,
-            "subheading_size_desktop": 15,
-            "subheading_size_mobile": 14,
-            "text_size_desktop": 24,
-            "text_size_mobile": 14,
-            "btn_size_desktop": 16,
-            "btn_size_mobile": 14,
-            "scrolling_size_desktop": 24,
-            "scrolling_size_mobile": 22,
-            "floating_richtext_font_size": 18,
-            "floating_richtext_font_size_mobile": 12,
-            "enable_custom_colors": true,
-            "color_background": "",
-            "gradient_background": "",
-            "color_secondary_background": "",
-            "color_heading": "#000000",
-            "color_foreground": "",
-            "color_secondary_text": "",
-            "color_border": "",
-            "color_stars": "",
-            "scrolling_text_color": "#000000",
-            "floating_richtext_color": "#000000",
-            "floating_richtext_bg": "#fff0f0",
-            "color_button_background": "",
-            "color_button_text": "",
-            "color_button_border": "",
-            "color_button_hover_background": "",
-            "color_button_hover_text": "",
-            "color_button_hover_border": "",
-            "color_secondary_button_background": "",
-            "color_secondary_button_text": "",
-            "color_secondary_button_border": "",
-            "color_secondary_button_hover_background": "",
-            "color_secondary_button_hover_text": "",
-            "color_secondary_button_hover_border": ""
+            "fallback_image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/t\/25\/assets\/tfi-banner-women.jpg?v=1795860004",
+            "badge": "",
+            "link": "\/collections\/women-clothes"
           }
         },
-        "slide_N8ihjr": {
+        "hero_slide_kids": {
           "type": "slide",
-          "disabled": true,
           "settings": {
-            "banner_layout": "hero-banner--full",
-            "color_scheme": "scheme-2",
-            "header_menu_text_color": "#ffffff",
-            "heading": "<h1><strong>Say Goodbye to Nail Salons <br/>Save time and money</strong></h1>",
-            "subheading": "",
-            "subheading_link": "",
-            "text": "",
-            "bullet_text": "",
-            "show_stars_icon": false,
-            "ratings_text": "",
-            "html_code": "",
-            "custom_liquid": "",
-            "textarea": "",
-            "custom_css": ".hero__floating-richtext {\nfont-weight: 500;\ntext-align: center;\nline-height: 1.2;\n}\n.custom-logo {\nwidth: 50px;\n height: auto;\n object-fit: cover;\n border: 1px solid #a03f67;\nborder-radius: 50%;\naspect-ratio: 1 / 1;\n}\n.hero__floating-richtext em {\ncolor: #a03f67;\n}\n.hero__floating-richtext p {\nmargin-bottom: 0;\n}",
-            "scrolling_text": "LONG LASTING,HASSLE FREE REMOVAL,QUICK DRYING,NON-TOXIC",
-            "scroll_speed": 2,
-            "floating_richtext": "<div class=\"flex flex--nowrap flex--justify-center flex--center\" style=\"gap: 1rem;\">\n              <div>\n                <img class=\"custom-logo\" src=\"https://cdn.shopify.com/s/files/1/0756/1330/7189/files/Screen_Shot_2020-02-11_at_4.07.47_pm.png?v=1682602302\" alt=\"quote icon\" loading=\"lazy\" width=\"45\" height=\"45\">\n              </div>\n              <div>\n                <span class=\"flex\" style=\"gap: 0.5rem;\">\n                  <span><b>Shanon G.</b></span>\n                  <em>Verified Customer</em>\n                </span>\n              </div>\n            </div>\n<p>\"I am a full time mum and never thought I'd be able to get nice salon looking nails at home until I discovered Sistaco!\"</p>",
-            "floating_richtext_top": 20,
-            "floating_richtext_left": 10,
-            "floating_richtext_top_mobile": 40,
-            "floating_richtext_left_mobile": 0,
-            "button_link_1": "shopify://products/nail-sets-kit",
-            "button_link_1_type": "card",
-            "button_label_1": "<strong>SHOP NOW</strong>",
-            "button_style_1": "button--filled",
-            "button_link_2": "",
-            "button_label_2": "",
-            "button_style_2": "button--outlined",
-            "button_classes": "button--full",
-            "border_radius": 50,
-            "enable_dynamic_buttons_position": false,
-            "buttons_top_desktop": 80,
-            "buttons_left_desktop": 50,
-            "buttons_top_mobile": 80,
-            "buttons_left_mobile": 50,
-            "content_width_desktop": 52,
-            "content_position": "middle-right",
-            "content_alignment": "center",
-            "image": "shopify://shop_images/SMB-2023-July-WebsiteBanner-D.jpg",
-            "video_external": "",
-            "show_controls_on_video": false,
-            "enable_media_overlay_desktop": false,
-            "content_width_mobile": 100,
-            "content_position_mobile": "start",
-            "content_alignment_mobile": "center",
-            "image_mobile": "shopify://shop_images/SMB-2023-July-WebsiteBanner-M.jpg",
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "enable_media_overlay_mobile": false,
-            "enable_custom_font_size": true,
-            "heading_size_desktop": 38,
-            "heading_size_mobile": 28,
-            "subheading_size_desktop": 15,
-            "subheading_size_mobile": 14,
-            "text_size_desktop": 24,
-            "text_size_mobile": 18,
-            "btn_size_desktop": 16,
-            "btn_size_mobile": 16,
-            "scrolling_size_desktop": 24,
-            "scrolling_size_mobile": 22,
-            "floating_richtext_font_size": 16,
-            "floating_richtext_font_size_mobile": 10,
-            "enable_custom_colors": true,
-            "color_background": "",
-            "gradient_background": "",
-            "color_secondary_background": "",
-            "color_heading": "#000000",
-            "color_foreground": "",
-            "color_secondary_text": "",
-            "color_border": "",
-            "color_stars": "",
-            "scrolling_text_color": "#a03f67",
-            "floating_richtext_color": "#000000",
-            "floating_richtext_bg": "rgba(0,0,0,0)",
-            "color_button_background": "",
-            "color_button_text": "",
-            "color_button_border": "",
-            "color_button_hover_background": "",
-            "color_button_hover_text": "",
-            "color_button_hover_border": "",
-            "color_secondary_button_background": "",
-            "color_secondary_button_text": "",
-            "color_secondary_button_border": "",
-            "color_secondary_button_hover_background": "",
-            "color_secondary_button_hover_text": "",
-            "color_secondary_button_hover_border": ""
+            "fallback_image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/t\/25\/assets\/tfi-banner-kids.jpg?v=1795860004",
+            "badge": "",
+            "link": "\/collections\/kids-wear"
+          }
+        },
+        "hero_slide_coord": {
+          "type": "slide",
+          "settings": {
+            "fallback_image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/t\/25\/assets\/tfi-banner-coord.jpg?v=1795860004",
+            "badge": "",
+            "link": "\/collections\/womens-coord-sets"
+          }
+        },
+        "hero_slide_mix": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify:\/\/shop_images\/men-women-and-kids-collection-banner.png",
+            "fallback_image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/t\/25\/assets\/tfi-banner-mix.jpg?v=1795860004",
+            "badge": "",
+            "link": "\/collections\/all-collection"
           }
         }
       },
       "block_order": [
-        "slide_XNQA3d",
-        "slide_xHAxNd",
-        "slide_rgVLCm",
-        "slide_78NkN4",
-        "slide_gaUDLj",
-        "slide_GMFEhi",
-        "slide_FfKwtL",
-        "slide_N8ihjr"
+        "tag_1",
+        "tag_2",
+        "tag_3",
+        "tag_4",
+        "tag_5",
+        "hero_slide_men",
+        "hero_slide_women",
+        "hero_slide_kids",
+        "hero_slide_coord",
+        "hero_slide_mix"
       ],
-      "custom_css": [
-        "h1 {line-height: 1.4;}",
-        "@media (max-width: 749px) {.hero__button {width: 85%; } .hero__swiper-slide:first-of-type .button {padding-top: 1rem; padding-bottom: 1rem; }}",
-        "@media (min-width: 750px) {.hero__button {width: 350px; }}"
-      ],
-      "name": "t:sections.hero-banner.name",
       "settings": {
-        "enable_transparent_header": true,
-        "slider_adaptive_height": true,
-        "slider_height": 80,
-        "slideshow_autoplay_interval": 8,
-        "show_slideshow_navigation": true,
-        "slideshow_navigation_position": "hero__swiper-buttons--start",
-        "color_scheme_arrows": "",
-        "show_slideshow_pagination": true,
-        "slideshow_pagination_style": "style-1",
-        "floating_bar": false
+        "eyebrow": "DIRECT SURAT MILL · RETAIL & WHOLESALE",
+        "heading": "Heavyweight Tees & Hoodies,<br><span class=\"ital\">Direct from the Mill.<\/span>",
+        "lede": "240 GSM combed cotton oversized tees, polos & 350 GSM fleece at factory-direct prices. Single-piece COD & GST bulk orders.",
+        "enable_search": true,
+        "search_placeholder": "Search Polo, 240 GSM Oversized, Hoodies, Co-ord Sets...",
+        "portrait_image": "shopify:\/\/shop_images\/DnSJMq8g_5012a9b2d7944be9b0931c52f3d342c1.jpg",
+        "portrait_badge": "",
+        "portrait_link": "shopify:\/\/products\/mens-polo-collar-t-shirt-green-44283576",
+        "slide_2_image": "shopify:\/\/shop_images\/m-oversize-tshirt-divra-clothing-original-imahhfanzauxup6g_d04d2164-bfe8-4c2a-86ab-29219fd26ba7.jpg",
+        "slide_2_badge": "240 GSM Heavyweight Drop Shoulder",
+        "slide_2_link": "\/products\/mens-textured-waffle-self-design-oversized-t-shirt-dusty-rose-pink",
+        "slide_3_image": "shopify:\/\/shop_images\/s-hoodie-divra-clothing-original-imafz2kf3zse8vuu.jpg",
+        "slide_3_badge": "Winter Fleece & French Terry",
+        "slide_3_link": "\/products\/mens-fleece-hoodie-navy-blue",
+        "cta_primary_label": "Shop Bestsellers →",
+        "cta_primary_link": "\/collections\/all",
+        "cta_secondary_label": "Bulk & Custom Orders",
+        "cta_secondary_link": "\/pages\/bulk-quote"
       }
     },
-    "full_width_banner_9Gpmxk": {
-      "type": "full-width-banner",
-      "blocks": {
-        "heading_EVDxKU": {
-          "type": "heading",
-          "settings": {
-            "heading": "<p><strong>Say Goodbye to Nail Salons<br/>Save time and money</strong></p>",
-            "heading_size": "h3",
-            "heading_color": "",
-            "heading_font_size_desktop": 34,
-            "heading_font_size_mobile": 24
-          }
-        },
-        "scrolling_text_ek4JcE": {
-          "type": "scrolling_text",
-          "settings": {
-            "scrolling_text": "LONG LASTING,HASSLE FREE REMOVAL,QUICK DRYING,NON-TOXIC",
-            "text_color": "#a03f67",
-            "scroll_speed": 2,
-            "show_on": "both",
-            "scrolling_font_desktop": 24,
-            "scrolling_font_mobile": 22
-          }
-        },
-        "spacing_BDcEQz": {
-          "type": "spacing",
-          "settings": {
-            "desktop_spacing": 10,
-            "tablet_spacing": 10,
-            "mobile_spacing": 10
-          }
-        },
-        "buttons_KJmXT7": {
-          "type": "buttons",
-          "settings": {
-            "button_link_1": "shopify://collections/nail-powders",
-            "button_link_1_type": "button",
-            "button_label_1": "Shop Now",
-            "button_style_1": "button--filled",
-            "color_scheme_first_button": "scheme-2",
-            "button_link_2": "/",
-            "button_label_2": "",
-            "button_style_2": "button--outlined",
-            "color_scheme_second_button": "",
-            "button_font_weight": "700"
-          }
-        },
-        "subheading_etNPaq": {
-          "type": "subheading",
-          "disabled": true,
-          "settings": {
-            "subheading": "<p><strong>15,000+ 5 STAR REVIEWS<br/>⭐⭐⭐⭐⭐</strong></p>",
-            "link": "shopify://pages/reviews",
-            "color": "#00b67a"
-          }
-        },
-        "content_kKtkzR": {
-          "type": "content",
-          "disabled": true,
-          "settings": {
-            "content": "<p><em>“I am a full time mum and never thought I’d be able to get nice salon looking nails at home until I discovered Sistaco!”</em><br><br><strong>Shannon G.</strong><br><em style=\"color: #00b67a\">verified customer</em></p>"
-          }
-        }
-      },
-      "block_order": [
-        "heading_EVDxKU",
-        "scrolling_text_ek4JcE",
-        "spacing_BDcEQz",
-        "buttons_KJmXT7",
-        "subheading_etNPaq",
-        "content_kKtkzR"
-      ],
+    "hero_instiley": {
+      "type": "hero-instiley",
       "disabled": true,
-      "custom_css": [],
       "settings": {
-        "enable_transparent_header": false,
-        "banner_link": "",
-        "media_position": "background",
-        "overlay_opacity": 0,
-        "section_height": "auto",
-        "content_width": 90,
-        "content_position": "middle-right",
-        "content_alignment": "center",
-        "video_external": "",
-        "show_controls_on_video": false,
-        "aspect_ratio": "auto",
-        "section_height_mobile": "auto",
-        "content_width_mobile": 100,
-        "content_position_mobile": "start",
-        "content_alignment_mobile": "center",
-        "stack_on_mobile": true,
-        "video_external_mobile": "",
-        "show_controls_on_video_mobile": false,
-        "aspect_ratio_mobile": "auto",
-        "section_width": "max-w-full",
-        "color_scheme": "",
-        "color_scheme_for_content": "scheme-5",
-        "spacing_inner": "2",
-        "spacing_top": "0",
-        "spacing_bottom": "0"
+        "eyebrow": "DIRECT SURAT FACTORY MILL",
+        "heading": "tshirt factory india",
+        "body_text": "Direct Surat mill rates on 100% super combed bio-washed cotton, luxury 240 GSM oversized tees, polo t-shirts & co-ord sets. Express pan-India doorstep dispatch with GST invoice.",
+        "center_bg_color": "#fff1f2",
+        "center_text_color": "#111111",
+        "btn_1_text": "SHOP WOMEN",
+        "btn_1_link": "\/collections\/women-clothes",
+        "btn_2_text": "SHOP MEN",
+        "btn_2_link": "\/collections\/mens-oversized-t-shirts",
+        "btn_bg_color": "#111111",
+        "btn_text_color": "#ffffff",
+        "left_image": "shopify:\/\/shop_images\/81Iuo4QZQaL._SL1500.jpg",
+        "left_link": "\/collections\/women-clothes",
+        "right_image": "shopify:\/\/shop_images\/61SihnofXYL._SL1451.jpg",
+        "right_link": "\/collections\/mens-oversized-t-shirts",
+        "desktop_height": "640px"
       }
     },
-    "marquees_zFeQaY": {
-      "type": "marquees",
+    "creed": {
+      "type": "creed-banner",
+      "settings": {
+        "om_symbol": "",
+        "creed_text": "Zero middleman markups. 100% super combed cotton spun, bio-washed, and precision stitched at our factory — direct to your doorstep worldwide.",
+        "bg_color": "#a15b62",
+        "text_color": "#ffffff"
+      }
+    },
+    "realms": {
+      "type": "collection-realms",
       "blocks": {
-        "item_t6KULV": {
-          "type": "item",
+        "realm_polo": {
+          "type": "realm_card",
           "settings": {
-            "icon": "",
-            "title": "NON-TOXIC",
-            "link": ""
+            "collection": "polo-t-shirt",
+            "title": "Polo T-Shirts",
+            "description": "Heavyweight 240 GSM Bio-Washed Cotton",
+            "bullet_1": "240 GSM Luxury Bio-Washed Pique",
+            "bullet_2": "Anti-Roll Structured Collar & Cuffs",
+            "bullet_3": "Direct Factory Rates — Zero Markup",
+            "cta_label": "Shop Polos",
+            "image": "shopify:\/\/shop_images\/polo-t-shirts-for-men.png",
+            "fallback_image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/collections\/polo_d163bee2-ac2c-4f19-a914-769ddcfb94f3.png?v=1785854661",
+            "custom_link": "\/collections\/polo-t-shirt",
+            "is_banner": false,
+            "category_key": "polo"
           }
         },
-        "item_XrM7ib": {
-          "type": "item",
+        "realm_oversized": {
+          "type": "realm_card",
           "settings": {
-            "icon": "",
-            "title": "LONG LASTING",
-            "link": ""
+            "collection": "mens-oversized-t-shirts",
+            "title": "Oversized Streetwear",
+            "description": "Drop-Shoulder 240 GSM Boxy Silhouette",
+            "bullet_1": "Drop-Shoulder 240 GSM Boxy Cut",
+            "bullet_2": "100% Super-Combed Bio-Washed Cotton",
+            "bullet_3": "Pre-Shrunk & Colorfast Fabric",
+            "cta_label": "Shop Oversized",
+            "image": "shopify:\/\/shop_images\/oversized-and-waffle-t-shirts-collection-banner.png",
+            "fallback_image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/collections\/image_820eab2b-3d2f-4c35-9041-08807a8aa007.png?v=1788766137",
+            "custom_link": "\/collections\/mens-oversized-t-shirts",
+            "is_banner": false,
+            "category_key": "oversized"
           }
         },
-        "item_LKD9J3": {
-          "type": "item",
+        "realm_hoodies": {
+          "type": "realm_card",
           "settings": {
-            "icon": "",
-            "title": "HASSLE-FREE REMOVAL",
-            "link": ""
+            "collection": "mens-hoodies-sweatshirts",
+            "title": "Fleece Hoodies",
+            "description": "350 GSM Premium Brushed Winterwear",
+            "bullet_1": "350 GSM Heavyweight Brushed Fleece",
+            "bullet_2": "Double-Layered Thermal Hood",
+            "bullet_3": "Direct Factory Rates — Zero Markup",
+            "cta_label": "Shop Hoodies",
+            "image": "shopify:\/\/shop_images\/men-s-hoodies.png",
+            "fallback_image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/files\/713puIiLf2L._SL1500.jpg?v=1792643052",
+            "custom_link": "\/collections\/mens-hoodies-sweatshirts",
+            "is_banner": false,
+            "category_key": "hoodies"
           }
         },
-        "item_36HbQa": {
-          "type": "item",
+        "realm_women_tees": {
+          "type": "realm_card",
           "settings": {
-            "icon": "",
-            "title": "QUICK DRYING",
-            "link": ""
+            "collection": "womens-t-shirts",
+            "title": "Women's T-Shirts",
+            "description": "100% Super-Combed Tailored Tees",
+            "bullet_1": "100% Super-Combed Tailored Cotton",
+            "bullet_2": "Breathable Ultra-Soft Daily Wear",
+            "bullet_3": "Bio-Washed & Anti-Pilling Finish",
+            "cta_label": "Shop Women",
+            "image": "shopify:\/\/shop_images\/women-clothes.png",
+            "fallback_image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/files\/f61756ad62844fe9a3b04599c12b6cf1.jpg?v=1792650841",
+            "custom_link": "\/collections\/womens-t-shirts",
+            "is_banner": false,
+            "category_key": "women"
+          }
+        },
+        "realm_women_hoodies": {
+          "type": "realm_card",
+          "settings": {
+            "collection": "womens-hoodies-sweatshirts",
+            "title": "Women's Hoodies",
+            "description": "Soft Fleece Rhinestone & Minimalist Drops",
+            "bullet_1": "Soft Brushed Cotton-Rich Fleece",
+            "bullet_2": "Luxury Rhinestone & Minimalist Drops",
+            "bullet_3": "Direct Factory Rates — Zero Markup",
+            "cta_label": "Shop Hoodies",
+            "image": "shopify:\/\/shop_images\/women-s-hoodies-collection-banner.png",
+            "fallback_image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/files\/91DTY1hUdBL._SL1500.jpg?v=1789258277",
+            "custom_link": "\/collections\/womens-hoodies-sweatshirts",
+            "is_banner": false,
+            "category_key": "women"
+          }
+        },
+        "realm_coord": {
+          "type": "realm_card",
+          "settings": {
+            "collection": "womens-coord-sets",
+            "title": "Co-Ord Sets",
+            "description": "Chic Flared Trousers & Crop Sets",
+            "bullet_1": "Premium Ribbed Notch-Collar Fabric",
+            "bullet_2": "Relaxed Flared Trousers & Lounge Cut",
+            "bullet_3": "Direct Factory Rates — Zero Markup",
+            "cta_label": "Shop Co-Ords",
+            "image": "shopify:\/\/shop_images\/women-s-co-ord-sets-collection-banner.png",
+            "fallback_image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/files\/51VjZTFZiML._SL1500.jpg?v=1792298125",
+            "custom_link": "\/collections\/womens-coord-sets",
+            "is_banner": false,
+            "category_key": "coord"
+          }
+        },
+        "realm_sleepwear": {
+          "type": "realm_card",
+          "settings": {
+            "collection": "mens-night-suit-india",
+            "title": "Track Pants & Bottoms",
+            "description": "Comfortable Breathable Cotton Loungewear",
+            "bullet_1": "100% Pure Combed Cotton Pyjamas",
+            "bullet_2": "Elasticated Waist with Drawstrings",
+            "bullet_3": "Deep Utility Pockets & Daily Comfort",
+            "cta_label": "Shop Bottoms",
+            "image": "shopify:\/\/shop_images\/men-s-night-suits-collection-banner.png",
+            "fallback_image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/collections\/MC_COLLAR_11.png?v=1785762237",
+            "custom_link": "\/collections\/mens-night-suit-india",
+            "is_banner": false,
+            "category_key": "sleepwear"
+          }
+        },
+        "realm_custom": {
+          "type": "realm_card",
+          "settings": {
+            "collection": "custom-printed-t-shirts",
+            "title": "Custom Wholesale",
+            "description": "Direct Manufacturer Bulk Orders & Samples",
+            "bullet_1": "Low Minimum Order Quantity (MOQ)",
+            "bullet_2": "Custom Screen, DTF & Embroidery",
+            "bullet_3": "Official GST Invoicing & Door Delivery",
+            "cta_label": "Shop Wholesale",
+            "image": "shopify:\/\/shop_images\/custom-printed-t-shirts-collection-banner_e347aead-957f-4671-a573-ce2b1130cb4d.png",
+            "fallback_image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/collections\/custom-printed-t-shirts-collection-banner.png?v=1786945102",
+            "custom_link": "\/collections\/custom-printed-t-shirts",
+            "is_banner": false,
+            "category_key": "custom"
           }
         }
       },
       "block_order": [
-        "item_t6KULV",
-        "item_XrM7ib",
-        "item_LKD9J3",
-        "item_36HbQa"
+        "realm_polo",
+        "realm_oversized",
+        "realm_hoodies",
+        "realm_women_tees",
+        "realm_women_hoodies",
+        "realm_coord",
+        "realm_sleepwear",
+        "realm_custom"
       ],
-      "custom_css": [],
       "settings": {
-        "enable_animation": true,
-        "marquee_duration_rate": 1,
-        "marquee_font_size": 2,
-        "marquee_items_spacing": 4,
-        "color_scheme": "scheme-2",
-        "spacing_top": "0",
-        "spacing_bottom": "0"
+        "eyebrow": "FACTORY DIRECT APPAREL",
+        "heading": "Shop by Collection"
       }
     },
-    "mixed_text_XmaBzL": {
-      "type": "mixed-text",
+    "shankh_iconic_pieces_fzQ3Dj": {
+      "type": "shankh-iconic-pieces",
+      "name": "Women's Collection Slider",
+      "settings": {
+        "eyebrow": "350 GSM FLEECE & COMBED COTTON",
+        "heading": "Graphic Hoodies",
+        "collection": "womens-hoodies-sweatshirts"
+      }
+    },
+    "tabbed_collection": {
+      "type": "tabbed-collection",
       "blocks": {
-        "tile_36nmPx": {
-          "type": "tile",
+        "tab_all": {
+          "type": "category_tab",
           "settings": {
-            "text": "<h2>From Sydney To Your Doorstep,<br/><em><strong>Australia’s Easiest At Home Nail Set</strong></em></h2>"
+            "title": "ALL",
+            "category_key": "all",
+            "collection": "all-collection"
+          }
+        },
+        "tab_polo": {
+          "type": "category_tab",
+          "settings": {
+            "title": "POLO T-SHIRTS",
+            "category_key": "polo",
+            "collection": "polo-t-shirt"
+          }
+        },
+        "tab_oversized": {
+          "type": "category_tab",
+          "settings": {
+            "title": "OVERSIZED TEES",
+            "category_key": "oversized",
+            "collection": "mens-oversized-t-shirts"
+          }
+        },
+        "tab_hoodies": {
+          "type": "category_tab",
+          "settings": {
+            "title": "HOODIES",
+            "category_key": "hoodies",
+            "collection": "mens-hoodies-sweatshirts"
+          }
+        },
+        "tab_women": {
+          "type": "category_tab",
+          "settings": {
+            "title": "WOMEN",
+            "category_key": "women",
+            "collection": "women-clothes"
+          }
+        },
+        "tab_coord": {
+          "type": "category_tab",
+          "settings": {
+            "title": "CO-ORD SETS",
+            "category_key": "coord",
+            "collection": "womens-coord-sets"
+          }
+        },
+        "tab_sleepwear": {
+          "type": "category_tab",
+          "settings": {
+            "title": "NIGHT SUITS",
+            "category_key": "sleepwear",
+            "collection": "mens-night-suit-india"
+          }
+        },
+        "tab_custom": {
+          "type": "category_tab",
+          "settings": {
+            "title": "Gym & Activewear",
+            "category_key": "",
+            "collection": "gym-activewear"
           }
         }
       },
       "block_order": [
-        "tile_36nmPx"
+        "tab_all",
+        "tab_polo",
+        "tab_oversized",
+        "tab_hoodies",
+        "tab_women",
+        "tab_coord",
+        "tab_sleepwear",
+        "tab_custom"
       ],
       "settings": {
-        "content_width": 100,
-        "content_alignment": "align-center text-center justify-center",
-        "button_label": "",
-        "button_link": "",
-        "button_style": "button--outlined",
-        "section_width": "max-w-page",
-        "section_width_custom": 1200,
-        "color_scheme": "",
-        "spacing_top": "1",
-        "spacing_bottom": "1"
+        "eyebrow": "DIRECT FACTORY RATES · SINGLE PIECE & BULK",
+        "heading": "Bestselling T-Shirts, Polos &amp; Oversized Blanks"
       }
     },
-    "highlighted_product_4qbEGH": {
-      "type": "highlighted-product",
-      "blocks": {
-        "title_Vcik4K": {
-          "type": "title",
-          "settings": {
-            "spacing_bottom": "1"
-          }
-        },
-        "judge_me_reviews_preview_badge_homepage_czDUAH": {
-          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge_homepage/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "product": "nail-sets-kit"
-          }
-        },
-        "badge_3ERhdP": {
-          "type": "badge",
-          "disabled": true,
-          "settings": {
-            "spacing_bottom": "1",
-            "show_badges": true,
-            "show_badges_discount": true,
-            "show_badges_sold": true
-          }
-        },
-        "text_r86UxT": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "spacing_bottom": "1",
-            "heading": "",
-            "icon": "theme-check",
-            "link_to_resource": "vendor",
-            "text_before_link": false,
-            "heading_secondary": "",
-            "metafield_for_product_variant": "",
-            "show_block_content": true
-          }
-        },
-        "price_yXV83A": {
-          "type": "price",
-          "settings": {
-            "spacing_bottom": "1",
-            "show_price_tax_info": false,
-            "show_price_shipping_info": false,
-            "show_price_custom_info": ""
-          }
-        },
-        "divider_n69Trz": {
-          "type": "divider",
-          "settings": {
-            "spacing_bottom": "1"
-          }
-        },
-        "variant_picker_re8jT3": {
-          "type": "variant_picker",
-          "disabled": true,
-          "settings": {
-            "spacing_bottom": "1",
-            "title": "Variant picker",
-            "picker_type": "swatch",
-            "variant_options_with_thumbnails": "Color",
-            "size_guide_page": "",
-            "sizes_option": "Size"
-          }
-        },
-        "buy_buttons_yTtdgg": {
-          "type": "buy_buttons",
-          "disabled": true,
-          "settings": {
-            "spacing_bottom": "1",
-            "show_quantity": true,
-            "layout": "inline",
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": false
-          }
-        },
-        "richtext_6RQpP3": {
-          "type": "richtext",
-          "settings": {
-            "spacing_bottom": "0",
-            "text": "<p><strong>Simply Brush On, Advanced Mineral Formulation</strong></p>"
-          }
-        },
-        "richtext_cECFDV": {
-          "type": "richtext",
-          "settings": {
-            "spacing_bottom": "1",
-            "text": "<ul><li>Quick & easy application</li><li>Hassle-free removal</li><li>Quick drying</li><li>Non-Toxic</li><li>Long lasting</li><li>Less than $2 per Mani</li></ul>"
-          }
-        },
-        "variant_picker_sets_kyjiRL": {
-          "type": "variant_picker_sets",
-          "disabled": true,
-          "settings": {
-            "spacing_bottom": "3",
-            "select_colour_tip": "Click to Select Colour",
-            "select_colour_tip_drawer": "Click your colour below",
-            "upgrade_variant_content": "<strong>GET _COUNT_ MORE SHADES</strong> \\n& SAVE _SAVE_AMOUNT_",
-            "upgrade_button_label": "UPGRADE SET NOW",
-            "back_button_label": "Want 3 Colours Instead? <span style=\"text-decoration:underline\"><strong>Go Back.</strong></span>"
-          }
-        },
-        "button_BdgmpB": {
-          "type": "button",
-          "settings": {
-            "button_label": "CHOOSE COLOURS",
-            "button_link": "{{ section.settings.highlighted_product.url }}",
-            "button_style": "button--filled",
-            "button_classes": "",
-            "button_attributes": "data-choose-colour=\"true\""
-          }
-        },
-        "buy_buttons_sets_CCEMV4": {
-          "type": "buy_buttons_sets",
-          "disabled": true,
-          "settings": {
-            "spacing_bottom": "1",
-            "show_quantity": false,
-            "layout": "inline",
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": false,
-            "disabled_button_text": "Finish Selecting Colours"
-          }
-        }
-      },
-      "block_order": [
-        "title_Vcik4K",
-        "judge_me_reviews_preview_badge_homepage_czDUAH",
-        "badge_3ERhdP",
-        "text_r86UxT",
-        "price_yXV83A",
-        "divider_n69Trz",
-        "variant_picker_re8jT3",
-        "buy_buttons_yTtdgg",
-        "richtext_6RQpP3",
-        "richtext_cECFDV",
-        "variant_picker_sets_kyjiRL",
-        "button_BdgmpB",
-        "buy_buttons_sets_CCEMV4"
-      ],
-      "custom_css": [
-        "product-variant-selects {display: none;}",
-        ".button {display: table; margin: auto;}",
-        "@media (min-width: 750px) {.product-grid {align-items: center; }}",
-        "@media (min-width: 1200px) {.container {max-width: 1250px; }}"
-      ],
-      "settings": {
-        "highlighted_product": "nail-sets-kit",
-        "product_media_layout": "product__media-layout--full",
-        "product_media_layout_mobile": "product__media-layout--full--sm",
-        "product_media_aspect_ratio": "fit",
-        "product_media_object_fit": "contain",
-        "product_slider_auto_height": false,
-        "media_transparent_background": false,
-        "display_media_zoom": "none",
-        "product_media_with_thumbs": "none",
-        "product_media_thumbs_ratio": "auto",
-        "product_media_thumbs_object_fit": "cover",
-        "gallery_arrows_show_on": "desktop",
-        "display_media_gallery_pagination": "dots",
-        "media_gallery_info": "",
-        "metafield_as_seen_on": "",
-        "color_scheme_gallery": "",
-        "enable_sticky_info": false,
-        "media_grid_size": "medium",
-        "media_grid_position": "start",
-        "grid_gap": "2",
-        "spacing_grid": 1.2,
-        "grid_content_alignment": "start",
-        "section_width": "max-w-page",
-        "color_scheme": "scheme-1",
-        "spacing_top": "1",
-        "spacing_bottom": "1"
-      }
-    },
-    "image_banner_TyMqgC": {
-      "type": "image-banner",
+    "shankh_iconic_pieces_Fmgt34": {
+      "type": "shankh-iconic-pieces",
       "disabled": true,
-      "name": "Image banner",
+      "name": "Men's Luxury Bestsellers",
       "settings": {
-        "image": "shopify://shop_images/desktop_991eb207-e863-41f3-8225-2134b5de5990.png",
-        "image_mobile": "shopify://shop_images/mobile_6ff27169-b540-46bc-afe3-dea7398aa2c2.png",
-        "image_height": "adapt",
-        "image_height_custom_desktop": 380,
-        "image_height_custom_mobile": 380,
-        "link": "",
-        "content_alignment": "center",
-        "content_alignment_mobile": "center",
-        "show_text_box": false,
-        "section_width": "max-w-page",
-        "section_width_custom": 1200,
-        "spacing_top": "2",
-        "spacing_bottom": "2",
-        "color_scheme": "",
-        "color_background_overlay": "#000000",
-        "overlay_opacity": 0,
-        "enable_custom_colors": false,
-        "color_background": "",
-        "gradient_background": "",
-        "color_secondary_background": "",
-        "color_heading": "",
-        "color_foreground": "",
-        "color_secondary_text": "",
-        "color_border": "",
-        "color_button_background": "",
-        "color_button_text": "",
-        "color_button_border": "",
-        "color_button_hover_background": "",
-        "color_button_hover_text": "",
-        "color_button_hover_border": "",
-        "color_secondary_button_background": "",
-        "color_secondary_button_text": "",
-        "color_secondary_button_border": "",
-        "color_secondary_button_hover_background": "",
-        "color_secondary_button_hover_text": "",
-        "color_secondary_button_hover_border": "",
-        "color_card_background": "",
-        "color_card_heading": "",
-        "color_card_foreground": "",
-        "color_card_secondary_text": ""
+        "eyebrow": "HEAVYWEIGHT STREETWEAR FIT",
+        "heading": "Men Textured Waffle & Oversized T-Shirts (240 GSM)",
+        "collection": "mens-oversized-t-shirts"
       }
     },
-    "full_width_banner_RXUX6W": {
-      "type": "full-width-banner",
+    "shankh_iconic_pieces": {
+      "type": "shankh-iconic-pieces",
+      "disabled": true,
+      "name": "Women's Collection Slider",
+      "settings": {
+        "eyebrow": "350 GSM FLEECE & COMBED COTTON",
+        "heading": "Graphic Hoodies, Women's T-Shirts & Co-Ord Sets",
+        "collection": "womens-coord-sets"
+      }
+    },
+    "tfi_manufacturing_solutions": {
+      "type": "tfi-solutions-grid",
       "blocks": {
-        "heading_jnEFc9": {
-          "type": "heading",
-          "disabled": true,
+        "card_private_label": {
+          "type": "solution_card",
           "settings": {
-            "heading": "<p>SKIP 30+ TRIPS TO THE SALON<strong><br/></strong><em><strong>with one set</strong></em></p>",
-            "heading_size": "h2",
-            "heading_color": "",
-            "heading_font_size_desktop": 36,
-            "heading_font_size_mobile": 28
+            "image_url": "https:\/\/images.unsplash.com\/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80",
+            "badge": "★ Low 50 Pc MOQ",
+            "title": "PRIVATE LABEL & OEM",
+            "bullet_1": "Custom Woven & Heat-Transfer Labels",
+            "bullet_2": "Custom Barcoded Hangtags & Badging",
+            "bullet_3": "Streetwear Drop-Shoulder & Boxy Fits",
+            "bullet_4": "100% Brand Anonymity & White Labeling",
+            "link_text": "Explore Private Label →",
+            "link_url": "\/pages\/private-label-t-shirt-manufacturer"
+          }
+        },
+        "card_printing": {
+          "type": "solution_card",
+          "settings": {
+            "image_url": "https:\/\/images.unsplash.com\/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80",
+            "badge": "🎨 50+ Wash Durability",
+            "title": "PRINTING & EMBROIDERY",
+            "bullet_1": "High-Definition Stretchable DTF Transfers",
+            "bullet_2": "Plastisol & Water-Based Screen Printing",
+            "bullet_3": "Japanese Tajima 12-Needle 3D Embroidery",
+            "bullet_4": "High-Density 3D Puff & Silicone Prints",
+            "link_text": "View Printing Specs →",
+            "link_url": "\/collections\/custom-printed-t-shirts"
+          }
+        },
+        "card_bulk_prod": {
+          "type": "solution_card",
+          "settings": {
+            "image_url": "https:\/\/images.unsplash.com\/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80",
+            "badge": "🧵 100% Combed Cotton",
+            "title": "MILL BULK PRODUCTION",
+            "bullet_1": "180, 240, 260 GSM French Terry",
+            "bullet_2": "Heavyweight 380 GSM Winter Fleece",
+            "bullet_3": "In-Line 5-Stage AQL 2.5 Quality Check",
+            "bullet_4": "Fast 24–48h Dispatch on Mill Blanks",
+            "link_text": "Explore Fabric Guide →",
+            "link_url": "\/pages\/fabric-gsm-guide"
+          }
+        },
+        "card_packaging": {
+          "type": "solution_card",
+          "settings": {
+            "image_url": "https:\/\/images.unsplash.com\/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80",
+            "badge": "✈️ Express Air Logistics",
+            "title": "PACKAGING & LOGISTICS",
+            "bullet_1": "Custom Frosted Branded Zipper Bags",
+            "bullet_2": "EAN\/UPC Barcode & Retail SKU Tagging",
+            "bullet_3": "Express Air Cargo to USA, UK & UAE (3–6 Days)",
+            "bullet_4": "Official IEC Invoicing & DDP Customs",
+            "link_text": "Get Wholesale Quote →",
+            "link_url": "\/pages\/bulk-orders"
           }
         }
       },
       "block_order": [
-        "heading_jnEFc9"
-      ],
-      "settings": {
-        "enable_transparent_header": false,
-        "banner_link": "",
-        "media_position": "background",
-        "overlay_opacity": 0,
-        "section_height": "auto",
-        "content_width": 40,
-        "content_position": "center",
-        "content_alignment": "center",
-        "video": "shopify://files/videos/nail_video.mp4",
-        "video_external": "",
-        "show_controls_on_video": false,
-        "aspect_ratio": "1/1",
-        "section_height_mobile": "auto",
-        "content_width_mobile": 30,
-        "content_position_mobile": "center",
-        "content_alignment_mobile": "center",
-        "stack_on_mobile": true,
-        "video_external_mobile": "",
-        "show_controls_on_video_mobile": false,
-        "aspect_ratio_mobile": "auto",
-        "section_width": "max-w-narrow",
-        "color_scheme": "scheme-1",
-        "color_scheme_for_content": "scheme-6",
-        "spacing_inner": "2",
-        "spacing_top": "1",
-        "spacing_bottom": "1"
-      }
-    },
-    "testimonials_6DKCQp": {
-      "type": "USPs",
-      "blocks": {
-        "testimonial_UPEbQ4": {
-          "type": "USP",
-          "settings": {
-            "author": "<p><strong>QUICK & EASY TO<br/>APPLY OR REMOVE</strong></p>",
-            "quote": "<p>Simple to apply, no skills<br/>required, flawless nails in<br/>minutes.</p>",
-            "usp_svg": "<svg width=\"100\" height=\"100\" viewbox=\"0 0 300 300\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M149.674 187.922C138.162 187.922 127.056 182.395 120.103 173.252C114.477 165.854 112.591 157.341 112.591 148.251V125.035C112.591 116.92 113.137 109.244 117.237 101.952C129.296 80.4739 159.36 76.5592 176.479 94.3345C183.445 101.567 186.745 110.962 186.765 120.875C186.778 128.253 186.765 135.625 186.765 143.003C186.765 152.04 186.718 160.639 182.118 168.833C175.532 180.557 163.127 187.77 149.674 187.922C144.528 187.982 144.515 195.944 149.674 195.884C163.407 195.732 176.472 189.541 184.998 178.772C191.851 170.12 194.757 159.896 194.757 148.994V123.376C194.757 113.225 193.004 103.531 187.171 94.9516C171.459 71.8549 137.775 68.2322 117.83 88.0843C109.224 96.6502 104.631 108.255 104.591 120.317C104.565 128.353 104.591 136.394 104.591 144.429C104.591 155.623 105.651 166.245 112.177 175.84C120.563 188.161 134.662 195.884 149.674 195.884C154.821 195.884 154.827 187.922 149.674 187.922Z\" fill=\"#D38C88\"></path>\n<path d=\"M188.744 125.785C197.85 132.566 204.99 141.954 208.776 152.65C211.922 161.535 212.356 170.485 212.356 179.788C212.356 184.91 220.355 184.917 220.355 179.788C220.355 169.152 219.728 158.754 215.815 148.716C211.109 136.653 203.156 126.641 192.784 118.911C188.664 115.839 184.671 122.746 188.744 125.785Z\" fill=\"#D38C88\"></path>\n<path d=\"M89.9993 246.152C89.9993 233.651 89.9993 221.151 89.9993 208.65C89.9993 195.506 89.3194 182.157 90.1527 169.026C91.1592 153.161 98.272 138.962 110.324 128.572C114.224 125.208 108.544 119.601 104.665 122.939C93.839 132.274 86.2863 144.821 83.4799 158.841C82.0867 165.794 82 172.748 82 179.781C82 196.734 82 213.68 82 230.632C82 235.808 82 240.976 82 246.152C82 251.327 89.9993 251.281 89.9993 246.152Z\" fill=\"#D38C88\"></path>\n<path d=\"M235.994 218.968C235.827 227.076 230.908 234.527 223.128 237.327C215.349 240.127 206.583 237.792 201.283 231.521C189.644 217.754 202.37 196.243 220.122 199.766C229.381 201.604 235.807 209.679 236 218.968C236.08 222.803 242.08 222.816 242 218.968C241.78 208.279 235.287 198.751 225.148 194.995C215.049 191.253 203.256 194.551 196.49 202.858C189.804 211.072 188.864 222.849 194.291 231.973C199.717 241.096 210.696 245.939 221.268 244.009C233.341 241.799 241.753 230.951 241.993 218.968C242.073 215.126 236.074 215.126 235.994 218.968Z\" fill=\"#D38C88\"></path>\n<path d=\"M204.01 222.205C205.736 224.017 207.463 225.822 209.19 227.633C210.343 228.84 212.263 228.701 213.429 227.633C217.975 223.493 222.528 219.352 227.075 215.212C229.928 212.611 225.675 208.398 222.835 210.992C218.289 215.132 213.736 219.273 209.19 223.413H213.429C211.703 221.602 209.976 219.797 208.25 217.986C205.583 215.192 201.35 219.419 204.01 222.205Z\" fill=\"#D38C88\"></path>\n<path d=\"M143.815 36.8481V58.5979C143.815 63.7201 151.814 63.7268 151.814 58.5979V36.8481C151.814 31.7258 143.815 31.7192 143.815 36.8481Z\" fill=\"#D38C88\"></path>\n<path d=\"M187.444 50.4039C182.292 55.5329 177.145 60.6551 171.992 65.784C168.346 69.4134 174.006 75.0466 177.652 71.4172C182.805 66.2883 187.951 61.166 193.104 56.0371C196.75 52.4077 191.091 46.7746 187.444 50.4039Z\" fill=\"#D38C88\"></path>\n<path d=\"M103.405 56.0371C108.558 61.166 113.704 66.2883 118.857 71.4172C122.503 75.0466 128.163 69.4134 124.516 65.784C119.363 60.6551 114.217 55.5329 109.064 50.4039C105.418 46.7746 99.7584 52.4077 103.405 56.0371Z\" fill=\"#D38C88\"></path>\n</svg>",
-            "color_scheme": "scheme-7"
-          }
-        },
-        "testimonial_Bye8wj": {
-          "type": "USP",
-          "settings": {
-            "author": "<p><strong>ADVANCED LONG WEARING<br/>MINERAL FORMULATION</strong></p>",
-            "quote": "<p>Our durable formulation<br/>can provide up to 2+<br/>weeks wear.</p>",
-            "usp_svg": "<svg width=\"100\" height=\"100\" viewbox=\"0 0 300 300\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M224.649 165.243C218.374 194.917 195.749 219.08 166.184 226.605C136.619 234.13 105.164 223.771 85.5408 200.719C65.9179 177.668 61.4435 144.966 73.4399 117.686C85.4362 90.4056 111.827 71.918 141.28 70.1133C176.723 67.9357 209.978 89.8015 221.78 123.286C223.685 128.686 232.343 126.359 230.423 120.907C218.837 88.0191 189.048 64.4828 154.18 61.3431C119.311 58.2034 88.4241 74.9906 71.0047 103.143C53.4883 131.452 53.675 168.569 71.5276 196.677C89.4399 224.889 122.747 241.244 156.107 237.448C193.896 233.153 225.418 204.858 233.299 167.615C234.486 161.999 225.851 159.598 224.656 165.236L224.649 165.243Z\" fill=\"#D38C88\"></path>\n<path d=\"M142.042 88.3471V151.998C142.042 157.756 151.005 157.763 151.005 151.998V88.3471C151.005 82.5898 142.042 82.5824 142.042 88.3471Z\" fill=\"#D38C88\"></path>\n<path d=\"M112.656 156.48H146.523C152.29 156.48 152.297 147.531 146.523 147.531H112.656C106.889 147.531 106.882 156.48 112.656 156.48Z\" fill=\"#D38C88\"></path>\n<path d=\"M241 105.619L228.974 146.569L201.381 113.42L223.693 115.933L241 105.619Z\" fill=\"#D38C88\"></path>\n</svg>",
-            "color_scheme": "scheme-7"
-          }
-        },
-        "testimonial_9XJH9B": {
-          "type": "USP",
-          "settings": {
-            "author": "<p><strong>SAVE MONEY</strong></p>",
-            "quote": "<p>With 30+ Manis per pot<br/>you’ll be saving<br/>thousands a year.</p>",
-            "usp_svg": "<svg width=\"100\" height=\"100\" viewbox=\"0 0 300 300\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g clip-path=\"url(#clip0_56_184)\">\n<path d=\"M145.974 58.3946V83.2308C145.974 89.08 155.019 89.0876 155.019 83.2308V58.3946C155.019 52.5454 145.974 52.5379 145.974 58.3946Z\" fill=\"#D38C88\"></path>\n<path d=\"M145.974 220.769V245.605C145.974 251.454 155.019 251.462 155.019 245.605V220.769C155.019 214.92 145.974 214.912 145.974 220.769Z\" fill=\"#D38C88\"></path>\n<path d=\"M243.628 147.45C235.389 147.45 227.158 147.45 218.919 147.45C213.099 147.45 213.092 156.542 218.919 156.542C227.158 156.542 235.389 156.542 243.628 156.542C249.447 156.542 249.455 147.45 243.628 147.45Z\" fill=\"#D38C88\"></path>\n<path d=\"M82.0739 147.45C73.8349 147.45 65.6034 147.45 57.3644 147.45C51.5451 147.45 51.5375 156.542 57.3644 156.542C65.6034 156.542 73.8349 156.542 82.0739 156.542C87.8932 156.542 87.9007 147.45 82.0739 147.45Z\" fill=\"#D38C88\"></path>\n<path d=\"M219.552 214.973C213.725 209.116 207.906 203.267 202.079 197.411C197.956 193.266 191.556 199.699 195.679 203.843C201.506 209.7 207.325 215.549 213.152 221.406C217.275 225.55 223.675 219.118 219.552 214.973Z\" fill=\"#D38C88\"></path>\n<path d=\"M105.314 100.157C99.4867 94.3 93.6674 88.4509 87.8406 82.5941C83.7173 78.4497 77.3175 84.8823 81.4408 89.0267C87.2677 94.8834 93.087 100.733 98.9138 106.589C103.037 110.734 109.437 104.301 105.314 100.157Z\" fill=\"#D38C88\"></path>\n<path d=\"M87.8406 221.406C93.6674 215.549 99.4867 209.7 105.314 203.843C109.437 199.699 103.037 193.266 98.9138 197.411C93.087 203.267 87.2677 209.116 81.4408 214.973C77.3175 219.118 83.7173 225.55 87.8406 221.406Z\" fill=\"#D38C88\"></path>\n<path d=\"M202.079 106.582C207.906 100.725 213.725 94.8761 219.552 89.0194C223.675 84.8749 217.275 78.4424 213.152 82.5868C207.325 88.4435 201.506 94.2927 195.679 100.149C191.556 104.294 197.956 110.726 202.079 106.582Z\" fill=\"#D38C88\"></path>\n<path d=\"M172.613 178.257C170.939 181.31 168.474 183.856 165.233 185.887C161.984 187.925 158.094 189.076 153.557 189.364V195.047C153.557 196.615 152.29 197.888 150.73 197.888C149.169 197.888 147.903 196.615 147.903 195.047V189.364C141.549 188.804 136.385 186.75 132.405 183.204C130.272 181.303 128.696 179.128 127.686 176.673C126.314 173.347 128.734 169.68 132.322 169.68H132.646C134.734 169.68 136.513 171.059 137.214 173.029C137.772 174.613 138.631 176.06 139.785 177.363C141.707 179.537 144.405 180.909 147.903 181.469V155.148C143.222 153.959 139.453 152.724 136.589 151.466C133.724 150.201 131.282 148.238 129.254 145.571C127.226 142.904 126.216 139.328 126.216 134.835C126.216 129.153 128.191 124.448 132.134 120.728C136.076 117.007 141.33 114.939 147.896 114.515V108.62C147.896 107.052 149.162 105.779 150.722 105.779C152.283 105.779 153.549 107.052 153.549 108.62V114.515C159.481 115.007 164.268 116.916 167.901 120.25C169.763 121.963 171.226 123.94 172.281 126.183C173.826 129.471 171.361 133.252 167.743 133.252C165.715 133.252 163.951 131.994 163.13 130.13C162.572 128.872 161.788 127.683 160.778 126.569C158.961 124.569 156.549 123.251 153.549 122.622V148.306C158.155 149.504 161.909 150.708 164.811 151.936C167.705 153.163 170.155 155.11 172.145 157.777C174.135 160.444 175.13 164.058 175.13 168.619C175.13 171.991 174.294 175.196 172.62 178.249L172.613 178.257ZM138.993 142.2C141.021 144.026 143.983 145.533 147.896 146.723V122.402C144.262 122.75 141.368 123.925 139.204 125.925C137.041 127.925 135.955 130.714 135.955 134.297C135.955 137.881 136.965 140.366 138.993 142.192V142.2ZM162.399 177.461C164.524 175.143 165.595 172.377 165.595 169.142C165.595 165.702 164.547 163.051 162.451 161.194C160.356 159.338 157.386 157.845 153.549 156.717V181.56C157.318 181.136 160.265 179.772 162.399 177.454V177.461Z\" fill=\"#D38C88\"></path>\n</g>\n<defs>\n<clippath id=\"clip0_56_184\">\n<rect width=\"195\" height=\"196\" fill=\"white\" transform=\"translate(53 54)\"></rect>\n</clippath>\n</defs>\n</svg>",
-            "color_scheme": "scheme-7"
-          }
-        },
-        "testimonial_CWJpb4": {
-          "type": "USP",
-          "settings": {
-            "author": "<p><strong>ENDLESS CREATIVITY</strong></p>",
-            "quote": "<p>Over 100+ shades to mix,<br/>match and blend to create<br/>something totally unique.</p>",
-            "usp_svg": "<svg width=\"100\" height=\"100\" viewbox=\"0 0 300 300\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g clip-path=\"url(#clip0_56_199)\">\n<path d=\"M147.063 147.057C140.747 153.941 133.883 160.408 126.777 166.467C120.993 171.402 114.933 176.067 108.36 179.921C103.228 182.93 97.5067 185.807 91.4255 185.661C73.6114 185.238 59.3227 169.912 58.3046 152.437C57.2726 134.726 69.1232 117.791 86.9928 114.734C96.8487 113.05 105.513 117.729 113.471 123.073C122.205 128.938 130.08 136.015 137.595 143.349C141.425 147.092 147.313 141.214 143.476 137.464C135.933 130.109 128.003 123.08 119.359 117.043C111.608 111.643 102.445 106.257 92.7345 106.014C72.3924 105.501 54.4536 121.555 50.7828 141.214C46.9526 161.711 57.4457 182.985 76.9775 190.978C84.7764 194.166 93.6003 195.061 101.635 192.267C109.669 189.474 116.256 185.1 122.725 180.275C133.578 172.179 143.773 162.918 152.937 152.936C156.552 148.998 150.686 143.099 147.056 147.051L147.063 147.057Z\" fill=\"#DA9390\"></path>\n<path d=\"M152.937 152.943C159.253 146.059 166.117 139.592 173.223 133.533C179.007 128.598 185.067 123.933 191.64 120.079C196.772 117.07 202.493 114.194 208.575 114.339C226.389 114.762 240.677 130.088 241.696 147.564C242.714 165.039 230.877 182.209 213.007 185.266C203.068 186.964 194.3 182.209 186.293 176.802C177.559 170.91 169.684 163.798 162.176 156.436C158.353 152.686 152.473 158.564 156.296 162.322C163.825 169.711 171.755 176.761 180.399 182.826C188.205 188.302 197.451 193.764 207.259 194.007C227.608 194.513 245.547 178.473 249.224 158.807C252.902 139.141 242.561 117.036 223.03 109.043C215.231 105.855 206.407 104.96 198.372 107.754C190.338 110.547 183.751 114.921 177.282 119.746C166.429 127.842 156.234 137.103 147.07 147.085C143.455 151.023 149.321 156.922 152.951 152.97L152.937 152.943Z\" fill=\"#DA9390\"></path>\n</g>\n<defs>\n<clippath id=\"clip0_56_199\">\n<rect width=\"200\" height=\"88\" fill=\"white\" transform=\"translate(50 106)\"></rect>\n</clippath>\n</defs>\n</svg>",
-            "color_scheme": "scheme-7"
-          }
-        }
-      },
-      "block_order": [
-        "testimonial_UPEbQ4",
-        "testimonial_Bye8wj",
-        "testimonial_9XJH9B",
-        "testimonial_CWJpb4"
-      ],
-      "custom_css": [
-        ".usp__content {line-height: 1.2;}",
-        "@media (max-width: 749px) {.usp__author {font-size: 14px; } .usp__quote {font-size: 12px; }}"
-      ],
-      "settings": {
-        "heading": "<p>⭐⭐⭐⭐⭐<strong><br/>Rated 4.89/5 stars <br/>Over 300k Happy Customers</strong></p>",
-        "heading_size": "h2",
-        "subheading": "",
-        "layout": "horizontal-w-media",
-        "enable_slider": false,
-        "desktop_columns": "2",
-        "slider_autoplay": 3,
-        "image": "shopify://shop_images/FFC06C93-8B1E-4EFE-8EB7-A7F58BDA7C8A_1_201_a.jpg",
-        "image_position": "image-start",
-        "mobile_image_position": "image-start",
-        "image_aspect_ratio": "auto",
-        "media_show_on": "desktop",
-        "spacing_inner": "0",
-        "section_width": "max-w-page",
-        "color_scheme": "scheme-7",
-        "content_background": "rgba(0,0,0,0)",
-        "spacing_top": "1",
-        "spacing_bottom": "1"
-      }
-    },
-    "full_width_banner_cdcWyb": {
-      "type": "full-width-banner",
-      "blocks": {
-        "subheading_3tPwTE": {
-          "type": "subheading",
-          "disabled": true,
-          "settings": {
-            "subheading": "<p>Enter a subheading for your full width image</p>",
-            "link": "",
-            "color": "#000000"
-          }
-        },
-        "heading_NRhAkm": {
-          "type": "heading",
-          "disabled": true,
-          "settings": {
-            "heading": "<p>Headline!</p>",
-            "heading_size": "h3",
-            "heading_color": ""
-          }
-        },
-        "buttons_z4wi6E": {
-          "type": "buttons",
-          "disabled": true,
-          "settings": {
-            "button_link_1": "/",
-            "button_link_1_type": "button",
-            "button_label_1": "",
-            "button_style_1": "button--outlined",
-            "color_scheme_first_button": "",
-            "button_link_2": "/",
-            "button_label_2": "",
-            "button_style_2": "button--outlined",
-            "color_scheme_second_button": "",
-            "button_font_weight": "400"
-          }
-        }
-      },
-      "block_order": [
-        "subheading_3tPwTE",
-        "heading_NRhAkm",
-        "buttons_z4wi6E"
-      ],
-      "name": "t:sections.full-width-banner.name",
-      "settings": {
-        "enable_transparent_header": false,
-        "banner_link": "shopify://products/nail-sets-kit",
-        "media_position": "background",
-        "overlay_opacity": 0.8,
-        "section_height": "auto",
-        "content_width": 40,
-        "content_position": "center",
-        "content_alignment": "center",
-        "image": "shopify://shop_images/Recall-Banner-3-V1.png",
-        "show_controls_on_video": false,
-        "aspect_ratio": "auto",
-        "section_height_mobile": "auto",
-        "content_width_mobile": 100,
-        "content_position_mobile": "center",
-        "content_alignment_mobile": "center",
-        "stack_on_mobile": false,
-        "image_mobile": "shopify://shop_images/Recall-Banner-3-V5.png",
-        "show_controls_on_video_mobile": false,
-        "aspect_ratio_mobile": "auto",
-        "section_width": "max-w-full",
-        "color_scheme": "",
-        "color_scheme_for_content": "",
-        "spacing_inner": "2",
-        "spacing_top": "2",
-        "spacing_bottom": "2"
-      }
-    },
-    "featured_products_kkjRYx": {
-      "type": "featured-products",
-      "blocks": {
-        "collection_8QEMYK": {
-          "type": "collection",
-          "settings": {
-            "title": "New Powders",
-            "collection": "",
-            "products": [
-              "rosegold-holographic",
-              "luminous-red",
-              "guava",
-              "twilight-metallic"
-            ],
-            "vendor": "",
-            "collection_of_products": "",
-            "show_unavailable_products": false,
-            "card_text_heading": "",
-            "card_text_button_label": "",
-            "card_text_button_style": "button--filled",
-            "card_text_button_link": "",
-            "content_position": "center",
-            "content_alignment": "center"
-          }
-        },
-        "collection_tBQxBw": {
-          "type": "collection",
-          "settings": {
-            "title": "Essentials",
-            "collection": "",
-            "products": [
-              "the-pedestal",
-              "base-and-top-coat-duo",
-              "sistaco-fine-lines-golden-glint",
-              "jasmine-nail-elixir"
-            ],
-            "vendor": "",
-            "collection_of_products": "",
-            "show_unavailable_products": false,
-            "card_text_heading": "",
-            "card_text_button_label": "",
-            "card_text_button_style": "button--outlined",
-            "card_text_button_link": "",
-            "content_position": "center",
-            "content_alignment": "center"
-          }
-        }
-      },
-      "block_order": [
-        "collection_8QEMYK",
-        "collection_tBQxBw"
-      ],
-      "custom_css": [
-        "@media (max-width: 749px) {h2 em {font-size: 30px; }}"
-      ],
-      "settings": {
-        "layout": "layout-2",
-        "heading": "<em><strong>Best Sellers</strong></em>",
-        "heading_size": "h2",
-        "subheading": "",
-        "button_label": "",
-        "button_link": "",
-        "button_style": "button--filled",
-        "max_products": 4,
-        "enable_slider": false,
-        "slide_mobile": true,
-        "enable_slideshow_overflow": false,
-        "show_navigation_arrows": true,
-        "slideshow_autoplay_interval": 0,
-        "tab_button_style": "button--text",
-        "section_width": "max-w-page",
-        "color_scheme": "scheme-8",
-        "spacing_top": "4",
-        "spacing_bottom": "4"
-      }
-    },
-    "full_width_banner_TPchwj": {
-      "type": "full-width-banner",
-      "custom_css": [
-        ".highlighted-text {font-size: 24px; line-height: 1.2;}",
-        ".banner__bubble {border: none; font-size: 12px;}",
-        ".h4 em strong {font-size: 30px;}",
-        "@media (max-width: 749px) {.h4 em strong {font-size: 24px; } .highlighted-text {font-size: 14px; position: absolute; top: auto; bottom: -20px; left: 0; border-radius: 0; text-align: center; }}"
-      ],
-      "settings": {
-        "enable_transparent_header": false,
-        "banner_link": "https://sistaco.com/pages/non-toxic",
-        "media_position": "background",
-        "overlay_opacity": 0,
-        "section_height": "auto",
-        "content_width": 40,
-        "content_position": "middle-left",
-        "content_alignment": "start",
-        "image": "shopify://shop_images/SMB-2025-HomePageBanner-NonToxic-D.png",
-        "video_external": "",
-        "show_controls_on_video": false,
-        "aspect_ratio": "auto",
-        "section_height_mobile": "auto",
-        "content_width_mobile": 100,
-        "content_position_mobile": "start",
-        "content_alignment_mobile": "start",
-        "stack_on_mobile": true,
-        "image_mobile": "shopify://shop_images/SMB-2025-HomePageBanner-NonToxic-M.png",
-        "video_external_mobile": "",
-        "show_controls_on_video_mobile": false,
-        "aspect_ratio_mobile": "auto",
-        "section_width": "max-w-full",
-        "color_scheme": "",
-        "color_scheme_for_content": "",
-        "spacing_inner": "2",
-        "spacing_top": "2",
-        "spacing_bottom": "0"
-      }
-    },
-    "customer_reviews_carousel_WxMiEe": {
-      "type": "customer-reviews-carousel",
-      "blocks": {
-        "review_9rkK6V": {
-          "type": "review",
-          "settings": {
-            "image": "shopify://shop_images/Salmon-Aliya_Feit_1_1.png",
-            "name": "Aliya Feit",
-            "location": "Verified Customer",
-            "title": "<h3><strong>“Quick & no dry time”</strong></h3>",
-            "text": "<p>First time using Sistaco! Can't believe how quick it was and no dry time! Def have some things to improve on but I'm happy with it! Nail polish never lasts on my nails so I'm curious to see how long this will! Update: after the weekend (day 4 of mani), still going strong! Looks great. No chips, and I love how it feels like my natural nails. My regular polish would never last this long!</p>"
-          }
-        },
-        "review_6WmMRT": {
-          "type": "review",
-          "settings": {
-            "image": "shopify://shop_images/Glazed_Plum-Patricia_Hamblin_1.png",
-            "name": "Patricia Hamblin",
-            "location": "Verified Customer",
-            "title": "<h3><strong>“Saving me heaps”</strong></h3>",
-            "text": "<p>Last 3+ years I’ve been visiting nail salons. Costing a fortune. Also playing a toll on my nails. My nails were never strong & split low when I tried to grow them. That is why I opted for salon nails. I saw an advertisement for Sistaco on Facebook & thought I’d give them ago. I started using Sistaco about 3 months ago. Nails were very short & weak. Finally I have them at a length I like, they are stronger. Loving the colours I have. </p>"
-          }
-        },
-        "review_b3Bg3X": {
-          "type": "review",
-          "settings": {
-            "image": "shopify://shop_images/377575566_3539935159593111_6829197216689652771_n.png",
-            "name": "Joan Doll",
-            "location": "Verified Customers",
-            "title": "<h3><strong>“Can’t stop looking at them”</strong></h3>",
-            "text": "<p>I love this product so much, have never had pretty nails till now in all my 74 years. I am encouraged by so many people on Sistaco Collective group with all these beautiful long talons so here’s hoping in time they will be long and strong, until then I am happy enjoying all the beautiful colours and just can’t stop looking at them. My colour is Platinum by the way. I enjoy seeing the lovely happy faces so here is my contribution warts and all. 🌹💐🌸</p>"
-          }
-        },
-        "review_4Vdydd": {
-          "type": "review",
-          "settings": {
-            "image": "shopify://shop_images/isfb3z-2.png",
-            "name": "Jody Bumgardner",
-            "location": "Verified Customer",
-            "title": "<h3><strong>“Nails are growing & getting stronger”</strong></h3>",
-            "text": "<p>I am loving this product so much! As a former nail biter/picker, I usually kept the sns/dip nails because that was the only way my fragile nails wouldn’t break. I have been using Sistaco for about 2 months and I haven’t had a single nail break. It is amazing! It is saving us money, my nails are growing and getting stronger, and it is so quick and easy! </p>"
-          }
-        },
-        "review_hGqYGR": {
-          "type": "review",
-          "settings": {
-            "image": "shopify://shop_images/GJrDxZ-2.png",
-            "name": "Clare Grant",
-            "location": "Verified Customer",
-            "title": "<h3><strong>“3 Weeks”</strong></h3>",
-            "text": "<p>I have only just started using this product and just wanted to say how impressed I am. It's been 3 weeks since last done and it definitely has been put through the test with owning a horse and my busy hands on lifestyle.  My nails have been the strongest they have ever been and never kept this length before. I would vouch for this product to anyone.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "review_9rkK6V",
-        "review_6WmMRT",
-        "review_b3Bg3X",
-        "review_4Vdydd",
-        "review_hGqYGR"
-      ],
-      "custom_css": [
-        "@media (max-width: 749px) {h2 em {font-size: 30px; }}"
-      ],
-      "name": "Customer Reviews Carousel",
-      "settings": {
-        "show_arrows": true,
-        "show_dots": false,
-        "loop": true,
-        "slides_per_view": 3,
-        "heading": "<em><strong>Let Our Customers Speak For Us</strong></em>",
-        "heading_size": "h2",
-        "summary": "",
-        "text_alignment": "center",
-        "section_width": "max-w-page",
-        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
-        "reviews_color_scheme": "scheme-26ade68b-6a4e-4adf-ad94-e037ecef9b82",
-        "spacing_top": "1",
-        "spacing_bottom": "0"
-      }
-    },
-    "testimonials_UPh7ta": {
-      "type": "testimonials",
-      "blocks": {
-        "testimonial_LLc3aA": {
-          "type": "testimonial",
-          "settings": {
-            "author": "Aliya Feit",
-            "quote": "<p>“First time using Sistaco! <strong>Can't believe how quick it was and no dry time!</strong> Def have some things to improve on but I'm happy with it! Nail polish never lasts on my nails so I'm curious to see how long this will! Update: after the weekend (day 4 of mani), still going strong! Looks great. No chips, and I love how it feels like my natural nails. My regular polish would never last this long!”</p>",
-            "rating_score": 5,
-            "color_scheme": "scheme-7"
-          }
-        },
-        "testimonial_994EtV": {
-          "type": "testimonial",
-          "settings": {
-            "author": "Patricia Hamblin",
-            "quote": "<p>“Loving your products & <strong>saving me heaps</strong>.<br/>Last 3+ years I’ve been visiting nail salons. Costing a fortune. Also playing a toll on my nails. My nails were never strong & split low when I tried to grow them. That is why I opted for salon nails. I saw an advertisement for Sistaco on Facebook & thought I’d give them ago. I started using Sistaco about 3 months ago. Nails were very short & weak. Finally I have them at a length I like, they are stronger. Loving the colours I have.”</p>",
-            "rating_score": 5,
-            "color_scheme": "scheme-7"
-          }
-        },
-        "testimonial_Fz6VYi": {
-          "type": "testimonial",
-          "settings": {
-            "author": "Joan Doll",
-            "quote": "<p>“I love this product so much, have never had pretty nails till now in all my 74 years. I am encouraged by so many people on Sistaco Collective group with all these beautiful long talons so here’s hoping in time they will be long and strong, until then I am happy enjoying all the beautiful colours and just <strong>can’t stop looking at them</strong>. I enjoy seeing the lovely happy faces so here is my contribution warts and all. 🌹💐🌸”</p>",
-            "rating_score": 5,
-            "color_scheme": "scheme-7"
-          }
-        },
-        "testimonial_BAedpb": {
-          "type": "testimonial",
-          "settings": {
-            "author": "Jody Bumgardner",
-            "quote": "<p>“I am loving this product so much! As a former nail biter/picker, I usually kept the sns/dip nails because that was the only way my fragile nails wouldn’t break. I have been using Sistaco for about 2 months and I haven’t had a single nail break. It is amazing! It is saving us money, <strong>my nails are growing and getting stronger</strong>, and it is so quick and easy! ”</p>",
-            "rating_score": 5,
-            "color_scheme": "scheme-7"
-          }
-        },
-        "testimonial_B8c9WW": {
-          "type": "testimonial",
-          "settings": {
-            "author": "Clare Grant",
-            "quote": "<p>“I have only just started using this product and just wanted to say how impressed I am. <strong>It's been 3 weeks</strong> since last done and it definitely has been put through the test with owning a horse and my busy hands on lifestyle.  My nails have been the strongest they have ever been and never kept this length before. I would vouch for this product to anyone.”</p>",
-            "rating_score": 5,
-            "color_scheme": "scheme-7"
-          }
-        }
-      },
-      "block_order": [
-        "testimonial_LLc3aA",
-        "testimonial_994EtV",
-        "testimonial_Fz6VYi",
-        "testimonial_BAedpb",
-        "testimonial_B8c9WW"
+        "card_private_label",
+        "card_printing",
+        "card_bulk_prod",
+        "card_packaging"
       ],
       "disabled": true,
       "settings": {
-        "heading": "<em><strong>Let Our Customers Speak</strong></em>",
-        "heading_size": "h2",
-        "subheading": "",
-        "rating_icon": "star",
-        "layout": "horizontal-w-media",
-        "slides_per_view": 1,
-        "slider_autoplay": 5.5,
-        "image_position": "image-start",
-        "image_position_mobile": "image-end",
-        "image_aspect_ratio": "3/4",
-        "media_show_on": "both",
-        "spacing_inner": "2",
-        "section_width": "max-w-full",
-        "color_scheme": "scheme-d79322e8-73cd-43a6-90f2-6051ff439691",
-        "spacing_top": "0",
-        "spacing_bottom": "0"
+        "badge": "🏭 FULL-STACK APPAREL SOLUTIONS · DIRECT FROM MANUFACTURER",
+        "heading": "OUR MANUFACTURING SOLUTIONS",
+        "subheading": "Comprehensive B2B production, custom decoration, and global export logistics engineered for modern clothing labels.",
+        "show_actions": true,
+        "whatsapp_text": "CHAT ON WHATSAPP FACTORY FLOOR",
+        "whatsapp_number": "918320610394",
+        "quote_text": "REQUEST B2B FACTORY QUOTE",
+        "quote_url": "\/pages\/bulk-orders"
       }
     },
-    "dual_tiles_RbVAKk": {
-      "type": "dual-tiles",
-      "blocks": {
-        "tile_3tiqdT": {
-          "type": "tile",
-          "settings": {
-            "show_on": "both",
-            "color_scheme": "scheme-1",
-            "custom_background_color": "#FFEFEF",
-            "heading": "<p><strong>The </strong><em><strong>Sista’s</strong></em><strong> Project!</strong></p>",
-            "heading_size": "h2",
-            "text": "<p>We believe every woman and girl is born with great potential but not all women have the same opportunities. Sistaco is committed to giving women in Nepal experiencing poverty the tools and resources they need to build a better life for themselves, their families and communities.</p>",
-            "button_label": "OUR VISION",
-            "button_link": "shopify://pages/about-us",
-            "button_style": "button--filled",
-            "product": "",
-            "product_width": 24,
-            "show_other_elements_with_product": true,
-            "aspect_ratio": "auto",
-            "vertical_position": "stretch",
-            "content_position": "justify-center",
-            "content_alignment": "text-center align-center",
-            "product_position": "0",
-            "video_external": "",
-            "show_controls_on_video": false,
-            "aspect_ratio_mobile": "auto",
-            "content_alignment_mobile": "text-center--mobile align-center--mobile",
-            "content_position_mobile": "justify-center--mobile",
-            "product_position_mobile": "0",
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "spacing_inner": "3"
-          }
-        },
-        "tile_gFRa3j": {
-          "type": "tile",
-          "settings": {
-            "show_on": "both",
-            "color_scheme": "scheme-5",
-            "custom_background_color": "",
-            "heading": "",
-            "heading_size": "h3",
-            "text": "",
-            "button_label": "",
-            "button_link": "shopify://pages/about-us",
-            "button_style": "button--filled",
-            "product": "",
-            "product_width": 24,
-            "show_other_elements_with_product": true,
-            "aspect_ratio": "auto",
-            "vertical_position": "stretch",
-            "content_position": "justify-center",
-            "content_alignment": "text-center align-center",
-            "product_position": "0",
-            "image": "shopify://shop_images/Background_8.png",
-            "video_external": "",
-            "show_controls_on_video": false,
-            "aspect_ratio_mobile": "auto",
-            "content_alignment_mobile": "text-center--mobile align-center--mobile",
-            "content_position_mobile": "justify-center--mobile",
-            "product_position_mobile": "0",
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "spacing_inner": "3"
-          }
-        }
-      },
-      "block_order": [
-        "tile_3tiqdT",
-        "tile_gFRa3j"
-      ],
-      "custom_css": [
-        "p {margin: 0;}"
-      ],
-      "name": "The Sista's Project",
-      "settings": {
-        "section_layout": "seperated",
-        "block_size": "half",
-        "block_order_mobile": false,
-        "heading": "",
-        "heading_size": "h3",
-        "heading_alignment": "start",
-        "color_scheme": "",
-        "section_width": "max-w-page",
-        "spacing_top": "4",
-        "spacing_bottom": "2"
-      }
-    },
-    "image_banner_7Mqcak": {
-      "type": "image-banner",
+    "shankh_test_comparison": {
+      "type": "shankh-test-comparison",
       "disabled": true,
-      "name": "Image banner",
       "settings": {
-        "image": "shopify://shop_images/SMB-2025-AUG-Advent_Calendar-Banner-D.jpg",
-        "image_mobile": "shopify://shop_images/SMB-2025-AUG-Advent_Calendar-Banner-M.jpg",
-        "image_height": "adapt",
-        "image_height_custom_desktop": 380,
-        "image_height_custom_mobile": 380,
-        "link": "shopify://products/sistaco-christmas-collection-1",
-        "content_alignment": "center",
-        "content_alignment_mobile": "center",
-        "show_text_box": false,
-        "section_width": "max-w-page",
-        "section_width_custom": 1200,
-        "spacing_top": "2",
-        "spacing_bottom": "2",
-        "color_scheme": "",
-        "color_background_overlay": "#000000",
-        "overlay_opacity": 0,
-        "enable_custom_colors": false,
-        "color_background": "",
-        "gradient_background": "",
-        "color_secondary_background": "",
-        "color_heading": "",
-        "color_foreground": "",
-        "color_secondary_text": "",
-        "color_border": "",
-        "color_button_background": "",
-        "color_button_text": "",
-        "color_button_border": "",
-        "color_button_hover_background": "",
-        "color_button_hover_text": "",
-        "color_button_hover_border": "",
-        "color_secondary_button_background": "",
-        "color_secondary_button_text": "",
-        "color_secondary_button_border": "",
-        "color_secondary_button_hover_background": "",
-        "color_secondary_button_hover_text": "",
-        "color_secondary_button_hover_border": "",
-        "color_card_background": "",
-        "color_card_heading": "",
-        "color_card_foreground": "",
-        "color_card_secondary_text": ""
+        "heading": "Direct Factory Advantage: Fabric GSM & Mill Quality",
+        "label_before": "Ordinary Blend",
+        "label_after": "100% Super Combed Cotton (Surat Mill)",
+        "q1_title": "100% Super Combed Cotton",
+        "q1_desc": "Long-staple Indian combed cotton. Zero synthetic fillers, zero skin irritation.",
+        "q2_title": "Honest 180 to 350 GSM Knit",
+        "q2_desc": "Verified 180 GSM, 240 GSM heavy drops & 350+ GSM Loopback French Terry fleece.",
+        "q3_title": "Anti-Pilling Bio-Washed Finish",
+        "q3_desc": "Double enzyme bio-wash for ultra-soft peach feel and zero shrinkage.",
+        "q4_title": "Direct Surat Factory Rates",
+        "q4_desc": "Zero middleman retail markup. Direct Surat factory rates with official GST tax invoice."
       }
     },
-    "highlighted_product_Dr3Kjc": {
-      "type": "highlighted-product",
+    "responsibility_journey": {
+      "type": "responsibility-journey",
       "blocks": {
-        "title_HbgHcp": {
-          "type": "title",
+        "step_1": {
+          "type": "journey_step",
           "settings": {
-            "spacing_bottom": "1"
+            "step_number": "Step 1",
+            "title": "Pure Combed Cotton Selection",
+            "description": "Selected premium long-staple Indian cotton spun into uniform yarns.",
+            "card_title": "Indian Long-Staple Cotton",
+            "card_description": "Pure breathable fibers selected for maximum durability and strength.",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/files\/f61756ad62844fe9a3b04599c12b6cf1.jpg?v=1792650841"
           }
         },
-        "preorder_xaxXVz": {
-          "type": "preorder",
+        "step_2": {
+          "type": "journey_step",
           "settings": {
-            "spacing_bottom": "1"
+            "step_number": "Step 2",
+            "title": "High-Gauge Knitting & Bio-Washing",
+            "description": "Lycra ribs, pique knit and fleece loopback.",
+            "card_title": "Eco-Friendly Enzyme Wash",
+            "card_description": "Eliminates surface fuzz for soft handfeel and zero shrinkage.",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/files\/713puIiLf2L._SL1500.jpg?v=1792643052"
           }
         },
-        "judge_me_reviews_preview_badge_homepage_FEiBNm": {
-          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge_homepage/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "step_3": {
+          "type": "journey_step",
           "settings": {
-            "product": "sistaco-christmas-collection-1"
+            "step_number": "Step 3",
+            "title": "Surat Factory Precision Stitching",
+            "description": "Double-needle stitched hems and taped necklines.",
+            "card_title": "Surat Mill Precision Floor",
+            "card_description": "High-tensile thread and structured drop shoulder cuts.",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/files\/xxl-oversize-tshirt-divra-clothing-original-imahhfanuuz4ear2_496b51ef-73bb-4174-bc08-56c6f791e83f.jpg?v=1788759755"
           }
         },
-        "badge_jjCEpa": {
-          "type": "badge",
-          "disabled": true,
+        "step_5": {
+          "type": "journey_step",
           "settings": {
-            "spacing_bottom": "1",
-            "show_badges": true,
-            "show_badges_discount": true,
-            "show_badges_sold": true
-          }
-        },
-        "text_FFwQcg": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "spacing_bottom": "1",
-            "heading": "",
-            "icon": "theme-check",
-            "link_to_resource": "vendor",
-            "text_before_link": false,
-            "heading_secondary": "",
-            "metafield_for_product_variant": "",
-            "show_block_content": true
-          }
-        },
-        "price_68gP7J": {
-          "type": "price",
-          "settings": {
-            "spacing_bottom": "1",
-            "show_price_tax_info": false,
-            "show_price_shipping_info": false,
-            "show_price_custom_info": ""
-          }
-        },
-        "divider_ezNHe4": {
-          "type": "divider",
-          "settings": {
-            "spacing_bottom": "1"
-          }
-        },
-        "description_AANMk8": {
-          "type": "description",
-          "settings": {
-            "spacing_bottom": "1",
-            "behaviour": "plain",
-            "heading": "",
-            "text_truncate": 3,
-            "icon": "theme-box",
-            "metafield_for_product_variant": "",
-            "show_block_content": true
-          }
-        },
-        "variant_picker_EfCiy8": {
-          "type": "variant_picker",
-          "settings": {
-            "spacing_bottom": "1",
-            "title": "Variant picker",
-            "picker_type": "swatch",
-            "variant_options_with_thumbnails": "Color",
-            "size_guide_page": "",
-            "sizes_option": "Size"
-          }
-        },
-        "buy_buttons_7tn7yf": {
-          "type": "buy_buttons",
-          "settings": {
-            "spacing_bottom": "1",
-            "show_quantity": false,
-            "layout": "inline",
-            "show_dynamic_checkout": false,
-            "show_gift_card_recipient": false
-          }
-        },
-        "buy_buttons_sets_xKcACT": {
-          "type": "buy_buttons_sets",
-          "disabled": true,
-          "settings": {
-            "spacing_bottom": "1",
-            "show_quantity": false,
-            "layout": "inline",
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": false,
-            "disabled_button_text": "Finish Selecting Colours"
+            "step_number": "Step 4",
+            "title": "Express Dispatch & B2B GST Invoicing",
+            "description": "Every order packed and dispatched with official GST invoice.",
+            "card_title": "Door-to-Door All-India Delivery",
+            "card_description": "Dispatched across India with fast courier tracking.",
+            "image_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/collections\/MC_COLLAR_11.png?v=1785762237"
           }
         }
       },
       "block_order": [
-        "title_HbgHcp",
-        "preorder_xaxXVz",
-        "judge_me_reviews_preview_badge_homepage_FEiBNm",
-        "badge_jjCEpa",
-        "text_FFwQcg",
-        "price_68gP7J",
-        "divider_ezNHe4",
-        "description_AANMk8",
-        "variant_picker_EfCiy8",
-        "buy_buttons_7tn7yf",
-        "buy_buttons_sets_xKcACT"
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_5"
       ],
       "disabled": true,
-      "custom_css": [
-        "@media (min-width: 750px) {.product-form__buttons[data-display-dynamics=\"false\"][data-display-quantity=\"false\"] .product-form__submit {grid-column: span 8 / span 10; } .product-grid {align-items: center; }}",
-        "@media (min-width: 1200px) {.container {max-width: 1250px; }}"
-      ],
       "settings": {
-        "highlighted_product": "sistaco-christmas-collection-1",
-        "product_media_layout": "product__media-layout--full",
-        "product_media_layout_mobile": "product__media-layout--full--sm",
-        "product_media_aspect_ratio": "fit",
-        "product_media_object_fit": "contain",
-        "product_slider_auto_height": false,
-        "media_transparent_background": false,
-        "display_media_zoom": "none",
-        "product_media_with_thumbs": "none",
-        "product_media_thumbs_ratio": "auto",
-        "product_media_thumbs_object_fit": "cover",
-        "gallery_arrows_show_on": "desktop",
-        "display_media_gallery_pagination": "dots",
-        "media_gallery_info": "",
-        "metafield_as_seen_on": "",
-        "color_scheme_gallery": "",
-        "enable_sticky_info": true,
-        "media_grid_size": "medium",
-        "media_grid_position": "start",
-        "grid_gap": "2",
-        "spacing_grid": 1.2,
-        "grid_content_alignment": "start",
-        "section_width": "max-w-page",
-        "color_scheme": "scheme-1",
-        "spacing_top": "1",
-        "spacing_bottom": "1"
+        "eyebrow": "SURAT VERTICAL MANUFACTURING MILL",
+        "heading": "From Raw Cotton Yarn to <span class=\"ital\" style=\"color:var(--brass)\">Finished Apparel<\/span>",
+        "subtitle": "Knitting, precision bio-washing, computerized Tajima embroidery, and laser cutting under one roof in Surat, Gujarat.",
+        "bg_color": "#121212"
       }
     },
-    "social_media_testimonials_PXkehJ": {
-      "type": "social-media-testimonials",
+    "tfi_video_slider_UpQX88": {
+      "type": "tfi-video-slider",
       "blocks": {
-        "testimonial_jE6QgK": {
-          "type": "testimonial",
+        "video_adani_corporate_fabric_process": {
+          "type": "video",
           "settings": {
-            "testimonial_image": "shopify://shop_images/57.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "direct_video_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/t\/22\/assets\/adani_brand_fabric_process.mp4?v=1789464108",
+            "video_title": "Adani Corporate Apparel — From Mill Fabric to Finished Uniform",
+            "video_text_field": "<p>Your brand starts long before the final product. It starts with the fabric. The process. The detail. Direct Surat mill production for Adani corporate teams.<\/p>",
+            "selectvideo_product": "mens-lacosta-polo-t-shirt-black",
+            "custom_button_url": "https:\/\/wa.me\/918320610394?text=Hi%20Tshirt%20Factory%20India%2C%20I%20want%20to%20inquire%20about%20Adani-grade%20corporate%20apparel%20and%20uniforms.",
+            "custom_button_label": "Order Adani-Grade Corporate Apparel →"
           }
         },
-        "testimonial_GjmYML": {
-          "type": "testimonial",
+        "video_elevate_corporate_milestone": {
+          "type": "video",
           "settings": {
-            "testimonial_image": "shopify://shop_images/54.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "direct_video_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0269\/9726\/0336\/t\/22\/assets\/elevate_corporate_milestone.mp4?v=1789482776",
+            "video_title": "Elevate Your Brand Identity — High-Impact Corporate Milestone Apparel",
+            "video_text_field": "<p>Custom engineered corporate polo shirts, event tees & high-density embroidered apparel for corporate milestones, annual meets & enterprise teams.<\/p>",
+            "selectvideo_product": "mens-lacosta-polo-t-shirt-black",
+            "custom_button_url": "https:\/\/wa.me\/918320610394?text=Hi%20Tshirt%20Factory%20India%2C%20I%20want%20to%20order%20High-Impact%20Corporate%20Milestone%20Apparel.",
+            "custom_button_label": "Order Corporate Milestone Apparel →"
           }
         },
-        "testimonial_GwhdEY": {
-          "type": "testimonial",
+        "video_geraz_yellow_polo": {
+          "type": "video",
           "settings": {
-            "testimonial_image": "shopify://shop_images/53.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "direct_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/36a583aef6e24dee94a64ba5802f617f\/36a583aef6e24dee94a64ba5802f617f.SD-480p-0.9Mbps-94118990.mp4",
+            "video_title": "GERAZ Service Brand Polo T-Shirts — High-Contrast Gold Edition",
+            "video_text_field": "<p>Vibrant marigold yellow corporate service polo t-shirts with GERAZ enterprise brand badges. Reinforced knit collars & heavy-duty industrial wash durability.<\/p>",
+            "selectvideo_product": "mens-lacosta-polo-t-shirt-mustard-yellow",
+            "custom_button_url": "https:\/\/wa.me\/918320610394?text=Hi%20TFI,%20I%20want%20to%20order%20GERAZ%20Service%20Brand%20Polo%20T-Shirts.",
+            "custom_button_label": "Explore Service Polos →"
           }
         },
-        "testimonial_Vy6UfX": {
-          "type": "testimonial",
+        "video_balaji_corporate": {
+          "type": "video",
           "settings": {
-            "testimonial_image": "shopify://shop_images/56.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "direct_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/8aa54b1b51644307a3f9cc64ee4c438c\/8aa54b1b51644307a3f9cc64ee4c438c.SD-480p-0.9Mbps-94118896.mp4",
+            "video_title": "Balaji Brand Corporate Uniform T-Shirts — High-Precision Branding",
+            "video_text_field": "<p>Official corporate branding batch for Balaji with precision-printed enterprise logos on heavyweight, wrinkle-resistant uniform t-shirts manufactured in Surat.<\/p>",
+            "selectvideo_product": "mandarin-collar-t-shirt-tee-for-men-navy-blue",
+            "custom_button_url": "https:\/\/wa.me\/918320610394?text=Hi%20TFI,%20I%20want%20to%20order%20corporate%20uniform%20t-shirts.",
+            "custom_button_label": "Get Corporate Quote →"
           }
         },
-        "testimonial_ePGwi7": {
-          "type": "testimonial",
+        "video_one_team_polo": {
+          "type": "video",
           "settings": {
-            "testimonial_image": "shopify://shop_images/52.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "direct_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/e205d5f73ed44a95bc1c4d2aae8bdbe5\/e205d5f73ed44a95bc1c4d2aae8bdbe5.SD-480p-0.9Mbps-94118858.mp4",
+            "video_title": "One Team, One Dream — Corporate & Event Polo T-Shirts",
+            "video_text_field": "<p>Custom embroidered corporate event polo t-shirts with twin-needle collar ribbing, colorfast dyes, and breathable cotton-poly pique fabric.<\/p>",
+            "selectvideo_product": "mens-lacosta-polo-t-shirt-black",
+            "custom_button_url": "https:\/\/wa.me\/918320610394?text=Hi%20TFI,%20I%20want%20to%20order%20corporate%20event%20polos.",
+            "custom_button_label": "Order Event Polos →"
           }
         },
-        "testimonial_7A8rmb": {
-          "type": "testimonial",
+        "video_couple_tshirt": {
+          "type": "video",
           "settings": {
-            "testimonial_image": "shopify://shop_images/73.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "direct_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/78489ddb83e5429e8bc9db808b6c4766\/78489ddb83e5429e8bc9db808b6c4766.SD-480p-0.9Mbps-94118854.mp4",
+            "video_title": "Custom Couple Matching T-Shirts — Direct Factory Printing",
+            "video_text_field": "<p>Premium 100% combed cotton couple t-shirts with vibrant DTF pigment prints for pre-wedding, anniversaries, vacations, and family shoots.<\/p>",
+            "selectvideo_product": "womens-graphic-print-cotton-round-neck-tshirt-black",
+            "custom_button_url": "https:\/\/wa.me\/918320610394?text=Hi%20TFI,%20I%20want%20to%20customize%20couple%20matching%20t-shirts.",
+            "custom_button_label": "Customize Couple Tees →"
           }
         },
-        "testimonial_E48Dpz": {
-          "type": "testimonial",
+        "video_waffle_showcase": {
+          "type": "video",
           "settings": {
-            "testimonial_image": "shopify://shop_images/71.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "direct_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/a725e540ed5c47eeb2c1fda2fc0b2890\/a725e540ed5c47eeb2c1fda2fc0b2890.SD-480p-1.5Mbps-94122011.mp4",
+            "video_title": "Desert Beige 240 GSM Waffle Oversized T-Shirt — Live Fit Showcase",
+            "video_text_field": "<p>Live fit on real model: 3D thermal cellular waffle knit, breathable stretch drape, and relaxed drop-shoulder streetwear silhouette.<\/p>",
+            "selectvideo_product": "mens-textured-waffle-self-design-oversized-t-shirt-desert-beige",
+            "custom_button_url": "https:\/\/wa.me\/918320610394?text=Hi%20TFI,%20I%20want%20to%20order%20the%20Desert%20Beige%20Waffle%20Oversized%20T-Shirt.",
+            "custom_button_label": "Buy Waffle Tee (₹399) →"
           }
         },
-        "testimonial_jfayrf": {
-          "type": "testimonial",
+        "video_amarnath_yatra": {
+          "type": "video",
           "settings": {
-            "testimonial_image": "shopify://shop_images/67.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "direct_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/3028bcd71f674bec8969a5a20428d847\/3028bcd71f674bec8969a5a20428d847.SD-480p-0.9Mbps-94118924.mp4",
+            "video_title": "Shree Amarnath Yatra & Fitness Group T-Shirts — Neon Dry-Fit",
+            "video_text_field": "<p>High-visibility neon green dry-fit athletic t-shirts customized for the Shree Amarnath Yatra pilgrimage group & fitness marathons. Breathable, anti-odor & quick-dry.<\/p>",
+            "selectvideo_product": "mens-moisture-wicking-raglan-athletic-gym-t-shirt-black",
+            "custom_button_url": "https:\/\/wa.me\/918320610394?text=Hi%20TFI,%20I%20want%20to%20order%20group%20dry-fit%20t-shirts.",
+            "custom_button_label": "Order Group Yatra Tees →"
           }
         },
-        "testimonial_9KqLBC": {
-          "type": "testimonial",
+        "video_factory_cutting": {
+          "type": "video",
           "settings": {
-            "testimonial_image": "shopify://shop_images/image_3.jpg",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "direct_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/4907c56f43bf43f683e43192523f13d8\/4907c56f43bf43f683e43192523f13d8.SD-480p-0.9Mbps-94121419.mp4",
+            "video_title": "Surat Mill Production Line — Bulk Precision Tailoring",
+            "video_text_field": "<p>Master artisans at our Surat textile facility executing twin-needle stitching, collar rib attachment, and computerized quality inspection.<\/p>",
+            "selectvideo_product": "",
+            "custom_button_url": "https:\/\/wa.me\/918320610394?text=Hi%20TFI,%20I%20want%20to%20start%20a%20factory%20production%20order.",
+            "custom_button_label": "Start Factory Order →"
           }
         },
-        "testimonial_md3Lqz": {
-          "type": "testimonial",
+        "video_quality_check": {
+          "type": "video",
           "settings": {
-            "testimonial_image": "shopify://shop_images/74.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "direct_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/a0ae7390f1324b529228364f393a2c6f\/a0ae7390f1324b529228364f393a2c6f.SD-480p-0.9Mbps-94121640.mp4",
+            "video_title": "Final Quality Check & Packaging — Zero Defect Standard",
+            "video_text_field": "<p>Every garment undergoes individual inspection for stitch density, dimensional accuracy, thread trimming, and barcode tagging before dispatch.<\/p>",
+            "selectvideo_product": "",
+            "custom_button_url": "https:\/\/wa.me\/918320610394?text=Hi%20TFI,%20I%20have%20questions%20about%20your%20quality%20standards.",
+            "custom_button_label": "Inquire Quality Standards →"
           }
         },
-        "testimonial_KJy8hx": {
-          "type": "testimonial",
-          "disabled": true,
+        "video_baby_romper": {
+          "type": "video",
           "settings": {
-            "testimonial_image": "shopify://shop_images/68.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "direct_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/c074c91f4a8f4ab0aed66cd6bde39f89\/c074c91f4a8f4ab0aed66cd6bde39f89.SD-480p-0.9Mbps-94118920.mp4",
+            "video_title": "Custom Printed Baby Rompers & Onesies — Hypoallergenic Cotton",
+            "video_text_field": "<p>Ultra-soft 100% organic cotton baby rompers & bibs customized with non-toxic, skin-safe digital printing for naming ceremonies, birthdays & family milestones.<\/p>",
+            "selectvideo_product": "kids-boys-premium-abstract-print-polo-t-shirt-and-shorts-set-yellow",
+            "custom_button_url": "https:\/\/wa.me\/918320610394?text=Hi%20TFI,%20I%20want%20to%20customize%20baby%20rompers.",
+            "custom_button_label": "Customize Baby Rompers →"
           }
         },
-        "testimonial_DJVwka": {
-          "type": "testimonial",
+        "video_kanku_pagla": {
+          "type": "video",
           "settings": {
-            "testimonial_image": "shopify://shop_images/70.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
-          }
-        },
-        "testimonial_ATawJk": {
-          "type": "testimonial",
-          "settings": {
-            "testimonial_image": "shopify://shop_images/71.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
-          }
-        },
-        "testimonial_mXckVH": {
-          "type": "testimonial",
-          "settings": {
-            "testimonial_image": "shopify://shop_images/image_2.jpg",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "direct_video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/fc0b7f55092943df98b3738ea588a58c\/fc0b7f55092943df98b3738ea588a58c.SD-480p-0.9Mbps-94118940.mp4",
+            "video_title": "કંકુ પગ���ાં રૂમાલ (Kanku Pagla Wedding Rumal) — Custom Embroidered",
+            "video_text_field": "<p>Traditional Gujarati wedding & engagement keepsake: premium lace-bordered satin Kanku Pagla Rumal customized with couple names, wedding dates & auspicious motifs.<\/p>",
+            "selectvideo_product": "mens-festive-silk-blend-straight-kurta-mustard-yellow",
+            "custom_button_url": "https:\/\/wa.me\/918320610394?text=Hi%20TFI,%20I%20want%20to%20order%20custom%20embroidered%20Kanku%20Pagla%20Rumals.",
+            "custom_button_label": "Inquire Wedding Rumal →"
           }
         }
       },
       "block_order": [
-        "testimonial_jE6QgK",
-        "testimonial_GjmYML",
-        "testimonial_GwhdEY",
-        "testimonial_Vy6UfX",
-        "testimonial_ePGwi7",
-        "testimonial_7A8rmb",
-        "testimonial_E48Dpz",
-        "testimonial_jfayrf",
-        "testimonial_9KqLBC",
-        "testimonial_md3Lqz",
-        "testimonial_KJy8hx",
-        "testimonial_DJVwka",
-        "testimonial_ATawJk",
-        "testimonial_mXckVH"
+        "video_adani_corporate_fabric_process",
+        "video_elevate_corporate_milestone",
+        "video_geraz_yellow_polo",
+        "video_balaji_corporate",
+        "video_one_team_polo",
+        "video_couple_tshirt",
+        "video_waffle_showcase",
+        "video_amarnath_yatra",
+        "video_factory_cutting",
+        "video_quality_check",
+        "video_baby_romper",
+        "video_kanku_pagla"
       ],
-      "name": "Social Media Testimonials",
       "settings": {
-        "heading": "<p>Join <em>Our </em>Facebook Group</p>",
-        "cta_text": "SISTACO COLLECTIVE",
-        "cta_link": "https://www.facebook.com/groups/sistacocollective",
-        "cta_description": "<p>With 140,000+ Thousand Members<br/>You’ll meet a Real Community of Sistas Sharing Tips and Tricks and Passionate about Nails.</p>",
-        "background_color": "#ffefef",
-        "text_color": "#000000",
-        "slides_per_view": 3,
-        "slides_per_view_mobile": 2,
-        "reverse_direction": false,
-        "margin_top": 50,
-        "margin_bottom": 0
+        "eyebrow": "GARMENT FACTORY IN ACTION",
+        "heading": "Watch Custom Printing & Industrial Embroidery in Action",
+        "subheading": "Commercial DTF printing, Japanese Tajima 3D embroidery, and customer bulk orders manufactured in our Surat facility."
       }
     },
-    "social_media_testimonials_gifGXn": {
-      "type": "social-media-testimonials",
+    "lifestyle_banner_1": {
+      "type": "lifestyle-banner",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "SURAT TEXTILE CAPITAL AUTHENTICITY",
+        "heading": "Direct Factory Dispatch Across India<span class=\"ital\"> &amp; Global Export<\/span>",
+        "overlay_opacity": 40,
+        "text_alignment": "left",
+        "cta_text": "Shop all collections →",
+        "cta_link": "\/collections\/all"
+      }
+    },
+    "teasers": {
+      "type": "featured-teasers",
       "blocks": {
-        "testimonial_VmE3VP": {
-          "type": "testimonial",
+        "t_1": {
+          "type": "teaser_card",
           "settings": {
-            "testimonial_image": "shopify://shop_images/Moss_5.jpg",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "roman_numeral": "i",
+            "title": "Our Factory Story",
+            "description": "Learn how we produce premium 100% combed cotton apparel without retail markups.",
+            "link_label": "Read →",
+            "link_url": "\/pages\/about"
           }
         },
-        "testimonial_UDWhzY": {
-          "type": "testimonial",
+        "t_2": {
+          "type": "teaser_card",
           "settings": {
-            "testimonial_image": "shopify://shop_images/58.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "roman_numeral": "ii",
+            "title": "The GSM Guide",
+            "description": "Understand 180 GSM, 240 GSM, and French Terry fleece specifications.",
+            "link_label": "Learn →",
+            "link_url": "\/pages\/fabric-gsm-guide"
           }
         },
-        "testimonial_RYRiHW": {
-          "type": "testimonial",
+        "t_3": {
+          "type": "teaser_card",
           "settings": {
-            "testimonial_image": "shopify://shop_images/59.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
-          }
-        },
-        "testimonial_Jpfafh": {
-          "type": "testimonial",
-          "settings": {
-            "testimonial_image": "shopify://shop_images/Silver_Bubble.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
-          }
-        },
-        "testimonial_g6fRei": {
-          "type": "testimonial",
-          "settings": {
-            "testimonial_image": "shopify://shop_images/69.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
-          }
-        },
-        "testimonial_RigEPX": {
-          "type": "testimonial",
-          "settings": {
-            "testimonial_image": "shopify://shop_images/Aqua_2.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
-          }
-        },
-        "testimonial_kAktTV": {
-          "type": "testimonial",
-          "settings": {
-            "testimonial_image": "shopify://shop_images/Auburn_3.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
-          }
-        },
-        "testimonial_KhgdWA": {
-          "type": "testimonial",
-          "settings": {
-            "testimonial_image": "shopify://shop_images/Kalediscope_2.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
-          }
-        },
-        "testimonial_KpEyip": {
-          "type": "testimonial",
-          "settings": {
-            "testimonial_image": "shopify://shop_images/Lagoon.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
-          }
-        },
-        "testimonial_DdpXfR": {
-          "type": "testimonial",
-          "disabled": true,
-          "settings": {
-            "testimonial_image": "shopify://shop_images/Moss_5.jpg",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
-          }
-        },
-        "testimonial_tyRGrR": {
-          "type": "testimonial",
-          "settings": {
-            "testimonial_image": "shopify://shop_images/Auburn_3.png",
-            "testimonial_link": "https://www.facebook.com/groups/sistacocollective"
+            "roman_numeral": "iii",
+            "title": "B2B & Custom Orders",
+            "description": "Direct factory quotes for brands, corporate uniforms, and promotional bulk runs.",
+            "link_label": "Explore →",
+            "link_url": "\/collections\/custom-printed-t-shirts"
           }
         }
       },
       "block_order": [
-        "testimonial_VmE3VP",
-        "testimonial_UDWhzY",
-        "testimonial_RYRiHW",
-        "testimonial_Jpfafh",
-        "testimonial_g6fRei",
-        "testimonial_RigEPX",
-        "testimonial_kAktTV",
-        "testimonial_KhgdWA",
-        "testimonial_KpEyip",
-        "testimonial_DdpXfR",
-        "testimonial_tyRGrR"
-      ],
-      "name": "Social Media Testimonials",
-      "settings": {
-        "heading": "",
-        "cta_text": "",
-        "cta_link": "",
-        "cta_description": "",
-        "background_color": "#D38C88",
-        "text_color": "#ffffff",
-        "slides_per_view": 4,
-        "slides_per_view_mobile": 2,
-        "reverse_direction": true,
-        "margin_top": 25,
-        "margin_bottom": 0
-      }
-    },
-    "image_with_text_QRhba7": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_RPNNmf": {
-          "type": "heading",
-          "settings": {
-            "heading_large": "",
-            "heading_size_xl_desktop": 30,
-            "heading_size_xl_mobile": 24,
-            "heading": "<strong>Sistaco Sustainable Nails</strong>",
-            "heading_size": "custom",
-            "heading_size_custom_desktop": 30,
-            "heading_size_custom_mobile": 24,
-            "heading_case": "none",
-            "show_above": "none"
-          }
-        },
-        "spacing_zqnErk": {
-          "type": "spacing",
-          "settings": {
-            "desktop_spacing": 8,
-            "tablet_spacing": 8,
-            "mobile_spacing": 8
-          }
-        },
-        "richtext_BNwGb9": {
-          "type": "richtext",
-          "settings": {
-            "text": "<p><em>Press On Nails: Plant based, not Plastic </em></p>",
-            "text_size": "custom",
-            "text_size_custom_desktop": 24,
-            "mobile_text_size": "custom",
-            "text_size_custom_mobile": 16,
-            "rounded_number": false,
-            "enable_text_alignment": false,
-            "text_alignment": "start",
-            "custom_bullet_list": false,
-            "item_color": "#000000",
-            "item_bg": "#ffffff"
-          }
-        },
-        "spacing_nwMfYP": {
-          "type": "spacing",
-          "settings": {
-            "desktop_spacing": 15,
-            "tablet_spacing": 15,
-            "mobile_spacing": 15
-          }
-        },
-        "button_pEtAB7": {
-          "type": "button",
-          "settings": {
-            "button_label": "SHOP NOW",
-            "button_link": "shopify://collections/press-on-nails",
-            "button_style": "button--filled",
-            "border_radius": 25,
-            "button_classes": "small-hide",
-            "button_attributes": "",
-            "show_below": false
-          }
-        }
-      },
-      "block_order": [
-        "heading_RPNNmf",
-        "spacing_zqnErk",
-        "richtext_BNwGb9",
-        "spacing_nwMfYP",
-        "button_pEtAB7"
-      ],
-      "custom_css": [
-        "@media (max-width: 749px) {.gradient {padding-bottom: 0; }}",
-        "h2 {letter-spacing: var(--font-heading-letter-spacing);}"
-      ],
-      "name": "Image with text",
-      "settings": {
-        "section_id": "",
-        "section_layout": "horizontal",
-        "stack_on_mobile": false,
-        "image": "shopify://shop_images/bf-recall-banners_2_V2.png",
-        "hide_media_on_mobile": false,
-        "hide_media_on_desktop": false,
-        "image_aspect_ratio": "auto",
-        "media_height": "auto",
-        "desktop_media_position": "start",
-        "mobile_media_position": "start",
-        "grid_width": 50,
-        "media_corner_radius": 15,
-        "media_corner_radius_mobile": 15,
-        "content_position": "center",
-        "content_alignment": "center",
-        "content_alignment_mobile": "center",
-        "media_heading": "",
-        "media_text": "",
-        "badge_link": "shopify://collections/press-on-nails",
-        "boxed_layout": false,
-        "section_padding": "default",
-        "section_width": "custom",
-        "section_width_custom": 1200,
-        "mobile_section_width_narrow": false,
-        "grid_spacing": "small",
-        "color_scheme": "",
-        "section_border": false,
-        "spacing_top": "4",
-        "spacing_bottom": "2",
-        "enable_custom_colors": false,
-        "color_background": "",
-        "gradient_background": "",
-        "color_secondary_background": "",
-        "color_heading": "",
-        "color_foreground": "",
-        "color_secondary_text": "",
-        "color_border": "",
-        "color_button_background": "",
-        "color_button_text": "",
-        "color_button_border": "",
-        "color_button_hover_background": "",
-        "color_button_hover_text": "",
-        "color_button_hover_border": "",
-        "color_secondary_button_background": "",
-        "color_secondary_button_text": "",
-        "color_secondary_button_border": "",
-        "color_secondary_button_hover_background": "",
-        "color_secondary_button_hover_text": "",
-        "color_secondary_button_hover_border": ""
-      }
-    },
-    "hero_banner_6tFEQk": {
-      "type": "hero-banner",
-      "blocks": {
-        "slide_if6wMQ": {
-          "type": "slide",
-          "settings": {
-            "banner_layout": "hero-banner--full",
-            "color_scheme": "scheme-6f6b222d-a3ec-45d3-a52e-9b010c721fcb",
-            "header_menu_text_color": "#ffffff",
-            "heading": "<p><strong>Sistaco Sustainable Nails</strong></p>",
-            "subheading": "",
-            "subheading_link": "",
-            "text": "<p><em>Press On Nails: Plant Based, not Plastic</em></p>",
-            "bullet_text": "",
-            "show_stars_icon": true,
-            "ratings_text": "",
-            "html_code": "",
-            "custom_liquid": "",
-            "textarea": "",
-            "custom_css": "",
-            "scrolling_text": "First item,Second item,Third item",
-            "scroll_speed": 8,
-            "floating_richtext": "",
-            "floating_richtext_top": 10,
-            "floating_richtext_left": 10,
-            "floating_richtext_top_mobile": 10,
-            "floating_richtext_left_mobile": 10,
-            "button_link_1": "shopify://collections/press-on-nails",
-            "button_link_1_type": "button",
-            "button_label_1": "shop now",
-            "button_style_1": "button--filled",
-            "button_link_2": "/",
-            "button_label_2": "",
-            "button_style_2": "button--outlined",
-            "button_classes": "",
-            "border_radius": 50,
-            "enable_dynamic_buttons_position": false,
-            "buttons_top_desktop": 80,
-            "buttons_left_desktop": 50,
-            "buttons_top_mobile": 80,
-            "buttons_left_mobile": 50,
-            "content_width_desktop": 60,
-            "content_position": "center",
-            "content_alignment": "center",
-            "video_external": "",
-            "show_controls_on_video": false,
-            "enable_media_overlay_desktop": true,
-            "content_width_mobile": 100,
-            "content_position_mobile": "center",
-            "content_alignment_mobile": "center",
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "enable_media_overlay_mobile": true,
-            "enable_custom_font_size": false,
-            "heading_size_desktop": 30,
-            "heading_size_mobile": 24,
-            "subheading_size_desktop": 15,
-            "subheading_size_mobile": 14,
-            "text_size_desktop": 15,
-            "text_size_mobile": 14,
-            "btn_size_desktop": 15,
-            "btn_size_mobile": 14,
-            "scrolling_size_desktop": 24,
-            "scrolling_size_mobile": 22,
-            "floating_richtext_font_size": 18,
-            "floating_richtext_font_size_mobile": 14,
-            "enable_custom_colors": false,
-            "color_background": "",
-            "gradient_background": "",
-            "color_secondary_background": "",
-            "color_heading": "",
-            "color_foreground": "",
-            "color_secondary_text": "",
-            "color_border": "",
-            "color_stars": "",
-            "scrolling_text_color": "#000000",
-            "floating_richtext_color": "#000000",
-            "floating_richtext_bg": "rgba(0,0,0,0)",
-            "color_button_background": "",
-            "color_button_text": "",
-            "color_button_border": "",
-            "color_button_hover_background": "",
-            "color_button_hover_text": "",
-            "color_button_hover_border": "",
-            "color_secondary_button_background": "",
-            "color_secondary_button_text": "",
-            "color_secondary_button_border": "",
-            "color_secondary_button_hover_background": "",
-            "color_secondary_button_hover_text": "",
-            "color_secondary_button_hover_border": ""
-          }
-        }
-      },
-      "block_order": [
-        "slide_if6wMQ"
+        "t_1",
+        "t_2",
+        "t_3"
       ],
       "disabled": true,
-      "name": "Sustainable Nails",
       "settings": {
-        "enable_transparent_header": true,
-        "slider_adaptive_height": false,
-        "slider_height": 50,
-        "slideshow_autoplay_interval": 6,
-        "show_slideshow_navigation": true,
-        "slideshow_navigation_position": "hero__swiper-buttons--start",
-        "color_scheme_arrows": "",
-        "show_slideshow_pagination": true,
-        "slideshow_pagination_style": "style-1",
-        "floating_bar": false
+        "eyebrow": "FABRIC CARE & WHOLESALE SIZING",
+        "heading": "T-Shirt Fabric GSM Guides & Streetwear Blanks"
       }
     },
-    "marquees_P96T7r": {
-      "type": "marquees",
-      "blocks": {
-        "item_jhB6aq": {
-          "type": "item",
-          "settings": {
-            "icon": "",
-            "custom_icon": "shopify://shop_images/Quick_and_Easy_Applicaton.svg",
-            "title": "QUICK & EASY<br>APPLICATION",
-            "link": ""
-          }
-        },
-        "item_db4Eej": {
-          "type": "item",
-          "settings": {
-            "icon": "",
-            "custom_icon": "shopify://shop_images/Reusable_and_Sustainable-2.svg",
-            "title": "REUSABLE &<br>SUSTAINABLE",
-            "link": ""
-          }
-        },
-        "item_cJppnR": {
-          "type": "item",
-          "settings": {
-            "icon": "",
-            "custom_icon": "shopify://shop_images/Salon_Quality-2.svg",
-            "title": "SALON QUALITY",
-            "link": ""
-          }
-        },
-        "item_BbRhpk": {
-          "type": "item",
-          "settings": {
-            "icon": "",
-            "custom_icon": "shopify://shop_images/Lasts_up_to_2_weeks.svg",
-            "title": "LASTS UPTO<br>2 WEEKS",
-            "link": ""
-          }
-        },
-        "item_6YxYkf": {
-          "type": "item",
-          "settings": {
-            "icon": "theme-box",
-            "custom_icon": "shopify://shop_images/Strong_and_Eduring.svg",
-            "title": "STRONG & <br>ENDURING",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "item_jhB6aq",
-        "item_db4Eej",
-        "item_cJppnR",
-        "item_BbRhpk",
-        "item_6YxYkf"
-      ],
-      "custom_css": [
-        "@media (max-width: 749px) {.marquee__content {margin-bottom: 0; }}"
-      ],
-      "name": "t:sections.marquees.name",
-      "settings": {
-        "enable_animation": true,
-        "marquee_duration_rate": 1,
-        "marquee_font_size": 2,
-        "marquee_items_spacing": 6,
-        "color_scheme": "scheme-26ade68b-6a4e-4adf-ad94-e037ecef9b82",
-        "spacing_top": "0",
-        "spacing_bottom": "0"
-      }
+    "guarantee": {
+      "type": "tfi-guarantee",
+      "disabled": true,
+      "settings": {}
     },
-    "rich_text_TG3jjU": {
-      "type": "rich-text",
-      "custom_css": [
-        "@media (min-width: 750px) {{display: none; }}",
-        "@media (max-width: 749px) {.button {width: 100%; border-radius: 50px; font-size: 12px; }}"
-      ],
-      "name": "Richtext",
-      "settings": {
-        "link_label": "",
-        "heading": "",
-        "heading_size": "h2",
-        "text_alignment": "text-center",
-        "subheading": "",
-        "text": "",
-        "text_size": "large",
-        "button_label": "shop now",
-        "button_link": "shopify://collections/press-on-nails",
-        "button_style": "button--filled",
-        "border_radius": 50,
-        "section_padding": "default",
-        "section_width": "max-w-page",
-        "section_width_custom": 1200,
-        "color_scheme": "",
-        "spacing_top": "0",
-        "spacing_bottom": "2",
-        "enable_custom_colors": false,
-        "color_background": "",
-        "gradient_background": "",
-        "color_secondary_background": "",
-        "color_heading": "",
-        "color_foreground": "",
-        "color_secondary_text": "",
-        "color_border": "",
-        "color_button_background": "",
-        "color_button_text": "",
-        "color_button_border": "",
-        "color_button_hover_background": "",
-        "color_button_hover_text": "",
-        "color_button_hover_border": "",
-        "color_secondary_button_background": "",
-        "color_secondary_button_text": "",
-        "color_secondary_button_border": "",
-        "color_secondary_button_hover_background": "",
-        "color_secondary_button_hover_text": "",
-        "color_secondary_button_hover_border": ""
-      }
+    "founders": {
+      "type": "tfi-founders",
+      "settings": {}
     },
-    "featured_products_M8PgYX": {
-      "type": "featured-products",
-      "blocks": {
-        "collection_iQdw39": {
-          "type": "collection",
-          "settings": {
-            "title": "",
-            "collection": "sustainable-nails-home",
-            "products": [],
-            "vendor": "",
-            "collection_of_products": "",
-            "show_unavailable_products": false,
-            "card_text_heading": "",
-            "card_text_button_label": "",
-            "card_text_button_style": "button--filled",
-            "card_text_button_link": "",
-            "content_position": "center",
-            "content_alignment": "center"
-          }
-        }
-      },
-      "block_order": [
-        "collection_iQdw39"
-      ],
-      "custom_css": [
-        "@media (max-width: 749px) {h2 em {font-size: 30px; }}"
-      ],
-      "name": "t:sections.featured-products.name",
+    "newsroom": {
+      "type": "tfi-press-newsroom",
+      "disabled": true,
+      "settings": {}
+    },
+    "faq": {
+      "type": "tfi-home-faq",
+      "settings": {}
+    },
+    "blogs": {
+      "type": "tfi-featured-blog",
       "settings": {
-        "layout": "layout-2",
-        "heading": "<em><strong>Best Selling Press-On Nails</strong></em>",
-        "heading_size": "h2",
-        "subheading": "",
-        "button_label": "",
-        "button_link": "",
-        "button_style": "button--filled",
-        "max_products": 4,
-        "enable_slider": false,
-        "slide_mobile": true,
-        "enable_slideshow_overflow": false,
-        "show_navigation_arrows": true,
-        "slideshow_autoplay_interval": 0,
-        "tab_button_style": "button--filled",
-        "section_width": "max-w-page",
-        "color_scheme": "",
-        "spacing_top": "1",
-        "spacing_bottom": "2"
+        "eyebrow": "STREETWEAR & TEXTILE KNOWLEDGE",
+        "heading": "Apparel Guides, Fabric GSM Comparisons & Printing Tips",
+        "subheading": "Definitive buyer guides on 240 GSM oversized tees, 350 GSM graphic hoodies, and direct clothing manufacturing in Surat.",
+        "blog": "",
+        "post_limit": 3
       }
     }
   },
   "order": [
-    "collection_menu_bar_fzRgn7",
-    "hero_banner_VNj3YW",
-    "full_width_banner_9Gpmxk",
-    "marquees_zFeQaY",
-    "mixed_text_XmaBzL",
-    "highlighted_product_4qbEGH",
-    "image_banner_TyMqgC",
-    "full_width_banner_RXUX6W",
-    "testimonials_6DKCQp",
-    "full_width_banner_cdcWyb",
-    "featured_products_kkjRYx",
-    "full_width_banner_TPchwj",
-    "customer_reviews_carousel_WxMiEe",
-    "testimonials_UPh7ta",
-    "dual_tiles_RbVAKk",
-    "image_banner_7Mqcak",
-    "highlighted_product_Dr3Kjc",
-    "social_media_testimonials_PXkehJ",
-    "social_media_testimonials_gifGXn",
-    "image_with_text_QRhba7",
-    "hero_banner_6tFEQk",
-    "marquees_P96T7r",
-    "rich_text_TG3jjU",
-    "featured_products_M8PgYX"
+    "hero_split",
+    "hero_instiley",
+    "creed",
+    "realms",
+    "tabbed_collection",
+    "shankh_iconic_pieces_fzQ3Dj",
+    "shankh_iconic_pieces_Fmgt34",
+    "shankh_iconic_pieces",
+    "tfi_manufacturing_solutions",
+    "shankh_test_comparison",
+    "responsibility_journey",
+    "tfi_video_slider_UpQX88",
+    "lifestyle_banner_1",
+    "teasers",
+    "guarantee",
+    "founders",
+    "newsroom",
+    "faq",
+    "blogs"
   ]
 }

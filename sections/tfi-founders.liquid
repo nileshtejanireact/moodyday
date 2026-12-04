@@ -1,0 +1,655 @@
+<section class="tfi-founders-section" id="founders-leadership">
+  <div class="tfi-founders-container">
+    <div class="tfi-founders-header">
+      <div class="tfi-founders-eyebrow">
+        <span class="tfi-pulse-dot"></span>
+        {{ section.settings.eyebrow | default: 'FOUNDERS & TEXTILE CRAFTSMANSHIP • SURAT, INDIA' }}
+      </div>
+      <h2 class="tfi-founders-title">
+        {{ section.settings.heading_prefix | default: 'Behind Every Thread: Two Craftsmen, One Mill,' }} <span class="tfi-gold-gradient">{{ section.settings.heading_highlight | default: 'Zero Middlemen.' }}</span>
+      </h2>
+      <p class="tfi-founders-subtitle">
+        {{ section.settings.subtitle | default: 'Most apparel suppliers are internet brokers who mark up prices by 40% and have never operated a circular knitting loom. At T-Shirt Factory India, our co-founders lead daily operations directly on the factory floor and in our client showrooms. When you partner with us, you work with true textile manufacturers.' }}
+      </p>
+    </div>
+
+    <div class="tfi-founders-stats">
+      <div class="tfi-fstat-card">
+        <span class="tfi-fstat-num">{{ section.settings.stat_1_num | default: '18+' }}</span>
+        <span class="tfi-fstat-label">{{ section.settings.stat_1_label | default: 'Years Surat Textile Legacy (Since 2006)' }}</span>
+      </div>
+      <div class="tfi-fstat-card">
+        <span class="tfi-fstat-num">{{ section.settings.stat_2_num | default: '500,000+' }}</span>
+        <span class="tfi-fstat-label">{{ section.settings.stat_2_label | default: 'Custom Garments Manufactured' }}</span>
+      </div>
+      <div class="tfi-fstat-card">
+        <span class="tfi-fstat-num">{{ section.settings.stat_3_num | default: '2,500+' }}</span>
+        <span class="tfi-fstat-label">{{ section.settings.stat_3_label | default: 'Corporate Clients & D2C Labels' }}</span>
+      </div>
+      <div class="tfi-fstat-card">
+        <span class="tfi-fstat-num">{{ section.settings.stat_4_num | default: '100%' }}</span>
+        <span class="tfi-fstat-label">{{ section.settings.stat_4_label | default: 'Direct From Surat Mill (Zero Markups)' }}</span>
+      </div>
+    </div>
+
+    <div class="tfi-founders-grid">
+      <!-- FOUNDER 1 -->
+      <div class="tfi-founder-card">
+        <div class="tfi-founder-photo-wrap">
+          {% if section.settings.f1_image != blank %}
+            <img src="{{ section.settings.f1_image | image_url: width: 800 }}" alt="{{ section.settings.f1_name | default: 'Maulik Kikani' | escape }}" class="tfi-founder-img tfi-founder-img-maulik" loading="lazy" width="600" height="600">
+          {% else %}
+            <img src="{{ 'tfi-founder-maulik.jpg' | asset_url }}" alt="Maulik Kikani - Co-Founder" class="tfi-founder-img tfi-founder-img-maulik" loading="lazy" width="600" height="600">
+          {% endif %}
+          <div class="tfi-founder-overlay"></div>
+          <span class="tfi-founder-role-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-7L10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+            {{ section.settings.f1_role | default: 'HEAD OF MANUFACTURING UNIT' }}
+          </span>
+        </div>
+        <div class="tfi-founder-address-strip" style="background: #fff1f2; border-bottom: 1px solid #f6d4d4; padding: 9px 18px; display: flex; align-items: flex-start; gap: 8px; font-size: 0.8rem; color: #4b443f; line-height: 1.45;">
+          <span style="color: #e11d48; font-size: 0.95rem; line-height: 1.2;">🏭</span>
+          <span><strong style="color: #111111;">Factory Unit:</strong> {{ section.settings.f1_address | default: 'Plot 40-43 Sukhvihar Ind., Parab, Surat - 394325' }}</span>
+        </div>
+        <div class="tfi-founder-content">
+          <div class="tfi-founder-name-row">
+            <h3 class="tfi-founder-name">{{ section.settings.f1_name | default: 'Maulik Kikani' }}</h3>
+            <span class="tfi-verified-badge" title="Verified Surat Mill Operator">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFB300"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              {{ section.settings.f1_badge | default: 'Factory Lead' }}
+            </span>
+          </div>
+          <div class="tfi-founder-focus">{{ section.settings.f1_focus | default: 'Shop Floor Operations • Circular Knitting • Tajima Embroidery • Quality Control' }}</div>
+          <p class="tfi-founder-bio">{{ section.settings.f1_bio | default: 'Maulik oversees daily production at our Sukhvihar Industrial plant in Umbhel, Surat. From testing yarn tensile strength to calibrating multi-head Japanese Tajima embroidery machines and supervising automated laser fabric cutting, he ensures every custom run meets military-grade stitching tolerances.' }}</p>
+          <blockquote class="tfi-founder-quote">&ldquo;{{ section.settings.f1_quote | default: "If a single seam isn't reinforced or the fabric fails our 100-wash colorfastness standard, it does not leave Surat. True manufacturing isn't about taking cuts—it's about pride in every single stitch." }}&rdquo;</blockquote>
+          <div class="tfi-founder-meta">
+            <div class="tfi-meta-item"><span class="tfi-meta-label">Facility</span><span class="tfi-meta-val">{{ section.settings.f1_address | default: 'Plot 40-43 Sukhvihar Ind., Parab, Surat' }}</span></div>
+            <div class="tfi-meta-item"><span class="tfi-meta-label">Specialty</span><span class="tfi-meta-val">{{ section.settings.f1_specialty | default: '240–380 GSM Heavyweight & Zero-Defect Stitch' }}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOUNDER 2 -->
+      <div class="tfi-founder-card">
+        <div class="tfi-founder-photo-wrap">
+          {% if section.settings.f2_image != blank %}
+            <img src="{{ section.settings.f2_image | image_url: width: 800 }}" alt="{{ section.settings.f2_name | default: 'Alpesh Tejani' | escape }}" class="tfi-founder-img tfi-founder-img-alpesh" loading="lazy" width="600" height="600">
+          {% else %}
+            <img src="{{ 'tfi-founder-alpesh.jpg' | asset_url }}" alt="Alpesh Tejani - Co-Founder" class="tfi-founder-img tfi-founder-img-alpesh" loading="lazy" width="600" height="600">
+          {% endif %}
+          <div class="tfi-founder-overlay"></div>
+          <span class="tfi-founder-role-badge tfi-badge-gold">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            {{ section.settings.f2_role | default: 'HEAD OF SALES & PARTNERSHIPS' }}
+          </span>
+        </div>
+        <div class="tfi-founder-address-strip" style="background: rgba(225, 29, 72, 0.07); border-bottom: 1px solid #e8b9b2; padding: 9px 18px; display: flex; align-items: flex-start; gap: 8px; font-size: 0.8rem; color: #4b443f; line-height: 1.45;">
+          <span style="color: #e11d48; font-size: 0.95rem; line-height: 1.2;">📍</span>
+          <span><strong style="color: #e11d48;">Office Address:</strong> {{ section.settings.f2_address | default: '16, Anthem Business Park-3, Anthem Circle, Puna Valthan Canel Road, Surat - 395013' }}</span>
+          <a href="{{ section.settings.f2_map_url | default: 'https://maps.app.goo.gl/PMoZEgxi4xmZXogJA' }}" target="_blank" rel="noopener" style="color:#e11d48;text-decoration:none;font-weight:700;font-size:0.75rem;margin-left:auto;display:inline-flex;align-items:center;gap:4px;background:rgba(225, 29, 72,0.12);padding:2px 8px;border-radius:4px;border:1px solid #e8b9b2;">🗺️ View Map &rarr;</a>
+        </div>
+        <div class="tfi-founder-content">
+          <div class="tfi-founder-name-row">
+            <h3 class="tfi-founder-name">{{ section.settings.f2_name | default: 'Alpesh Tejani' }}</h3>
+            <span class="tfi-verified-badge" title="Verified Textile Industry Leader">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFB300"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              {{ section.settings.f2_badge | default: '18+ Yrs Experience' }}
+            </span>
+          </div>
+          <div class="tfi-founder-focus">{{ section.settings.f2_focus | default: 'B2B Corporate Accounts • D2C Brand Scalability • Direct-from-Mill Pricing' }}</div>
+          <p class="tfi-founder-bio">{{ section.settings.f2_bio | default: 'In the Surat apparel trade since 2006, Alpesh leads our corporate solutions and fashion client partnerships. He works directly with brand directors, founders, and procurement heads across India to craft custom apparel collections with low MOQs, transparent mill rates, and strict delivery timelines.' }}</p>
+          <blockquote class="tfi-founder-quote">&ldquo;{{ section.settings.f2_quote | default: "We built T-Shirt Factory India to break the cycle of high middlemen markups and inconsistent fabric quality. When you order from us, you deal directly with the founders. No call centers, no false promises." }}&rdquo;</blockquote>
+          <div class="tfi-founder-meta">
+            <div class="tfi-meta-item"><span class="tfi-meta-label">Trade Office</span><span class="tfi-meta-val">{{ section.settings.f2_address | default: '16, Anthem Business Park-3, Anthem Circle, Puna Valthan Canel Road, Surat - 395013' }}</span></div>
+            <div class="tfi-meta-item"><span class="tfi-meta-label">Client Network</span><span class="tfi-meta-val">{{ section.settings.f2_network | default: 'Pan-India Dispatches • Global Export Compliant' }}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tfi-founders-promises">
+      <div class="tfi-promise-col">
+        <div class="tfi-promise-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFB300" stroke-width="2"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v4M12 14v4M16 14v4"/></svg></div>
+        <div class="tfi-promise-title">{{ section.settings.p1_title | default: 'Direct Surat Mill Rates' }}</div>
+        <div class="tfi-promise-desc">{{ section.settings.p1_desc | default: 'No middle brokers or commission agents. You buy at real Surat factory floor production prices with full GST tax input credit.' }}</div>
+      </div>
+      <div class="tfi-promise-col">
+        <div class="tfi-promise-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFB300" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="tfi-promise-title">{{ section.settings.p2_title | default: '100+ Washes Color Lock' }}</div>
+        <div class="tfi-promise-desc">{{ section.settings.p2_desc | default: '100% super-combed cotton bio-washed to resist pilling, shrinkage, and fading even after commercial laundering.' }}</div>
+      </div>
+      <div class="tfi-promise-col">
+        <div class="tfi-promise-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFB300" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="tfi-promise-title">{{ section.settings.p3_title | default: '48-Hour Sampling Guarantee' }}</div>
+        <div class="tfi-promise-desc">{{ section.settings.p3_desc | default: 'Custom pre-production fabric & print samples dispatched in 48 hours so you can inspect quality before bulk run.' }}</div>
+      </div>
+      <div class="tfi-promise-col">
+        <div class="tfi-promise-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <div class="tfi-promise-title">{{ section.settings.p4_title | default: 'Direct WhatsApp to Founders' }}</div>
+        <div class="tfi-promise-desc">{{ section.settings.p4_desc | default: 'Instant quotes, live fabric videos, and order tracking directly via WhatsApp. Average response time under 15 minutes.' }}</div>
+      </div>
+    </div>
+
+    <div class="tfi-founders-cta-box">
+      <div class="tfi-cta-text-side">
+        <span class="tfi-cta-micro">{{ section.settings.cta_micro | default: 'READY TO EXPERIENCE REAL TEXTILE QUALITY?' }}</span>
+        <h3 class="tfi-cta-heading">{{ section.settings.cta_heading | default: 'Speak Directly With Our Founders Regarding Your Bulk Order' }}</h3>
+        <p class="tfi-cta-sub">{{ section.settings.cta_sub | default: 'Whether you need 50 custom oversized tees for your brand launch or 5,000 corporate polos for your team, Maulik and Alpesh are ready to consult with you on fabrics, GSM, and direct factory pricing.' }}</p>
+      </div>
+      <div class="tfi-cta-button-side">
+        <a href="https://wa.me/{{ section.settings.whatsapp_number | default: '918320610394' }}?text={{ section.settings.whatsapp_msg | default: 'Hi Maulik & Alpesh, I would like to discuss a custom apparel bulk order directly with the founders.' | url_param_escape }}" target="_blank" rel="noopener" class="tfi-btn-whatsapp-large">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.585 1.961.897 2.796.897 3.183 0 5.768-2.587 5.768-5.766.001-3.187-2.575-5.77-5.768-5.774zm3.376 8.21c-.145.408-.842.774-1.18.824-.316.046-.729.074-2.12-.497-1.782-.731-2.91-2.548-3.001-2.667-.09-.12-7.23-9.626.862-2.102.327-.272.712-.423 1.084-.423.123 0 .232.006.331.011.285.013.433.031.624.49.238.572.816 1.99.889 2.138.072.148.12.322.024.515-.094.194-.144.316-.288.487-.144.172-.303.385-.433.516-.145.145-.296.303-.127.593.169.29 7.51 1.228 1.628 2.01.558.498 1.031.654 1.202.727.172.072.369.049.508-.09.176-.176.758-.883.96-1.186.201-.303.402-.253.676-.151.275.101 1.742.822 2.042.972.3.151.5.226.574.351.073.126.073.729-.072 1.137z"/></svg>
+          <span>{{ section.settings.cta_btn_label | default: 'Chat With Founders on WhatsApp' }}</span>
+        </a>
+        <a href="{{ section.settings.cta_secondary_url | default: '/pages/about-us' }}" class="tfi-btn-secondary-link">{{ section.settings.cta_secondary_label | default: 'Explore Our Factory & Mill Capabilities →' }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tfi-founders-section {
+  background: #ffffff;
+  color: #111111;
+  padding: 90px 20px;
+  position: relative;
+  border-top: 1px solid #f6d4d4;
+  border-bottom: 1px solid #f6d4d4;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+}
+
+.tfi-founders-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.tfi-founders-header {
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto 50px;
+}
+
+.tfi-founders-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(225, 29, 72, 0.08);
+  border: 1px solid #e8b9b2;
+  color: #e11d48;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.tfi-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #111111;
+  border-radius: 50%;
+  box-shadow: none;
+  animation: tfiPulse 2s infinite;
+}
+
+@keyframes tfiPulse {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.8; }
+}
+
+.tfi-founders-title {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.22;
+  color: #111111;
+  margin: 0 0 18px;
+  letter-spacing: -0.02em;
+}
+
+.tfi-gold-gradient {
+  background: linear-gradient(135deg, #ffd54f 0%, #111111 50%, #111111 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tfi-founders-subtitle {
+  font-size: 1.06rem;
+  line-height: 1.68;
+  color: #7c736c;
+  margin: 0 auto;
+}
+
+/* STATS STRIP */
+.tfi-founders-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 55px;
+}
+
+.tfi-fstat-card {
+  background: #fff1f2;
+  border: 1px solid #f6d4d4;
+  border-radius: 12px;
+  padding: 20px 18px;
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.tfi-fstat-card:hover {
+  transform: translateY(-3px);
+  border-color: #e8b9b2;
+}
+
+.tfi-fstat-num {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #e11d48;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.tfi-fstat-label {
+  font-size: 0.85rem;
+  color: #4b443f;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* CO-FOUNDERS DUAL CARDS */
+.tfi-founders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-bottom: 60px;
+}
+
+.tfi-founder-card {
+  background: #fff1f2;
+  border: 1px solid #f6d4d4;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: none;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tfi-founder-card:hover {
+  transform: translateY(-4px);
+  border-color: #e8b9b2;
+  box-shadow: none;
+}
+
+.tfi-founder-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #fff1f2;
+}
+
+.tfi-founder-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.tfi-founder-img-maulik {
+  object-position: center 15%;
+}
+.tfi-founder-img-alpesh {
+  object-position: center 20%;
+}
+
+.tfi-founder-card:hover .tfi-founder-img {
+  transform: scale(1.03);
+}
+
+.tfi-founder-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13,13,13,0) 40%, rgba(20,20,20,0.95) 100%);
+  pointer-events: none;
+}
+
+.tfi-founder-role-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 18px;
+  background: rgba(13, 13, 13, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid #e8b9b2;
+  color: #e11d48;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+
+.tfi-badge-gold {
+  border-color: #e8b9b2;
+  background: rgba(20, 20, 20, 0.9);
+}
+
+.tfi-founder-content {
+  padding: 28px 26px 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.tfi-founder-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.tfi-founder-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #111111;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.tfi-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff1f2;
+  border: 1px solid #f6d4d4;
+  color: #4b443f;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.tfi-founder-focus {
+  font-size: 0.86rem;
+  color: #e11d48;
+  font-weight: 600;
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+}
+
+.tfi-founder-bio {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: #4b443f;
+  margin: 0 0 20px;
+}
+
+.tfi-founder-quote {
+  background: #fff1f2;
+  border-left: 3px solid #e8b9b2;
+  padding: 14px 16px;
+  margin: 0 0 24px;
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #4b443f;
+  border-radius: 0 8px 8px 0;
+}
+
+.tfi-founder-meta {
+  margin-top: auto;
+  border-top: 1px solid #f6d4d4;
+  padding-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tfi-meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.tfi-meta-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: #7c736c;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.tfi-meta-val {
+  font-size: 0.82rem;
+  color: #4b443f;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* 4 PROMISES STRIP */
+.tfi-founders-promises {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 50px;
+}
+
+.tfi-promise-col {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 22px 18px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tfi-promise-col:hover {
+  transform: translateY(-2px);
+  border-color: #a15b62;
+}
+
+.tfi-promise-icon {
+  margin-bottom: 14px;
+}
+
+.tfi-promise-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 8px;
+}
+
+.tfi-promise-desc {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #7c736c;
+}
+
+/* HIGH CONVERTING CTA BOX */
+.tfi-founders-cta-box {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  box-shadow: none;
+  border-radius: 18px;
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.tfi-cta-text-side {
+  flex: 1;
+}
+
+.tfi-cta-micro {
+  display: block;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  color: #e11d48;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.tfi-cta-heading {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #111111;
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+
+.tfi-cta-sub {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #4b443f;
+  margin: 0;
+  max-width: 680px;
+}
+
+.tfi-cta-button-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 290px;
+}
+
+.tfi-btn-whatsapp-large {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 15px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: none;
+  transition: all 0.25s ease;
+}
+
+.tfi-btn-whatsapp-large:hover {
+  background: #166534;
+  transform: translateY(-2px);
+  box-shadow: none;
+  color: #ffffff;
+}
+
+.tfi-btn-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e11d48;
+  text-decoration: none;
+  padding: 8px;
+  transition: color 0.2s ease;
+}
+
+.tfi-btn-secondary-link:hover {
+  color: #ffd54f;
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+  .tfi-founders-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .tfi-founders-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tfi-founders-promises {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tfi-founders-cta-box {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 24px;
+  }
+  .tfi-cta-button-side {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .tfi-founders-section {
+    padding: 60px 16px;
+  }
+  .tfi-founders-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .tfi-founders-promises {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .tfi-founder-meta {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Founders & Leadership",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "FOUNDERS & TEXTILE CRAFTSMANSHIP • SURAT, INDIA" },
+    { "type": "text", "id": "heading_prefix", "label": "Heading Prefix", "default": "Behind Every Thread: Two Craftsmen, One Mill," },
+    { "type": "text", "id": "heading_highlight", "label": "Heading Highlight", "default": "Zero Middlemen." },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Most apparel suppliers are internet brokers who mark up prices by 40% and have never operated a circular knitting loom. At T-Shirt Factory India, our co-founders lead daily operations directly on the factory floor and in our client showrooms." },
+    { "type": "header", "content": "Stat Counters" },
+    { "type": "text", "id": "stat_1_num", "label": "Stat 1 Number", "default": "18+" },
+    { "type": "text", "id": "stat_1_label", "label": "Stat 1 Label", "default": "Years Surat Textile Legacy (Since 2006)" },
+    { "type": "text", "id": "stat_2_num", "label": "Stat 2 Number", "default": "500,000+" },
+    { "type": "text", "id": "stat_2_label", "label": "Stat 2 Label", "default": "Custom Garments Manufactured" },
+    { "type": "text", "id": "stat_3_num", "label": "Stat 3 Number", "default": "2,500+" },
+    { "type": "text", "id": "stat_3_label", "label": "Stat 3 Label", "default": "Corporate Clients & D2C Labels" },
+    { "type": "text", "id": "stat_4_num", "label": "Stat 4 Number", "default": "100%" },
+    { "type": "text", "id": "stat_4_label", "label": "Stat 4 Label", "default": "Direct From Surat Mill (Zero Markups)" },
+    { "type": "header", "content": "Founder 1 Profile" },
+    { "type": "image_picker", "id": "f1_image", "label": "Founder 1 Photo" },
+    { "type": "text", "id": "f1_name", "label": "Founder 1 Name", "default": "Maulik Kikani" },
+    { "type": "text", "id": "f1_role", "label": "Founder 1 Role", "default": "HEAD OF MANUFACTURING UNIT" },
+    { "type": "text", "id": "f1_badge", "label": "Founder 1 Badge", "default": "Factory Lead" },
+    { "type": "text", "id": "f1_focus", "label": "Founder 1 Focus", "default": "Shop Floor Operations • Circular Knitting • Tajima Embroidery • QC" },
+    { "type": "text", "id": "f1_address", "label": "Founder 1 Address", "default": "Plot 40-43 Sukhvihar Ind., Parab, Surat - 394325" },
+    { "type": "text", "id": "f1_specialty", "label": "Founder 1 Specialty", "default": "240–380 GSM Heavyweight & Zero-Defect Stitch" },
+    { "type": "textarea", "id": "f1_bio", "label": "Founder 1 Bio", "default": "Maulik oversees daily production at our Sukhvihar Industrial plant in Umbhel, Surat. From testing yarn tensile strength to calibrating multi-head Japanese Tajima embroidery machines, he ensures every custom run meets strict stitching tolerances." },
+    { "type": "textarea", "id": "f1_quote", "label": "Founder 1 Quote", "default": "If a single seam isn't reinforced or the fabric fails our 100-wash colorfastness standard, it does not leave Surat. True manufacturing isn't about taking cuts—it's about pride in every single stitch." },
+    { "type": "header", "content": "Founder 2 Profile" },
+    { "type": "image_picker", "id": "f2_image", "label": "Founder 2 Photo" },
+    { "type": "text", "id": "f2_name", "label": "Founder 2 Name", "default": "Alpesh Tejani" },
+    { "type": "text", "id": "f2_role", "label": "Founder 2 Role", "default": "HEAD OF SALES & PARTNERSHIPS" },
+    { "type": "text", "id": "f2_badge", "label": "Founder 2 Badge", "default": "18+ Yrs Experience" },
+    { "type": "text", "id": "f2_focus", "label": "Founder 2 Focus", "default": "B2B Corporate Accounts • D2C Brand Scalability • Direct Mill Pricing" },
+    { "type": "text", "id": "f2_address", "label": "Founder 2 Address", "default": "16, Anthem Business Park-3, Anthem Circle, Surat - 395013" },
+    { "type": "text", "id": "f2_map_url", "label": "Founder 2 Google Maps URL", "default": "https://maps.app.goo.gl/PMoZEgxi4xmZXogJA" },
+    { "type": "text", "id": "f2_network", "label": "Founder 2 Client Network", "default": "Pan-India Dispatches • Global Export Compliant" },
+    { "type": "textarea", "id": "f2_bio", "label": "Founder 2 Bio", "default": "In the Surat apparel trade since 2006, Alpesh leads our corporate solutions and fashion client partnerships, working directly with brands and corporate procurement teams." },
+    { "type": "textarea", "id": "f2_quote", "label": "Founder 2 Quote", "default": "We built T-Shirt Factory India to break the cycle of high middlemen markups and inconsistent fabric quality. When you order from us, you deal directly with the founders." },
+    { "type": "header", "content": "Bottom CTA Box" },
+    { "type": "text", "id": "cta_micro", "label": "CTA Eyebrow", "default": "READY TO EXPERIENCE REAL TEXTILE QUALITY?" },
+    { "type": "text", "id": "cta_heading", "label": "CTA Heading", "default": "Speak Directly With Our Founders Regarding Your Bulk Order" },
+    { "type": "textarea", "id": "cta_sub", "label": "CTA Subtext", "default": "Whether you need 50 custom oversized tees or 5,000 corporate polos, Maulik and Alpesh are ready to consult with you directly." },
+    { "type": "text", "id": "whatsapp_number", "label": "WhatsApp Number", "default": "918320610394" },
+    { "type": "text", "id": "cta_btn_label", "label": "WhatsApp Button Label", "default": "Chat With Founders on WhatsApp" },
+    { "type": "text", "id": "cta_secondary_label", "label": "Secondary Link Label", "default": "Explore Our Factory & Mill Capabilities →" },
+    { "type": "url", "id": "cta_secondary_url", "label": "Secondary Link URL" }
+  ],
+  "presets": [
+    { "name": "Founders & Leadership" }
+  ]
+}
+{% endschema %}

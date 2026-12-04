@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "tfi-printing-charges-guide",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

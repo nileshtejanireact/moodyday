@@ -1,0 +1,52 @@
+<div class="creed" id="Creed-{{ section.id }}" style="background:{{ section.settings.bg_color | default: '#a15b62' }} !important;border-top:1px solid #e8b9b2;border-bottom:1px solid #e8b9b2">
+  <style>
+    #Creed-{{ section.id }} { background: {{ section.settings.bg_color | default: '#a15b62' }} !important; }
+    #Creed-{{ section.id }} p { color: {{ section.settings.text_color | default: '#ffffff' }} !important; font-weight: 400; text-shadow: none !important; }
+    #Creed-{{ section.id }} .om { color: {{ section.settings.text_color | default: '#ffffff' }} !important; }
+  </style>
+  <div class="wrap reveal in" style="padding:38px 32px;text-align:center">
+    {% if section.settings.om_symbol != blank %}
+      <span class="om" style="font-family:var(--sanskrit);color:#ffffff;font-size:1.4rem;display:block;margin-bottom:14px">{{ section.settings.om_symbol }}</span>
+    {% endif %}
+    <p style="font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.28rem,2.5vw,1.62rem);color:{{ section.settings.text_color | default: '#ffffff' }};max-width:52rem;margin:0 auto;line-height:1.55">
+      {{ section.settings.creed_text | default: 'Zero middleman markups. 100% super combed cotton spun, bio-washed, and precision stitched at our factory — direct to your doorstep worldwide.' }}
+    </p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Creed Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "om_symbol",
+      "label": "Sacred Symbol (e.g. ✦)",
+      "default": "✦"
+    },
+    {
+      "type": "textarea",
+      "id": "creed_text",
+      "label": "Creed Statement",
+      "default": "Zero middleman markups. 100% super combed cotton spun, bio-washed, and precision stitched at our factory — direct to your doorstep worldwide."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#a15b62"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Creed Banner"
+    }
+  ]
+}
+{% endschema %}

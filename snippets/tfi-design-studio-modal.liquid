@@ -1,0 +1,257 @@
+<!-- ========================================================
+     TSHIRT FACTORY INDIA — EXACT PRINTIFY MOCKUP STUDIO
+     ======================================================== -->
+<div id="dsBackdrop" class="ds-backdrop" onclick="window.closeDesignStudio()"></div>
+
+<div id="designStudioModal" class="ds-modal" role="dialog" aria-modal="true" aria-label="Printify Custom Mockup Studio">
+  <!-- TOP STUDIO HEADER -->
+  <div class="ds-header">
+    <div class="ds-brand">
+      <span class="ds-badge">🎨 CUSTOM DESIGN STUDIO</span>
+      <h3 id="dsProductTitle">{{ product.title | escape }} — Mockup Studio</h3>
+    </div>
+
+    <!-- SIDE TOGGLES & MODES -->
+    <div class="ds-header-actions">
+      <!-- FRONT / BACK SIDE TOGGLE -->
+      <div class="ds-side-switcher">
+        <button type="button" class="ds-side-btn active" id="dsSideFront" onclick="window.setStudioSide('front')">
+          Front side
+        </button>
+        <button type="button" class="ds-side-btn" id="dsSideBack" onclick="window.setStudioSide('back')">
+          Back side
+        </button>
+      </div>
+
+      <!-- EDIT VS PREVIEW TOGGLE -->
+      <div class="ds-view-mode-switcher">
+        <button type="button" class="ds-mode-btn active" id="dsModeEdit" onclick="window.setStudioMode('edit')">
+          ✏️ Edit
+        </button>
+        <button type="button" class="ds-mode-btn" id="dsModePreview" onclick="window.setStudioMode('preview')">
+          👁️ Preview
+        </button>
+      </div>
+
+      <!-- CLOSE BUTTON -->
+      <button type="button" class="ds-close-btn" onclick="window.closeDesignStudio()" aria-label="Close Studio">✕</button>
+    </div>
+  </div>
+
+  <!-- STUDIO WORKSPACE BODY (2 COLUMNS: LEFT TOOLBAR + RIGHT CANVAS) -->
+  <div class="ds-body">
+    <!-- LEFT TOOLBAR PALETTE -->
+    <div class="ds-sidebar">
+      <!-- TOOL TABS -->
+      <div class="ds-tabs">
+        <button type="button" class="ds-tab active" id="dsTabUpload" onclick="window.setStudioTab('upload')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload
+        </button>
+        <button type="button" class="ds-tab" id="dsTabText" onclick="window.setStudioTab('text')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          Add Text
+        </button>
+        <button type="button" class="ds-tab" id="dsTabPocket" onclick="window.setStudioTab('pocket')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v8a8 8 0 0 1-16 0V4z"/><path d="M4 9h16"/></svg>
+          Placement
+        </button>
+      </div>
+
+      <!-- TAB PANEL 1: UPLOAD -->
+      <div class="ds-panel active" id="dsPanelUpload">
+        <h4 class="ds-panel-title">Upload Logo or Graphic</h4>
+        <p class="ds-panel-desc">Upload PNG with transparent background, JPG, or SVG Vector file.</p>
+        
+        <label for="dsFileInput" class="ds-upload-box">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <b>Click to Upload Artwork</b>
+          <span>or drag & drop logo file here</span>
+          <input type="file" id="dsFileInput" accept="image/*" onchange="window.handleStudioArtwork(this)" style="display:none;" />
+        </label>
+
+        <div id="dsUploadedPreviewRow" class="ds-uploaded-preview" style="display:none;">
+          <img id="dsUploadedThumb" src="" alt="Uploaded Logo" />
+          <div class="ds-up-info">
+            <b id="dsUploadedName">logo.png</b>
+            <button type="button" class="ds-remove-file-btn" onclick="window.removeStudioArtwork()">Remove Logo ✕</button>
+          </div>
+        </div>
+
+        <div class="ds-slider-group">
+          <div class="ds-slider-label">
+            <span>Artwork Size (Scale):</span>
+            <b id="dsScaleVal">100%</b>
+          </div>
+          <input type="range" id="dsScaleInput" aria-label="Scale artwork" min="30" max="220" value="100" oninput="window.scaleStudioArtwork(this.value)" />
+        </div>
+
+        <div class="ds-slider-group">
+          <div class="ds-slider-label">
+            <span>Rotation:</span>
+            <b id="dsRotateVal">0°</b>
+          </div>
+          <input type="range" id="dsRotateInput" aria-label="Rotate artwork" min="-180" max="180" value="0" oninput="window.rotateStudioArtwork(this.value)" />
+        </div>
+      </div>
+
+      <!-- TAB PANEL 2: ADD TEXT -->
+      <div class="ds-panel" id="dsPanelText">
+        <h4 class="ds-panel-title">Add Custom Lettering & Text</h4>
+        <p class="ds-panel-desc">Type your brand, corporate name, or custom typography.</p>
+        
+        <div class="ds-input-group">
+          <label for="dsTextInput">Custom Text:</label>
+          <input type="text" id="dsTextInput" placeholder="e.g. TSHIRT FACTORY INDIA" oninput="window.updateStudioText()" />
+        </div>
+
+        <div class="ds-input-group">
+          <label for="dsFontFamily">Font Style:</label>
+          <select id="dsFontFamily" class="ds-select" onchange="window.updateStudioText()">
+            <option value="'Plus Jakarta Sans', sans-serif">Modern Sans-Serif (Clean)</option>
+            <option value="'Cinzel', serif" selected>Cinzel Luxury (Royal Serif)</option>
+            <option value="'Impact', 'Bebas Neue', sans-serif">Bebas Bold (Athletic)</option>
+            <option value="'Cormorant Garamond', serif">Cormorant Garamond (Vintage)</option>
+            <option value="'Courier New', monospace">Monospace Tech</option>
+          </select>
+        </div>
+
+        <div class="ds-input-group">
+          <label>Text Color:</label>
+          <div class="ds-color-palette">
+            <button type="button" aria-label="Select Black text color" class="ds-color-pill active" style="background:#ffffff" onclick="window.setStudioTextColor('#121212', this)" title="Carbon Black"></button>
+            <button type="button" aria-label="Select White text color" class="ds-color-pill" style="background:#ffffff;border:1px solid #ddd" onclick="window.setStudioTextColor('#ffffff', this)" title="Crisp White"></button>
+            <button type="button" aria-label="Select Gold text color" class="ds-color-pill" style="background:#111111" onclick="window.setStudioTextColor('#D4AF37', this)" title="Royal Gold"></button>
+            <button type="button" aria-label="Select Navy text color" class="ds-color-pill" style="background:#1A365D" onclick="window.setStudioTextColor('#1A365D', this)" title="Navy Blue"></button>
+            <button type="button" aria-label="Select Crimson text color" class="ds-color-pill" style="background:#8B0000" onclick="window.setStudioTextColor('#8B0000', this)" title="Wine Red"></button>
+            <button type="button" aria-label="Select Green text color" class="ds-color-pill" style="background:#25D366" onclick="window.setStudioTextColor('#25D366', this)" title="Vibrant Green"></button>
+          </div>
+        </div>
+
+        <div class="ds-slider-group">
+          <div class="ds-slider-label">
+            <span>Font Size:</span>
+            <b id="dsFontSizeVal">24px</b>
+          </div>
+          <input type="range" id="dsFontSizeInput" aria-label="Font size" min="12" max="64" value="24" oninput="window.updateStudioText()" />
+        </div>
+      </div>
+
+      <!-- TAB PANEL 3: PLACEMENT PRESETS -->
+      <div class="ds-panel" id="dsPanelPocket">
+        <h4 class="ds-panel-title">Placement Locations</h4>
+        <p class="ds-panel-desc">Select exact print or embroidery position on garment.</p>
+
+        <div class="ds-presets-grid">
+          <button type="button" class="ds-preset-btn active" id="btnPresetCenter" onclick="window.applyPlacementPreset('center')">
+            <b>🎯 Center Chest / Body</b>
+            <small>10" × 10" (Signature)</small>
+          </button>
+          <button type="button" class="ds-preset-btn" id="btnPresetPocket" onclick="window.applyPlacementPreset('pocket')">
+            <b>👝 Left Pocket / Logo</b>
+            <small>3.5" × 3.5" (Standard)</small>
+          </button>
+          <button type="button" class="ds-preset-btn" id="btnPresetFullFront" onclick="window.applyPlacementPreset('fullfront')">
+            <b>👕 Oversized Front</b>
+            <small>12" × 16" (Streetwear)</small>
+          </button>
+          <button type="button" class="ds-preset-btn" id="btnPresetUpperBack" onclick="window.applyPlacementPreset('upperback')">
+            <b>🏷️ Upper Back Yoke</b>
+            <small>4" × 2" (Minimal)</small>
+          </button>
+          <button type="button" class="ds-preset-btn" id="btnPresetFullBack" onclick="window.applyPlacementPreset('fullback')">
+            <b>🖼️ Full Back Poster</b>
+            <small>12" × 16" (Full Back)</small>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- END LEFT SIDEBAR -->
+
+    <!-- RIGHT CENTER INTERACTIVE GARMENT CANVAS -->
+    <div class="ds-canvas-container" id="dsCanvasContainer">
+      <div class="ds-garment-stage" id="dsGarmentStage">
+        
+        <!-- REAL PRODUCT GARMENT IMAGE WRAPPER -->
+        <div class="ds-real-garment-wrap" id="dsRealGarmentWrap">
+          {% if product.featured_image %}
+            <img id="dsProductRealImg" class="ds-real-garment-img" 
+              src="{{ product.featured_image | image_url: width: 900 }}" 
+              alt="{{ product.title | escape }} — Custom Print Studio" />
+          {% else %}
+            <div style="width:300px;height:400px;background:#333;border-radius:8px;"></div>
+          {% endif %}
+
+          <!-- DOTTED PRINTABLE BOUNDARY BOX -->
+          <div id="dsPrintArea" class="ds-printify-bounds area-center">
+            <span class="ds-printify-label" id="dsPrintAreaLabel">Print Area: 10" × 10"</span>
+
+            <!-- INTERACTIVE ARTWORK LAYER -->
+            <div id="dsArtworkLayer" class="ds-interactive-layer" style="display:none;">
+              <img id="dsStageArtworkImg" src="" alt="Custom Artwork" />
+            </div>
+
+            <!-- INTERACTIVE TEXT LAYER -->
+            <div id="dsTextLayer" class="ds-interactive-text" style="display:none;">
+              <span id="dsStageTextContent">CUSTOM BRAND</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CANVAS CONTROLS FLOAT BAR -->
+        <div class="ds-canvas-controls">
+          <button type="button" class="ds-ctrl-btn" onclick="window.rotateStudioArtwork(-15)" title="Rotate Left">↺</button>
+          <button type="button" class="ds-ctrl-btn" onclick="window.scaleStudioArtworkDelta(-10)" title="Zoom Out">−</button>
+          <button type="button" class="ds-ctrl-btn ds-ctrl-center" onclick="window.centerStudioArtwork()" title="Reset Center">🎯 Center</button>
+          <button type="button" class="ds-ctrl-btn" onclick="window.scaleStudioArtworkDelta(10)" title="Zoom In">+</button>
+          <button type="button" class="ds-ctrl-btn" onclick="window.rotateStudioArtwork(15)" title="Rotate Right">↻</button>
+        </div>
+      </div>
+    </div>
+    <!-- END RIGHT CANVAS -->
+  </div>
+
+  <!-- STUDIO BOTTOM ACTION BAR -->
+  <div class="ds-footer">
+    <div class="ds-footer-summary">
+      <div class="ds-summary-pill">
+        <span>Location:</span>
+        <b id="dsSummaryLocation">Center Body</b>
+      </div>
+      <div class="ds-summary-pill">
+        <span>Format:</span>
+        <b id="dsSummaryPocket">Direct DTF / Embroidery</b>
+      </div>
+    </div>
+
+    <div class="ds-footer-actions">
+      <button type="button" class="ds-btn-wa" onclick="window.sendStudioWhatsAppProof()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/></svg>
+        Instant WhatsApp 3D Proof →
+      </button>
+
+      <button type="button" class="ds-btn-apply" id="dsApplyBtn" onclick="window.applyStudioDesignToOrder()">
+        Done Designing → Choose Size & Buy
+      </button>
+    </div>
+  </div>
+</div>
+<style>
+  .ds-modal, .ds-panel, .ds-controls-box {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #f6d4d4 !important;
+  }
+  .ds-panel-title { color: #111111 !important; }
+  .ds-panel-desc { color: #57504b !important; }
+  .ds-ctrl-btn, .ds-side-btn, .ds-mode-btn {
+    background: #fff1f2 !important;
+    color: #111111 !important;
+    border: 1px solid #e8b9b2 !important;
+  }
+  .ds-side-btn.active, .ds-mode-btn.active {
+    background: #111111 !important;
+    color: #ffffff !important;
+    border-color: #111111 !important;
+  }
+</style>

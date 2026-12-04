@@ -1,0 +1,351 @@
+{% assign clean_title = product.title 
+  | replace: "Men's", "Men" 
+  | replace: "Men’s", "Men" 
+  | replace: "men's", "men" 
+  | replace: "men’s", "men" 
+  | replace: "Women's", "Women" 
+  | replace: "Women’s", "Women" 
+  | replace: "women's", "women" 
+  | replace: "women’s", "women" 
+  | replace: "Woman's", "Women" 
+  | replace: "Woman’s", "Women" 
+  | replace: "woman's", "women" 
+  | replace: "woman’s", "women" 
+%}
+{%- liquid
+  assign title_lower = product.title | downcase
+  assign type_lower = product.type | downcase
+  assign handle_lower = product.handle | downcase
+  assign current_variant = product.selected_or_first_available_variant | default: product.variants.first
+
+  assign cats = ''
+  if extra_cat != blank
+    assign cats = cats | append: extra_cat | append: ' '
+  endif
+  if title_lower contains 'polo' or handle_lower contains 'polo' or type_lower contains 'polo'
+    assign cats = cats | append: 'polo polos '
+  endif
+  if title_lower contains 'oversize' or handle_lower contains 'oversize' or title_lower contains 'waffle' or title_lower contains '240 gsm' or handle_lower contains 'drop shoulder'
+    assign cats = cats | append: 'oversized oversize waffle mens-oversized-t-shirts '
+  endif
+  if title_lower contains 'hoodie' or title_lower contains 'sweatshirt' or handle_lower contains 'hoodie' or type_lower contains 'hoodie'
+    assign cats = cats | append: 'hoodies hoodie sweatshirt mens-hoodies-sweatshirts '
+  endif
+  if title_lower contains 'women' or handle_lower contains 'women' or title_lower contains 'crop' or title_lower contains 'flared' or title_lower contains 'palazzo'
+    assign cats = cats | append: 'women womens women-clothes womens-t-shirts '
+  endif
+  if title_lower contains 'co-ord' or title_lower contains 'coord' or handle_lower contains 'coord' or title_lower contains 'lounge set' or title_lower contains 'trousers'
+    assign cats = cats | append: 'coord coords co-ord co-ords womens-coord-sets '
+  endif
+  if title_lower contains 'night suit' or title_lower contains 'sleepwear' or title_lower contains 'pyjama' or handle_lower contains 'night-suit'
+    assign cats = cats | append: 'sleepwear night-suits mens-night-suit-india '
+  endif
+  if title_lower contains 'custom' or handle_lower contains 'custom' or title_lower contains 'print'
+    assign cats = cats | append: 'custom custom-printed-t-shirts '
+  endif
+
+  for c in product.collections
+    assign cats = cats | append: c.handle | append: ' '
+  endfor
+
+  if cats == ''
+    assign cats = 'all '
+  endif
+
+  assign has_variants = false
+  unless product.has_only_default_variant
+    assign has_variants = true
+  endunless
+-%}
+
+{% capture product_collections %}{% for c in product.collections %}{{ c.handle }} {% endfor %}{% endcapture %}
+
+<div class="card pcard reveal in"
+     {% if is_hidden %}style="display: none;"{% endif %}
+     data-cat="{{ cats | split: ' ' | first }}"
+     data-cats="{{ cats | strip }}"
+     data-collections="{{ product_collections | strip }}"
+     data-id="{{ product.id }}"
+     data-variant-id="{{ current_variant.id | default: product.variants.first.id }}"
+     data-handle="{{ product.handle }}">
+
+  <!-- PRODUCT IMAGE BOX WITH HOVER QUICK ADD & SLIDE-UP OVERLAY -->
+  <div class="art" style="aspect-ratio: {{ product.featured_image.aspect_ratio | default: '2/3' }};">
+    {% assign pc_comp = current_variant.compare_at_price | default: product.compare_at_price %}
+    {% if pc_comp and pc_comp > product.price %}
+      {% assign pc_savings_pct = pc_comp | minus: product.price | times: 100.0 | divided_by: pc_comp | round %}
+      {% assign pc_save_amt = pc_comp | minus: product.price | divided_by: 100.0 | round %}
+      <span class="tfi-badge-percent-off">{{ pc_savings_pct }}% OFF</span>
+      <span class="tfi-badge-save-circle">
+        <span class="badge-save-label">Save</span>
+        <span class="badge-save-amount" data-inr-save="{{ pc_save_amt }}">₹{{ pc_save_amt }}</span>
+      </span>
+    {% endif %}
+    <a href="{{ product.url }}" class="art-link" style="display:block;position:relative;width:100%;height:100%;overflow:hidden;">
+      {%- if product.featured_image != blank -%}
+        <img src="{{ product.featured_image | image_url: width: 600 }}" 
+             alt="{{ clean_title | escape }} — Direct From Manufacturer" 
+             loading="lazy" 
+             width="300" 
+             height="380" 
+             style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.4s ease;" />
+        {%- assign hover_img = product.images[1] | default: product.featured_image -%}
+        {%- if hover_img != blank -%}
+          <img class="img-secondary" 
+               src="{{ hover_img | image_url: width: 600 }}" 
+               alt="{{ clean_title | escape }} Angle View" 
+               loading="lazy" 
+               width="300" 
+               height="380" 
+               style="width:100%;height:100%;object-fit:cover;object-position:center;position:absolute;inset:0;opacity:0;transition:opacity 0.4s ease;" />
+        {%- endif -%}
+      {%- else -%}
+        <div style="width:100%;height:100%;background:var(--panel-2, #fdeae2);display:grid;place-items:center;color:var(--shadow, #7c736c);">Apparel</div>
+      {%- endif -%}
+    </a>
+
+    {%- assign has_multiple_colors = false -%}
+    {%- for option in product.options_with_values -%}
+      {%- assign opt_name = option.name | downcase -%}
+      {%- if opt_name contains 'color' or opt_name contains 'colour' -%}
+        {%- if option.values.size > 1 -%}
+          {%- assign has_multiple_colors = true -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {% if has_multiple_colors %}
+      <!-- MORE THAN ONE COLOR: LINK DIRECTLY TO PRODUCT PAGE (NO SIZE POPUP) -->
+      <a href="{{ product.url }}"
+         class="pcard-hover-quick-add"
+         aria-label="Choose Color & Size for {{ clean_title | escape }}">
+        CHOOSE COLOR
+      </a>
+    {% else %}
+      <!-- SINGLE COLOR: QUICK ADD SIZE SELECTOR POPUP -->
+      <button type="button"
+              class="pcard-hover-quick-add"
+              aria-label="Quick Add {{ clean_title | escape }}"
+              onclick="tfiOpenQuickAdd(this, event)">
+        QUICK ADD
+      </button>
+
+      <div class="pcard-quick-add-overlay" onclick="event.stopPropagation()">
+        <button type="button" class="qa-close-btn" aria-label="Close" onclick="tfiCloseQuickAdd(this, event)">&times;</button>
+        
+        {% if has_variants %}
+          {%- assign size_index = 0 -%}
+          {%- for option in product.options_with_values -%}
+            {%- assign opt_name = option.name | downcase -%}
+            {%- if opt_name contains 'size' -%}
+              {%- assign size_index = forloop.index -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- if size_index == 1 -%}
+            {%- assign initial_size = current_variant.option1 -%}
+          {%- elsif size_index == 2 -%}
+            {%- assign initial_size = current_variant.option2 -%}
+          {%- elsif size_index == 3 -%}
+            {%- assign initial_size = current_variant.option3 -%}
+          {%- elsif current_variant.title contains '/' -%}
+            {%- assign cur_parts = current_variant.title | split: '/' -%}
+            {%- assign initial_size = cur_parts | last | strip -%}
+          {%- else -%}
+            {%- assign initial_size = current_variant.option1 | default: current_variant.title -%}
+          {%- endif -%}
+
+          <div class="qa-size-header">Size: <span class="qa-selected-label">{{ initial_size | upcase }}</span></div>
+          <div class="qa-size-pills-row">
+            {% for variant in product.variants %}
+              {%- if size_index == 1 -%}
+                {%- assign var_size = variant.option1 -%}
+              {%- elsif size_index == 2 -%}
+                {%- assign var_size = variant.option2 -%}
+              {%- elsif size_index == 3 -%}
+                {%- assign var_size = variant.option3 -%}
+              {%- elsif variant.title contains '/' -%}
+                {%- assign vparts = variant.title | split: '/' -%}
+                {%- assign var_size = vparts | last | strip -%}
+              {%- else -%}
+                {%- assign var_size = variant.option1 | default: variant.title -%}
+              {%- endif -%}
+              <button type="button"
+                      class="qa-size-pill {% if variant.id == current_variant.id %}active{% endif %} {% unless variant.available %}soldout{% endunless %}"
+                      data-variant-id="{{ variant.id }}"
+                      data-size-title="{{ var_size | upcase }}"
+                      {% unless variant.available %}disabled title="Sold Out"{% endunless %}
+                      onclick="tfiSelectCardSize(this, event)">
+                {{ var_size | upcase }}
+              </button>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="qa-size-header" style="margin-bottom:12px;">Direct Factory Stock</div>
+        {% endif %}
+
+        <button type="button"
+                class="qa-add-btn"
+                data-variant-id="{{ current_variant.id }}"
+                onclick="tfiSubmitQuickAdd(this, event)">
+          ADD TO CART
+        </button>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- CARD META (CLEAN, NO BULKY FOOT BUTTONS) -->
+  <div class="meta" style="padding:14px 12px 16px;">
+    <div class="pcard-vendor" style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--brass, #a15b62);margin-bottom:4px;font-weight:700;">
+      {{ product.type | default: 'DIRECT FACTORY APPAREL' }}
+    </div>
+    
+    <h4 style="font-size:0.95rem;font-weight:600;line-height:1.35;margin:0 0 6px;">
+      <a href="{{ product.url }}" style="color:var(--ink, #111111);text-decoration:none;">{{ clean_title }}</a>
+    </h4>
+
+    <div class="ruling" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--shadow, #7c736c);margin-bottom:8px;">
+      <span>Direct From Manufacturer</span>
+      <span style="color:#ffb813;font-weight:700;">★ 4.9 (240+)</span>
+    </div>
+
+    <!-- PRICING & SAVINGS -->
+    <div class="foot" style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+      {% assign card_inr_val = product.price | divided_by: 100.0 %}
+      <span class="price" data-inr-price="{{ card_inr_val }}" style="font-size:1.05rem;font-weight:700;color:var(--ink, #111111);">
+        {{ product.price | money }}
+      </span>
+      {%- assign comp_price = current_variant.compare_at_price | default: product.compare_at_price -%}
+      {%- if comp_price > product.price -%}
+        {% assign card_comp_inr = comp_price | divided_by: 100.0 %}
+        <s class="compare-price" data-inr-price="{{ card_comp_inr }}" style="color:var(--shadow, #7c736c);font-size:0.86rem;text-decoration:line-through;opacity:0.8;">
+          {{ comp_price | money }}
+        </s>
+        {%- comment %} Badge moved to top of image (Sistaco style) {%- endcomment -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+if (!window.tfiQuickAddInit) {
+  window.tfiQuickAddInit = true;
+
+  window.tfiOpenQuickAdd = function(btn, event) {
+    if (event) { event.preventDefault(); event.stopPropagation(); }
+    var card = btn.closest('.swadesh-card') || 
+               btn.closest('.pcard') || 
+               btn.closest('.card') || 
+               btn.closest('.product-card-hover') || 
+               btn.closest('.swadesh-img-wrap') || 
+               btn.closest('.art') || 
+               btn.parentElement;
+    if (!card) return;
+    var overlay = card.querySelector('.pcard-quick-add-overlay');
+    if (!overlay) {
+      var parentCard = btn.closest('.swadesh-card') || btn.closest('.pcard') || btn.closest('.card');
+      if (parentCard) overlay = parentCard.querySelector('.pcard-quick-add-overlay');
+    }
+    if (overlay) {
+      document.querySelectorAll('.pcard-quick-add-overlay.is-open, .pcard-quick-add-overlay.active').forEach(function(el) {
+        if (el !== overlay) {
+          el.classList.remove('is-open');
+          el.classList.remove('active');
+        }
+      });
+      overlay.classList.add('is-open');
+      overlay.classList.add('active');
+    }
+  };
+
+  window.tfiCloseQuickAdd = function(btn, event) {
+    if (event) { event.preventDefault(); event.stopPropagation(); }
+    var overlay = btn.closest('.pcard-quick-add-overlay');
+    if (overlay) overlay.classList.remove('is-open'); overlay.classList.remove('active');
+  };
+
+  window.tfiSelectCardSize = function(btn, event) {
+    if (event) { event.preventDefault(); event.stopPropagation(); }
+    var overlay = btn.closest('.pcard-quick-add-overlay');
+    if (!overlay) return;
+    overlay.querySelectorAll('.qa-size-pill').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+
+    var sizeTitle = btn.getAttribute('data-size-title') || btn.textContent.trim();
+    var variantId = btn.getAttribute('data-variant-id');
+    var label = overlay.querySelector('.qa-selected-label');
+    if (label) label.textContent = sizeTitle;
+
+    var addBtn = overlay.querySelector('.qa-add-btn');
+    if (addBtn && variantId) addBtn.setAttribute('data-variant-id', variantId);
+  };
+
+  window.tfiSubmitQuickAdd = function(btn, event) {
+    if (event) { event.preventDefault(); event.stopPropagation(); }
+    var variantId = btn.getAttribute('data-variant-id');
+    if (!variantId) return;
+
+    var originalText = btn.innerHTML;
+    btn.classList.add('is-loading');
+    btn.innerHTML = 'ADDING...';
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ id: variantId, quantity: 1 })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(item) {
+      btn.classList.remove('is-loading');
+      btn.innerHTML = 'ADDED ✓';
+
+      // 1. Close overlay
+      var overlay = btn.closest('.pcard-quick-add-overlay');
+      if (overlay) overlay.classList.remove('is-open'); overlay.classList.remove('active');
+
+      // 2. Refresh & open cart drawer
+      if (typeof window.renderCartDrawer === 'function') {
+        window.renderCartDrawer();
+      }
+      if (typeof window.updateCartDrawer === 'function') {
+        window.updateCartDrawer();
+      }
+      if (typeof window.openCart === 'function') {
+        window.openCart();
+      }
+
+      // 3. Update cart badges across header
+      fetch('/cart.js')
+        .then(function(r) { return r.json(); })
+        .then(function(cart) {
+          document.querySelectorAll('.bag-count, .cart-count, #cartCount, [data-cart-count], .cartbtn .count').forEach(function(el) {
+            el.textContent = cart.item_count;
+            if (cart.item_count > 0) el.classList.add('on');
+            else el.classList.remove('on');
+          });
+          document.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart: cart } }));
+        });
+
+      setTimeout(function() {
+        btn.innerHTML = originalText;
+      }, 1500);
+    })
+    .catch(function(err) {
+      console.error('Quick add failed:', err);
+      btn.classList.remove('is-loading');
+      btn.innerHTML = originalText;
+    });
+  };
+
+  // Close overlays on outside click
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.pcard-quick-add-overlay') && !e.target.closest('.pcard-hover-quick-add')) {
+      document.querySelectorAll('.pcard-quick-add-overlay.is-open').forEach(function(el) {
+        el.classList.remove('is-open');
+      });
+    }
+  });
+}
+</script>

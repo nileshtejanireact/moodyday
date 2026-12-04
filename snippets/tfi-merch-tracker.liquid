@@ -1,0 +1,222 @@
+﻿<!-- TSHIRT FACTORY INDIA: MERCHANDISE PARTNER & CREATOR TRACKING SYSTEM -->
+<script>
+(function() {
+  var COOKIE_NAME = 'tfi_merch_partner';
+  var STORAGE_KEY = 'tfi_merchandise_id';
+
+  // Helper: Cookie utilities
+  function setCookie(name, value, days) {
+    var expires = "";
+    if (days) {
+      var date = new Date();
+      date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+      expires = "; expires=" + date.toUTCString();
+    }
+    document.cookie = name + "=" + (encodeURIComponent(value) || "") + expires + "; path=/; SameSite=Lax";
+  }
+
+  function getCookie(name) {
+    var nameEQ = name + "=";
+    var ca = document.cookie.split(';');
+    for(var i = 0; i < ca.length; i++) {
+      var c = ca[i];
+      while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+      if (c.indexOf(nameEQ) === 0) return decodeURIComponent(c.substring(nameEQ.length, c.length));
+    }
+    return null;
+  }
+
+  // 1. Detect Partner / Merchandise ID from URL
+  var urlParams = new URLSearchParams(window.location.search);
+  var detectedId = urlParams.get('merch') || 
+                   urlParams.get('merchandise') || 
+                   urlParams.get('creator') || 
+                   urlParams.get('creator_id') || 
+                   urlParams.get('partner') || 
+                   urlParams.get('ref');
+
+  var partnerName = urlParams.get('partner_name') || urlParams.get('creator_name') || '';
+
+  // If detected, persist for 30 days
+  if (detectedId) {
+    detectedId = detectedId.trim().toUpperCase();
+    localStorage.setItem(STORAGE_KEY, detectedId);
+    sessionStorage.setItem(STORAGE_KEY, detectedId);
+    setCookie(COOKIE_NAME, detectedId, 30);
+    if (partnerName) {
+      localStorage.setItem('tfi_partner_name', partnerName);
+    }
+
+    // Sync to Shopify Cart Attributes in background
+    try {
+      fetch('/cart/update.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          attributes: {
+            'Merchandise_Partner_ID': detectedId,
+            'Partner_Name': partnerName || detectedId,
+            'Referral_URL': window.location.href
+          }
+        })
+      }).catch(function() {});
+    } catch(e) {}
+  }
+
+  // Retrieve active ID
+  function getActiveMerchId() {
+    return localStorage.getItem(STORAGE_KEY) || 
+           sessionStorage.getItem(STORAGE_KEY) || 
+           getCookie(COOKIE_NAME);
+  }
+
+  var activeId = getActiveMerchId();
+  if (!activeId) return; // No partner active
+
+  console.log('[TFI] Active Merchandise Partner ID:', activeId);
+
+  // 2. Attach Line Item Properties to standard HTML forms
+  function injectFormInputs() {
+    var forms = document.querySelectorAll('form[action*="/cart/add"], form[action="/cart/add"]');
+    forms.forEach(function(form) {
+      var existing = form.querySelector('input[name="properties[Merchandise_ID]"]');
+      if (!existing) {
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'properties[Merchandise_ID]';
+        input.value = activeId;
+        input.className = 'tfi-merch-injected';
+        form.appendChild(input);
+      } else {
+        existing.value = activeId;
+      }
+    });
+  }
+
+  // 3. Intercept Fetch API (for modern AJAX Cart drawers and Instant Add-to-Cart)
+  var originalFetch = window.fetch;
+  window.fetch = function() {
+    var args = Array.prototype.slice.call(arguments);
+    var resource = args[0];
+    var options = args[1];
+
+    if (typeof resource === 'string' && resource.indexOf('/cart/add') !== -1 && options && options.body) {
+      try {
+        var currentId = getActiveMerchId();
+        if (currentId) {
+          if (options.body instanceof FormData) {
+            if (!options.body.has('properties[Merchandise_ID]')) {
+              options.body.append('properties[Merchandise_ID]', currentId);
+            }
+          } else if (typeof options.body === 'string') {
+            try {
+              var json = JSON.parse(options.body);
+              if (json.items && Array.isArray(json.items)) {
+                json.items.forEach(function(item) {
+                  item.properties = item.properties || {};
+                  item.properties['Merchandise_ID'] = currentId;
+                });
+                options.body = JSON.stringify(json);
+              } else {
+                json.properties = json.properties || {};
+                json.properties['Merchandise_ID'] = currentId;
+                options.body = JSON.stringify(json);
+              }
+            } catch(jsonErr) {
+              // URL encoded string
+              if (options.body.indexOf('properties%5BMerchandise_ID%5D') === -1 && options.body.indexOf('properties[Merchandise_ID]') === -1) {
+                options.body += '&properties%5BMerchandise_ID%5D=' + encodeURIComponent(currentId);
+              }
+            }
+          }
+        }
+      } catch(fetchErr) {
+        console.warn('[TFI] Fetch interceptor error:', fetchErr);
+      }
+    }
+    return originalFetch.apply(window, args);
+  };
+
+  // 4. Intercept XMLHttpRequest (legacy AJAX themes)
+  var origOpen = XMLHttpRequest.prototype.open;
+  var origSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function(method, url) {
+    this._tfi_url = url;
+    return origOpen.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.send = function(body) {
+    if (this._tfi_url && typeof this._tfi_url === 'string' && this._tfi_url.indexOf('/cart/add') !== -1) {
+      var currentId = getActiveMerchId();
+      if (currentId && body) {
+        if (body instanceof FormData) {
+          if (!body.has('properties[Merchandise_ID]')) {
+            body.append('properties[Merchandise_ID]', currentId);
+          }
+        }
+      }
+    }
+    return origSend.apply(this, arguments);
+  };
+
+  // 5. Initialize DOM listeners
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectFormInputs);
+  } else {
+    injectFormInputs();
+  }
+
+  // Observe dynamically added forms safely (debounced with requestAnimationFrame)
+  var isInjecting = false;
+  if (window.MutationObserver) {
+    var observer = new MutationObserver(function(mutations) {
+      if (isInjecting) return;
+      var hasNewForms = false;
+      for (var i = 0; i < mutations.length; i++) {
+        if (mutations[i].addedNodes && mutations[i].addedNodes.length > 0) {
+          hasNewForms = true;
+          break;
+        }
+      }
+      if (hasNewForms) {
+        isInjecting = true;
+        requestAnimationFrame(function() {
+          injectFormInputs();
+          isInjecting = false;
+        });
+      }
+    });
+    var main = document.getElementById('MainContent') || document.body;
+    if (main) {
+      observer.observe(main, { childList: true, subtree: true });
+    }
+  }
+
+  // 6. Optional: Subtle Banner acknowledging the partner
+  function showPartnerBadge() {
+    if (document.getElementById('tfi-partner-badge')) return;
+    var name = localStorage.getItem('tfi_partner_name') || activeId;
+    var badge = document.createElement('div');
+    badge.id = 'tfi-partner-badge';
+    badge.innerHTML = '<div style="background:#111;color:#fff;font-family:sans-serif;font-size:12px;padding:6px 14px;text-align:center;position:relative;border-bottom:1px solid #333;letter-spacing:0.5px;display:flex;align-items:center;justify-content:center;gap:8px;">' +
+      '<span>🏷️ <b>Official Partner Store:</b> ' + name + '</span>' +
+      '<span style="color:#fbbf24;font-weight:600;">• Mill Direct Surat</span>' +
+      '<button onclick="this.parentElement.parentElement.remove()" style="background:transparent;border:none;color:#888;cursor:pointer;font-size:16px;line-height:1;padding:0 4px;margin-left:8px;" title="Close">&times;</button>' +
+      '</div>';
+    
+    // Prepend to top of body
+    if (document.body) {
+      document.body.insertAdjacentElement('afterbegin', badge);
+    }
+  }
+
+  // Show badge if user just landed with ?merch= in URL
+  if (detectedId) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', showPartnerBadge);
+    } else {
+      showPartnerBadge();
+    }
+  }
+
+})();
+</script>

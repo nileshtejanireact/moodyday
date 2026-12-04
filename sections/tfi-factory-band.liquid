@@ -1,0 +1,58 @@
+<section class="lifeband" id="factory">
+  <div class="imgph">
+    {% if section.settings.image != blank %}
+      <img src="{{ section.settings.image | image_url: width: 2400 }}" alt="{{ section.settings.heading | escape }}" loading="lazy" />
+    {% else %}
+      <img src="https://images.pexels.com/photos/31755546/pexels-photo-31755546.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=2400&h=1030" alt="Factory Floor" loading="lazy" />
+    {% endif %}
+  </div>
+  <div class="scrim"></div>
+  <div class="inner">
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--brass);letter-spacing:.24em">{{ section.settings.eyebrow }}</div>
+      <h2>{{ section.settings.heading }}</h2>
+      <a class="cta" href="{{ section.settings.button_link | default: 'https://wa.me/918320610394' }}">{{ section.settings.button_text }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Factory Tour Band",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Direct From The Manufacturing Floor"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Industrial-grade printing, stitching & finishing under one roof."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Label",
+      "default": "Request Custom Sample Pack →"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Factory Tour Band"
+    }
+  ]
+}
+{% endschema %}

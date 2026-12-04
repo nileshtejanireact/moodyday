@@ -1,0 +1,250 @@
+<style>
+.topbar {
+  background: #ffeaea !important;
+  color: #111111 !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  position: relative !important;
+  z-index: 101 !important;
+  padding: 6px 0 !important;
+  contain: layout style;
+  border-bottom: 1px solid #f6d4d4 !important;
+}
+
+.tfi-announcement-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+}
+
+.tfi-marquee-wrapper {
+  width: 100% !important;
+  overflow: hidden !important;
+  position: relative !important;
+  display: flex !important;
+}
+
+.tfi-marquee-track {
+  display: flex !important;
+  white-space: nowrap !important;
+  width: max-content !important;
+  animation: tfiMarquee 26s linear infinite !important;
+  will-change: transform;
+}
+
+.tfi-marquee-track:hover,
+.tfi-marquee-track:active {
+  animation-play-state: paused !important;
+}
+
+.topbar span, .topbar strong { color: #111111 !important; }
+.tfi-marquee-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding-right: 48px !important;
+  font-size: 0.80rem !important;
+  letter-spacing: 0.03em !important;
+  font-weight: 500 !important;
+  color: #111111 !important;
+  flex-shrink: 0 !important;
+}
+
+.tfi-export-link {
+  color: #111111 !important;
+  text-decoration: underline !important;
+  font-weight: 700 !important;
+  transition: color 0.2s ease !important;
+}
+.tfi-export-link:hover {
+  color: #a15b62 !important;
+}
+
+.tfi-flag-svg {
+  display: inline-block !important;
+  vertical-align: middle !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  flex-shrink: 0 !important;
+}
+
+/* 0ms Pure CSS Geo Visibility Rules */
+.tfi-us-only,
+.tfi-ae-only,
+.tfi-uk-only,
+.tfi-intl-only {
+  display: none !important;
+}
+
+.tfi-domestic-only {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+html.tfi-geo-intl .tfi-domestic-only {
+  display: none !important;
+}
+
+html.tfi-geo-us .tfi-us-only {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+html.tfi-geo-ae .tfi-ae-only {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+html.tfi-geo-uk .tfi-uk-only {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+html.tfi-geo-intl:not(.tfi-geo-us):not(.tfi-geo-ae):not(.tfi-geo-uk) .tfi-intl-only {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+@keyframes tfiMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Mobile Screen Optimization */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 7px 0 !important;
+  }
+  .topbar span, .topbar strong { color: #111111 !important; }
+.tfi-marquee-item {
+    font-size: 0.72rem !important;
+    padding-right: 36px !important;
+    gap: 6px !important;
+  }
+  .tfi-marquee-track {
+    animation-duration: 20s !important;
+  }
+}
+</style>
+
+<div class="topbar">
+  <div class="wrap tfi-announcement-wrap">
+    <div class="tfi-marquee-wrapper">
+      <div class="tfi-marquee-track">
+        <!-- Message 1 -->
+        <div class="tfi-marquee-item">
+          <span class="t-fire">✨</span>
+          <span class="tfi-domestic-only">
+            <svg class="tfi-flag-svg" width="16" height="11" viewBox="0 0 20 14" fill="none"><rect width="20" height="4.67" fill="#FF9933"/><rect y="4.67" width="20" height="4.67" fill="#FFFFFF"/><rect y="9.33" width="20" height="4.67" fill="#138808"/><circle cx="10" cy="7" r="1.8" stroke="#000080" stroke-width="0.7" fill="none"/><circle cx="10" cy="7" r="0.5" fill="#000080"/></svg>
+            <span>{{ section.settings.domestic_text | default: 'Factory Direct Prices · Free Shipping on ₹999+ · Cash on Delivery Available · 7-Day Easy Exchange' }}</span>
+          </span>
+          <span class="tfi-us-only">
+            <svg class="tfi-flag-svg" width="16" height="11" viewBox="0 0 20 14" fill="none"><rect width="20" height="14" fill="#B22234"/><path d="M0 2.15h20M0 4.31h20M0 6.46h20M0 8.62h20M0 10.77h20M0 12.92h20" stroke="#fff" stroke-width="1.08"/><rect width="8" height="7.54" fill="#3C3B6E"/><circle cx="2" cy="2" r="0.6" fill="#fff"/><circle cx="4" cy="2" r="0.6" fill="#fff"/><circle cx="6" cy="2" r="0.6" fill="#fff"/><circle cx="3" cy="3.8" r="0.6" fill="#fff"/><circle cx="5" cy="3.8" r="0.6" fill="#fff"/><circle cx="2" cy="5.5" r="0.6" fill="#fff"/><circle cx="4" cy="5.5" r="0.6" fill="#fff"/><circle cx="6" cy="5.5" r="0.6" fill="#fff"/></svg>
+            <span><strong>DIRECT FACTORY FASHION TO USA</strong> · Express 4–6 Days DHL Air Delivery · Premium Fabrics · <a href="{{ section.settings.export_link_url | default: '/pages/international-sourcing' }}" class="tfi-export-link">{{ section.settings.export_link_label | default: 'Global Export Hub & Sample Box →' }}</a></span>
+          </span>
+          <span class="tfi-ae-only">
+            <svg class="tfi-flag-svg" width="16" height="11" viewBox="0 0 20 14" fill="none"><rect width="20" height="4.67" fill="#00732F"/><rect y="4.67" width="20" height="4.67" fill="#FFFFFF"/><rect y="9.33" width="20" height="4.67" fill="#000000"/><rect width="5" height="14" fill="#FF0000"/></svg>
+            <span><strong>DIRECT FACTORY FASHION TO DUBAI & UAE</strong> · Express 3-Day GCC Delivery · Premium Fabrics · <a href="{{ section.settings.export_link_url | default: '/pages/international-sourcing' }}" class="tfi-export-link">{{ section.settings.export_link_label | default: 'Global Export Hub & Sample Box →' }}</a></span>
+          </span>
+          <span class="tfi-uk-only">
+            <svg class="tfi-flag-svg" width="16" height="11" viewBox="0 0 20 14" fill="none"><rect width="20" height="14" fill="#012169"/><path d="M0 0L20 14M20 0L0 14" stroke="#fff" stroke-width="2.5"/><path d="M0 0L20 14M20 0L0 14" stroke="#C8102E" stroke-width="1.2"/><path d="M10 0v14M0 7h20" stroke="#fff" stroke-width="4"/><path d="M10 0v14M0 7h20" stroke="#C8102E" stroke-width="2.4"/></svg>
+            <span><strong>DIRECT FACTORY FASHION TO UK</strong> · 240 GSM Heavyweight Cotton · Express Heathrow Air Cargo · <a href="{{ section.settings.export_link_url | default: '/pages/international-sourcing' }}" class="tfi-export-link">{{ section.settings.export_link_label | default: 'Global Export Hub & Sample Box →' }}</a></span>
+          </span>
+          <span class="tfi-intl-only">
+            <svg class="tfi-flag-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFB300" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <span><strong>WORLDWIDE EXPRESS DELIVERY</strong> · Premium 100% Cotton & Luxury Fabrics · Factory Prices · <a href="{{ section.settings.export_link_url | default: '/pages/international-sourcing' }}" class="tfi-export-link">{{ section.settings.export_link_label | default: 'Global Export Hub & Sample Box →' }}</a></span>
+          </span>
+        </div>
+        <!-- Message 2 (Seamless loop duplicate) -->
+        <div class="tfi-marquee-item" aria-hidden="true">
+          <span class="t-fire">✨</span>
+          <span class="tfi-domestic-only">
+            <svg class="tfi-flag-svg" width="16" height="11" viewBox="0 0 20 14" fill="none"><rect width="20" height="4.67" fill="#FF9933"/><rect y="4.67" width="20" height="4.67" fill="#FFFFFF"/><rect y="9.33" width="20" height="4.67" fill="#138808"/><circle cx="10" cy="7" r="1.8" stroke="#000080" stroke-width="0.7" fill="none"/><circle cx="10" cy="7" r="0.5" fill="#000080"/></svg>
+            <span>{{ section.settings.domestic_text | default: 'Factory Direct Prices · Free Shipping on ₹999+ · Cash on Delivery Available · 7-Day Easy Exchange' }}</span>
+          </span>
+          <span class="tfi-us-only">
+            <svg class="tfi-flag-svg" width="16" height="11" viewBox="0 0 20 14" fill="none"><rect width="20" height="14" fill="#B22234"/><path d="M0 2.15h20M0 4.31h20M0 6.46h20M0 8.62h20M0 10.77h20M0 12.92h20" stroke="#fff" stroke-width="1.08"/><rect width="8" height="7.54" fill="#3C3B6E"/><circle cx="2" cy="2" r="0.6" fill="#fff"/><circle cx="4" cy="2" r="0.6" fill="#fff"/><circle cx="6" cy="2" r="0.6" fill="#fff"/><circle cx="3" cy="3.8" r="0.6" fill="#fff"/><circle cx="5" cy="3.8" r="0.6" fill="#fff"/><circle cx="2" cy="5.5" r="0.6" fill="#fff"/><circle cx="4" cy="5.5" r="0.6" fill="#fff"/><circle cx="6" cy="5.5" r="0.6" fill="#fff"/></svg>
+            <span><strong>DIRECT FACTORY FASHION TO USA</strong> · Express 4–6 Days DHL Air Delivery · Premium Fabrics · <a href="{{ section.settings.export_link_url | default: '/pages/international-sourcing' }}" class="tfi-export-link">{{ section.settings.export_link_label | default: 'Global Export Hub & Sample Box →' }}</a></span>
+          </span>
+          <span class="tfi-ae-only">
+            <svg class="tfi-flag-svg" width="16" height="11" viewBox="0 0 20 14" fill="none"><rect width="20" height="4.67" fill="#00732F"/><rect y="4.67" width="20" height="4.67" fill="#FFFFFF"/><rect y="9.33" width="20" height="4.67" fill="#000000"/><rect width="5" height="14" fill="#FF0000"/></svg>
+            <span><strong>DIRECT FACTORY FASHION TO DUBAI & UAE</strong> · Express 3-Day GCC Delivery · Premium Fabrics · <a href="{{ section.settings.export_link_url | default: '/pages/international-sourcing' }}" class="tfi-export-link">{{ section.settings.export_link_label | default: 'Global Export Hub & Sample Box →' }}</a></span>
+          </span>
+          <span class="tfi-uk-only">
+            <svg class="tfi-flag-svg" width="16" height="11" viewBox="0 0 20 14" fill="none"><rect width="20" height="14" fill="#012169"/><path d="M0 0L20 14M20 0L0 14" stroke="#fff" stroke-width="2.5"/><path d="M0 0L20 14M20 0L0 14" stroke="#C8102E" stroke-width="1.2"/><path d="M10 0v14M0 7h20" stroke="#fff" stroke-width="4"/><path d="M10 0v14M0 7h20" stroke="#C8102E" stroke-width="2.4"/></svg>
+            <span><strong>DIRECT FACTORY FASHION TO UK</strong> · 240 GSM Heavyweight Cotton · Express Heathrow Air Cargo · <a href="{{ section.settings.export_link_url | default: '/pages/international-sourcing' }}" class="tfi-export-link">{{ section.settings.export_link_label | default: 'Global Export Hub & Sample Box →' }}</a></span>
+          </span>
+          <span class="tfi-intl-only">
+            <svg class="tfi-flag-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFB300" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <span><strong>WORLDWIDE EXPRESS DELIVERY</strong> · Premium 100% Cotton & Luxury Fabrics · Factory Prices · <a href="{{ section.settings.export_link_url | default: '/pages/international-sourcing' }}" class="tfi-export-link">{{ section.settings.export_link_label | default: 'Global Export Hub & Sample Box →' }}</a></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "domestic_text",
+      "label": "India Visitor Announcement",
+      "default": "Factory Direct Prices · Free Shipping on ₹999+ · Cash on Delivery Available · 7-Day Easy Exchange"
+    },
+    {
+      "type": "text",
+      "id": "us_text",
+      "label": "USA Visitor Announcement",
+      "default": "Direct Factory Fashion to USA · Express 4-6 Days DHL Air Delivery · Premium Fabrics"
+    },
+    {
+      "type": "text",
+      "id": "ae_text",
+      "label": "UAE / Dubai Visitor Announcement",
+      "default": "Direct Factory Fashion to Dubai & UAE · Express 3-Day GCC Delivery · Premium Fabrics"
+    },
+    {
+      "type": "text",
+      "id": "uk_text",
+      "label": "UK Visitor Announcement",
+      "default": "Direct Factory Fashion to UK · 240 GSM Heavyweight Cotton · Express Heathrow Air Cargo"
+    },
+    {
+      "type": "text",
+      "id": "intl_text",
+      "label": "Worldwide / Global Announcement",
+      "default": "Worldwide Express Delivery · Premium 100% Cotton & Luxury Fabrics · Factory Prices"
+    },
+    {
+      "type": "text",
+      "id": "export_link_label",
+      "label": "International Link Text",
+      "default": "Global Export Hub & Sample Box →"
+    },
+    {
+      "type": "url",
+      "id": "export_link_url",
+      "label": "International Link URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Bar"
+    }
+  ]
+}
+{% endschema %}

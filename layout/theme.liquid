@@ -1,189 +1,611 @@
-{% comment %} you can always turn off the speedupkernel{% endcomment %}
-{%- assign speedupkernel = true -%}
-{%- assign is_admin_interface = false -%}
-
-{%- if speedupkernel -%}
-  {%- if request.host contains 'myshopify.com' -%}
-    {%- assign is_admin_interface = true -%}
-  {%- else -%}
-    {%- assign is_admin_interface = false -%}
-  {%- endif -%}
-
-  {%- if request.host contains 'shopifypreview.com' -%}
-    {%- assign is_admin_interface = false -%}
-  {%- endif -%}
-
-  {%- if request.host contains 'gempages.net' -%}
-    {%- assign is_admin_interface = true -%}
-  {%- endif -%}
-
-  {%- if request.path contains 'cart' -%}
-    {%- assign is_admin_interface = true -%}
-  {%- endif -%}
-
-  {%- if request.path contains 'checkout' -%}
-    {%- assign is_admin_interface = true -%}
-  {%- endif -%}
-{%- endif -%}
 <!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+<head>
+  <!-- ========================================================
+       0-SECOND PDP IMAGE PRELOAD & PRECONNECT ENGINE
+       Instructs browser to stream the hero product image immediately at byte 0
+       ======================================================== -->
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+  <link rel="preload" as="image" href="{{ 'tfi-logo.png' | asset_url }}" fetchpriority="high">
+  <link rel="dns-prefetch" href="https://cdn.shopify.com">
+  {% if template contains 'product' and product.featured_image %}
+    <link rel="preload" as="image" href="{{ product.featured_image | image_url: width: 800, format: 'webp' }}" imagesrcset="{{ product.featured_image | image_url: width: 500, format: 'webp' }} 500w, {{ product.featured_image | image_url: width: 800, format: 'webp' }} 800w, {{ product.featured_image | image_url: width: 1000, format: 'webp' }} 1000w" imagesizes="(max-width: 768px) 100vw, 50vw" fetchpriority="high">
+  {% endif %}
 
-<html class="no-js" lang="{{ request.locale.iso_code }}"{%- if request.locale.iso_code == 'ar' or request.locale.iso_code == 'he' -%} dir="rtl"{%- endif -%}>
-  <head>
-{% render 'shogun-optimizer' %}
+  
+  <!-- ========================================================
+       0ms SYNCHRONOUS GEO-DETECTION & INSTANT CURRENCY ENGINE
+       Zero FOUC, zero delay, works on US/Nepal/Global visits & PC/Mobile
+       ======================================================== -->
+  <script id="tfi-instant-geo-head">
+    (function() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = (params.get('country') || params.get('geo') || '').toUpperCase();
+        var cached = localStorage.getItem('tfi_geo_country');
+        var tz = '';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
+        var offset = new Date().getTimezoneOffset(); // -330 for IST
 
-    {% unless is_admin_interface %}
-      {% render '__opt-theme-observer' %}
-    {% endunless %}
-    {% include '__opt-theme-headers' %}
-    {% render 'head-preload' %}
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="">
-    <link rel="canonical" href="{{ canonical_url }}">
-    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+        var isDomestic = true;
+        var country = 'IN';
 
-    {% render 'pixels' %}
-
-    {%- if settings.favicon != blank -%}
-      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
-    {%- endif -%}
-
-    {%- unless settings.type_heading_font.system? and settings.type_body_font.system? -%}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-    {%- endunless -%}
-
-    {% render 'meta-tags' %}
-    {% render 'social-meta-tags' %}
-    {%  render 'theme-libraries' %}
-    {% comment %} <script src="{{- 'swiper-bundle.min.js' | asset_url -}}" defer="defer" fetchpriority="low"></script> {% endcomment %}
-    {% comment %} <script src="{{- 'bodyScrollLock.min.js' | asset_url -}}" defer="defer" fetchpriority="low"></script> {% endcomment %}
-    {% comment %} <script src="{{- 'pubsub.js' | asset_url -}}" defer="defer" fetchpriority="low"></script> {% endcomment %}
-    <script src="{{- 'global.js' | asset_url -}}" defer="defer" fetchpriority="low"></script>
-    <script {% if template contains 'collection' or template contains 'page' %}{% endif  %}src="{{- 'custom.js' | asset_url -}}" defer="defer" fetchpriority="low"></script>
-
-    {% if settings.enable_confetti == true %}
-      <script {% unless template contains 'index' or template contains 'product' or template contains 'collection' %}type="noscript-s" data-{% endunless %}src="{{- 'confetti-lib.js' | asset_url -}}" defer="defer" fetchpriority="low"></script>
-    {% endif %}
-
-    <noscript>
-      <style>
-        img[loading='lazy'] { opacity: 1; }
-      </style>
-    </noscript>
-    <script {% unless template contains 'index' or template contains 'product' or template contains 'collection' %}type="noscript-s" data-{% endunless %}src="{{ 'cookies.js' | asset_url }}" defer="defer" fetchpriority="low"></script>
-
-    {{ content_for_header }}
-
-    {%- render 'settings' -%}
-
-    <link rel='stylesheet' href='{{ 'base.css' | asset_url }}' fetchpriority="low" type="text/css" media="all">
-    <link rel='stylesheet' href='{{ 'swiper-bundle.min.css' | asset_url }}' fetchpriority="low" type="text/css" media="all">
-    {% render 'css', css: 'component-drawer.css' %}
-
-    {%- if settings.enable_predictive_search -%}
-      {% render 'css', css: 'component-predictive-search.css' %}
-      <script type="noscript-s" data-src="{{- 'predictive-search.js' | asset_url -}}" defer="defer" fetchpriority="low"></script>
-    {%- endif -%}
-
-    <script>
-      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
-      if (Shopify.designMode) {
-        document.documentElement.classList.add('shopify-design-mode');
-      }
-    </script>
-    {% render 'microdata-schema' %}
-  </head>
-
-  <body class="template template--{{ template.name }}{% if template.suffix %} template--{{- template.suffix -}}{% endif %} is-at-top">
-    <a class="skip-to-content-link button visually-hidden" href="#MainContent">
-      {{- 'theme.accessibility.skip_to_content' | t -}}
-    </a>
-
-    {% if template.name contains 'product' and product.tags contains 'not-for-sale' %}
-      <script>
-        window.location.href = '/';
-      </script>
-    {% endif %}
-    {% if request.path == '/collections' %}
-      <script>
-        window.location.href = '/collections/nail-powders';
-      </script>
-    {% endif %}
-
-    {%- sections 'header-group' -%}
-
-    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
-      {{ content_for_layout }}
-    </main>
-
-    <footer class="js-animation-fade-in">
-      {%- sections 'footer-group' -%}
-    </footer>
-
-    {%- sections 'overlay-group' -%}
-
-    <ul hidden>
-      <li id="a11y-refresh-page-message">{{- 'theme.accessibility.refresh_page' | t -}}</li>
-    </ul>
-
-    <script>
-      window.theme = window.theme || {};
-      theme = {
-        settings: {
-          money_format: {{ shop.money_format | json }},
-          symbol: {{ 0 | money | strip_html | json}}.replace(/0|\./g, '').trim(),
-          money_with_currency_format: {{ shop.money_with_currency_format | json }},
-          cart_free_shipping_threshold: {{ settings.shipping_notification_threshold | times: 100 }},
-          cart_free_shipping_text: `{{ 'cart.free_shipping_text_html' | t: amount: '0' }}`,
-          cart_free_shipping_text_success: `{{ 'cart.free_shipping_text_success' | t }}`,
-          shipping_protection_enabled: {{ settings.enable_shipping_protection }},
-          shipping_protection_product_data: {
-            id: {{ settings.shipping_protection_product.selected_or_first_available_variant.id }},
-            title: `{{ settings.shipping_protection_product.title }}`,
-            price: `{{ settings.shipping_protection_product.selected_or_first_available_variant.price | money_without_currency}}`,
-            image: `{{ settings.shipping_protection_product.featured_image | image_url: width: 100, height: 100 }}`,
-          },
+        if (q === 'US' || q === 'USA') { isDomestic = false; country = 'US'; }
+        else if (q === 'NP' || q === 'NEPAL') { isDomestic = false; country = 'NP'; }
+        else if (q === 'AE' || q === 'UAE') { isDomestic = false; country = 'AE'; }
+        else if (q === 'GB' || q === 'UK') { isDomestic = false; country = 'GB'; }
+        else if (q === 'INTL' || params.get('intl') === '1') { isDomestic = false; country = 'INTL'; }
+        else if (q === 'IN' || q === 'INDIA') { isDomestic = true; country = 'IN'; }
+        else if (cached) {
+          country = cached.toUpperCase();
+          isDomestic = (country === 'IN');
+        } else if (tz) {
+          var isTzIndia = (tz.indexOf('Calcutta') > -1 || tz.indexOf('Kolkata') > -1);
+          if (!isTzIndia && offset !== -330) {
+            isDomestic = false;
+            if (tz.indexOf('America/') === 0 || tz.indexOf('US/') === 0) country = 'US';
+            else if (tz.indexOf('Katmandu') > -1 || tz.indexOf('Kathmandu') > -1) country = 'NP';
+            else if (tz.indexOf('Dubai') > -1 || tz.indexOf('Muscat') > -1 || tz.indexOf('Riyadh') > -1) country = 'AE';
+            else if (tz.indexOf('London') > -1 || tz.indexOf('Europe/') === 0) country = 'GB';
+            else country = 'INTL';
+          }
         }
-      }
-      window.shopUrl = '{{ request.origin }}';
-      window.routes = {
-        cart_url: '{{ routes.cart_url }}',
-        cart_add_url: '{{ routes.cart_add_url }}',
-        cart_change_url: '{{ routes.cart_change_url }}',
-        cart_update_url: '{{ routes.cart_update_url }}',
-        search_url: '{{ routes.search_url }}',
-        predictive_search_url: '{{ routes.predictive_search_url }}',
-      };
-      window.cartStrings = {
-        error: `{{ 'cart.error' | t }}`,
-        quantityError: `{{ 'cart.quantity_error_html' | t: quantity: '[quantity]' }}`
-      }
-      window.variantStrings = {
-        addToCart: '{{ 'theme.actions.add_to_cart' | t }}',
-        unavailable: '{{ 'product.unavailable' | t }}',
-        soldOut: '{{ 'product.sold_out' | t }}',
-        addSubscriptionToCart: 'Add subscription to cart'
-      }
-      window.validationStrings = {
-        invalidEmail: '{{ 'theme.form.invalid_email' | t }}'
-      }
-      window.accessibilityStrings = {
-        recipientFormExpanded: `{{ 'gift_card.recipient.expanded' | t }}`,
-        recipientFormCollapsed: `{{ 'gift_card.recipient.collapsed' | t }}`,
-      };
-    </script>
 
-    {% if settings.back_to_top_button != 'disable' %}
-      <back-to-top class="hide">
-        <button href="#" class="button back-to-top {{ settings.back_to_top_button }}">
-          {% render 'icon', icon_name: 'theme-chevron', class: 'icon--rotate-270' %}
-        </button>
-      </back-to-top>
+        window.tfiInstantCountry = country;
+        window.tfiInstantDomestic = isDomestic;
+
+        var docEl = document.documentElement;
+        if (isDomestic) {
+          docEl.classList.add('tfi-geo-in');
+          docEl.classList.remove('tfi-geo-intl', 'tfi-geo-us', 'tfi-geo-ae', 'tfi-geo-uk', 'tfi-geo-global');
+        } else {
+          docEl.classList.add('tfi-geo-intl');
+          docEl.classList.remove('tfi-geo-in');
+          if (country === 'US') docEl.classList.add('tfi-geo-us');
+          else if (country === 'AE') docEl.classList.add('tfi-geo-ae');
+          else if (country === 'GB') docEl.classList.add('tfi-geo-uk');
+          else docEl.classList.add('tfi-geo-global');
+        }
+      } catch(e) {}
+    })();
+  </script>
+
+  <style id="tfi-instant-geo-css">
+    /* Default Domestic State */
+    .tfi-us-only, .tfi-ae-only, .tfi-uk-only, .tfi-intl-only, .tfi-global-trust, #pdpGlobalCallout, .pdp-intl-trust-item, .tfi-cart-global-trust {
+      display: none !important;
+    }
+    .tfi-domestic-only {
+      display: inline-flex !important;
+      align-items: center !important;
+    }
+    .tfi-domestic-trust {
+      display: contents !important;
+    }
+    .pdp-gst-trust-item {
+      display: flex !important;
+    }
+    .tfi-cart-domestic-trust {
+      display: flex !important;
+    }
+
+    /* 0ms Pure CSS International Override */
+    html.tfi-geo-intl .tfi-domestic-only,
+    html.tfi-geo-intl .tfi-domestic-trust,
+    html.tfi-geo-intl .pdp-gst-trust-item,
+    html.tfi-geo-intl .tfi-cart-domestic-trust {
+      display: none !important;
+    }
+    html.tfi-geo-intl .tfi-global-trust {
+      display: contents !important;
+    }
+    html.tfi-geo-intl #pdpGlobalCallout {
+      display: block !important;
+    }
+    html.tfi-geo-intl .pdp-intl-trust-item {
+      display: flex !important;
+    }
+    html.tfi-geo-intl .tfi-cart-global-trust {
+      display: flex !important;
+    }
+
+    html.tfi-geo-us .tfi-us-only {
+      display: inline-flex !important;
+      align-items: center !important;
+    }
+    html.tfi-geo-ae .tfi-ae-only {
+      display: inline-flex !important;
+      align-items: center !important;
+    }
+    html.tfi-geo-uk .tfi-uk-only {
+      display: inline-flex !important;
+      align-items: center !important;
+    }
+    html.tfi-geo-intl:not(.tfi-geo-us):not(.tfi-geo-ae):not(.tfi-geo-uk) .tfi-intl-only {
+      display: inline-flex !important;
+      align-items: center !important;
+    }
+  </style>
+
+  <script>window.checkThumbArrows = window.checkThumbArrows || function() {};</script>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="icon" type="image/png" href="//www.tshirtfactoryindia.com/cdn/shop/files/ChatGPT_Image_Aug_5_2026_06_41_09_PM.png?crop=center&height=32&v=1785936919&width=32">
+
+  <!-- 0.00-SECOND INSTANT PRERENDER ENGINE (SPECULATION RULES: HOME + PRODUCT) -->
+  <script type="speculationrules">
+    {
+      "prerender": [
+        { "where": { "or": [ { "href_matches": "/" }, { "href_matches": "/collections/*" }, { "href_matches": "/products/*" } ] }, "eagerness": "moderate" }
+      ]
+    }
+  </script>
+  <script>window.checkThumbArrows = window.checkThumbArrows || function() {};</script>
+
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="preload" href="{{ 'tfi-style.css' | asset_url }}" as="style">
+  <link rel="preload" href="{{ 'tfi-custom-theme.css' | asset_url }}" as="style">
+
+  {% if template.name == 'product' or template contains 'product' %}
+    <!-- 0ms INLINE ABOVE-THE-FOLD PDP CSS: ZERO RENDER-BLOCKING STYLESHEETS -->
+    {% if product.featured_image %}
+      <link rel="preload" as="image" href="{{ product.featured_image | image_url: width: 800, format: 'webp' }}" imagesrcset="{{ product.featured_image | image_url: width: 500, format: 'webp' }} 500w, {{ product.featured_image | image_url: width: 800, format: 'webp' }} 800w, {{ product.featured_image | image_url: width: 1000, format: 'webp' }} 1000w" imagesizes="(max-width: 768px) 100vw, 50vw" fetchpriority="high">
     {% endif %}
+    <style id="tfi-pdp-abovefold-css">
+      :root{--canvas:#ffffff;--paper:#ffffff;--panel:#fff1f2;--panel-2:#fdeae2;--ink:#111111;--shadow:#7c736c;--gold:#d38c88;--gold-light:#e11d48;--brass:#d38c88;--brass-deep:#e11d48;--brand-orange:#111111;--line:#f6d4d4;--font-body:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;--serif:'Cormorant Garamond',Georgia,serif}
+      .wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+      .pdp-section{padding:16px 0 40px;background:#ffffff}
+      .pdp-breadcrumbs{display:flex;align-items:center;gap:8px;font-size:.78rem;color:#7c736c;margin-bottom:16px;flex-wrap:wrap}
+      .pdp-breadcrumbs a{color:#7c736c;text-decoration:none}
+      .pdp-breadcrumbs .curr{color:#111111;font-weight:600}
+      .pdp-layout{display:grid;grid-template-columns:500px 1fr;gap:48px;align-items:start;max-width:1200px;margin:0 auto}
+      .pdp-main-image-wrap{position:relative;width:100%;aspect-ratio:2/3;max-height:640px;border:1px solid #f6d4d4;border-radius:14px;overflow:hidden;background:#fff1f2;box-shadow:0 10px 28px rgba(17,17,17,.08)}
+      .pdp-main-image-wrap img#mainProductImg{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;border-radius:14px}
+      .pdp-thumbs-slider-wrap{position:relative;display:flex;align-items:center;gap:6px;margin-top:10px}
+      .pdp-thumbs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;width:100%}
+      .pdp-thumbs::-webkit-scrollbar{display:none}
+      .thumb-btn{width:68px;height:85px;min-width:68px;padding:0;border:1.5px solid #e8b9b2;border-radius:8px;overflow:hidden;background:#fff1f2;cursor:pointer}
+      .thumb-btn.active{border-color:#111111;box-shadow:0 0 0 1px #111111}
+      .thumb-btn img{width:100%;height:100%;object-fit:cover;display:block}
+      .pdp-title{font-family:var(--serif);font-size:clamp(1.65rem,2.5vw,2.2rem);line-height:1.2;color:#111111;margin:4px 0 8px;font-weight:600}
+      .pdp-meta-row{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+      .pdp-stars{color:#ffb813;font-size:.88rem}
+      .pdp-gst-badge{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#d01633;background:#f6d4d4;border:1px solid #f6d4d4;padding:3px 8px;border-radius:4px;font-weight:700}
+      .pdp-price-row{display:flex;align-items:baseline;gap:8px 10px;margin:6px 0 8px;flex-wrap:wrap}
+      .pdp-price-cluster{display:inline-flex;align-items:baseline;gap:10px;flex-wrap:nowrap;white-space:nowrap}
+      .pdp-discount-badge{color:#047857;font-size:1.55rem;font-weight:800;line-height:1}
+      .pdp-compare-price{color:#7c736c;display:inline-block;text-decoration:line-through;-webkit-text-decoration-line:line-through;text-decoration-thickness:1.5px;text-decoration-color:#7c736c;-webkit-text-decoration-color:#7c736c;font-size:1.35rem;font-weight:500;line-height:1.1}
+      .pdp-price{color:#111111;font-size:1.85rem;font-weight:800;line-height:1}
+      .pdp-price-sub{font-size:.82rem;color:#7c736c}
+      .b2c-size-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 6px}
+      .size-pill-grid{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+      .size-pill,#b2cSizeSelector .size-pill{padding:10px 18px;background:#fff1f2;border:1.5px solid #f6d4d4;border-radius:9999px;font-size:.88rem;font-weight:800;color:#111111;cursor:pointer;min-width:48px;text-align:center}
+      .size-pill.selected,#b2cSizeSelector .size-pill.selected{background:#111111;color:#FFFFFF;border-color:#111111;box-shadow:0 4px 12px rgba(17,17,17,.18)}
+      .pdp-btn-atc,#btnSingleAddToCart{flex:1;height:54px;padding:0 24px;background:#111111;color:#FFFFFF;font-size:1rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:none;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+      @media(max-width:992px){.pdp-layout{grid-template-columns:1fr;gap:24px}}
+      @media(max-width:768px){.wrap{padding:0 12px}.pdp-breadcrumbs{display:none}.pdp-main-image-wrap{max-height:520px;border-radius:12px}.thumb-btn{width:58px;height:72px;min-width:58px}}
+    </style>
+    <link rel="stylesheet" href="{{ 'tfi-style.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet" href="{{ 'tfi-style.css' | asset_url }}">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600&display=swap">
+    </noscript>
+  {% elsif template.name == 'index' %}
+    <!-- 0ms INLINE ABOVE-THE-FOLD HOMEPAGE HERO CSS: ZERO RENDER-BLOCKING STYLESHEETS -->
+    <style id="tfi-home-abovefold-css">
+      :root{--canvas:#ffffff;--paper:#ffffff;--panel:#fff1f2;--panel-2:#fdeae2;--ink:#111111;--shadow:#7c736c;--line:#f6d4d4;--line-gold:#e8b9b2;--brass:#d38c88;--brass-deep:#e11d48;--peacock:#25D366;--kumkum:#e11d48;--brand-orange:#111111;--font-body:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--serif:'Cormorant Garamond',Georgia,serif}
+      *{margin:0;padding:0;box-sizing:border-box}
+      a{color:inherit;text-decoration:none}
+      button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+      img{display:block;max-width:100%}
+      .wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+      .eyebrow{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#a15b62!important;font-weight:800!important}
+      .ital{font-style:italic}
+      .reveal.in{opacity:1;transform:none}
+      .hero{padding:36px 0 46px!important;background:linear-gradient(180deg,#ffffff 0%,#fff1f2 100%)!important;border-bottom:1px solid #f6d4d4}
+      .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+      .hero h1{font-family:var(--serif);font-size:clamp(2.4rem,4.8vw,3.8rem);font-weight:400;line-height:1.08;color:#111111!important;text-shadow:none}
+      .hero .lede{margin-top:18px;color:#57504b!important;font-size:1.02rem;max-width:34rem;line-height:1.65}
+      .hero-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}.hero-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:8px;background:#111111;color:#FFFFFF!important;font-size:.9rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}.hero-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:8px;background:#ffffff;border:1.5px solid #111111;color:#111111!important;font-size:.88rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}@media(min-width:769px){.hero-mobile-overlay{display:none!important}}.portrait{position:relative;aspect-ratio:4/5;background:#fdeae2;border:1px solid #f6d4d4;overflow:hidden}
+      .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+      @media(max-width:768px){.wrap{padding:0 12px!important;max-width:100vw!important;overflow-x:hidden!important}}
+      /* DEFER BELOW-THE-FOLD HOMEPAGE SECTIONS FOR 0ms TOP-SECTION PAINT */
+      .creed,section.block,.realms,.tabbed-collection,.tfi-solutions-grid,.tfi-video-slider,.tfi-founders-section,.tfi-faq-section,footer{content-visibility:auto;contain-intrinsic-size:0 600px}
+    </style>
+    <link rel="stylesheet" href="{{ 'tfi-style.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet" href="{{ 'tfi-style.css' | asset_url }}">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600&display=swap">
+    </noscript>
+  {% elsif template.name == 'collection' %}
+    <!-- 0ms INLINE ABOVE-THE-FOLD COLLECTION CSS + TOP-6 PRODUCT PRELOADS -->
+    {% for prod in collection.products limit: 6 %}
+      {% if prod.featured_image %}
+        <link rel="preload" as="image" href="{{ prod.featured_image | image_url: width: 450, format: 'webp' }}" imagesrcset="{{ prod.featured_image | image_url: width: 260, format: 'webp' }} 260w, {{ prod.featured_image | image_url: width: 450, format: 'webp' }} 450w, {{ prod.featured_image | image_url: width: 600, format: 'webp' }} 600w" imagesizes="(max-width: 600px) 50vw, (max-width: 1024px) 33vw, 250px"{% if forloop.index <= 2 %} fetchpriority="high"{% endif %}>
+      {% endif %}
+    {% endfor %}
+    <style id="tfi-collection-abovefold-css">
+      :root{--canvas:#ffffff;--paper:#ffffff;--panel:#fff1f2;--panel-2:#fdeae2;--ink:#111111;--shadow:#7c736c;--line:#f6d4d4;--brass:#d38c88;--brass-deep:#e11d48;--brand-orange:#111111;--font-body:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--sans:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--serif:'Cormorant Garamond',Georgia,serif}
+      *{margin:0;padding:0;box-sizing:border-box}
+      a{color:inherit;text-decoration:none}
+      img{display:block;max-width:100%}
+      .wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+      .collection-page-container{padding:30px 0 90px;background:#ffffff}
+      .coll-seo-breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.8rem;letter-spacing:.05em;color:#7c736c;margin-bottom:20px}
+      .coll-crumb-sep{color:#7c736c;font-size:.75rem}
+      .coll-crumb-current{color:#111111;font-weight:700}
+      .coll-seo-hero{background:linear-gradient(180deg,#fff1f2 0%,#fdeae2 100%);border:1px solid #f6d4d4;border-left:3px solid #e11d48;border-radius:8px;padding:28px 32px;margin-bottom:24px}
+      .coll-seo-badges{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+      .coll-pill-badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:4px 12px;border-radius:20px}
+      .coll-pill-badge.mill-badge{background:#f6d4d4;color:#d01633;border:1px solid #e8b9b2}
+      .coll-pill-badge.rating-badge{background:#ffffff;color:#111111;border:1px solid #f6d4d4}
+      .coll-main-title{font-family:var(--serif);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:500;color:#111111!important;line-height:1.15;margin:0 0 12px}
+      .coll-seo-intro{color:#57504b;font-size:.96rem;line-height:1.65;max-width:900px;margin:0 0 18px}
+      .coll-seo-intro strong{color:#111111}
+      .coll-quick-usps{display:flex;align-items:center;flex-wrap:wrap;gap:18px;padding-top:14px;border-top:1px solid #f6d4d4}
+      .coll-usp-item{display:flex;align-items:center;gap:8px;color:#111111;font-size:.82rem;font-weight:600}
+      .coll-usp-item svg{color:#047857;flex-shrink:0}
+      .coll-quick-nav-pills{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:4px 2px 14px;margin-bottom:20px;scrollbar-width:thin}
+      .quick-pill{white-space:nowrap;font-size:.76rem;letter-spacing:.05em;font-weight:600;padding:7px 15px;background:#fff1f2;border:1px solid #f6d4d4;border-radius:20px;color:#111111}
+      .quick-pill.active{background:#111111;color:#ffffff;border-color:#111111;font-weight:700}
+      .coll-action-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;background:#fff1f2;border:1px solid #f6d4d4;padding:12px 20px;border-radius:6px;margin-bottom:28px}
+      .coll-count-info{font-size:.82rem;color:#7c736c}.coll-count-info strong{color:#111111}
+      .coll-sort-wrap{display:flex;align-items:center;gap:10px}
+      .coll-sort-label{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#7c736c;font-weight:600}
+      .coll-sort-select{background:#ffffff;color:#111111;border:1px solid #e8b9b2;padding:7px 14px;border-radius:4px;font-size:.82rem;font-weight:600}
+      .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .card{display:flex;flex-direction:column;background:#ffffff!important;border:1px solid #f6d4d4!important;border-radius:10px!important;overflow:hidden;box-shadow:0 4px 16px rgba(17,17,17,.05)}
+      .card .art,.product-card-hover .art{position:relative;aspect-ratio:3/4.1!important;background:#fff1f2!important;overflow:hidden;border-bottom:1px solid #f6d4d4}
+      .card .art img,.product-card-hover .img-primary,.product-card-hover .img-secondary{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;object-position:top center!important;display:block!important}
+      .product-card-hover .img-secondary{opacity:0;pointer-events:none}
+      .tfi-badge-percent-off{position:absolute;top:10px;left:10px;background:#e11d48;color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;padding:4px 8px;border-radius:3px;line-height:1;z-index:6}
+      .tfi-badge-save-circle{position:absolute;top:10px;right:10px;width:44px;height:44px;background:#111111;color:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.05;z-index:6}
+      .tfi-badge-save-circle .badge-save-label{font-size:9px;text-transform:uppercase}
+      .tfi-badge-save-circle .badge-save-amount{font-size:11px;font-weight:700}
+      .card .meta{padding:14px 16px;flex:1;display:flex;flex-direction:column}
+      .card-prod-title{font-size:14px;font-weight:600;margin:0 0 6px;line-height:1.35;color:#111111}
+      .card .ruling{display:flex;justify-content:space-between;align-items:center;font-size:.68rem;letter-spacing:.08em;color:#7c736c;margin-top:3px;text-transform:uppercase}
+      .badge-star{font-size:.68rem;color:#ffb813;font-weight:700}
+      .card .foot{margin-top:auto;padding-top:12px;border-top:1px solid #f6d4d4;display:flex;align-items:center;justify-content:space-between}
+      .foot-pricing{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+      .card-compare-price{color:#7c736c;text-decoration:line-through;font-size:.82rem}
+      .foot .price{color:#111111;font-weight:700;font-size:1.05rem}
+      @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr);gap:16px}}
+      @media(max-width:768px){
+        .wrap{padding:0 12px!important;max-width:100vw!important;overflow-x:hidden!important}
+        .coll-seo-hero{padding:20px 18px}
+        .coll-action-bar{flex-direction:column;align-items:flex-start}
+        .coll-sort-wrap{width:100%;justify-content:space-between}.coll-sort-select{flex-grow:1}
+        .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+        .card{border-radius:6px!important}
+        .card .art{aspect-ratio:.95!important}
+        .card .meta{padding:10px 8px 12px!important}
+        .card .foot{padding-top:8px!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+        .card .price{font-size:.95rem!important;font-weight:800!important}
+      }
+      /* PRIORITIZE TOP 6 PRODUCTS: DEFER CARDS 7+ & BELOW-THE-FOLD SECTIONS UNTIL SCROLLED */
+      .tfi-coll-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 18px;border-bottom:1px solid #f6d4d4;margin-bottom:22px}.tfi-filter-trigger-btn,.tfi-coll-sort-select{height:44px;background:#ffffff;color:#111111;border:1px solid #e8b9b2;border-radius:6px;font-size:.88rem;font-weight:600}.tfi-filter-trigger-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:112px;padding:0 18px}.tfi-coll-sort-select{padding:0 16px}.tfi-coll-status-meta{font-size:.82rem;color:#7c736c}.tfi-coll-status-meta strong{color:#e11d48}@media(max-width:768px){.tfi-coll-toolbar{flex-wrap:wrap;padding:10px 0 14px}.tfi-coll-toolbar-left{order:1}.tfi-coll-toolbar-right{order:2;margin-left:auto}.tfi-coll-status-meta{display:none!important}.tfi-filter-trigger-btn,.tfi-coll-sort-select{height:40px;font-size:.83rem}}
+      #collectionProductGrid .card:nth-child(n+7){content-visibility:auto;contain-intrinsic-size:0 420px}
+      .coll-seo-deep-section,.coll-faq-section,.coll-crosslink-section,footer{content-visibility:auto;contain-intrinsic-size:0 550px}
+    </style>
+    <link rel="stylesheet" href="{{ 'tfi-style.css' | asset_url }}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600&display=swap" media="print" onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet" href="{{ 'tfi-style.css' | asset_url }}">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600&display=swap">
+    </noscript>
+  {% else %}
+    <link rel="stylesheet" href="{{ 'tfi-style.css' | asset_url }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600&display=swap"></noscript>
+  {% endif %}
+  <!-- SEO 301 PERMANENT REDIRECT ENGINE (NEIL PATEL SHORT URLS) -->
+  <script>
+    (function() {
+      var redirects = {
+        '/products/womens-luxury-rhinestone-geometric-circle-pullover-hoodie-long-sleeve-casual-fleece-sweatshirt-with-pocket': '/products/womens-luxury-rhinestone-circle-hoodie',
+        '/products/womens-trendy-soundwave-equalizer-rhinestone-graphic-hoodie-casual-long-sleeve-drawstring-sweatshirt': '/products/womens-soundwave-rhinestone-hoodie',
+        '/products/womens-cute-sparkly-rhinestone-feather-graphic-hoodie-casual-long-sleeve-drawstring-pullover-sweatshirt': '/products/womens-feather-rhinestone-hoodie',
+        '/products/womens-inspirational-script-believe-rhinestone-hoodie-long-sleeve-cozy-pullover-fleece-sweatshirt': '/products/womens-believe-rhinestone-hoodie',
+        '/products/mens-regular-fit-e-mc2-printed-cotton-hoodie': '/collections/womens-hoodies'
+      };
+      var path = window.location.pathname;
+      if (redirects[path]) {
+        window.location.replace(redirects[path] + window.location.search);
+      }
+    })();
+  </script>
 
-    {% render 'live-chat' %}
-    {% comment %} {% render 'subify-snippet' %} {% endcomment %}
-    {% render '__opt-theme-js' %}
-  </body>
+
+    <!-- CLARITY & RESIZEOBSERVER NOISE FILTER -->
+  <script>
+    (function() {
+      var _origErrorHandler = window.onerror;
+      window.onerror = function(message, source, lineno, colno, error) {
+        var str = (message || '').toString();
+        // Filter out harmless browser loop and native Android WebView bridge notifications
+        if (str.includes('ResizeObserver loop') || str.includes('postMessage') || str.includes('Java object is gone')) {
+          return true; // Prevents logging as an error in Clarity / DevTools
+        }
+        if (_origErrorHandler) return _origErrorHandler.apply(this, arguments);
+        return false;
+      };
+
+      window.addEventListener('error', function(e) {
+        var msg = (e.message || (e.error && e.error.message) || '').toString();
+        if (msg.includes('ResizeObserver loop') || msg.includes('postMessage') || msg.includes('Java object is gone')) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+    })();
+  </script>
+
+  <!-- CRITICAL INLINE CSS: 0ms INSTANT DARK THEME CANVAS & ZERO FOUC ON RELOAD -->
+  
+  <!-- CRITICAL CANVAS CSS (ONLY IMMEDIATE 0ms BACKGROUND) -->
+  <style id="tfi-critical-canvas">
+    :root {
+      --canvas: #ffffff; --paper: #ffffff; --panel: #fff1f2; --panel-2: #fdeae2; --ink: #111111; --shadow: #7c736c;
+      --gold: #d38c88; --gold-light: #e11d48; --brass: #d38c88; --brass-deep: #e11d48; --brand-orange: #111111; --line: #f6d4d4; --line-gold: #e8b9b2;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    html, body {
+      background-color: #ffffff !important; color: #111111 !important;
+      font-family: var(--font-body) !important; margin: 0; padding: 0;
+      -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+      width: 100%; overflow-x: clip;
+    }
+  </style>
+  {% if template.name == 'product' or template contains 'product' or template.name == 'index' or template.name == 'collection' %}
+    <link rel="stylesheet" href="{{ 'tfi-custom-theme.css' | asset_url }}" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="{{ 'tfi-custom-theme.css' | asset_url }}"></noscript>
+  {% else %}
+    <link rel="stylesheet" href="{{ 'tfi-custom-theme.css' | asset_url }}">
+  {% endif %}
+
+
+  
+
+
+
+  <!-- SEO SITE VERIFICATIONS -->
+  <meta name="google-site-verification" content="VZ6IC5bp39WZGAYhcK-wfmlLdnOr01Uj2_vXDUPOguI" />
+  <meta name="google-site-verification" content="3ZJOXgS7uYE3LtMbjOtAYfyz1jc8NgxEMPZ7RftzfqM" />
+  <meta name="p:domain_verify" content="e7a582118114f8fc6a1ed3369b85dc51"/>
+  <meta name="facebook-domain-verification" content="nz067ch57qv76wojhqb1dvwnq75w7a">
+  
+  {% render 'tfi-country-seo' %}
+  {% render 'tfi-ecommerce-tracking' %}
+
+  <!-- SHOPIFY CONTENT FOR HEADER -->
+  {{ content_for_header }}
+
+  <script src="{{ 'tfi-app.js' | asset_url }}" defer></script>
+
+
+
+  {% if template.name == 'index' %}
+    <link rel="preload" as="image" href="https://cdn.shopify.com/s/files/1/0269/9726/0336/t/25/assets/tfi-banner-men.jpg?v=1795860004" fetchpriority="high">
+  {% endif %}
+  
+
+  <style id="tfi-header-0sec-css">
+    /* 0.00-SECOND INSTANT ANNOUNCEMENT BAR + STICKY HEADER PAINT (SISTACO-US PALETTE) */
+    .topbar{background:#ffeaea!important;color:#111111!important;width:100%!important;overflow:hidden!important;position:relative!important;z-index:101!important;padding:6px 0!important;border-bottom:1px solid #f6d4d4!important;contain:layout style}
+    .tfi-announcement-wrap,.tfi-marquee-wrapper{width:100%!important;max-width:100%!important;padding:0!important;margin:0 auto!important;overflow:hidden!important;display:flex!important}
+    .tfi-marquee-track{display:flex!important;white-space:nowrap!important;width:max-content!important;will-change:transform}
+    .tfi-marquee-item{display:inline-flex!important;align-items:center!important;gap:10px!important;padding-right:48px!important;font-size:.80rem!important;font-weight:500!important;color:#111111!important;flex-shrink:0!important}
+    #shopify-section-tfi-header,.shopify-section-header,.tfi-header-nav{position:-webkit-sticky!important;position:sticky!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:10000!important;background:#ffffff!important;border-bottom:1px solid #f6d4d4!important;box-shadow: none !important;height:72px!important;box-sizing:border-box!important}
+    .tfi-nav-container{max-width:1440px!important;margin:0 auto!important;height:100%!important;padding:0 20px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;box-sizing:border-box!important}
+    .tfi-brand-lockup{display:flex!important;align-items:center!important;gap:12px!important;text-decoration:none!important;flex-shrink:0!important}
+    .tfi-brand-icon{width:44px!important;height:44px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;overflow:hidden!important}
+    .tfi-logo-img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important;border-radius:50%!important}
+    .tfi-brand-text{display:flex!important;flex-direction:column!important;justify-content:center!important;line-height:1.15!important}
+    .tfi-brand-title{font-size:1.18rem!important;font-weight:800!important;color:#111111!important;letter-spacing:.02em!important;white-space:nowrap!important}
+    .tfi-brand-tag{font-size:.56rem!important;font-weight:700!important;letter-spacing:.16em!important;color:#a15b62!important;text-transform:uppercase!important;white-space:nowrap!important}
+    .tfi-desktop-menu{display:flex!important;align-items:center!important;gap:10px!important;height:100%!important;margin:0 auto 0 32px!important;padding:0!important;flex-shrink:0!important;position:static!important}
+    .tfi-nav-item{position:static!important;height:100%!important;display:flex!important;align-items:center!important;flex-shrink:0!important}
+    .tfi-nav-item.tfi-has-simple-drop{position:relative!important}
+    .tfi-nav-link{display:flex!important;align-items:center!important;gap:6px!important;padding:10px 14px!important;font-size:.84rem!important;font-weight:700!important;letter-spacing:.04em!important;color:#111111!important;text-decoration:none!important;border-radius:6px!important;white-space:nowrap!important}
+    .tfi-mega-dropdown,.tfi-simple-dropdown{opacity:0!important;visibility:hidden!important;pointer-events:none!important;position:absolute!important}
+    .tfi-nav-tools{display:flex!important;align-items:center!important;gap:12px!important;flex-shrink:0!important}
+    .tfi-search-btn,.tfi-cart-btn{position:relative!important;background:transparent!important;border:none!important;border-radius:50%!important;width:40px!important;height:40px!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;color:#111111!important;padding:0!important}
+    .tfi-cart-badge{position:absolute!important;top:0!important;right:0!important;background:#111111!important;color:#ffffff!important;font-size:.66rem!important;font-weight:700!important;width:17px!important;height:17px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important}
+    .tfi-burger-btn{display:none!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:4px!important;background:transparent!important;border:none!important;border-radius:50%!important;width:40px!important;height:40px!important;padding:0!important;cursor:pointer!important}
+    .tfi-bb-bar{width:18px!important;height:2px!important;background:#111111!important;border-radius:2px!important}
+    @media(min-width:769px){#mobileNavDrawer,#mobileNavBackdrop,.tfi-mob-drawer,.tfi-mob-backdrop{display:none!important;visibility:hidden!important;transform:translateX(-100%)!important;pointer-events:none!important}}
+    @media(max-width:768px){
+      .tfi-desktop-menu,#tfiDesktopMenu{display:none!important}
+      .tfi-burger-btn,#burgerToggleBtn{display:flex!important;width:36px!important;height:36px!important}
+      .tfi-nav-container{padding:0 10px!important;gap:6px!important}
+      .tfi-brand-lockup{gap:8px!important;max-width:calc(100% - 130px)!important}
+      .tfi-brand-icon{width:32px!important;height:32px!important}
+      .tfi-brand-title{font-size:.90rem!important}
+      .tfi-brand-tag{font-size:.50rem!important;letter-spacing:.10em!important}
+      .tfi-nav-tools{gap:6px!important}
+      .tfi-search-btn,.tfi-cart-btn{width:36px!important;height:36px!important}
+    }
+  </style>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+</head>
+<body class="template-{{ template.name | default: 'index' }}">
+  <a class="skip-to-content-link" href="#MainContent" style="position:absolute;top:-999px;left:0;padding:10px 18px;background:#111111;color:#FFFFFF;font-weight:700;font-size:14px;z-index:999999;border-radius:0 0 6px 0;transition:top 0.2s;" onfocus="this.style.top='0'" onblur="this.style.top='-999px'">Skip to content</a>
+  {% section 'tfi-announcement' %}
+  {% section 'tfi-header' %}
+   {% section 'hw-ab-testing' %}
+  <main id="MainContent" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'tfi-dispatch' %}
+  {% section 'tfi-footer' %}
+  {% render 'tfi-cart-drawer' %}
+  {% render 'tfi-size-chart-modal' %}
+  {% render 'tfi-fabric-gsm-modal' %}
+  {% render 'tfi-design-studio-modal' %}
+  {% comment %} {% render 'tfi-b2b-lead-modal' %} {% endcomment %}
+  {% render 'tfi-welcome-lead-popup' %}
+  {% comment %}{% render 'tfi-social-proof-toast' %}{% endcomment %}
+  {% comment %} {% render 'tfi-viral-surprise-gift' %} {% endcomment %}
+  {% comment %} AI Assistant removed per request {% endcomment %}
+  <!-- PERFORMANCE OPTIMIZED TRACKING (INP & FCP PROTECTION) -->
+  <script>
+    (function() {
+      function initAnalytics() {
+        // 0. Google Tag Manager (Idle Deferred)
+        var gtmScript = document.createElement('script');
+        gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M6Q4SQWC';
+        gtmScript.async = true;
+        document.head.appendChild(gtmScript);
+        // 1. Google Analytics
+        var gaScript = document.createElement('script');
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-N7GDTLHN3Q';
+        gaScript.async = true;
+        document.head.appendChild(gaScript);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-N7GDTLHN3Q');
+      }
+
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(initAnalytics, { timeout: 2500 });
+      } else {
+        setTimeout(initAnalytics, 1500);
+      }
+    })();
+  </script>
+  {% render 'posthog' %}
+
+  <!-- ========================================================
+       PERMANENTLY SUPPRESS "SHOP WITH AI", "SHOP BEST SELLERS" & INTRUSIVE WIDGETS
+       & RESTRICT FLOATING WHATSAPP BUTTON ONLY TO HOMEPAGE
+       ======================================================== -->
+  <style>
+    /* 100% PERMANENTLY SUPPRESS SHOPIFY SHOP FLOATING WIDGET & "SHOP WITH AI" */
+    shop-floating-button,
+    [id*="shop-floating"],
+    [class*="shop-floating"],
+    [aria-label*="Shop with AI" i],
+    [title*="Shop with AI" i],
+    [aria-label*="Shop AI" i],
+    [title*="Shop AI" i],
+    [aria-label*="Shop Deals" i],
+    [title*="Shop Deals" i],
+    [aria-label*="Shop Best Sellers" i],
+    [title*="Shop Best Sellers" i],
+    [aria-label*="Best Sellers" i],
+    [title*="Best Sellers" i],
+    #shop-floater,
+    .shop-deals,
+    .shop-best-sellers,
+    [data-shop-button],
+    [data-shop-floating-button],
+    [data-shop-modal],
+    shop-assistant,
+    [class*="shop-ai"],
+    [id*="shop-ai"],
+    iframe[src*="shop.app"],
+    div:has(> [aria-label*="Shop with AI" i]),
+    div:has(> [title*="Shop with AI" i]),
+    div:has(> [aria-label*="Best Sellers" i]),
+    div:has(> [title*="Best Sellers" i]) {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      position: absolute !important;
+      top: -9999px !important;
+      left: -9999px !important;
+      width: 0 !important;
+      height: 0 !important;
+      max-width: 0 !important;
+      max-height: 0 !important;
+    }
+
+    /* WHATSAPP BUTTON: STRICTLY ONLY ON HOMEPAGE */
+    {% unless template.name == 'index' or request.page_type == 'index' %}
+    .tfi-float-wa-btn {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    {% endunless %}
+
+    /* OFFICIAL TSHIRT FACTORY INDIA FLOATING WHATSAPP (HOMEPAGE ONLY) */
+    .tfi-float-wa-btn {
+      position: fixed !important;
+      bottom: 24px !important;
+      right: 24px !important;
+      z-index: 99998 !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 9px !important;
+      background: #15803d !important;
+      color: #FFFFFF !important;
+      padding: 12px 20px !important;
+      border-radius: 50px !important;
+      text-decoration: none !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 0.88rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.02em !important;
+      box-shadow: none !important;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    .tfi-float-wa-btn:hover {
+      transform: translateY(-4px) scale(1.03) !important;
+      box-shadow: none !important;
+      color: #FFFFFF !important;
+    }
+    .tfi-float-wa-btn svg {
+      width: 22px !important;
+      height: 22px !important;
+      fill: currentColor !important;
+      flex-shrink: 0 !important;
+    }
+    @media (max-width: 600px) {
+      .tfi-float-wa-btn {
+        bottom: 20px !important;
+        right: 16px !important;
+        padding: 10px 16px !important;
+        font-size: 0.82rem !important;
+      }
+    }
+  </style>
+
+  {% if template.name == 'index' or request.page_type == 'index' %}
+  <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India%2C%20I%20am%20visiting%20your%20store%20and%20want%20to%20inquire%20about%20a%20product%20or%20bulk%20order." 
+     class="tfi-float-wa-btn" 
+     target="_blank" 
+     rel="noopener" 
+     aria-label="Chat with Surat Factory on WhatsApp">
+    <svg viewBox="0 0 24 24">
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/>
+    </svg>
+    <span>WhatsApp Factory Floor</span>
+  </a>
+  {% endif %}
+
+
+
+{% render 'tfi-merch-tracker' %}
+{% render 'tfi-upi-gateway' %}
+  {% render 'tfi-currency-converter' %}
+</body>
 </html>

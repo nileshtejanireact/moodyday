@@ -1,0 +1,76 @@
+
+<style>
+.tfi-lot-badge { background:#0f172a; color:#ffffff; font-size:10px; font-weight:700; padding:3px 8px; border-radius:4px; }
+.card-prod-title { font-size:14px; font-weight:600; margin:0 0 6px; line-height:1.35; }
+.card-prod-title a { color:inherit; text-decoration:none; }
+</style>
+
+{% assign inr_val = product.price | divided_by: 100.0 %}
+{% assign first_variant = product.variants.first %}
+<div class="card product-card-hover" data-product-id="{{ product.id }}">
+  <a href="{{ product.url }}" rel="nofollow" class="art-link" aria-label="View {{ product.title | default: 'Fashion Apparel' | escape }} by Tshirt Factory India">
+    <div class="art" style="aspect-ratio: {{ product.featured_image.aspect_ratio | default: '2/3' }};">
+      {% assign card_first_var = product.selected_or_first_available_variant | default: product.variants.first %}
+      {% assign card_comp = card_first_var.compare_at_price | default: product.compare_at_price %}
+      {% if card_comp and card_comp > product.price %}
+        {% assign discount_pct = card_comp | minus: product.price | times: 100.0 | divided_by: card_comp | round %}
+        {% assign save_amt = card_comp | minus: product.price | divided_by: 100.0 | round %}
+        <span class="tfi-badge-percent-off">{{ discount_pct }}% OFF</span>
+        <span class="tfi-badge-save-circle">
+          <span class="badge-save-label">Save</span>
+          <span class="badge-save-amount" data-inr-save="{{ save_amt }}">₹{{ save_amt }}</span>
+        </span>
+      {% else %}
+        <span class="lot tfi-lot-badge">FACTORY DIRECT</span>
+      {% endif %}
+      
+      
+      {% if product.featured_image %}
+        <img class="img-primary" 
+          src="{{ product.featured_image | image_url: width: 450, format: 'webp' }}" 
+          srcset="{{ product.featured_image | image_url: width: 260, format: 'webp' }} 260w, {{ product.featured_image | image_url: width: 450, format: 'webp' }} 450w, {{ product.featured_image | image_url: width: 600, format: 'webp' }} 600w"
+          sizes="(max-width: 600px) 50vw, (max-width: 1024px) 33vw, 250px"
+          width="250" height="312"
+          alt="{{ product.title | default: 'Fashion Apparel' | escape }} — Tshirt Factory India Direct Wholesale Manufacturer" 
+          loading="{% if is_top_card %}eager{% else %}lazy{% endif %}" 
+          {% if is_lcp %}fetchpriority="high" {% endif %}decoding="{% if is_top_card %}sync{% else %}async{% endif %}"
+          onerror="if(!this.dataset.f){this.dataset.f='1';this.src='{{ product.featured_image | img_url: '450x' }}';}" />
+        {% assign hover_img = product.images[1] | default: product.featured_image %}
+        {% if hover_img %}
+          <img class="img-secondary" 
+            src="{{ hover_img | image_url: width: 450, format: 'webp' }}" 
+            srcset="{{ hover_img | image_url: width: 260, format: 'webp' }} 260w, {{ hover_img | image_url: width: 450, format: 'webp' }} 450w, {{ hover_img | image_url: width: 600, format: 'webp' }} 600w"
+            sizes="(max-width: 600px) 50vw, (max-width: 1024px) 33vw, 250px"
+            width="250" height="312"
+            alt="{{ product.title | default: 'Fashion Apparel' | escape }} Angle View — Custom Printing Surat" 
+            loading="lazy" 
+            decoding="async" />
+        {% endif %}
+      {% else %}
+        <div style="width:100%;height:100%;background:var(--panel-2)"></div>
+      {% endif %}
+    </div>
+  </a>
+
+  <div class="meta">
+    <h3 class="card-prod-title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    <div class="ruling">
+      <span>{{ product.type | default: 'Custom Apparel' }}</span>
+      <span class="badge-star">★ 4.9 (240+)</span>
+    </div>
+    <div class="foot">
+      <div class="foot-pricing">
+        {% assign card_first_var = product.selected_or_first_available_variant | default: product.variants.first %}
+        {% assign card_comp = card_first_var.compare_at_price | default: product.compare_at_price %}
+        {% if card_comp and card_comp > product.price %}
+          {% assign discount_pct = card_comp | minus: product.price | times: 100.0 | divided_by: card_comp | round %}
+          {% assign card_comp_inr = card_comp | divided_by: 100.0 %}
+          
+          <del class="card-compare-price" data-inr-price="{{ card_comp_inr }}">{{ card_comp | money }}</del>
+        {% endif %}
+        <span class="price" data-inr-price="{{ inr_val }}">{{ product.price | money }}</span>
+      </div>
+      <a href="{{ product.url }}" rel="nofollow" class="btn-quick-customize" aria-label="Choose Size & Buy {{ product.title | default: 'Fashion Apparel' | escape }}">CHOOSE SIZE & BUY →</a>
+    </div>
+  </div>
+</div>

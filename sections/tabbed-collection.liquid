@@ -1,0 +1,518 @@
+
+<style>
+  #collection {
+    background: var(--canvas, #ffffff);
+    color: var(--ink, #111111);
+    padding: 60px 0 80px;
+    position: relative;
+  }
+  .filterbar {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    border-bottom: none;
+    padding-bottom: 14px;
+  }
+  .chip {
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--shadow, #7c736c);
+    background: transparent;
+    padding: 8px 16px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .chip.active, .chip:hover {
+    color: var(--ink, #111111);
+    border-color: var(--brass, #e8b9b2);
+  }
+  .mobile-filter-wrap {
+    display: none;
+    margin-bottom: 24px;
+  }
+  .mobile-cat-dropdown-box {
+    background: var(--paper, #fff1f2);
+    border: 1px solid var(--line, #f6d4d4);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .mobile-cat-dropdown-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass, #a15b62);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .mobile-cat-select {
+    width: 100%;
+    background: var(--panel, #fff1f2);
+    color: var(--ink, #111111);
+    border: 1px solid var(--line, #f6d4d4);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  #grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  /* Prevent initial layout shift: strictly first 8 cards visible on initial load */
+  #grid > .pcard:nth-child(n+9),
+  #grid > .card:nth-child(n+9) {
+    display: none;
+  }
+  @media (max-width: 1024px) {
+    #grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+  }
+  @media (max-width: 768px) {
+    #grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .desktop-filterbar {
+      display: none !important;
+    }
+    .mobile-filter-wrap {
+      display: block !important;
+    }
+  }
+
+  /* CARD STYLING & HOVER QUICK ADD */
+  .pcard {
+    background: var(--paper, #fff1f2);
+    border: 1px solid var(--line, #f6d4d4);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .pcard:hover {
+    transform: translateY(-4px);
+    border-color: var(--brass, #e8b9b2);
+    box-shadow: none;
+  }
+  .pcard .art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--card-aspect-ratio, 2 / 3);
+    overflow: hidden;
+    background: var(--panel, #fff1f2);
+  }
+  .pcard .art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .pcard-hover-quick-add {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%) translateY(14px);
+    opacity: 0;
+    visibility: hidden;
+    background: var(--paper, #1E1E1E) !important;
+    color: var(--ink, #ffffff) !important;
+    border: 1px solid var(--brass, #e8b9b2) !important;
+    box-shadow: none !important;
+    padding: 9px 24px !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    border-radius: 4px !important;
+    cursor: pointer !important;
+    z-index: 10 !important;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    white-space: nowrap !important;
+  }
+  .pcard:hover .pcard-hover-quick-add,
+  .pcard .art:hover .pcard-hover-quick-add {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateX(-50%) translateY(0) !important;
+  }
+  .pcard-hover-quick-add:hover {
+    background: var(--brass, #e11d48) !important;
+    color: #ffffff !important;
+  }
+
+  /* QUICK ADD SLIDE-UP OVERLAY DRAWER */
+  .pcard-quick-add-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--paper, #fff1f2) !important;
+    color: var(--ink, #111111) !important;
+    padding: 18px 14px 14px;
+    box-shadow: none;
+    border-top: 1px solid var(--line, #f6d4d4);
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateY(102%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+  }
+  .pcard-quick-add-overlay.is-open {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .qa-close-btn {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    font-size: 1.4rem;
+    line-height: 1;
+    background: none;
+    border: none;
+    color: var(--shadow, #7c736c);
+    cursor: pointer;
+  }
+  .qa-close-btn:hover {
+    color: var(--ink, #111111);
+  }
+  .qa-size-header {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--shadow, #7c736c);
+    margin-bottom: 10px;
+  }
+  .qa-selected-label {
+    color: var(--brass, #a15b62);
+    font-weight: 700;
+  }
+  .qa-size-pills-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    width: 100%;
+  }
+  .qa-size-pill {
+    background: var(--panel, #fff1f2);
+    border: 1px solid var(--line, #f6d4d4);
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink, #111111);
+    cursor: pointer;
+    padding: 4px 10px;
+    transition: all 0.15s ease;
+  }
+  .qa-size-pill.active {
+    background: var(--brass, #111111) !important;
+    border-color: var(--brass, #e8b9b2) !important;
+    color: #ffffff !important;
+  }
+  .qa-size-pill.soldout {
+    opacity: 0.35;
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+  .qa-add-btn {
+    width: 100%;
+    background: var(--brass, #111111);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .qa-add-btn:hover {
+    background: var(--brass-deep, #e11d48);
+  }
+
+  /* VIEW ALL BUTTON BELOW GRID */
+  .tab-view-all-wrap {
+    text-align: center;
+    margin-top: 48px;
+  }
+  .tab-view-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: 1.5px solid var(--brass, #e8b9b2);
+    color: var(--brass, #a15b62);
+    padding: 14px 38px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: none;
+  }
+  .tab-view-all-btn:hover {
+    background: var(--brass, #111111);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: none;
+  }
+</style>
+
+<section class="block" id="collection" style="padding-top:0">
+  <div class="wrap">
+    <div class="sechead center reveal in" style="text-align:center;margin-bottom:36px;">
+      <span class="eyebrow" style="color:var(--brass, #a15b62);letter-spacing:0.2em;text-transform:uppercase;font-size:0.75rem;font-weight:700;">{{ section.settings.eyebrow | default: 'DIRECT FACTORY CATALOG' }}</span>
+      <h2 style="font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:700;margin:8px 0 0;color:var(--ink, #111111);">{{ section.settings.heading | default: 'Best Selling Direct Manufacturer Catalog' }}</h2>
+    </div>
+
+    <!-- DESKTOP CATEGORY TABS (> 768px) -->
+    <div class="filterbar desktop-filterbar reveal in" id="filters">
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          {% assign b_cat = block.settings.category_key | default: 'all' %}
+          {% assign b_col = block.settings.collection | default: 'all' %}
+          <button type="button" 
+                  class="chip {% if forloop.first %}active{% endif %}" 
+                  data-cat="{{ b_cat }}"
+                  data-col="{{ b_col }}"
+                  data-title="{{ block.settings.title }}"
+                  {{ block.shopify_attributes }}>
+            {{ block.settings.title }}
+          </button>
+        {% endfor %}
+      {% else %}
+        <button type="button" class="chip active" data-cat="all" data-col="all" data-title="ALL">ALL</button>
+        <button type="button" class="chip" data-cat="polo" data-col="polo-t-shirt" data-title="POLO T-SHIRTS">POLO T-SHIRTS</button>
+        <button type="button" class="chip" data-cat="oversized" data-col="mens-oversized-t-shirts" data-title="OVERSIZED TEES">OVERSIZED TEES</button>
+        <button type="button" class="chip" data-cat="hoodies" data-col="mens-hoodies-sweatshirts" data-title="HOODIES">HOODIES</button>
+        <button type="button" class="chip" data-cat="women" data-col="women-clothes" data-title="WOMEN">WOMEN</button>
+        <button type="button" class="chip" data-cat="coord" data-col="womens-coord-sets" data-title="CO-ORD SETS">CO-ORD SETS</button>
+        <button type="button" class="chip" data-cat="sleepwear" data-col="mens-night-suit-india" data-title="NIGHT SUITS">NIGHT SUITS</button>
+        <button type="button" class="chip" data-cat="custom" data-col="custom-printed-t-shirts" data-title="CUSTOM & B2B">CUSTOM & B2B</button>
+      {% endif %}
+    </div>
+
+    <!-- MOBILE CATEGORY DROPDOWN (<= 768px) -->
+    <div class="mobile-filter-wrap reveal in" id="mobileFilterWrap">
+      <div class="mobile-cat-dropdown-box">
+        <label for="mobileCatSelect" class="mobile-cat-dropdown-label">Explore Catalog Category</label>
+        <select id="mobileCatSelect" class="mobile-cat-select" aria-label="Select Product Category">
+          {% if section.blocks.size > 0 %}
+            {% for block in section.blocks %}
+              <option value="{{ block.settings.category_key | default: 'all' }}" data-col="{{ block.settings.collection | default: 'all' }}" data-title="{{ block.settings.title }}">{{ block.settings.title }}</option>
+            {% endfor %}
+          {% else %}
+            <option value="all" data-col="all" data-title="ALL">ALL</option>
+            <option value="polo" data-col="polo-t-shirt" data-title="POLO T-SHIRTS">POLO T-SHIRTS</option>
+            <option value="oversized" data-col="mens-oversized-t-shirts" data-title="OVERSIZED TEES">OVERSIZED TEES</option>
+            <option value="hoodies" data-col="mens-hoodies-sweatshirts" data-title="HOODIES">HOODIES</option>
+            <option value="women" data-col="women-clothes" data-title="WOMEN">WOMEN</option>
+            <option value="coord" data-col="womens-coord-sets" data-title="CO-ORD SETS">CO-ORD SETS</option>
+            <option value="sleepwear" data-col="mens-night-suit-india" data-title="NIGHT SUITS">NIGHT SUITS</option>
+            <option value="custom" data-col="custom-printed-t-shirts" data-title="CUSTOM & B2B">CUSTOM & B2B</option>
+          {% endif %}
+        </select>
+      </div>
+    </div>
+
+    <!-- PRODUCT GRID (RENDER PRODUCTS FROM DEDICATED COLLECTIONS FOR MAXIMUM ACCURACY) -->
+    <div class="grid" id="grid">
+      {% assign rendered_ids = '' %}
+      {% assign global_card_count = 0 %}
+      
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          {% assign b_cat = block.settings.category_key | default: 'all' %}
+          {% assign b_col_handle = block.settings.collection %}
+          {% if b_col_handle != blank and collections[b_col_handle] != blank %}
+            {% for product in collections[b_col_handle].products limit: 8 %}
+              {% capture pid_token %},{{ product.id }}_{{ b_cat }},{% endcapture %}
+              {% unless rendered_ids contains pid_token %}
+                {% assign rendered_ids = rendered_ids | append: pid_token %}
+                {% assign global_card_count = global_card_count | plus: 1 %}
+                {% if global_card_count <= 8 %}
+                  {% render 'product-card', product: product, extra_cat: b_cat, index: forloop.index %}
+                {% else %}
+                  {% render 'product-card', product: product, extra_cat: b_cat, index: forloop.index, is_hidden: true %}
+                {% endif %}
+              {% endunless %}
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        {% for product in collections['homepage-top-bestsellers'].products limit: 8 %}
+          {% render 'product-card', product: product, index: forloop.index %}
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <!-- VIEW ALL BUTTON BELOW THE 8 PRODUCTS -->
+    <div class="tab-view-all-wrap" id="tabViewAllWrap">
+      <a href="/collections/all" class="tab-view-all-btn" id="tabViewAllBtn">
+        VIEW ALL BESTSELLERS →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const chips = document.querySelectorAll('#filters .chip');
+  const mobileSelect = document.getElementById('mobileCatSelect');
+  const cards = document.querySelectorAll('#grid > .pcard, #grid > .card');
+  const viewAllBtn = document.getElementById('tabViewAllBtn');
+
+  function filterTo8(selectedCat, colHandle, tabTitle) {
+    selectedCat = (selectedCat || 'all').toLowerCase();
+    let shownCount = 0;
+    let totalMatching = 0;
+
+    cards.forEach(card => {
+      const cardCats = (card.getAttribute('data-cats') || card.getAttribute('data-cat') || '').toLowerCase();
+      const cardCollections = (card.getAttribute('data-collections') || '').toLowerCase();
+
+      let match = false;
+      if (selectedCat === 'all') {
+        match = true;
+      } else if (cardCats.includes(selectedCat)) {
+        match = true;
+      } else if (colHandle && cardCollections.includes(colHandle.toLowerCase())) {
+        match = true;
+      }
+
+      if (match) {
+        totalMatching++;
+        if (shownCount < 8) {
+          card.style.display = 'flex';
+          shownCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    // Update View All button
+    if (viewAllBtn) {
+      const url = (colHandle && colHandle !== 'all') ? '/collections/' + colHandle : '/collections/all';
+      viewAllBtn.setAttribute('href', url);
+      const title = tabTitle || (selectedCat === 'all' ? 'ALL PRODUCTS' : selectedCat.toUpperCase());
+      viewAllBtn.innerHTML = 'VIEW ALL ' + title + ' →';
+      viewAllBtn.parentElement.style.display = (totalMatching > 0) ? 'block' : 'none';
+    }
+  }
+
+  // Desktop click
+  chips.forEach(chip => {
+    chip.addEventListener('click', function() {
+      chips.forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+      const cat = this.getAttribute('data-cat');
+      const col = this.getAttribute('data-col');
+      const title = this.getAttribute('data-title');
+      if (mobileSelect) {
+        mobileSelect.value = cat;
+      }
+      filterTo8(cat, col, title);
+    });
+  });
+
+  // Mobile select change
+  if (mobileSelect) {
+    mobileSelect.addEventListener('change', function() {
+      const opt = this.options[this.selectedIndex];
+      const cat = this.value;
+      const col = opt.getAttribute('data-col');
+      const title = opt.getAttribute('data-title');
+      chips.forEach(c => {
+        if (c.getAttribute('data-cat') === cat) c.classList.add('active');
+        else c.classList.remove('active');
+      });
+      filterTo8(cat, col, title);
+    });
+  }
+
+  // Initial filter run: strictly 8 products
+  const activeChip = document.querySelector('#filters .chip.active');
+  if (activeChip) {
+    filterTo8(activeChip.getAttribute('data-cat'), activeChip.getAttribute('data-col'), activeChip.getAttribute('data-title'));
+  } else {
+    filterTo8('all', 'all', 'ALL PRODUCTS');
+  }
+});
+</script>
+
+{% schema %}
+{
+  "name": "Tabbed Collection Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "DIRECT FACTORY CATALOG"
+    },
+    {
+      "type": "html",
+      "id": "heading",
+      "label": "Heading (HTML)",
+      "default": "Best Selling Direct Manufacturer Catalog"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category_tab",
+      "name": "Category Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tab Label (Uppercase)",
+          "default": "ALL"
+        },
+        {
+          "type": "text",
+          "id": "category_key",
+          "label": "Category Key",
+          "default": "all"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Shopify Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tabbed Collection Grid"
+    }
+  ]
+}
+{% endschema %}

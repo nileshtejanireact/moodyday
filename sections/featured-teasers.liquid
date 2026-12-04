@@ -1,0 +1,182 @@
+
+<style>
+  #teasers-{{ section.id }} {
+    background: var(--canvas, #ffffff);
+  }
+  .teasers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .teaser {
+    position: relative;
+    border: 1px solid var(--line, #f6d4d4);
+    background: var(--paper, #fff1f2);
+    padding: 38px 30px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border-radius: 10px;
+    transition: all 0.35s ease;
+  }
+  .teaser:hover {
+    background: var(--panel-2, #fdeae2);
+    border-color: var(--brass, #e8b9b2);
+    transform: translateY(-4px);
+    box-shadow: none;
+  }
+  .teaser .tn {
+    position: absolute;
+    top: 26px;
+    left: 30px;
+    font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+    font-style: italic;
+    color: var(--brass, #a15b62);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .teaser h3 {
+    font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+    font-weight: 500;
+    font-size: 1.65rem;
+    color: var(--ink, #111111);
+    margin: 0;
+  }
+  .teaser p {
+    margin-top: 10px;
+    color: var(--shadow, #7c736c);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .teaser .go {
+    margin-top: 16px;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass, #a15b62);
+    font-weight: 600;
+  }
+  @media (max-width: 900px) {
+    .teasers {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+</style>
+<section class="block" id="teasers-{{ section.id }}" style="padding-top:0">
+  <div class="wrap">
+    {% if section.settings.heading != blank %}
+      <div class="sechead center reveal in" style="margin-bottom:36px">
+        <span class="eyebrow">{{ section.settings.eyebrow | default: 'Wisdom & Lore' }}</span>
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+    {% endif %}
+    <div class="teasers">
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          <a class="teaser reveal in" href="{{ block.settings.link_url | default: '#' }}" {{ block.shopify_attributes }}>
+            <span class="tn">{{ block.settings.roman_numeral | default: forloop.index }}</span>
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.description }}</p>
+            <span class="go">{{ block.settings.link_label | default: 'Learn →' }}</span>
+          </a>
+        {% endfor %}
+      {% else %}
+        <a class="teaser reveal in" href="/pages/story"><span class="tn">i</span><h3>Our Story</h3><p>Why Shivaaksh exists — and the awareness behind the name.</p><span class="go">Read →</span></a>
+        <a class="teaser reveal in" href="/pages/mukhi"><span class="tn">ii</span><h3>The Guide to Mukhi</h3><p>How a bead is read by its faces, and what each one carries.</p><span class="go">Learn →</span></a>
+        <a class="teaser reveal in" href="/pages/ecosystem"><span class="tn">iii</span><h3>The Ecosystem</h3><p>Adornment is chapter one. See the fuller way of living we are building.</p><span class="go">Explore →</span></a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Featured Story Teasers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "teaser_card",
+      "name": "Story Teaser Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "roman_numeral",
+          "label": "Numeral (e.g. i, ii, iii)",
+          "default": "i"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Title",
+          "default": "Our Story"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Card Description",
+          "default": "Why Shivaaksh exists \u2014 and the awareness behind the name."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link Button Label",
+          "default": "Read \u2192"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Target URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Story Teasers",
+      "blocks": [
+        {
+          "type": "teaser_card",
+          "settings": {
+            "roman_numeral": "i",
+            "title": "Our Story",
+            "description": "Why Shivaaksh exists \u2014 and the awareness behind the name.",
+            "link_label": "Read \u2192"
+          }
+        },
+        {
+          "type": "teaser_card",
+          "settings": {
+            "roman_numeral": "ii",
+            "title": "The Guide to Mukhi",
+            "description": "How a bead is read by its faces, and what each one carries.",
+            "link_label": "Learn \u2192"
+          }
+        },
+        {
+          "type": "teaser_card",
+          "settings": {
+            "roman_numeral": "iii",
+            "title": "The Ecosystem",
+            "description": "Adornment is chapter one. See the fuller way of living we are building.",
+            "link_label": "Explore \u2192"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,777 +1,158 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "main": {
+    "main_product": {
       "type": "main-product",
+      "settings": {},
       "blocks": {
-        "breadcrumbs_JRrp9d": {
-          "type": "breadcrumbs",
-          "settings": {}
-        },
-        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8": {
-          "type": "title",
+        "rev_1": {
+          "type": "review_card",
           "settings": {
-            "spacing_bottom": "1"
+            "badge_label": "Verified Purchase",
+            "headline": "Exceptional Cotton Quality & Soft Hand Feel",
+            "quote": "Fabric quality is 10\/10. The 100% bio-washed combed cotton feels luxuriously soft, breathable, and holds its shape perfectly even after multiple machine washes. Best factory rate with zero retail markups!",
+            "author": "Priya Sharma",
+            "initials": "PS",
+            "location": "✔ Verified Buyer · Mumbai"
           }
         },
-        "preorder_n64qdU": {
-          "type": "preorder",
+        "rev_2": {
+          "type": "review_card",
           "settings": {
-            "spacing_bottom": "1"
+            "badge_label": "Verified Customer",
+            "headline": "Flawless Tajima Embroidery & Fast Surat Dispatch",
+            "quote": "Ordered 200 custom polo t-shirts for our startup team. The embroidery detail is razor-sharp, fabric is thick honeycomb pique, and dispatch from Surat arrived in 4 days with complete B2B GST tax invoice.",
+            "author": "Kunal Mehta",
+            "initials": "KM",
+            "location": "✔ Verified Corporate Client · Bangalore"
           }
         },
-        "judge_me_reviews_preview_badge_AwAVcA": {
-          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {}
-        },
-        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b": {
-          "type": "price",
+        "rev_3": {
+          "type": "review_card",
           "settings": {
-            "spacing_bottom": "1",
-            "show_price_tax_info": false,
-            "show_price_shipping_info": false,
-            "show_price_custom_info": ""
+            "badge_label": "Verified Purchase",
+            "headline": "Best Flared Bottom Pants on the Market",
+            "quote": "The fit of their ribbed flare pants is unreal! Fabric is thick, 4-way stretch, and completely non-see-through. Premium luxury comfort at direct factory pricing.",
+            "author": "Ananya Deshmukh",
+            "initials": "AD",
+            "location": "✔ Verified Buyer · Pune"
           }
         },
-        "divider_HGwyhB": {
-          "type": "divider",
+        "rev_4": {
+          "type": "review_card",
           "settings": {
-            "spacing_bottom": "3"
+            "badge_label": "Verified Customer",
+            "headline": "Top Wholesale Supplier for Heavyweight Hoodies",
+            "quote": "We regularly stock their 350+ GSM fleece hoodies in our apparel store. Zero color fading, zero lint pilling, and our retail customers are super happy with the premium quality.",
+            "author": "Rahul Verma",
+            "initials": "RV",
+            "location": "✔ Verified Retail Partner · Delhi"
           }
         },
-        "description_qA3HqH": {
-          "type": "description",
+        "rev_5": {
+          "type": "review_card",
           "settings": {
-            "spacing_bottom": "2",
-            "behaviour": "plain",
-            "heading": "",
-            "text_truncate": 3,
-            "icon": "theme-release",
-            "metafield_for_product_variant": "",
-            "show_block_content": true
+            "badge_label": "Verified Purchase",
+            "headline": "Breathable Activewear & Precision Fit",
+            "quote": "The moisture-wicking gym wear fits like international designer activewear at a fraction of the price. Super breathable, flexible for heavy lifting, and quick drying.",
+            "author": "Aman Joshi",
+            "initials": "AJ",
+            "location": "✔ Fitness Trainer · Hyderabad"
           }
         },
-        "1e939cd6-0955-4135-a9e5-c50faef01437": {
-          "type": "purchase_options",
+        "rev_6": {
+          "type": "review_card",
           "settings": {
-            "spacing_bottom": "1",
-            "show_subscription_title": true,
-            "show_subscription_custom_info": "",
-            "show_subscription_policy": true
-          }
-        },
-        "1e939cd6-0958-4135-a9e5-c50faef01437": {
-          "type": "variant_picker",
-          "settings": {
-            "spacing_bottom": "3",
-            "title": "Variant picker",
-            "picker_type": "swatch",
-            "variant_options_with_thumbnails": "Color, Choose Design",
-            "size_guide_page": "size-guide",
-            "sizes_option": "Size"
-          }
-        },
-        "8604a6ff-ad0b-44dd-8068-1de4e062f8e8": {
-          "type": "buy_buttons",
-          "settings": {
-            "spacing_bottom": "0",
-            "show_quantity": true,
-            "layout": "inline",
-            "show_dynamic_checkout": false,
-            "show_gift_card_recipient": false
-          }
-        },
-        "e6d841d6-2f71-40b3-956a-912df13f9f6e": {
-          "type": "inventory_notice",
-          "settings": {
-            "spacing_bottom": "1",
-            "inventory_threshold": 15,
-            "notice_just_text": false
-          }
-        },
-        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27": {
-          "type": "pickup-availability",
-          "settings": {
-            "spacing_bottom": "2"
-          }
-        },
-        "payment_icons_riBFEG": {
-          "type": "payment_icons",
-          "settings": {
-            "installments_text": "<p>4 payments of __AMOUNT__</p>",
-            "klarna": true,
-            "afterpay": true,
-            "paypal": false,
-            "shop_pay": false,
-            "apple_pay": false,
-            "sezzle": false
-          }
-        },
-        "upsell_product_T6rqd4": {
-          "type": "upsell_product",
-          "settings": {
-            "upsell_product": "nail-sets-kit",
-            "upsell_product_text": "<p><strong>Get started</strong> with the easiest nail system you will ever use</p>",
-            "upsell_product_cta_text": "<strong style=\"color: #ff006a\">Choose Your Set Here</strong>",
-            "upsell_product_background_color": "#FCDFE1"
-          }
-        },
-        "banner_image_cRcnJA": {
-          "type": "banner_image",
-          "settings": {
-            "banner_image": "shopify://shop_images/bf-product-page_copy-v2.jpg",
-            "banner_link": "shopify://products/nail-sets-kit",
-            "button_attributes": "data-choose-colour=\"true\"",
-            "spacing_bottom": "1"
-          }
-        },
-        "pdp_stories_3G4A8w": {
-          "type": "pdp_stories",
-          "settings": {}
-        },
-        "whats_in_set_R79HGP": {
-          "type": "whats_in_set",
-          "settings": {
-            "whats_in_the_set_heading": "What's in the Set?",
-            "whats_in_set_metafield_source": "product"
-          }
-        },
-        "how_to_use_ajYNEz": {
-          "type": "how_to_use",
-          "settings": {
-            "how_to_use_heading": "How to Use"
-          }
-        },
-        "how_to_remove_gdgD4d": {
-          "type": "how_to_remove",
-          "settings": {
-            "how_to_remove_heading": "How to Remove"
-          }
-        },
-        "content_block_PhRqan": {
-          "type": "content_block",
-          "disabled": true,
-          "settings": {
-            "spacing_bottom": "1",
-            "heading": "Ingredients",
-            "row_content": "<p>{{ product.metafields.Ingredients.Ingredients | metafield_tag }}</p>",
-            "row_content_secondary": "",
-            "icon": "",
-            "page": "",
-            "metafield_for_product_variant": "",
-            "show_block_content": true
-          }
-        },
-        "ingredients_zc8KEm": {
-          "type": "ingredients",
-          "settings": {
-            "heading": "Ingredients"
-          }
-        },
-        "custom_liquid_DRE7Ca": {
-          "type": "custom_liquid",
-          "settings": {
-            "spacing_bottom": "1",
-            "custom_liquid": "{% if product.handle contains 'glazed' %}\n<p style=\"font-size: 10px;font-style: italic;\">Our Glazed powders feature an exceptionally fine powder size, which can give the impression of a reduced volume in comparison to other powders of equal weight. Please be reassured that they will last for just as many manicures as only a small amount is needed for full coverage.</p>\n{% endif %}"
-          }
-        },
-        "content_grid_W3Mqy6": {
-          "type": "content_grid",
-          "settings": {
-            "heading": "",
-            "icon": "theme-box",
-            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_247SUPPORT.svg"
-          }
-        },
-        "content_grid_iCJFCN": {
-          "type": "content_grid",
-          "settings": {
-            "heading": "",
-            "icon": "theme-return",
-            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_FREE_SHIPPING-_105.svg"
-          }
-        },
-        "content_grid_9JY4cX": {
-          "type": "content_grid",
-          "settings": {
-            "heading": "",
-            "icon": "theme-box",
-            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SECURECHECKOUT.svg"
-          }
-        },
-        "content_grid_8CpCeC": {
-          "type": "content_grid",
-          "settings": {
-            "heading": "",
-            "icon": "theme-box",
-            "custom_icon": "shopify://shop_images/SMB-Icons-2023_outlined_SUPPORTING.svg"
+            "badge_label": "Verified Corporate Order",
+            "headline": "Instant WhatsApp Support & Flawless Packaging",
+            "quote": "Prompt WhatsApp support team helped customize our corporate gift hamper order in 15 mins. High stitch quality, individual polybag packaging, and on-time delivery.",
+            "author": "Neha Agarwal",
+            "initials": "NA",
+            "location": "✔ Corporate Gifting · Kolkata"
           }
         }
       },
       "block_order": [
-        "breadcrumbs_JRrp9d",
-        "1e0c79e9-7de0-4eee-b9c5-f27132635fb8",
-        "preorder_n64qdU",
-        "judge_me_reviews_preview_badge_AwAVcA",
-        "8effeb43-55b7-4ec4-ab9b-68bcd89b865b",
-        "divider_HGwyhB",
-        "description_qA3HqH",
-        "1e939cd6-0955-4135-a9e5-c50faef01437",
-        "1e939cd6-0958-4135-a9e5-c50faef01437",
-        "8604a6ff-ad0b-44dd-8068-1de4e062f8e8",
-        "e6d841d6-2f71-40b3-956a-912df13f9f6e",
-        "7be6b89c-da83-4ff2-9b85-44fb28cbfa27",
-        "payment_icons_riBFEG",
-        "upsell_product_T6rqd4",
-        "banner_image_cRcnJA",
-        "pdp_stories_3G4A8w",
-        "whats_in_set_R79HGP",
-        "how_to_use_ajYNEz",
-        "how_to_remove_gdgD4d",
-        "content_block_PhRqan",
-        "ingredients_zc8KEm",
-        "custom_liquid_DRE7Ca",
-        "content_grid_W3Mqy6",
-        "content_grid_iCJFCN",
-        "content_grid_9JY4cX",
-        "content_grid_8CpCeC"
-      ],
-      "settings": {
-        "section_id": "",
-        "product_media_layout": "product__media-layout--full",
-        "product_media_layout_mobile": "product__media-layout--full--sm",
-        "product_media_aspect_ratio": "1/1",
-        "product_media_object_fit": "contain",
-        "product_slider_auto_height": false,
-        "media_transparent_background": false,
-        "display_media_zoom": "none",
-        "product_media_with_thumbs": "desktop_and_mobile",
-        "product_media_thumbs_ratio": "1/1",
-        "product_media_thumbs_object_fit": "contain",
-        "gallery_arrows_show_on": "desktop",
-        "display_media_gallery_pagination": "none",
-        "media_gallery_info": "",
-        "metafield_as_seen_on": "",
-        "color_scheme_gallery": "scheme-1",
-        "enable_sticky_info": true,
-        "enable_actions_bar": true,
-        "media_grid_size": "large",
-        "media_grid_position": "start",
-        "grid_gap": "4",
-        "spacing_grid": 0.8,
-        "grid_content_alignment": "start",
-        "show_border": false,
-        "border_color": "",
-        "section_width": "max-w-page",
-        "color_scheme": "",
-        "spacing_top": "1",
-        "spacing_bottom": "2"
-      }
+        "rev_1",
+        "rev_2",
+        "rev_3",
+        "rev_4",
+        "rev_5",
+        "rev_6"
+      ]
     },
-    "mixed_text_6z3fQ3": {
-      "type": "mixed-text",
+    "anatomy": {
+      "type": "tfi-fabric-hotspots",
+      "settings": {}
+    },
+    "faq": {
+      "type": "tfi-product-faq",
+      "settings": {
+        "eyebrow": "FREQUENTLY ASKED QUESTIONS",
+        "heading": "Everything You Need to Know Before Ordering",
+        "subheading": "Have questions about fabric, custom printing, GST invoices, or sample orders? We've got answers."
+      },
       "blocks": {
-        "tile_acJyhP": {
-          "type": "tile",
+        "fq_1": {
+          "type": "faq_item",
           "settings": {
-            "text": "<h2><strong>❝Finally I have strong nails that get compliments. Sistaco is the system that I have been searching for; something quick and requires no skills to apply.❞</strong></h2>"
+            "question": "🏷️ What is the Minimum Order Quantity (MOQ)? Can I order 1 piece?",
+            "answer": "Yes, absolutely! For individual retail buyers, you can order single pieces (1 to 9 pcs) with no MOQ. For bulk wholesale with custom logo embroidery or screen printing, direct factory tier rates start at just 10 pieces."
           }
         },
-        "icons_V9aV3C": {
-          "type": "icons",
+        "fq_2": {
+          "type": "faq_item",
           "settings": {
-            "icon": "<svg width=\"64px\" height=\"64px\" viewbox=\"0 -0.5 33 33\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"#000000\" stroke=\"#000000\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><g id=\"SVGRepo_bgCarrier\" stroke-width=\"0\"></g><g id=\"SVGRepo_tracerCarrier\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></g><g id=\"SVGRepo_iconCarrier\"> <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <title>star</title> <desc>Created with Sketch.</desc> <defs> </defs> <g id=\"Vivid.JS\" stroke=\"none\" stroke-width=\"1\" fill=\"none\" fill-rule=\"evenodd\"> <g id=\"Vivid-Icons\" transform=\"translate(-903.000000, -411.000000)\" fill=\"#FFCB34\"> <g id=\"Icons\" transform=\"translate(37.000000, 169.000000)\"> <g id=\"star\" transform=\"translate(858.000000, 234.000000)\"> <g transform=\"translate(7.000000, 8.000000)\" id=\"Shape\"> <polygon points=\"27.865 31.83 17.615 26.209 7.462 32.009 9.553 20.362 0.99 12.335 12.532 10.758 17.394 0 22.436 10.672 34 12.047 25.574 20.22\"> </polygon> </g> </g> </g> </g> </g> </g></svg>",
-            "number_of_icons": 5
+            "question": "🎨 How do I share my brand logo and do you provide a preview first?",
+            "answer": "You can upload your artwork directly or WhatsApp us at +91 832 061 0394. Before production begins, our senior design team creates a 100% free 1:1 scale 3D visual proof for your approval."
+          }
+        },
+        "fq_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "🧾 Do you provide valid GST invoices for Input Tax Credit (ITC)?",
+            "answer": "Yes, 100%! We issue official tax invoices with your company name and GSTIN. You can claim full Input Tax Credit (ITC) on all corporate uniforms, event apparel, and promotional orders."
+          }
+        },
+        "fq_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "⚡ What are the dispatch and delivery timelines?",
+            "answer": "Plain garments dispatch within 24–48 hours. Custom printed or embroidered orders dispatch within 3–5 business days from our Surat factory via Bluedart, Delhivery Express, and international air express couriers."
+          }
+        },
+        "fq_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "🧵 What is the fabric quality, GSM, and wash durability?",
+            "answer": "We use premium 240 GSM bio-washed combed cotton and luxury Lacosta matty fabrics. They are pre-shrunk, ultra-breathable, and color-fast tested for 50+ commercial washes without fading or pilling."
+          }
+        },
+        "fq_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "🛡️ What is your return or reprint guarantee?",
+            "answer": "We take full pride in our craft. If there is any manufacturing defect, printing error, or transit damage, we provide an immediate 100% free reprint or full replacement without questions asked."
           }
         }
       },
       "block_order": [
-        "tile_acJyhP",
-        "icons_V9aV3C"
-      ],
-      "name": "t:sections.mixed-text.name",
-      "settings": {
-        "content_width": 90,
-        "content_alignment": "align-center text-center justify-center",
-        "button_label": "",
-        "button_link": "",
-        "button_style": "button--outlined",
-        "section_width": "max-w-fluid",
-        "section_width_custom": 1200,
-        "color_scheme": "scheme-4",
-        "spacing_top": "2",
-        "spacing_bottom": "0"
-      }
+        "fq_1",
+        "fq_2",
+        "fq_3",
+        "fq_4",
+        "fq_5",
+        "fq_6"
+      ]
     },
-    "carousel_HetgAd": {
-      "type": "carousel",
-      "blocks": {
-        "card_ENaWTH": {
-          "type": "card",
-          "settings": {
-            "number": "",
-            "heading": "",
-            "heading_size": "h3",
-            "card_color_heading": "",
-            "show_above": false,
-            "text": "<h3><strong>Quick and Easy to Use</strong></h3><p>Simple, perfect salon-quality finish every time - The system for all ages and experience levels. Just simply brush on and remove easily whenever you want!</p>",
-            "button_label": "",
-            "button_link": "",
-            "button_style": "button--filled",
-            "aspect_ratio": "1/1",
-            "color_scheme": "scheme-5",
-            "media_position": "top",
-            "content_position": "start",
-            "content_alignment": "start",
-            "image": "shopify://shop_images/Rose_Gold_-_New.webp",
-            "svg": "",
-            "svg_width": 200,
-            "video_external": "",
-            "show_controls_on_video": false,
-            "content_position_mobile": "center",
-            "content_alignment_mobile": "start",
-            "svg_mobile": "",
-            "svg_width_mobile": 150,
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "spacing_inner": "2"
-          }
-        },
-        "card_cDfAMr": {
-          "type": "card",
-          "settings": {
-            "number": "",
-            "heading": "",
-            "heading_size": "h3",
-            "card_color_heading": "",
-            "show_above": false,
-            "text": "<h3><strong>Long-lasting</strong></h3><p>Our innovative formula ensures a long lasting finish up to 2+ weeks. Lasting through morning walks, Dropping the kids at school, work or even an evening event!</p>",
-            "button_label": "",
-            "button_link": "",
-            "button_style": "button--filled",
-            "aspect_ratio": "1/1",
-            "color_scheme": "scheme-5",
-            "media_position": "top",
-            "content_position": "start",
-            "content_alignment": "start",
-            "image": "shopify://shop_images/Long_Lasting_colour_changin_powder.jpg",
-            "svg": "",
-            "svg_width": 200,
-            "video_external": "",
-            "show_controls_on_video": false,
-            "content_position_mobile": "center",
-            "content_alignment_mobile": "start",
-            "svg_mobile": "",
-            "svg_width_mobile": 150,
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "spacing_inner": "2"
-          }
-        },
-        "card_mqU43R": {
-          "type": "card",
-          "settings": {
-            "number": "",
-            "heading": "",
-            "heading_size": "h3",
-            "card_color_heading": "",
-            "show_above": false,
-            "text": "<h3><strong>Non-Toxic</strong></h3><p>All of our products are non-toxic - loved by hundreds of thousands worldwide!</p>",
-            "button_label": "",
-            "button_link": "",
-            "button_style": "button--filled",
-            "aspect_ratio": "1/1",
-            "color_scheme": "scheme-5",
-            "media_position": "top",
-            "content_position": "start",
-            "content_alignment": "start",
-            "image": "shopify://shop_images/non-toxic-powder.webp",
-            "svg": "",
-            "svg_width": 200,
-            "video_external": "",
-            "show_controls_on_video": false,
-            "content_position_mobile": "center",
-            "content_alignment_mobile": "start",
-            "svg_mobile": "",
-            "svg_width_mobile": 150,
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "spacing_inner": "2"
-          }
-        },
-        "card_6KC7CA": {
-          "type": "card",
-          "settings": {
-            "number": "",
-            "heading": "",
-            "heading_size": "h3",
-            "card_color_heading": "",
-            "show_above": false,
-            "text": "<h3><strong>Money Saving</strong></h3><p>Let’s face it, it’s tough finding the time + the money to go to a salon continually. We’ll save you thousands over the year, 30+ manis in one pot! That’s one every 2 weeks for a YEAR!</p>",
-            "button_label": "",
-            "button_link": "",
-            "button_style": "button--filled",
-            "aspect_ratio": "1/1",
-            "color_scheme": "scheme-5",
-            "media_position": "top",
-            "content_position": "start",
-            "content_alignment": "start",
-            "image": "shopify://shop_images/SMB-2025-JUL-Website-Image-MoneySaving-AUD_1.png",
-            "svg": "",
-            "svg_width": 200,
-            "video_external": "",
-            "show_controls_on_video": false,
-            "content_position_mobile": "center",
-            "content_alignment_mobile": "start",
-            "svg_mobile": "",
-            "svg_width_mobile": 150,
-            "video_external_mobile": "",
-            "show_controls_on_video_mobile": false,
-            "spacing_inner": "2"
-          }
-        }
-      },
-      "block_order": [
-        "card_ENaWTH",
-        "card_cDfAMr",
-        "card_mqU43R",
-        "card_6KC7CA"
-      ],
-      "custom_css": [],
-      "name": "4 Reasons Why",
-      "settings": {
-        "section_id": "",
-        "show_navigation_arrows": true,
-        "show_dots": false,
-        "enable_slider": false,
-        "loop": false,
-        "center_slider": false,
-        "center_slider_offset": 50,
-        "slideshow_autoplay_interval": 6,
-        "slides_per_view": 4,
-        "layout": "layout-2",
-        "heading": "",
-        "heading_size": "h3",
-        "svg_code_map": "",
-        "subheading": "",
-        "button_label": "",
-        "button_link": "",
-        "button_style": "button--filled",
-        "card_layout": "layout-1",
-        "section_padding": "default",
-        "section_width": "max-w-page",
-        "section_width_custom": 1200,
-        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
-        "spacing_top": "0",
-        "spacing_bottom": "0",
-        "enable_custom_colors": false,
-        "color_background": "",
-        "gradient_background": "",
-        "color_secondary_background": "",
-        "color_heading": "",
-        "color_foreground": "",
-        "color_secondary_text": "",
-        "color_border": "",
-        "color_button_background": "",
-        "color_button_text": "",
-        "color_button_border": "",
-        "color_button_hover_background": "",
-        "color_button_hover_text": "",
-        "color_button_hover_border": "",
-        "color_secondary_button_background": "",
-        "color_secondary_button_text": "",
-        "color_secondary_button_border": "",
-        "color_secondary_button_hover_background": "",
-        "color_secondary_button_hover_text": "",
-        "color_secondary_button_hover_border": ""
-      }
-    },
-    "comparison_table_tQrXxf": {
-      "type": "comparison-table",
-      "blocks": {
-        "comparison_Vtti3c": {
-          "type": "comparison",
-          "settings": {
-            "column_1": "",
-            "column_2": "",
-            "column_2_image": "shopify://shop_images/Powder-5.png",
-            "column_3": "",
-            "column_3_image": "shopify://shop_images/61-dPKVkGtL-removebg-preview.png"
-          }
-        },
-        "comparison_DEWybc": {
-          "type": "comparison",
-          "settings": {
-            "column_1": "<p><strong>Composition</strong></p>",
-            "column_2": "<p>Mineral-based, true powder</p>",
-            "column_2_svg": "shopify://shop_images/Eo_circle_green_checkmark_svg.png",
-            "column_3": "<p>Ground plastic, wear dust mask to<br/>prevent inhalation</p>",
-            "column_3_svg": "shopify://shop_images/640px-Eo_circle_red_letter-x_svg_8fec075c-45cb-4724-ba08-40fcf442b430.png"
-          }
-        },
-        "comparison_JJJLd4": {
-          "type": "comparison",
-          "settings": {
-            "column_1": "<p><strong>APPLICATION</strong></p>",
-            "column_2": "<p>Quick and Simple</p>",
-            "column_2_svg": "shopify://shop_images/Eo_circle_green_checkmark_svg.png",
-            "column_3": "<p>Dip nails into powder many layers<br/>needed</p>",
-            "column_3_svg": "shopify://shop_images/640px-Eo_circle_red_letter-x_svg_8fec075c-45cb-4724-ba08-40fcf442b430.png"
-          }
-        },
-        "comparison_XbaFCq": {
-          "type": "comparison",
-          "settings": {
-            "column_1": "<p><strong>REMOVAL</strong></p>",
-            "column_2": "<p>Fast and Effective without damage</p>",
-            "column_2_svg": "shopify://shop_images/Eo_circle_green_checkmark_svg.png",
-            "column_3": "<p>Can be harsh, may damage nails</p>",
-            "column_3_svg": "shopify://shop_images/640px-Eo_circle_red_letter-x_svg_8fec075c-45cb-4724-ba08-40fcf442b430.png"
-          }
-        },
-        "comparison_YGRckH": {
-          "type": "comparison",
-          "settings": {
-            "column_1": "<p><strong>DURABILITY</strong></p>",
-            "column_2": "<p>Lasts up to 2+ weeks. chip-resistant.</p>",
-            "column_2_svg": "shopify://shop_images/Eo_circle_green_checkmark_svg.png",
-            "column_3": "<p>Prone to chipping and cracking</p>",
-            "column_3_svg": "shopify://shop_images/640px-Eo_circle_red_letter-x_svg_8fec075c-45cb-4724-ba08-40fcf442b430.png"
-          }
-        },
-        "comparison_epaUrH": {
-          "type": "comparison",
-          "settings": {
-            "column_1": "<p><strong>INGREDIENTS</strong></p>",
-            "column_2": "<p>Gentle on nails, Non Toxic</p>",
-            "column_2_svg": "shopify://shop_images/Eo_circle_green_checkmark_svg.png",
-            "column_3": "<p>Contains chemicals similar to Superglue,<br/>can cause dangerous Dip Flu</p>",
-            "column_3_svg": "shopify://shop_images/640px-Eo_circle_red_letter-x_svg_8fec075c-45cb-4724-ba08-40fcf442b430.png"
-          }
-        }
-      },
-      "block_order": [
-        "comparison_Vtti3c",
-        "comparison_DEWybc",
-        "comparison_JJJLd4",
-        "comparison_XbaFCq",
-        "comparison_YGRckH",
-        "comparison_epaUrH"
-      ],
-      "name": "Comparison Table",
-      "settings": {
-        "layout": "layout-1",
-        "title": "US vs THEM",
-        "title_alignment": "center",
-        "title_spacing": 30,
-        "image": "shopify://shop_images/Marble_Background.jpg",
-        "show_headers": true,
-        "header_1": "",
-        "header_2": "SISTACO",
-        "header_3": "DIPPING POWDER",
-        "header_bg_color": "rgba(0,0,0,0)",
-        "header_text_color": "#333333",
-        "table_width": 1000,
-        "table_radius": 8,
-        "table_bg_color": "rgba(0,0,0,0)",
-        "cell_padding": 12,
-        "text_alignment": "center",
-        "enable_borders": false,
-        "border_color": "#000000",
-        "enable_shadow": true,
-        "enable_hover": true,
-        "column_bg_color": "rgba(0,0,0,0)",
-        "alt_column_bg_color": "#fae7ea",
-        "row_separator_color": "#fae7ea",
-        "section_padding": "default",
-        "section_width": "max-w-page",
-        "section_width_custom": 1200,
-        "color_scheme": "",
-        "section_border": false,
-        "spacing_top": "4",
-        "spacing_bottom": "4",
-        "enable_custom_colors": false,
-        "color_background": "",
-        "gradient_background": "",
-        "color_secondary_background": "",
-        "color_heading": "",
-        "color_foreground": "",
-        "color_secondary_text": "",
-        "color_border": "",
-        "color_button_background": "",
-        "color_button_text": "",
-        "color_button_border": "",
-        "color_button_hover_background": "",
-        "color_button_hover_text": "",
-        "color_button_hover_border": "",
-        "color_secondary_button_background": "",
-        "color_secondary_button_text": "",
-        "color_secondary_button_border": "",
-        "color_secondary_button_hover_background": "",
-        "color_secondary_button_hover_text": "",
-        "color_secondary_button_hover_border": ""
-      }
-    },
-    "full_width_banner_jhgkBd": {
-      "type": "full-width-banner",
-      "blocks": {
-        "heading_XVpFLn": {
-          "type": "heading",
-          "settings": {
-            "heading": "<p><strong>How Does Sistaco Nail Set Work?</strong></p>",
-            "heading_size": "h2",
-            "heading_color": ""
-          }
-        },
-        "subheading_iq8jyA": {
-          "type": "subheading",
-          "settings": {
-            "subheading": "<h3>(It’s as easy as 1-2-3)</h3>",
-            "link": "",
-            "color": "#000000"
-          }
-        }
-      },
-      "block_order": [
-        "heading_XVpFLn",
-        "subheading_iq8jyA"
-      ],
-      "custom_css": [
-        ".max-w-sm {max-width: unset;}"
-      ],
-      "name": "t:sections.full-width-banner.name",
-      "settings": {
-        "enable_transparent_header": true,
-        "banner_link": "",
-        "media_position": "bottom",
-        "overlay_opacity": 0,
-        "section_height": "auto",
-        "content_width": 100,
-        "content_position": "center",
-        "content_alignment": "center",
-        "video_external": "",
-        "show_controls_on_video": true,
-        "aspect_ratio": "16/9",
-        "section_height_mobile": "auto",
-        "content_width_mobile": 100,
-        "content_position_mobile": "center",
-        "content_alignment_mobile": "center",
-        "stack_on_mobile": false,
-        "video_external_mobile": "",
-        "show_controls_on_video_mobile": true,
-        "aspect_ratio_mobile": "16/9",
-        "section_width": "max-w-fluid",
-        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
-        "color_scheme_for_content": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
-        "spacing_inner": "2",
-        "spacing_top": "0",
-        "spacing_bottom": "0"
-      }
-    },
-    "video_6Ar883": {
-      "type": "video",
-      "custom_css": [
-        "@media (max-width: 749px) {.section-video .section__media {width: 100%; height: 100%; aspect-ratio: 16 / 9; }}"
-      ],
-      "name": "Video",
-      "settings": {
-        "video_url": "https://www.youtube.com/watch?v=-b3xOrIsJrA",
-        "subheading": "",
-        "heading": "",
-        "button_label": "",
-        "button_link": "",
-        "button_style": "button--filled",
-        "content_alignment": "center",
-        "button_classes": "",
-        "button_attributes": "",
-        "section_width": "max-w-page",
-        "color_scheme": "scheme-aa56c298-f876-4a46-b7d0-dd47b56d13ad",
-        "spacing_top": "0",
-        "spacing_bottom": "2",
-        "enable_custom_colors": false,
-        "color_background": "",
-        "gradient_background": "",
-        "color_secondary_background": "",
-        "color_heading": "",
-        "color_foreground": "",
-        "color_secondary_text": "",
-        "color_border": "",
-        "color_button_background": "",
-        "color_button_text": "",
-        "color_button_border": "",
-        "color_button_hover_background": "",
-        "color_button_hover_text": "",
-        "color_button_hover_border": "",
-        "color_secondary_button_background": "",
-        "color_secondary_button_text": "",
-        "color_secondary_button_border": "",
-        "color_secondary_button_hover_background": "",
-        "color_secondary_button_hover_text": "",
-        "color_secondary_button_hover_border": ""
-      }
-    },
-    "166904322806a89075": {
-      "type": "apps",
-      "blocks": {
-        "judge_me_reviews_review_widget_4F3P9b": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "sample_data",
-            "show_shop_reviews": false,
-            "empty_state": "empty_widget",
-            "max_width": 1200
-          }
-        }
-      },
-      "block_order": [
-        "judge_me_reviews_review_widget_4F3P9b"
-      ],
-      "settings": {
-        "section_width": "max-w-page",
-        "color_scheme": "",
-        "spacing_top": "2",
-        "spacing_bottom": "2"
-      }
-    },
-    "recommendations": {
-      "type": "product-recommendations",
-      "settings": {
-        "layout": "layout-2",
-        "enable_slideshow_overflow": false,
-        "heading": "You may also like",
-        "heading_size": "h3",
-        "subheading": "",
-        "button_label": "",
-        "button_link": "",
-        "button_style": "button--filled",
-        "show_navigation_arrows": true,
-        "slider_autoplay": 10,
-        "tabs_button_style": "tab-btn-filled",
-        "max_products": 8,
-        "show_unavailable_products": false,
-        "section_width": "max-w-fluid",
-        "color_scheme": "",
-        "spacing_top": "4",
-        "spacing_bottom": "4"
-      }
+    "related": {
+      "type": "tfi-related-products",
+      "settings": {}
     }
   },
   "order": [
-    "main",
-    "mixed_text_6z3fQ3",
-    "carousel_HetgAd",
-    "comparison_table_tQrXxf",
-    "full_width_banner_jhgkBd",
-    "video_6Ar883",
-    "166904322806a89075",
-    "recommendations"
+    "main_product",
+    "anatomy",
+    "faq",
+    "related"
   ]
 }

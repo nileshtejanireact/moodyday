@@ -1,0 +1,525 @@
+<!-- ================================================================ -->
+<!-- TFI 100% FREE INTERACTIVE VIRTUAL FITTING ROOM (ZERO SERVER COST) -->
+<!-- ================================================================ -->
+
+<div class="tfi-vton-btn-wrapper" style="margin-bottom: 12px;">
+  <button type="button" id="tfiVtonTrigger" class="tfi-vton-trigger">
+    <span class="tfi-vton-magic">✨</span>
+    <span>TRY IT ON VIRTUALLY (FREE)</span>
+    <span class="tfi-vton-pill">INSTANT</span>
+  </button>
+</div>
+
+<!-- Fitting Room Modal -->
+<div id="tfiVtonModal" class="tfi-vton-overlay" style="display: none;">
+  <div class="tfi-vton-modal">
+    <!-- Header -->
+    <div class="tfi-vton-header">
+      <div class="tfi-vton-title-group">
+        <span class="tfi-vton-icon">👕</span>
+        <div>
+          <h3 class="tfi-vton-heading">Virtual Fitting Room</h3>
+          <p class="tfi-vton-sub">See how this t-shirt looks on your body — 100% free & instant</p>
+        </div>
+      </div>
+      <button type="button" id="tfiVtonClose" class="tfi-vton-close-btn" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- Body / Canvas Workspace -->
+    <div class="tfi-vton-body">
+      <!-- Left / Top: The Interactive Canvas -->
+      <div class="tfi-vton-stage-container">
+        <div id="tfiVtonStage" class="tfi-vton-stage">
+          <!-- Background User Photo -->
+          <img id="tfiVtonUserPhoto" class="tfi-vton-user-photo" src="" style="display:none;" alt="Your photo" />
+          
+          <!-- Empty Placeholder Guide -->
+          <div id="tfiVtonPlaceholder" class="tfi-vton-empty-guide">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="1.5" style="margin-bottom: 12px;">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <div style="font-weight: 700; color: #111; font-size: 1rem;">Upload a photo of yourself</div>
+            <div style="font-size: 0.8rem; color: #666; margin-top: 4px;">Or click one of the quick body models below</div>
+          </div>
+
+          <!-- The Overlaid T-Shirt (Draggable & Resizable) -->
+          <div id="tfiVtonGarmentWrapper" class="tfi-vton-garment-wrapper" style="display: none;">
+            <img id="tfiVtonGarment" class="tfi-vton-garment-img" src="{{ product.featured_image | img_url: '800x800' }}" alt="{{ product.title }}" />
+          </div>
+        </div>
+
+        <div id="tfiVtonDragHint" class="tfi-vton-drag-hint" style="display:none;">
+          ✋ Drag the t-shirt to position it on your body
+        </div>
+      </div>
+
+      <!-- Right / Bottom: Controls -->
+      <div class="tfi-vton-controls">
+        <!-- 1. Upload Photo / Camera -->
+        <div class="tfi-vton-control-group">
+          <label class="tfi-vton-label">1. Choose Your Photo</label>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="tfi-vton-btn-upload" onclick="document.getElementById('tfiVtonFileInput').click()">
+              📁 Upload Photo
+            </button>
+            <input type="file" id="tfiVtonFileInput" accept="image/*" style="display:none;" />
+          </div>
+        </div>
+
+        <!-- 2. Quick Silhouette Presets -->
+        <div class="tfi-vton-control-group">
+          <label class="tfi-vton-label">Or Pick a Body Type:</label>
+          <div class="tfi-vton-presets">
+            <button type="button" class="tfi-vton-preset-btn" data-preset="male-regular">👨 Regular</button>
+            <button type="button" class="tfi-vton-preset-btn" data-preset="male-athletic">💪 Athletic</button>
+            <button type="button" class="tfi-vton-preset-btn" data-preset="female-regular">👩 Women's</button>
+          </div>
+        </div>
+
+        <!-- 3. Size & Scale Sliders (active once photo loaded) -->
+        <div id="tfiVtonAdjustments" class="tfi-vton-control-group" style="opacity: 0.4; pointer-events: none;">
+          <label class="tfi-vton-label">2. Adjust Shirt Fit</label>
+          <div class="tfi-vton-slider-row">
+            <span>Size:</span>
+            <input type="range" id="tfiVtonScale" min="40" max="140" value="85" />
+          </div>
+          <div class="tfi-vton-slider-row">
+            <span>Rotate:</span>
+            <input type="range" id="tfiVtonRotate" min="-30" max="30" value="0" />
+          </div>
+          <div class="tfi-vton-slider-row">
+            <span>Blend:</span>
+            <input type="range" id="tfiVtonOpacity" min="60" max="100" value="95" />
+          </div>
+          <button type="button" id="tfiVtonReset" class="tfi-vton-btn-reset">↺ Reset Position</button>
+        </div>
+
+        <!-- 4. Action CTA -->
+        <div class="tfi-vton-action-group">
+          <button type="button" id="tfiVtonAddToCart" class="tfi-vton-btn-cart">
+            Looks Great! Add to Cart →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Button on Product Page */
+  .tfi-vton-trigger {
+    width: 100%;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+    color: #ffffff !important;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .tfi-vton-trigger:hover {
+    transform: translateY(-1px);
+    box-shadow: none;
+  }
+  .tfi-vton-pill {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 0.65rem;
+    font-weight: 800;
+  }
+
+  /* Modal Overlay */
+  .tfi-vton-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .tfi-vton-modal {
+    background: #ffffff;
+    border-radius: 16px;
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: none;
+    font-family: inherit;
+    color: #111;
+  }
+  .tfi-vton-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 22px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .tfi-vton-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .tfi-vton-icon {
+    font-size: 1.6rem;
+  }
+  .tfi-vton-heading {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #111827;
+  }
+  .tfi-vton-sub {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    color: #6b7280;
+  }
+  .tfi-vton-close-btn {
+    background: #f3f4f6;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4b5563;
+  }
+
+  /* Modal Body */
+  .tfi-vton-body {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  @media (max-width: 680px) {
+    .tfi-vton-body {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* The Canvas Stage */
+  .tfi-vton-stage-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .tfi-vton-stage {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background: #f9fafb;
+    border: 2px dashed #d1d5db;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    touch-action: none;
+  }
+  .tfi-vton-user-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .tfi-vton-empty-guide {
+    text-align: center;
+    padding: 20px;
+  }
+  .tfi-vton-garment-wrapper {
+    position: absolute;
+    top: 25%;
+    left: 25%;
+    width: 50%;
+    cursor: grab;
+    z-index: 10;
+    touch-action: none;
+  }
+  .tfi-vton-garment-wrapper:active {
+    cursor: grabbing;
+  }
+  .tfi-vton-garment-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    mix-blend-mode: multiply;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
+    pointer-events: none;
+  }
+  .tfi-vton-drag-hint {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: #6b7280;
+    font-weight: 500;
+  }
+
+  /* Controls Column */
+  .tfi-vton-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .tfi-vton-control-group {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .tfi-vton-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 8px;
+  }
+  .tfi-vton-btn-upload {
+    width: 100%;
+    padding: 10px;
+    background: #ffffff;
+    border: 1.5px solid #7c3aed;
+    color: #7c3aed;
+    font-weight: 700;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tfi-vton-btn-upload:hover {
+    background: #7c3aed;
+    color: #ffffff;
+  }
+  .tfi-vton-presets {
+    display: flex;
+    gap: 6px;
+  }
+  .tfi-vton-preset-btn {
+    flex: 1;
+    padding: 7px 4px;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tfi-vton-preset-btn:hover {
+    border-color: #7c3aed;
+    color: #7c3aed;
+  }
+  .tfi-vton-slider-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    color: #4b5563;
+  }
+  .tfi-vton-slider-row input[type="range"] {
+    flex: 1;
+    accent-color: #7c3aed;
+  }
+  .tfi-vton-btn-reset {
+    width: 100%;
+    padding: 6px;
+    background: transparent;
+    border: 1px dashed #9ca3af;
+    color: #6b7280;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .tfi-vton-btn-cart {
+    width: 100%;
+    padding: 14px;
+    background: #ff5722;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background 0.2s;
+  }
+  .tfi-vton-btn-cart:hover {
+    background: #e64a19;
+  }
+</style>
+
+<script>
+  (function() {
+    function initFreeVTON() {
+      const trigger = document.getElementById('tfiVtonTrigger');
+      const modal = document.getElementById('tfiVtonModal');
+      const close = document.getElementById('tfiVtonClose');
+      const fileInput = document.getElementById('tfiVtonFileInput');
+      const userPhoto = document.getElementById('tfiVtonUserPhoto');
+      const placeholder = document.getElementById('tfiVtonPlaceholder');
+      const garmentWrapper = document.getElementById('tfiVtonGarmentWrapper');
+      const stage = document.getElementById('tfiVtonStage');
+      const adjustments = document.getElementById('tfiVtonAdjustments');
+      const dragHint = document.getElementById('tfiVtonDragHint');
+      
+      const scaleSlider = document.getElementById('tfiVtonScale');
+      const rotateSlider = document.getElementById('tfiVtonRotate');
+      const opacitySlider = document.getElementById('tfiVtonOpacity');
+      const resetBtn = document.getElementById('tfiVtonReset');
+      const addToCartBtn = document.getElementById('tfiVtonAddToCart');
+      const presetBtns = document.querySelectorAll('.tfi-vton-preset-btn');
+
+      if (!trigger || !modal) return;
+
+      // Presets SVGs for instant zero-upload preview
+      const silhouettes = {
+        'male-regular': 'https://cdn.shopify.com/s/files/1/0689/5475/1233/files/male_silhouette.svg?v=1710000000',
+        'male-athletic': 'https://cdn.shopify.com/s/files/1/0689/5475/1233/files/male_athletic.svg?v=1710000000',
+        'female-regular': 'https://cdn.shopify.com/s/files/1/0689/5475/1233/files/female_silhouette.svg?v=1710000000'
+      };
+
+      trigger.onclick = () => modal.style.display = 'flex';
+      
+      function closeModal() {
+        modal.style.display = 'none';
+      }
+      if (close) close.onclick = closeModal;
+      modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+
+      function activateFitting(src) {
+        userPhoto.src = src;
+        userPhoto.style.display = 'block';
+        placeholder.style.display = 'none';
+        garmentWrapper.style.display = 'block';
+        dragHint.style.display = 'block';
+        adjustments.style.opacity = '1';
+        adjustments.style.pointerEvents = 'auto';
+        resetTransform();
+      }
+
+      // Handle user uploaded photo
+      if (fileInput) {
+        fileInput.onchange = (e) => {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = (evt) => activateFitting(evt.target.result);
+            reader.readAsDataURL(file);
+          }
+        };
+      }
+
+      // Handle body presets
+      presetBtns.forEach(btn => {
+        btn.onclick = () => {
+          // Use high quality unDraw avatar or silhouette placeholder
+          const preset = btn.getAttribute('data-preset');
+          const sampleAvatars = {
+            'male-regular': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop&q=80',
+            'male-athletic': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&auto=format&fit=crop&q=80',
+            'female-regular': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80'
+          };
+          activateFitting(sampleAvatars[preset]);
+        };
+      });
+
+      // Dragging Logic (Mouse & Touch)
+      let isDragging = false;
+      let startX, startY, origLeft, origTop;
+
+      function startDrag(e) {
+        isDragging = true;
+        const evt = e.touches ? e.touches[0] : e;
+        startX = evt.clientX;
+        startY = evt.clientY;
+        origLeft = garmentWrapper.offsetLeft;
+        origTop = garmentWrapper.offsetTop;
+        e.preventDefault();
+      }
+
+      function onDrag(e) {
+        if (!isDragging) return;
+        const evt = e.touches ? e.touches[0] : e;
+        const dx = evt.clientX - startX;
+        const dy = evt.clientY - startY;
+        garmentWrapper.style.left = (origLeft + dx) + 'px';
+        garmentWrapper.style.top = (origTop + dy) + 'px';
+      }
+
+      function stopDrag() {
+        isDragging = false;
+      }
+
+      garmentWrapper.addEventListener('mousedown', startDrag);
+      window.addEventListener('mousemove', onDrag);
+      window.addEventListener('mouseup', stopDrag);
+
+      garmentWrapper.addEventListener('touchstart', startDrag, {passive: false});
+      window.addEventListener('touchmove', onDrag, {passive: false});
+      window.addEventListener('touchend', stopDrag);
+
+      // Sliders Transform
+      function updateTransform() {
+        const scale = scaleSlider.value / 100;
+        const rotate = rotateSlider.value;
+        const opacity = opacitySlider.value / 100;
+        garmentWrapper.style.transform = `scale(${scale}) rotate(${rotate}deg)`;
+        garmentWrapper.style.opacity = opacity;
+      }
+
+      scaleSlider.oninput = updateTransform;
+      rotateSlider.oninput = updateTransform;
+      opacitySlider.oninput = updateTransform;
+
+      function resetTransform() {
+        scaleSlider.value = 85;
+        rotateSlider.value = 0;
+        opacitySlider.value = 95;
+        garmentWrapper.style.left = '25%';
+        garmentWrapper.style.top = '22%';
+        updateTransform();
+      }
+
+      if (resetBtn) resetBtn.onclick = resetTransform;
+
+      // Add to Cart from Modal
+      if (addToCartBtn) {
+        addToCartBtn.onclick = () => {
+          closeModal();
+          const mainAtc = document.getElementById('btnSingleAddToCart');
+          if (mainAtc) {
+            mainAtc.click();
+          }
+        };
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initFreeVTON);
+    } else {
+      initFreeVTON();
+    }
+  })();
+</script>

@@ -1,0 +1,45 @@
+{%- layout none -%}
+{%- paginate collection.products by 250 -%}
+{
+  "page": {{ paginate.current_page }},
+  "pages": {{ paginate.pages }},
+  "total": {{ collection.all_products_count }},
+  "items": [
+    {%- for p in collection.products -%}
+      {%- assign fv = p.selected_or_first_available_variant | default: p.variants.first -%}
+      {%- assign comp = fv.compare_at_price | default: p.compare_at_price -%}
+      {%- assign disc = 0 -%}
+      {%- assign save_inr = 0 -%}
+      {%- if comp and comp > p.price -%}
+        {%- assign disc = comp | minus: p.price | times: 100.0 | divided_by: comp | round -%}
+        {%- assign save_inr = comp | minus: p.price | divided_by: 100.0 | round -%}
+      {%- endif -%}
+      {
+        "idx": {{ forloop.index0 | plus: paginate.current_offset }},
+        "id": {{ p.id }},
+        "t": {{ p.title | json }},
+        "u": {{ p.url | json }},
+        "v": {{ p.vendor | default: 'Tshirt Factory India' | json }},
+        "y": {{ p.type | default: 'Custom Apparel' | json }},
+        "g": {{ p.tags | json }},
+        "desc": {{ p.description | strip_html | truncate: 240 | downcase | json }},
+        "p": {{ p.price | divided_by: 100.0 }},
+        "pm": {{ p.price | money | json }},
+        "c": {% if comp and comp > p.price %}{{ comp | divided_by: 100.0 }}{% else %}0{% endif %},
+        "cm": {% if comp and comp > p.price %}{{ comp | money | json }}{% else %}""{% endif %},
+        "d": {{ disc }},
+        "sv": {{ save_inr }},
+        "ca": {{ p.created_at | date: '%s' | plus: 0 }},
+        "ar": {{ p.featured_image.aspect_ratio | default: 0.6667 }},
+        "i": {% if p.featured_image %}{{ p.featured_image | image_url: width: 450, format: 'webp' | json }}{% else %}""{% endif %},
+        "i2": {% if p.images[1] %}{{ p.images[1] | image_url: width: 450, format: 'webp' | json }}{% elsif p.featured_image %}{{ p.featured_image | image_url: width: 450, format: 'webp' | json }}{% else %}""{% endif %},
+        "opts": [
+          {%- for opt in p.options_with_values -%}
+            {"n": {{ opt.name | json }}, "vals": {{ opt.values | json }}}{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+{%- endpaginate -%}

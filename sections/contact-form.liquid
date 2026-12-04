@@ -1,358 +1,208 @@
-{{- 'section-contact-form.css' | asset_url | stylesheet_tag -}}
-
-<script src="{{- 'freshdesk-form.js' | asset_url -}}" defer="defer"></script>
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
-  #shopify-section-{{ section.id }} > div {
-    padding-block-start: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_top }});
-    padding-block-end: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_bottom }});
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
   }
 {%- endstyle -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <fresh-desk-form class="section-contact-form js-animation-fade-in" id="contact-us-form">
-    <div 
-      class="container {{ section.settings.section_width }}{% if section.settings.mobile_section_width_narrow %} container--narrow{% endif %}"
-      {% if section.settings.section_width == 'custom' %}
-        style="--page-width: {{ section.settings.section_width_custom }}px"
-      {% endif %}
-    >
-      {%- if section.settings.heading != blank or section.settings.text != blank -%}
-        <div class="section__head text-{{ section.settings.content_alignment }}">
-          <div class="section__head-title">
-            <h2 class="section__heading {{ section.settings.heading_size }}">{{- section.settings.heading -}}</h2>
-          </div>
-          {%- if section.settings.text != blank -%}
-            <div class="section__head-text rte">
-              {{ section.settings.text }}
-            </div>
+  <div class="contact page-width page-width--narrow section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="title title-wrapper--no-top-margin inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        {{ section.settings.heading }}
+      </h2>
+    {%- else -%}
+      <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
+    {%- endif -%}
+    {%- liquid
+      assign contact_form_class = 'isolate'
+      if settings.animations_reveal_on_scroll
+        assign contact_form_class = 'isolate scroll-trigger animate--slide-in'
+      endif
+    -%}
+    {%- form 'contact', id: 'ContactForm', class: contact_form_class -%}
+      {%- if form.posted_successfully? -%}
+        <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
+          {% render 'icon-success' %}
+          {{ 'templates.contact.form.post_success' | t }}
+        </h2>
+      {%- elsif form.errors -%}
+        <div class="form__message">
+          <h2 class="form-status caption-large text-body" role="alert" tabindex="-1" autofocus>
+            {% render 'icon-error' %}
+            {{ 'templates.contact.form.error_heading' | t }}
+          </h2>
+        </div>
+        <ul class="form-status-list caption-large" role="list">
+          <li>
+            <a href="#ContactForm-email" class="link">
+              {{ form.errors.translated_fields.email | capitalize }}
+              {{ form.errors.messages.email }}
+            </a>
+          </li>
+        </ul>
+      {%- endif -%}
+      <div class="contact__fields">
+        <div class="field">
+          <input
+            class="field__input"
+            autocomplete="name"
+            type="text"
+            id="ContactForm-name"
+            name="contact[{{ 'templates.contact.form.name' | t }}]"
+            value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+            placeholder="{{ 'templates.contact.form.name' | t }}"
+          >
+          <label class="field__label" for="ContactForm-name">{{ 'templates.contact.form.name' | t }}</label>
+        </div>
+        <div class="field field--with-error">
+          <input
+            autocomplete="email"
+            type="email"
+            id="ContactForm-email"
+            class="field__input"
+            name="contact[email]"
+            spellcheck="false"
+            autocapitalize="off"
+            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+            aria-required="true"
+            {% if form.errors contains 'email' %}
+              aria-invalid="true"
+              aria-describedby="ContactForm-email-error"
+            {% endif %}
+            placeholder="{{ 'templates.contact.form.email' | t }}"
+          >
+          <label class="field__label" for="ContactForm-email">
+            {{- 'templates.contact.form.email' | t }}
+            <span aria-hidden="true">*</span></label
+          >
+          {%- if form.errors contains 'email' -%}
+            <small class="contact__field-error" id="ContactForm-email-error">
+              <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+              <span class="form__message">
+                {%- render 'icon-error' -%}
+                {{- form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email -}}
+              </span>
+            </small>
           {%- endif -%}
         </div>
-      {%- endif -%}
-
-      <div class="freshdesk-form-result hidden">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 1024 1024"><path fill="currentColor" d="M511.7 112.5c-220.5 0-399.2 178.7-399.2 399.2s178.7 399.2 399.2 399.2C732.2 911 911 732.3 911 511.8c0-220.5-178.8-399.3-399.3-399.3z m254.6 291.7L480.6 689.9c-19.4 19.4-51.2 19.4-70.6 0L257.1 537c-19.4-19.4-19.4-51.2 0-70.6 19.4-19.4 51.2-19.4 70.6 0L445.3 584l250.4-250.4c19.4-19.4 51.2-19.4 70.6 0 19.4 19.5 19.4 51.3 0 70.6z m0 0"></path></svg>
-        <span>Thank you for your message.We will get back to you shortly.</span>
       </div>
-
-      <form id="freshdeskform" class="freshdesk-form" enctype="multipart/form-data">
-        <div class="Form__Item">
-          <div class="Form__Select Select Select--primary">
-            {%- render 'icon', icon_name: 'theme-chevron-down' -%}
-            {% assign values = 'Product Query,Order Query,Delivery/Shipping Query,Missing Item,Account/Website Query,Payment/promotions/Gift Cards,Collaboration request,Other' %}
-            {%- assign values = values | split: ',' -%}
-
-            <select name="typeofinquiry" data-name="Type of inquiry" id="typeofinquiry" title="type of inquiry" required class="focus-none">
-              <option value="" disabled selected>Select type of inquiry</option>
-              {%- for value in values -%}
-                {%- assign trim_value = value | strip -%}
-                <option value="{{ trim_value | escape }}">{{ trim_value | escape }}</option>
-              {%- endfor -%}
-            </select>
-            <small></small>
-          </div>
-        </div>
-        <div class="Form__Group">
-          <div class="Form__Item">
-            <input
-              type="text"
-              class="Form__Input firstname focus-none"
-              id="firstname"
-              name="firstname"
-              data-name="First name"
-              aria-label="Your name"
-              placeholder="First name*"
-              {% if customer %}
-                value="{{ customer.last_name }}"
-              {% endif %}
-              required
-            >
-            <label class="Form__FloatingLabel">First name</label>
-            <small></small>
-          </div>
-
-          <div class="Form__Item">
-            <input
-              type="text"
-              class="Form__Input lastname focus-none"
-              id="lastname"
-              name="lastname"
-              data-name="Last name"
-              aria-label="Your name"
-              placeholder="Last name*"
-              {% if customer %}
-                value="{{ customer.last_name }}"
-              {% endif %}
-              required
-            >
-            <label class="Form__FloatingLabel">Last name</label>
-            <small></small>
-          </div>
-        </div>
-        <div class="Form__Group">
-          <div class="Form__Item">
-            <input
-              type="email"
-              class="Form__Input email focus-none"
-              id="email"
-              name="email"
-              data-name="Email"
-              aria-label="Your email"
-              placeholder="Your email*"
-              {% if customer %}
-                value="{{ customer.email }}"
-              {% endif %}
-              required
-            >
-            <label class="Form__FloatingLabel">Your email</label>
-            <small></small>
-          </div>
-
-          <div class="Form__Item">
-            <input
-              type="text"
-              class="Form__Input focus-none"
-              name="ordernumber"
-              aria-label="Order number (optional)"
-              placeholder="Order number (optional)"
-            >
-            <label class="Form__FloatingLabel">Order number (optional)</label>
-          </div>
-        </div>
-        <div class="Form__Group">
-          <div class="Form__Item">
-            <textarea
-              class="mainmessage Form__Input focus-none"
-              id="mainmessage"
-              name="Main message"
-              data-name="Main message"
-              cols="33"
-              rows="3"
-              class="Form__Textarea"
-              aria-label="Main message"
-              placeholder="Main message*"
-              required
-            ></textarea>
-            <label class="Form__FloatingLabel">Main message*</label>
-            <small></small>
-          </div>
-          <div class="Form__Item">
-            <label
-              >Attach a picture
-              <input
-                type="file"
-                id="myFile"
-                name="myImage"
-                onchange="loadFile(event)"
-                class="focus-none"
-                multiple
-                accept="image/png, image/gif, image/jpeg,video/mp4,video/x-m4v,video/*"
-              >
-              <div id="output" class="hidden"></div>
-            </label>
-          </div>
-        </div>
-        <button type="button" class="freshdesk-submit button button--filled button--full">Send message</button>
-      </form>
-    </div>
-  </fresh-desk-form>
+      <div class="field">
+        <input
+          type="tel"
+          id="ContactForm-phone"
+          class="field__input"
+          autocomplete="tel"
+          name="contact[{{ 'templates.contact.form.phone' | t }}]"
+          pattern="[0-9\-]*"
+          value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+          placeholder="{{ 'templates.contact.form.phone' | t }}"
+        >
+        <label class="field__label" for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
+      </div>
+      <div class="field">
+        <textarea
+          rows="10"
+          id="ContactForm-body"
+          class="text-area field__input"
+          name="contact[{{ 'templates.contact.form.comment' | t }}]"
+          placeholder="{{ 'templates.contact.form.comment' | t }}"
+        >
+          {{- form.body -}}
+        </textarea>
+        <label class="form__label field__label" for="ContactForm-body">
+          {{- 'templates.contact.form.comment' | t -}}
+        </label>
+      </div>
+      <div class="contact__button">
+        <button type="submit" class="button">
+          {{ 'templates.contact.form.send' | t }}
+        </button>
+      </div>
+    {%- endform -%}
+  </div>
 </div>
 
-<script type="text/javascript">
-  var loadFile = function (event) {
-    let file_size = 0;
-    if (event.target.files) {
-      var filesAmount = event.target.files.length;
-      console.log(filesAmount);
-      for (i = 0; i < filesAmount; i++) {
-        var reader = new FileReader();
-        file_size = file_size + event.target.files[i].size;
-        reader.onload = function (event) {
-          $($.parseHTML('<img>')).attr('src', event.target.result).appendTo('#output');
-        };
-        reader.readAsDataURL(event.target.files[i]);
-      }
-      console.log(file_size);
-      if (file_size > 30000000) {
-        alert('Please upload files less than 15MB. Thanks!!');
-        $(event.target).val('');
-      }
-    }
-  };
-</script>
-
-{%- schema -%}
+{% schema %}
 {
-  "name": "Contact form",
+  "name": "t:sections.contact-form.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
   "settings": [
     {
       "type": "inline_richtext",
       "id": "heading",
-      "label": "t:sections.global.element.heading.label",
-      "default": "Contact us"
+      "default": "Contact form",
+      "label": "Heading"
     },
     {
       "type": "select",
       "id": "heading_size",
-      "label": "t:sections.global.element.heading_size.label",
       "options": [
-        {
-          "value": "h6",
-          "label": "XS"
-        },
-        {
-          "value": "h5",
-          "label": "S"
-        },
-        {
-          "value": "h4",
-          "label": "M"
-        },
-        {
-          "value": "h3",
-          "label": "L"
-        },
         {
           "value": "h2",
-          "label": "XL"
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
         }
       ],
-      "default": "h3"
-    },
-    {
-      "type": "richtext",
-      "id": "text",
-      "label": "t:sections.global.element.text.label"
-    },
-    {
-      "type": "select",
-      "id": "content_alignment",
-      "label": "t:sections.global.content.alignment.label",
-      "options": [
-        {
-          "value": "start",
-          "label": "t:sections.global.content.alignment.options.start.label"
-        },
-        {
-          "value": "center",
-          "label": "t:sections.global.content.alignment.options.center.label"
-        },
-        {
-          "value": "end",
-          "label": "t:sections.global.content.alignment.options.end.label"
-        }
-      ],
-      "default": "start"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.global.header.settings.content",
-      "info": "t:sections.global.header.settings.info"
-    },
-    {
-      "type": "select",
-      "id": "section_width",
-      "label": "t:sections.global.section_width.label",
-      "options": [
-        {
-          "value": "max-w-page",
-          "label": "t:sections.global.section_width.options.page.label"
-        },
-        {
-          "value": "max-w-fluid",
-          "label": "t:sections.global.section_width.options.fluid.label"
-        },
-        {
-          "value": "max-w-full",
-          "label": "t:sections.global.section_width.options.full.label"
-        },
-        {
-          "value": "custom",
-          "label": "Custom"
-        }
-      ],
-      "default": "max-w-page"
-    },
-    {
-      "type": "number",
-      "id": "section_width_custom",
-      "label": "Custom container width (in px)",
-      "default": 1200,
-      "visible_if": "{{ section.settings.section_width == 'custom' }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "mobile_section_width_narrow",
-      "label": "Make container width smaller for mobile",
-      "default": false
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "t:sections.global.color_scheme.label",
+      "label": "t:sections.all.colors.label",
       "default": "scheme-1"
     },
     {
-      "type": "select",
-      "id": "spacing_top",
-      "label": "t:sections.global.spacing.spacing_top.label",
-      "options": [
-        {
-          "value": "0",
-          "label": "t:sections.global.spacing.options.none.label"
-        },
-        {
-          "value": "1",
-          "label": "S"
-        },
-        {
-          "value": "2",
-          "label": "M"
-        },
-        {
-          "value": "4",
-          "label": "L"
-        },
-        {
-          "value": "6",
-          "label": "XL"
-        }
-      ],
-      "default": "2"
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
     },
     {
-      "type": "select",
-      "id": "spacing_bottom",
-      "label": "t:sections.global.spacing.spacing_bottom.label",
-      "options": [
-        {
-          "value": "0",
-          "label": "t:sections.global.spacing.options.none.label"
-        },
-        {
-          "value": "1",
-          "label": "S"
-        },
-        {
-          "value": "2",
-          "label": "M"
-        },
-        {
-          "value": "4",
-          "label": "L"
-        },
-        {
-          "value": "6",
-          "label": "XL"
-        }
-      ],
-      "default": "2"
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
     }
   ],
   "presets": [
     {
-      "name": "Contact form"
+      "name": "t:sections.contact-form.presets.name"
     }
   ]
 }
-{%- endschema -%}
+{% endschema %}

@@ -1,505 +1,237 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "e4a22221-96e8-47eb-8e41-ff9780104ed3": {
-      "type": "page-banner",
-      "disabled": true,
-      "settings": {
-        "enable_transparent_header": true,
-        "heading": "",
-        "heading_size": "h3",
-        "text": "<p>If you have a question, please consult our list of frequently asked questions before reaching out for assistance.</p>",
-        "show_default_description": true,
-        "show_on_description": "desktop",
-        "content_position": "center",
-        "content_alignment": "center",
-        "media_position": "background",
-        "page_menu": "",
-        "enable_breadcrumbs": true,
-        "section_height": "50svh",
-        "content_width": "100%",
-        "video_external": "",
-        "show_controls_on_video": false,
-        "section_height_mobile": "50svh",
-        "video_external_mobile": "",
-        "show_controls_on_video_mobile": false,
-        "section_width": "max-w-page",
-        "color_scheme": "scheme-5",
-        "color_scheme_for_media": "",
-        "spacing_top": "2",
-        "spacing_bottom": "1"
-      }
-    },
-    "faqs": {
-      "type": "faqs",
+    "faq_AaYifr": {
+      "type": "faq-page",
       "blocks": {
-        "heading-0": {
-          "type": "heading",
+        "sep_shipping": {
+          "type": "separator",
           "settings": {
-            "heading": "Shipping and Delivery"
+            "title": "Shipping & Delivery"
           }
         },
-        "faq-0": {
-          "type": "faq",
+        "q_cancel": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "How long will it take to dispatch my order?",
-            "text": "<p>We endeavour to dispatch all orders within 48 hrs of placement. An email will be sent from us with your tracking number as soon as dispatch takes place. Please note during sale periods or new product launches there may be delays due to large quantities of orders. We are not responsible for freight times.</p>",
-            "page": ""
+            "title": "Can I cancel and\/or change my order?",
+            "answer": "<p>We dispatch in-stock orders quickly from our Surat factory. If you need to modify or cancel your order, please contact our support team immediately at <strong>info@tshirtfactoryindia.com<\/strong> or WhatsApp \/ Call <strong>+91 832 061 0394<\/strong> before the consignment leaves our facility.<\/p>"
           }
         },
-        "faq-1": {
-          "type": "faq",
+        "q_free_shipping": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "Can I track my order?",
-            "text": "<p>Yes, we’ll provide automatic updates at every stage of your order, from the moment you place it, through to dispatch and delivery. In your delivery confirmation emails, you’ll receive a tracking reference which you can use to check the progress of your order online. If you have any issues locating this please email us on <a href=\"mailto:hello@sistaco.com\" target=\"_blank\">hello@sistaco.com</a></p>",
-            "page": ""
+            "title": "Do you offer free shipping?",
+            "answer": "<p>Yes! All prepaid retail and sample orders above ₹999 qualify for Free Express Shipping across India. For bulk wholesale consignments, discounted surface and cargo logistics rates are provided with full B2B GST invoices.<\/p>"
           }
         },
-        "faq-2": {
-          "type": "faq",
+        "q_delivery_time": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "Where is my order confirmation?",
-            "text": "<p>This is automatically sent to your email address when you place an order. If you haven’t received your order confirmation within 24 hours, please check your mailbox’s spam or junk folder. If you cannot find it, please get in touch with us at <a href=\"mailto:hello@sistaco.com\" target=\"_blank\">hello@sistaco.com</a> with your order number. If you don't have your order number, please provide your shipping address, phone number and full name.</p>",
-            "page": ""
+            "title": "When will my order arrive?",
+            "answer": "<p>In-stock orders are dispatched from Surat within 24–48 hours. Domestic deliveries typically take <strong>2 to 5 business days<\/strong> depending on your city (Mumbai, Delhi, Bangalore, Ahmedabad, Pune, Hyderabad, Chennai, Kolkata, etc.). International express consignments via DHL\/FedEx take <strong>3 to 7 business days<\/strong>.<\/p>"
           }
         },
-        "faq-3": {
-          "type": "faq",
+        "q_track": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "Do you deliver to PO Boxes?",
-            "text": "<p>Yes we can deliver to PO Boxes, parcel lockers etc</p>",
-            "page": ""
+            "title": "I ordered from your website. How can I track my shipment?",
+            "answer": "<p>As soon as your package leaves our Surat hub, you will receive an automated SMS, WhatsApp message, and email with your live tracking number (Shiprocket, Bluedart, Delhivery, DTDC, or DHL). You can monitor your delivery in real time.<\/p>"
           }
         },
-        "faq-4": {
-          "type": "faq",
+        "q_locations": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "What countries do you ship to?",
-            "text": "<p>We ship to most countries worldwide. If you have any questions please email our team on <a href=\"mailto:hello@sistaco.com\" target=\"_blank\">hello@sistaco.com</a></p>",
-            "page": ""
+            "title": "What locations do you ship to?",
+            "answer": "<p>We deliver to <strong>all 28,000+ pincodes across India<\/strong> as well as <strong>express worldwide exports<\/strong> to the USA, UK, UAE\/Dubai, Canada, Australia, Europe, and over 50 countries.<\/p>"
           }
         },
-        "faq-5": {
-          "type": "faq",
+        "q_pobox": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "If some of my goods are on pre-order, when do I receive the others?",
-            "text": "<p>If part of your chosen items are on pre-order then all goods will be shipped at the same time, once all goods are available to be fulfilled.  This ensures that the goods you require to do your nails are all in the same delivery.</p>",
-            "page": ""
+            "title": "Can you ship to commercial warehouse docks or remote addresses?",
+            "answer": "<p>Yes! We deliver to residential homes, retail boutiques, college campuses, corporate offices, and logistics docks across India and internationally.<\/p>"
           }
         },
-        "heading-1": {
-          "type": "heading",
+        "q_defective": {
+          "type": "question",
           "settings": {
-            "heading": "Mineral Bond System"
+            "title": "What do I do if my product is defective or damaged?",
+            "answer": "<p>Every garment undergoes strict multi-point quality control at our factory. If you ever receive a damaged, defective, or incorrect piece, simply message us on WhatsApp with photos within 7 days of delivery. We provide a <strong>100% immediate replacement or full refund guarantee<\/strong>.<\/p>"
           }
         },
-        "faq-6": {
-          "type": "faq",
+        "sep_wholesale": {
+          "type": "separator",
           "settings": {
-            "is_open": false,
-            "title": "How should I store my Sistaco?",
-            "text": "<p>The Sistaco System should be stored in a cool, climate-controlled area away from exposure to natural sunlight. Our System should not be stored in your bathroom, as it’s constantly heating up and cooling down.<br/></p><p>Store your Sistaco System right side up, standing up to prevent drying out. Don’t store it upside down or laying down, as this can cause clumps and drying at the neck of the bottle.<br/></p><p>After use keep the neck and rim of your Sistaco bottle clean by wiping it with a Lint Free Wipe. This will allow your bottle to close properly and prevent air from getting inside.<br/></p><p>Make sure your Sistaco lids are always screwed on tightly to keep them airtight. We recommend closing the lid tightly after each coat.</p>",
-            "page": ""
+            "title": "Wholesale & Custom Printing"
           }
         },
-        "faq-7": {
-          "type": "faq",
+        "q_bulk_discounts": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "Are your products Vegan and Cruelty Free?",
-            "text": "<p>As a brand we would never advocate the use of any animal in testing of any product that we produce. So the simple answer is ‘They sure are’!</p>",
-            "page": ""
+            "title": "Do you offer bulk wholesale discounts and corporate pricing?",
+            "answer": "<p>Yes! Because you are ordering direct from the manufacturer in Surat, you get wholesale tier pricing without middlemen markups. We provide formal GST B2B invoices and tiered volume discounts starting from 10 pieces up to 50,000+ pieces.<\/p>"
           }
         },
-        "faq-8": {
-          "type": "faq",
+        "q_products": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "Can I use Sistaco outside?",
-            "text": "<p>Please do not use your Sistaco system outside or anywhere in natural light.  Also avoid the contents of your bottles being exposed to your LED lamp when it is on.</p>",
-            "page": ""
+            "title": "What apparel products do you manufacture?",
+            "answer": "<p>We are a vertically integrated apparel manufacturing mill specializing in:<\/p><ul><li>180 to 240 GSM Bio-Washed Combed Cotton T-Shirts<\/li><li>220–260 GSM Textured Waffle Oversized T-Shirts<\/li><li>240 GSM Streetwear Drop-Shoulder Oversized Tees<\/li><li>220 GSM Lacosta & Pique Cotton Polo T-Shirts<\/li><li>320–350 GSM Fleece & French Terry Hoodies<\/li><li>Festive Rayon & Silk Blend Kurtas<\/li><li>Women's Flared Bottom Pants & Trackwear<\/li><li>Kids Polo & Shorts Co-ord Sets<\/li><\/ul>"
           }
         },
-        "faq-9": {
-          "type": "faq",
+        "q_sizes": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "Allergies and Reactions – The facts!",
-            "text": "<p>Almost any substance, natural or man-made can cause a reaction to somebody, somewhere. Everybody is different and you could find that you have a reaction to something that thousands of others would use without any problem. Some people are allergic to wheat for example and others are not. Sistaco nail products are designed for the nail plate and not for the skin. Reactions are very rarely caused by the product being applied as it should, but by contact with the skin prior to being set under light. If our product does go onto the skin it should be removed immediately with a damp cloth or wipe. Do not use on damaged nails. Although unfortunate, a reaction does not mean that the product is not safe for the general population and all of our products are government approved as safe and non-toxic, not containing the 16 harmful chemicals often found in nail formulations. In the extremely unlikely circumstance that a user has a slight reaction, please remove the product immediately and discontinue use. Most reactions to any product are very minor and will clear up by themselves quickly after usage is stopped. All our products are tested and are compliant with worldwide cosmetic standards.</p>",
-            "page": ""
+            "title": "What sizes do you offer?",
+            "answer": "<p>We offer a complete range of sizes from <strong>XS to 5XL<\/strong> across all our silhouettes. All fabrics are pre-shrunk and bio-washed to maintain their exact dimensions wash after wash. Detailed size charts are available on every product page.<\/p>"
           }
         },
-        "faq-92": {
-          "type": "faq",
+        "q_custom": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "Is the Sistaco Mineral Bonds system kind to nails?",
-            "text": "<p>Although ‘Mineral Bond’ ingredients are fully certified as non-toxic and 16 free; there is always, as with any product, a chance of sensitivity. This is rare with our system and everyone is different dependent on their individual allergies, lifestyle etc. It is always best to read the ingredients on the labels and check for known allergies and follow our step-by-step instructions. We advise trialling on one nail first as a patch test to make sure you have no sensitivity. Leave for a few days, remove and check. If you feel anything unusual or have any reaction, discontinue use and make contact with <a href=\"mailto:hello@sistaco.com\" target=\"_blank\">hello@sistaco.com</a> and we can help. There is often a simple solution.</p>",
-            "page": ""
+            "title": "Do you offer custom designs, printing, and embroidery?",
+            "answer": "<p>Yes! We offer industrial-grade customization:<\/p><ul><li><strong>Tajima Multi-Head Japanese Embroidery<\/strong><\/li><li><strong>High-Density DTF (Direct-to-Film) Printing<\/strong> (ultra-vibrant, peel-proof)<\/li><li><strong>Screen Printing & Plastisol Ink<\/strong><\/li><li><strong>High-Density 3D Puff Printing<\/strong><\/li><li><strong>Sublimation Printing for Activewear<\/strong><\/li><li><strong>Custom Neck Tags, Wash Care Labels & Branded Packaging<\/strong><\/li><li><strong>Low MOQ: Just 10 pieces per design!<\/strong><\/li><\/ul>"
           }
         },
-        "faq-93": {
-          "type": "faq",
+        "q_payments": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "Is the Mineral Bond System easy to Remover?",
-            "text": "<p>Certainly! Sistaco Mineral Bond is known for its easy removal process, making it a user-friendly option for nail enthusiasts. When you're ready to change your manicure, you can simply use regular Rapid Remover, Erase Pads or our Rapid Removal Hub to take off the nail powder without any fuss or harsh chemicals, ensuring your nails remain healthy and undamaged.</p>",
-            "page": ""
+            "title": "What payment options do you accept?",
+            "answer": "<p>We accept all major secure payment methods: UPI (Google Pay, PhonePe, Paytm), Credit & Debit Cards (Visa, MasterCard, RuPay, Amex), Net Banking, and Razorpay. For B2B wholesale orders, we also accept direct NEFT\/RTGS bank transfers and international wire \/ PayPal with official GST tax invoices.<\/p>"
           }
         },
-        "heading-2": {
-          "type": "heading",
+        "q_where_buy": {
+          "type": "question",
           "settings": {
-            "heading": "Coupon Codes"
+            "title": "Where can I buy your products?",
+            "answer": "<p>You can purchase directly on our official website <strong>www.tshirtfactoryindia.com<\/strong> or connect directly with our wholesale manufacturing desk on WhatsApp \/ Call <strong>+91 832 061 0394<\/strong> for bulk custom orders.<\/p>"
           }
         },
-        "faq-10": {
-          "type": "faq",
+        "sep_brand": {
+          "type": "separator",
           "settings": {
-            "is_open": false,
-            "title": "How do I use a coupon code?",
-            "text": "<p>Once you've reached the Checkout stage, enter your promotional code into the ‘Coupon Code' box, enter the correct code and click 'Continue'. If the code is valid, your discount will be applied! Please note, only one promotion/discount code is redeemable per order.</p>",
-            "page": ""
+            "title": "Brand & Factory Heritage"
           }
         },
-        "faq-11": {
-          "type": "faq",
+        "q_brand_who": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "Can I combine discount codes?",
-            "text": "<p>No, discount codes cannot be combined. You may use one per order.</p>",
-            "page": ""
+            "title": "What is Tshirt Factory India?",
+            "answer": "<p>Tshirt Factory India is a direct-from-mill apparel manufacturer and custom garment printing facility based in Surat, Gujarat — the textile capital of India. We eliminate distributor markups to supply premium quality streetwear, essentials, and uniforms directly to retail shoppers, fashion boutiques, colleges, and corporate brands.<\/p>"
           }
         },
-        "faq-12": {
-          "type": "faq",
+        "q_brand_diff": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "Can you apply a discount code once I have placed my order?",
-            "text": "<p>No, unfortunately we are unable to apply a discount code after an order is confirmed, paid, or processing</p>",
-            "page": ""
+            "title": "What makes Tshirt Factory India different from other brands?",
+            "answer": "<p>Unlike resellers or dropshippers, we <strong>own the manufacturing process<\/strong>. From yarn selection and precision dyeing to computerized Tajima embroidery, DTF printing, and rigorous stitching QA, everything happens in-house. This gives you superior 100% combed cotton, honest wholesale prices, and fast dispatch.<\/p>"
           }
         },
-        "faq-13": {
-          "type": "faq",
+        "q_brand_where": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "Can I use a discount code whilst a sale is running?",
-            "text": "<p>No. You can't combine discount codes with online sales and promotions.</p>",
-            "page": ""
+            "title": "Where is Tshirt Factory India based?",
+            "answer": "<p>We are proudly based in <strong>Surat, Gujarat, India<\/strong> — situated at the heart of India's largest textile ecosystem. We ship across all Indian states and export globally.<\/p>"
           }
         },
-        "heading-3": {
-          "type": "heading",
+        "q_brand_mission": {
+          "type": "question",
           "settings": {
-            "heading": "Sistaco Nail powders"
+            "title": "What is Tshirt Factory India’s mission?",
+            "answer": "<p>Our mission is to make world-class, premium quality apparel accessible at honest, factory-direct prices — empowering creators, clothing startups, corporations, and shoppers with uncompromised fabric quality, low MOQs, and reliable production.<\/p>"
           }
         },
-        "faq-14": {
-          "type": "faq",
+        "q_brand_design": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "Are Sistaco Nail powders just the same as SNS or Dipping Powder?",
-            "text": "<p>SNS or Dipping powder is made of ground plastic and is actually not a true powder at all.  The base formulation to adhere the 'dipping powder' is similar to a Super/Crazy Glue and has fundamentally the some components.  Sistaco Powders however are a true powder that is Mineral based.</p>",
-            "page": ""
+            "title": "Who designs and manufactures your garments?",
+            "answer": "<p>Our garments are engineered by veteran textile masters and fashion pattern-makers in Surat, combining modern streetwear fits (like drop-shoulder oversized tees) with timeless luxury essentials (like Lacosta pique polos and heavy fleece hoodies).<\/p>"
           }
         },
-        "faq-15": {
-          "type": "faq",
+        "q_brand_sustainability": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "How much product does one Sistaco bottle hold?",
-            "text": "<p>Our nail bottles are filled by machine and hold 15ml (as opposed to the usual 10ml) and will last on average 20+ full manicures or pedicures! In the rare chance of faulty machinery, Sistaco does not accept any responsibility for slight error in the quantity filled.</p>",
-            "page": ""
+            "title": "Is Tshirt Factory India committed to sustainable manufacturing?",
+            "answer": "<p>Yes. We prioritize sustainably sourced cotton, OEKO-TEX certified non-toxic reactive dyes, water-recycling bio-wash processes, and recyclable packaging.<\/p>"
           }
         },
-        "faq-16": {
-          "type": "faq",
+        "q_brand_updates": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "How much powder does our nail powder containers hold?",
-            "text": "<p>Our gorgeous nail powder containers hold between 0.75 grams and 3 gms of powder and the amount the powder container will look to be filled will depend on how fine the mineral powder is inside. Powders can also settle differently in transportation. Sistaco powders are weighed individually upon leaving our warehouse. Sistaco accepts no responsibility if on the very rare occasion, this varies slightly.</p>",
-            "page": ""
+            "title": "How can I stay updated on new drops and wholesale rates?",
+            "answer": "<p>Subscribe to our newsletter on our website or join our direct WhatsApp broadcast for new streetwear launches, seasonal festival collections, and bulk discount alerts.<\/p>"
           }
         },
-        "faq-17": {
-          "type": "faq",
+        "q_brand_collabs": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "Do you apply the powder when the base coat is still tacky",
-            "text": "<p>Yes! The base coat is not meant to dry fully before applying the powder.</p>",
-            "page": ""
+            "title": "Do you collaborate with influencers, colleges, and startups?",
+            "answer": "<p>Yes! We partner with fashion content creators, college fest committees, event organizers, and budding streetwear brands across India and abroad. Reach out via WhatsApp or email to collaborate.<\/p>"
           }
         },
-        "heading-5": {
-          "type": "heading",
+        "q_brand_values": {
+          "type": "question",
           "settings": {
-            "heading": "Removal Methods"
+            "title": "What are Tshirt Factory India’s core values?",
+            "answer": "<p><strong>Fabric Integrity<\/strong>: 100% genuine combed cotton, precise GSM ratings, zero misleading blends.<br><strong>Factory Transparency<\/strong>: True direct-to-consumer & B2B rates without middleman markup.<br><strong>Craftsmanship<\/strong>: Industrial Tajima embroidery and fade-proof DTF printing.<br><strong>Speed & Trust<\/strong>: Express dispatch, GST compliance, and guaranteed replacements.<\/p>"
           }
         },
-        "faq-18": {
-          "type": "faq",
+        "sep_size": {
+          "type": "separator",
           "settings": {
-            "is_open": false,
-            "title": "Is Sistaco Mineral Bond easy to remove?",
-            "text": "<p>Certainly! Sistaco Mineral Bond is known for its easy removal process, making it a user-friendly option for nail enthusiasts. When you're ready to change your manicure, you can simply use regular Rapid Remover, Erase Pads or our Rapid Removal Hub to take off the nail powder without any fuss or harsh chemicals, ensuring your nails remain healthy and undamaged.</p>",
-            "page": ""
+            "title": "Sizing & Fit"
           }
         },
-        "faq-19": {
-          "type": "faq",
+        "q_size_guide": {
+          "type": "question",
           "settings": {
-            "is_open": false,
-            "title": "How does the Rapid Removal Hub work?",
-            "text": "<ol><li>Turn lid in an anti clockwise<br/>direction to remove.</li><li>Pour 40ml of 100% Acetone into the 'well' of the hub. Replace<br/>the lid; fixing into position.</li><li>Using a nail file, gently file the top<br/>coat to break surface.</li><li>Turn on using the middle lower ON button. Once heated you can insert your fingers into the top of the system</li><li>When the red indicator END light turns on, the steam process is completed by two beeps. Remove your fingers and gently push off your application using the Sistaco<br/>3-in-1 nail tool.</li><li>After finishing wash your nails and moisturise.</li></ol>",
-            "page": ""
-          }
-        },
-        "faq-20": {
-          "type": "faq",
-          "settings": {
-            "is_open": false,
-            "title": "Can the Rapid Removal Hub be used to remove other nail products?",
-            "text": "<p>Yes, our Rapid Removal Hub will remove most nail systems</p>",
-            "page": ""
-          }
-        },
-        "faq-21": {
-          "type": "faq",
-          "settings": {
-            "is_open": false,
-            "title": "What size is the Rapid Removal Hub?",
-            "text": "<p>The Rapid Removal Hub is 160 x 110 mm.</p>",
-            "page": ""
-          }
-        },
-        "faq-22": {
-          "type": "faq",
-          "settings": {
-            "is_open": false,
-            "title": "How Heavy is the Rapid Removal Hub?",
-            "text": "<p>The weight of the Rapid Removal Hub is approximately 642g. Light and small enough to fit on most surfaces and can be easily moved around your home.</p>",
-            "page": ""
-          }
-        },
-        "heading-6": {
-          "type": "heading",
-          "settings": {
-            "heading": "LED lamps"
-          }
-        },
-        "faq-23": {
-          "type": "faq",
-          "settings": {
-            "is_open": false,
-            "title": "Is the blue film on Marbel LED Lamp removable?",
-            "text": "<p>Yes, this is just a protective cover and is fully removable and should be removed before use.</p>",
-            "page": ""
-          }
-        },
-        "faq-24": {
-          "type": "faq",
-          "settings": {
-            "is_open": false,
-            "title": "Why do my nails sometimes feel hot under the lamp?",
-            "text": "<p>We advise checking that your product is being applied according to our instructions. Please make sure:<br/><br/>The system is applied in very thin coats and is not on or touching your skin<br/><br/>You are using all Sistaco Branded Products (Base, Top, Lamp etc)<br/><br/>The nail plate is not damaged (from buffing too much, using chemicals without gloves, removing previous products incorrectly or not having a break between manicures, etc).<br/><br/>Your nails are in good condition prior to using the Sistaco system. If they are not, wait until your nails are in a better condition to use the Sistaco system.</p>",
-            "page": ""
-          }
-        },
-        "faq-25": {
-          "type": "faq",
-          "settings": {
-            "is_open": false,
-            "title": "Warranty?",
-            "text": "<p>All Sistaco LED lights have a warranty of 1 year. Please note that this warranty is for factory defects and is not valid if the product has any damage to it. You must supply an original receipt for proof of purchase.</p>",
-            "page": ""
-          }
-        },
-        "heading-7": {
-          "type": "heading",
-          "settings": {
-            "heading": "Order Change"
-          }
-        },
-        "faq-26": {
-          "type": "faq",
-          "settings": {
-            "title": "Can I change my order?",
-            "text": "<p>Our fulfillment processes are automated and we do not have control how quickly an order goes through dispatch which makes it challenging for us to make changes in your details or in your order. However, we suggest that you let us know as soon as possible of any changes you'd like at <a href=\"mailto:hello@sistaco.com\" target=\"_blank\">hello@sistaco.com</a> and we will do our absolute best to make the necessary changes for you. Unfortunately we can't guarantee this is always possible.</p>"
-          }
-        },
-        "faq-27": {
-          "type": "faq",
-          "settings": {
-            "title": "I provided the wrong address or did not provide enough detail - what can I do?",
-            "text": "<p>If an address is input incorrectly we cannot take responsibility or liability if the parcel is not delivered.</p>"
-          }
-        },
-        "heading-8": {
-          "type": "heading",
-          "settings": {
-            "heading": "E-Gift card"
-          }
-        },
-        "faq-28": {
-          "type": "faq",
-          "settings": {
-            "title": "What can I purchase with my E-Gift card?",
-            "text": "<p>Your gift card can be used site wide on both full priced or sale products <strong>outside of our promotional periods.</strong></p>"
-          }
-        },
-        "faq-29": {
-          "type": "faq",
-          "settings": {
-            "title": "When will my gift card expire?",
-            "text": "<p>2 years</p>"
-          }
-        },
-        "faq-30": {
-          "type": "faq",
-          "settings": {
-            "title": "Can I return or Refund a Gift Card ?",
-            "text": "<p>Gift cards cannot be returned or refunded</p>"
-          }
-        },
-        "faq-31": {
-          "type": "faq",
-          "settings": {
-            "title": "Do I have to pay Shipping on an E-Gift card ?",
-            "text": "<p>Shipping fees will only apply if you are also purchasing any physical products additionally to your gift card</p>"
-          }
-        },
-        "heading-9": {
-          "type": "heading",
-          "settings": {
-            "heading": "Other"
-          }
-        },
-        "faq-32": {
-          "type": "faq",
-          "settings": {
-            "title": "How do I use my stylus pens?",
-            "text": "<p>Our Stylus Pens are a very popular addition to our range. They are sealed for first use and need gentle persuasion to encourage flow to start. Simply stand 'brush side downwards' on a table for 5 or so minutes. Then gently 'a click at a time' depress the base of the stylus pen. On first use this can take quite a number of clicks. Be careful to wait patiently<strong> </strong>for flow to start. Do not rush as you will get too much flow. Once flow starts you will only need 1-2 clicks each time to encourage more formulation to flow. When finished wipe the end of your brush with a wet wipe and stand up (with the brush facing upwards) for a few minutes and then store away standing up. Next time flow will begin quicker with only 2-3 clicks, make sure to wait before clicking again</p>"
-          }
-        },
-        "faq-33": {
-          "type": "faq",
-          "settings": {
-            "title": "How do I care for my Mineral Bond Applicator?",
-            "text": "<p>After each use, clean applicator before storing. Do not use alcohol or acetone to clean your applicator.</p>"
-          }
-        },
-        "faq-34": {
-          "type": "faq",
-          "settings": {
-            "title": "What do I do if my Sistaco Base and Top coat has a thick consistency?",
-            "text": "<p>Sistaco Base and Top Coat are naturally a little thicker than regular nail polish.<br/><br/>To make your base and top coat easier to manage, you can try turning the closed bottle on its side and rolling it between your hands. The heat from your hands will help to warm and thin out the clear coats, especially if you are in a cooler climate or have the aircon on. Do not shake as this can cause unwanted air bubbles.<br/><br/>If this doesn't help, you can try running your tightly closed bottle under warm water to heat up it up.  Repeat this process until your polish is a good consistency.<br/><br/>Additionally, please make sure to follow our safe storage and use instructions including no exposure to natural light<br/></p>"
-          }
-        },
-        "faq-35": {
-          "type": "faq",
-          "settings": {
-            "title": "What do I do if my bottle or stylus brush has hardened?",
-            "text": "<p>This can happen because of incorrect storage, the rim/neck was not wiped after use or it was used too close to natural or artificial UV rays.<br/><br/>Give the brush a gentle clean with rubbing alcohol or isopropyl alcohol. Make sure to throughly rinse the brush with warm water, then dry with a Lint Free Wipe before putting it back in the bottle. Do not use acetone to clean the brush, because this can melt the brush.<br/><br/>To avoid this in future, please make sure to follow our storage instructions.</p>"
-          }
-        },
-        "faq-36": {
-          "type": "faq",
-          "settings": {
-            "title": "What colours do I use for a French manicure?",
-            "text": "<p>We suggest satin as the best colour for a french manicure.</p>"
-          }
-        },
-        "faq-37": {
-          "type": "faq",
-          "settings": {
-            "title": "Colour Representation",
-            "text": "<p>Every effort is made to ensure that all our product imagery is an accurate representation of the colour you will receive. Our photography is professional to ensure accurate images, however, your computer may make the colours vary slightly due to colour/resolution settings. We cannot accept any responsibility for any variation.</p>"
+            "title": "How do I know my size?",
+            "answer": "<p>Every product page includes an interactive size guide with exact chest, length, and shoulder measurements in both inches and centimeters. For standard regular fits, choose your usual size. For oversized streetwear tees, our fits are intentionally cut relaxed with a stylish drop-shoulder silhouette.<\/p>"
           }
         }
       },
       "block_order": [
-        "heading-0",
-        "faq-0",
-        "faq-1",
-        "faq-2",
-        "faq-3",
-        "faq-4",
-        "faq-5",
-        "heading-1",
-        "faq-6",
-        "faq-7",
-        "faq-8",
-        "faq-9",
-        "faq-92",
-        "faq-93",
-        "heading-2",
-        "faq-10",
-        "faq-11",
-        "faq-12",
-        "faq-13",
-        "heading-3",
-        "faq-14",
-        "faq-15",
-        "faq-16",
-        "faq-17",
-        "heading-5",
-        "faq-18",
-        "faq-19",
-        "faq-20",
-        "faq-21",
-        "faq-22",
-        "heading-6",
-        "faq-23",
-        "faq-24",
-        "faq-25",
-        "heading-7",
-        "faq-26",
-        "faq-27",
-        "heading-8",
-        "faq-28",
-        "faq-29",
-        "faq-30",
-        "faq-31",
-        "heading-9",
-        "faq-32",
-        "faq-33",
-        "faq-34",
-        "faq-35",
-        "faq-36",
-        "faq-37"
+        "sep_shipping",
+        "q_cancel",
+        "q_free_shipping",
+        "q_delivery_time",
+        "q_track",
+        "q_locations",
+        "q_pobox",
+        "q_defective",
+        "sep_wholesale",
+        "q_bulk_discounts",
+        "q_products",
+        "q_sizes",
+        "q_custom",
+        "q_payments",
+        "q_where_buy",
+        "sep_brand",
+        "q_brand_who",
+        "q_brand_diff",
+        "q_brand_where",
+        "q_brand_mission",
+        "q_brand_design",
+        "q_brand_sustainability",
+        "q_brand_updates",
+        "q_brand_collabs",
+        "q_brand_values",
+        "sep_size",
+        "q_size_guide"
       ],
       "settings": {
-        "layout": "layout-2",
-        "heading": "",
-        "heading_size": "h3",
-        "button_label": "Contact Us",
-        "button_link": "shopify://pages/contact-us",
-        "content_alignment": "center",
-        "section_width": "custom",
-        "section_width_custom": 1054,
-        "color_scheme": "scheme-1",
-        "spacing_top": "4",
-        "spacing_bottom": "4"
+        "title": "Frequently Asked Questions"
       }
+    },
+    "main": {
+      "type": "main-page",
+      "custom_css": [
+        ".rte p {font-size: 18px; color: #1c1b1a; line-height: 1.5;}"
+      ],
+      "settings": {}
     }
   },
   "order": [
-    "e4a22221-96e8-47eb-8e41-ff9780104ed3",
-    "faqs"
+    "faq_AaYifr",
+    "main"
   ]
 }

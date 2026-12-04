@@ -1,0 +1,110 @@
+<!-- ========================================================
+     TSHIRT FACTORY INDIA — B2B PHYSICAL SWATCH BOX & LOOKBOOK REQUEST
+     High-Converting Lead Magnet for HRs, Startups & Clothing Brands
+     ======================================================== -->
+<section class="tfi-swatch-kit-section" id="sampleKitSection">
+  <div class="wrap">
+    <div class="sk-card-container">
+      <div class="sk-content-col">
+        <span class="sk-badge">💼 FOR CORPORATE & CLOTHING BRANDS</span>
+        <h2 class="sk-title">Request a Free Fabric Swatch Box & 2026 Lookbook</h2>
+        <p class="sk-desc">Touch and feel our 240 GSM Super Combed Cotton, Heavy Matty Polos, and Tajima 3D Embroidery samples before placing bulk orders.</p>
+        
+        <div class="sk-features-list">
+          <div class="sk-feat">
+            <span class="sk-feat-icon">🧵</span>
+            <div>
+              <b>Real Fabric Swatches</b>
+              <p>Combed Cotton, PC Blends, Bio-Wash, and Dry-Fit activewear swatches.</p>
+            </div>
+          </div>
+          <div class="sk-feat">
+            <span class="sk-feat-icon">🎨</span>
+            <div>
+              <b>Printing & Embroidery Samples</b>
+              <p>Tajima high-density stitching, Screen Print, and HD DTF heat transfer samples.</p>
+            </div>
+          </div>
+          <div class="sk-feat">
+            <span class="sk-feat-icon">📦</span>
+            <div>
+              <b>Complete 2026 Lookbook & Price Matrix</b>
+              <p>Wholesale tier pricing, size charts, and custom neck label specifications.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEAD FORM -->
+      <div class="sk-form-col">
+        <div class="sk-form-box">
+          <h3>📦 Get Swatch Kit Delivered</h3>
+          <p>Dispatched from our Surat factory to your office/doorstep.</p>
+
+          {% form 'customer', id: 'swatchKitForm', class: 'sk-form' %}
+            <input type="hidden" name="contact[tags]" value="B2B_Swatch_Kit_Lead, Corporate_Lead, Wholesale_Client" />
+            <input type="hidden" name="customer[accepts_marketing]" value="true" />
+            <input type="hidden" id="skFormattedPhone" name="contact[phone]" value="" />
+            <input type="hidden" id="skCustomerNote" name="contact[note]" value="Requested Free Fabric Swatch Box & Lookbook" />
+
+            <div class="sk-input-row">
+              <div class="sk-group">
+                <label for="skName">Your Name:</label>
+                <input type="text" id="skName" name="contact[first_name]" placeholder="Full Name" required />
+              </div>
+              <div class="sk-group">
+                <label for="skCompany">Company / Brand Name:</label>
+                <input type="text" id="skCompany" name="contact[company]" placeholder="e.g. Apex Tech / Urban Apparel" required />
+              </div>
+            </div>
+
+            <div class="sk-input-row">
+              <div class="sk-group">
+                <label for="skPhone">WhatsApp Number (For Dispatch Updates):</label>
+                <input type="tel" id="skPhone" placeholder="+91 832 061 0394" maxlength="15" required />
+              </div>
+              <div class="sk-group">
+                <label for="skEmail">Work Email Address:</label>
+                <input type="email" id="skEmail" name="contact[email]" placeholder="name@company.com" required />
+              </div>
+            </div>
+
+            <div class="sk-group">
+              <label for="skAddress">Complete Shipping / Office Address (Pincode & City):</label>
+              <textarea id="skAddress" name="contact[address]" rows="2" placeholder="Office / Factory delivery address with City and Pincode..." required></textarea>
+            </div>
+
+            <div class="sk-group">
+              <label for="skInterest">Garments of Primary Interest:</label>
+              <select id="skInterest" class="sk-select">
+                <option value="Corporate Polos (Tajima Embroidery)">Corporate Polos (Tajima Embroidery)</option>
+                <option value="Oversized Streetwear Blanks (240 GSM)">Oversized Streetwear Blanks (240 GSM)</option>
+                <option value="Festival Group T-Shirts (Ganesh/Garba)">Festival Group T-Shirts (Ganesh/Garba)</option>
+                <option value="Winter Hoodies & Sweatshirts">Winter Hoodies & Sweatshirts</option>
+                <option value="Hotel & Staff Uniforms (Export Batch)">Hotel & Staff Uniforms (Export Batch)</option>
+                <option value="Full Fabric Swatch Kit (All Garments)">Full Fabric Swatch Kit (All Garments)</option>
+              </select>
+            </div>
+
+            <button type="submit" id="skSubmitBtn" class="sk-submit-btn">
+              🚀 DISPATCH MY FABRIC SWATCH KIT →
+            </button>
+            <small class="sk-privacy">🔒 100% Free for genuine B2B & Clothing Brand inquiries. Zero spam guarantee.</small>
+          {% endform %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "B2B Swatch Kit Lead",
+  "settings": [],
+  "presets": [
+    {
+      "name": "B2B Swatch Kit Lead"
+    }
+  ]
+}
+{% endschema %}

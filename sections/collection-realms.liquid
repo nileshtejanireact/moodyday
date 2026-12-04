@@ -1,0 +1,647 @@
+<section class="block sistaco-collection-section" id="realms-{{ section.id }}" style="padding: 48px 0 60px; overflow: hidden; background: var(--bg-body, #ffffff);">
+  <div class="wrap" style="max-width: 1440px; margin: 0 auto; padding: 0 24px;">
+    {% if section.settings.heading != blank %}
+      <div class="sistaco-coll-header" style="text-align: center; margin-bottom: 36px;">
+        {% if section.settings.eyebrow != blank %}
+          <span class="sistaco-coll-eyebrow" style="letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.75rem; color: var(--brass-deep, #a15b62); font-weight: 700; display: block; margin-bottom: 8px;">
+            {{ section.settings.eyebrow }}
+          </span>
+        {% endif %}
+        <h2 class="sistaco-coll-title" style="font-family: var(--serif, 'Cinzel', serif); font-weight: 500; font-size: clamp(2rem, 3.5vw, 2.75rem); margin: 0; color: var(--ink, #111111); letter-spacing: 0.02em;">
+          {{ section.settings.heading }}
+        </h2>
+      </div>
+    {% endif %}
+
+    <!-- SISTACO-STYLE CAROUSEL WRAPPER WITH PREV/NEXT ARROWS -->
+    <div class="sistaco-coll-slider-wrap" style="position: relative; width: 100%;">
+      <!-- DESKTOP FLOATING ARROWS -->
+      <button type="button" class="sistaco-slider-arrow prev" id="sistacoPrev-{{ section.id }}" aria-label="Previous collections">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- TRACK (4 FULL CARDS ON DESKTOP + PEEKING, 1.2 ON MOBILE) -->
+      <div class="sistaco-coll-track" id="sistacoTrack-{{ section.id }}">
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign block_coll = collections[block.settings.collection] -%}
+            {%- assign card_title = block.settings.title -%}
+            {%- if card_title == blank and block_coll != blank -%}
+              {%- assign card_title = block_coll.title -%}
+            {%- elsif card_title == blank -%}
+              {%- assign card_title = 'Collection' -%}
+            {%- endif -%}
+
+            {%- assign card_link = block.settings.custom_link -%}
+            {%- if card_link == blank and block_coll != blank -%}
+              {%- assign card_link = block_coll.url -%}
+            {%- elsif card_link == blank -%}
+              {%- assign card_link = '#collection' -%}
+            {%- endif -%}
+
+            {%- assign cta_label = block.settings.cta_label -%}
+            {%- if cta_label == blank -%}
+              {%- assign cta_label = 'Shop ' | append: card_title -%}
+            {%- endif -%}
+
+            {%- assign card_desc = block.settings.description -%}
+            {%- if card_desc == blank and block_coll.description != blank -%}
+              {%- assign card_desc = block_coll.description | strip_html | truncate: 65 -%}
+            {%- endif -%}
+
+            {%- assign is_promo_banner = false -%}
+            {%- if block.type == 'banner_card' or block.settings.category_key == 'promo_banner' or block.settings.is_banner == true -%}
+              {%- assign is_promo_banner = true -%}
+            {%- endif -%}
+
+            <!-- 3 BULLET POINTS (FALLBACKS BY TITLE) -->
+            {%- assign b1 = block.settings.bullet_1 -%}
+            {%- assign b2 = block.settings.bullet_2 -%}
+            {%- assign b3 = block.settings.bullet_3 -%}
+
+            {%- if b1 == blank -%}
+              {%- assign title_low = card_title | downcase -%}
+              {%- if title_low contains 'polo' -%}
+                {%- assign b1 = '240 GSM Luxury Bio-Washed Pique' -%}
+                {%- assign b2 = 'Anti-Roll Structured Collar & Cuffs' -%}
+                {%- assign b3 = 'Direct Factory Rates — Zero Markup' -%}
+              {%- elsif title_low contains 'oversized' or title_low contains 'street' -%}
+                {%- assign b1 = 'Drop-Shoulder 240 GSM Boxy Cut' -%}
+                {%- assign b2 = '100% Super-Combed Bio-Washed Cotton' -%}
+                {%- assign b3 = 'Pre-Shrunk & Colorfast Fabric' -%}
+              {%- elsif title_low contains 'hoodie' -%}
+                {%- assign b1 = '350 GSM Heavyweight Brushed Fleece' -%}
+                {%- assign b2 = 'Double-Layered Thermal Hood' -%}
+                {%- assign b3 = 'Direct Factory Rates — Zero Markup' -%}
+              {%- elsif title_low contains 'women' and title_low contains 'tee' -%}
+                {%- assign b1 = '100% Super-Combed Tailored Cotton' -%}
+                {%- assign b2 = 'Breathable Ultra-Soft Daily Wear' -%}
+                {%- assign b3 = 'Bio-Washed & Anti-Pilling Finish' -%}
+              {%- elsif title_low contains 'coord' or title_low contains 'co-ord' -%}
+                {%- assign b1 = 'Premium Ribbed Notch-Collar Fabric' -%}
+                {%- assign b2 = 'Relaxed Flared Trousers & Lounge Cut' -%}
+                {%- assign b3 = 'Direct Factory Rates — Zero Markup' -%}
+              {%- elsif title_low contains 'bottom' or title_low contains 'night' or title_low contains 'track' -%}
+                {%- assign b1 = '100% Pure Combed Cotton Pyjamas' -%}
+                {%- assign b2 = 'Elasticated Waist with Drawstrings' -%}
+                {%- assign b3 = 'Deep Utility Pockets & Daily Comfort' -%}
+              {%- elsif title_low contains 'custom' or title_low contains 'wholesale' -%}
+                {%- assign b1 = 'Low Minimum Order Quantity (MOQ)' -%}
+                {%- assign b2 = 'Custom Screen, DTF & Embroidery' -%}
+                {%- assign b3 = 'Official GST Invoicing & Door Delivery' -%}
+              {%- else -%}
+                {%- assign b1 = '100% Bio-Washed Combed Cotton' -%}
+                {%- assign b2 = 'Direct Manufacturer Authentic Pricing' -%}
+                {%- assign b3 = 'Express Worldwide & Pan-India Dispatch' -%}
+              {%- endif -%}
+            {%- endif -%}
+
+            <div class="sistaco-coll-slide" {{ block.shopify_attributes }}>
+              <a href="{{ card_link }}" class="sistaco-coll-card {% if is_promo_banner %}is-promo-card{% endif %}" aria-label="{{ card_title | escape }}">
+                <div class="sistaco-coll-img-wrap">
+                  {%- if block.settings.image != blank -%}
+                    <img src="{{ block.settings.image | image_url: width: 800 }}" 
+                         alt="{{ card_title | escape }}" 
+                         loading="lazy" 
+                         width="400" 
+                         height="600" />
+                  {%- elsif block.settings.fallback_image_url != blank -%}
+                    <img src="{{ block.settings.fallback_image_url }}" 
+                         alt="{{ card_title | escape }}" 
+                         loading="lazy" 
+                         width="400" 
+                         height="600" />
+                  {%- elsif block_coll.image != blank -%}
+                    <img src="{{ block_coll.image | image_url: width: 800 }}" 
+                         alt="{{ card_title | escape }}" 
+                         loading="lazy" 
+                         width="400" 
+                         height="600" />
+                  {%- elsif block_coll.featured_image != blank -%}
+                    <img src="{{ block_coll.featured_image | image_url: width: 800 }}" 
+                         alt="{{ card_title | escape }}" 
+                         loading="lazy" 
+                         width="400" 
+                         height="600" />
+                  {%- else -%}
+                    <div class="sistaco-coll-placeholder">{{ card_title | slice: 0, 1 }}</div>
+                  {%- endif -%}
+
+                  {%- unless is_promo_banner -%}
+                    <!-- SISTACO GRADIENT SCRIM (REST STATE) -->
+                    <div class="sistaco-coll-scrim"></div>
+
+                    <!-- SISTACO OVERLAPPING EXPANDING CONTENT PANEL -->
+                    <div class="sistaco-coll-content">
+                      <div class="sistaco-coll-inner">
+                        <h3 class="sistaco-coll-name">{{ card_title }}</h3>
+                        
+                        {% if card_desc != blank %}
+                          <p class="sistaco-coll-desc">{{ card_desc }}</p>
+                        {% endif %}
+
+                        <!-- SISTACO 3 BULLET POINTS (EXPANDS ON HOVER) -->
+                        <ul class="sistaco-coll-bullets">
+                          {% if b1 != blank %}
+                            <li>
+                              <svg class="sistaco-check-icon" viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                              </svg>
+                              <span>{{ b1 }}</span>
+                            </li>
+                          {% endif %}
+                          {% if b2 != blank %}
+                            <li>
+                              <svg class="sistaco-check-icon" viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                              </svg>
+                              <span>{{ b2 }}</span>
+                            </li>
+                          {% endif %}
+                          {% if b3 != blank %}
+                            <li>
+                              <svg class="sistaco-check-icon" viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                              </svg>
+                              <span>{{ b3 }}</span>
+                            </li>
+                          {% endif %}
+                        </ul>
+
+                        <span class="sistaco-coll-btn">
+                          {{ cta_label }} →
+                        </span>
+                      </div>
+                    </div>
+                  {%- endunless -%}
+                </div>
+              </a>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      <!-- DESKTOP NEXT ARROW -->
+      <button type="button" class="sistaco-slider-arrow next" id="sistacoNext-{{ section.id }}" aria-label="Next collections">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- MOBILE BOTTOM PROGRESS SCROLLBAR -->
+      <div class="sistaco-coll-scrollbar" id="sistacoScrollbar-{{ section.id }}">
+        <div class="sistaco-coll-thumb" id="sistacoThumb-{{ section.id }}"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sistaco-collection-section {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sistaco-coll-slider-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  /* TRACK: 4 CARDS PER VIEW (DESKTOP) + 16px GAP */
+  .sistaco-coll-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 10px 4px 16px;
+    align-items: stretch;
+  }
+  .sistaco-coll-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sistaco-coll-slide {
+    flex: 0 0 calc((100% - 48px) / 4);
+    min-width: 270px;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+  }
+
+  .sistaco-coll-card {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid #f6d4d4;
+    background: #ffffff;
+    box-shadow: none;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  }
+  .sistaco-coll-card:hover {
+    transform: translateY(-4px);
+    box-shadow: none;
+  }
+
+  /* 2:3 ASPECT RATIO IMAGE FRAME (EXACT SISTACO STANDARD) */
+  .sistaco-coll-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: #fff1f2;
+  }
+  .sistaco-coll-img-wrap img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .sistaco-coll-card:hover .sistaco-coll-img-wrap img {
+    transform: scale(1.05);
+  }
+
+  .sistaco-coll-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 3rem;
+    color: #e11d48 !important;
+    background: #fff1f2;
+    font-family: var(--serif, 'Cinzel', serif);
+  }
+
+  /* SISTACO SCRIM GRADIENT (HIDDEN ON REST, SHOWN ONLY ON HOVER SO IMAGE STAYS CLEAR) */
+  .sistaco-coll-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(255, 241, 242, 0.94) 0%, rgba(255, 241, 242, 0.65) 40%, rgba(255, 241, 242, 0) 70%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    z-index: 1;
+  }
+  .sistaco-coll-card:hover .sistaco-coll-scrim {
+    opacity: 1;
+  }
+
+  /* SISTACO OVERLAPPING EXPANDING CONTENT PANEL */
+  .sistaco-coll-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    padding: 12px 16px 16px;
+    background: #fff1f2;
+    border-top: 1px solid #f6d4d4;
+    transition: background 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .sistaco-coll-card:hover .sistaco-coll-content {
+    background: #fff1f2;
+    border-top: 1px solid #e8b9b2;
+  }
+
+  .sistaco-coll-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    width: 100%;
+  }
+
+  .sistaco-coll-name {
+    font-family: var(--serif, 'Cinzel', serif);
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #111111 !important;
+    margin: 0 0 6px 0;
+    letter-spacing: 0.01em;
+  }
+
+  .sistaco-coll-desc {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #57504b !important;
+    margin: 0 0 14px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.35s ease, margin 0.35s ease;
+    max-height: 48px;
+    opacity: 1;
+  }
+  /* On hover, collapse the short subtitle to reveal 3 bullet points */
+  .sistaco-coll-card:hover .sistaco-coll-desc {
+    max-height: 0;
+    opacity: 0;
+    margin: 0;
+  }
+
+  /* SISTACO 3 CHECKMARKED BULLET POINTS */
+  .sistaco-coll-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, margin 0.35s ease;
+  }
+  .sistaco-coll-card:hover .sistaco-coll-bullets {
+    max-height: 220px;
+    opacity: 1;
+    margin: 10px 0 18px 0;
+  }
+  .sistaco-coll-bullets li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: #3f3a36 !important;
+    margin-bottom: 8px;
+  }
+  .sistaco-coll-bullets li:last-child {
+    margin-bottom: 0;
+  }
+  .sistaco-check-icon {
+    flex-shrink: 0;
+    color: #e11d48 !important;
+  }
+
+  /* SISTACO PILL CTA BUTTON */
+  .sistaco-coll-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    border-radius: 100px;
+    background: #111111 !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transition: all 0.25s ease;
+  }
+  .sistaco-coll-card:hover .sistaco-coll-btn {
+    background: #e11d48 !important;
+    color: #ffffff !important;
+  }
+
+  /* PROMO CARDS (NO BOTTOM OVERLAY TEXT AS THE GRAPHIC HAS IT ALL) */
+  .sistaco-coll-card.is-promo-card:hover .sistaco-coll-img-wrap img {
+    transform: scale(1.025);
+  }
+
+  /* FLOATING ARROWS */
+  .sistaco-slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff1f2 !important;
+    color: #a15b62 !important;
+    border: 1.5px solid #e8b9b2 !important;
+    box-shadow: 0 2px 8px rgba(17, 17, 17, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+  }
+  .sistaco-slider-arrow:hover {
+    background: #a15b62 !important;
+    color: #ffffff !important;
+    border-color: #a15b62 !important;
+    transform: translateY(-50%) scale(1.08);
+  }
+  .sistaco-slider-arrow.prev {
+    left: -18px;
+  }
+  .sistaco-slider-arrow.next {
+    right: -18px;
+  }
+
+  /* MOBILE SCROLLBAR */
+  .sistaco-coll-scrollbar {
+    display: none;
+    width: 100%;
+    max-width: 280px;
+    height: 3px;
+    background: #fdeae2;
+    border-radius: 4px;
+    margin: 18px auto 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .sistaco-coll-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 30%;
+    background: var(--brass, #111111);
+    border-radius: 4px;
+    transition: left 0.1s linear;
+  }
+
+  /* RESPONSIVE TABLET & MOBILE */
+  @media (max-width: 1024px) {
+    .sistaco-coll-slide {
+      flex: 0 0 calc((100% - 24px) / 2.3);
+      min-width: 240px;
+    }
+    .sistaco-slider-arrow {
+      display: none !important;
+    }
+    .sistaco-coll-scrollbar {
+      display: block;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sistaco-collection-section {
+      padding: 36px 0 46px !important;
+    }
+    .sistaco-coll-slide {
+      flex: 0 0 78vw !important;
+      min-width: 78vw !important;
+    }
+    .sistaco-coll-track {
+      gap: 12px;
+      padding: 6px 0 12px;
+    }
+    .sistaco-coll-content {
+      padding: 16px 14px 18px;
+    }
+    .sistaco-coll-name {
+      font-size: 1.2rem;
+    }
+    .sistaco-coll-btn {
+      padding: 9px 18px;
+      font-size: 0.78rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const section = document.getElementById('realms-{{ section.id }}');
+    if (!section) return;
+
+    const track = section.querySelector('#sistacoTrack-{{ section.id }}');
+    const prevBtn = section.querySelector('#sistacoPrev-{{ section.id }}');
+    const nextBtn = section.querySelector('#sistacoNext-{{ section.id }}');
+    const thumb = section.querySelector('#sistacoThumb-{{ section.id }}');
+
+    if (!track) return;
+
+    const getScrollStep = () => {
+      const slide = track.querySelector('.sistaco-coll-slide');
+      return slide ? slide.offsetWidth + 16 : 300;
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        track.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        track.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+      });
+    }
+
+    if (thumb) {
+      track.addEventListener('scroll', () => {
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        if (maxScroll > 0) {
+          const ratio = track.scrollLeft / maxScroll;
+          const maxThumbLeft = 100 - 30;
+          thumb.style.left = (ratio * maxThumbLeft) + '%';
+        }
+      }, { passive: true });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Collection Realms",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "FACTORY DIRECT APPAREL"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Collection"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "realm_card",
+      "name": "Collection Card",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Choose Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom Title"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Short Description / Subtitle"
+        },
+        {
+          "type": "text",
+          "id": "bullet_1",
+          "label": "Feature Bullet 1 (On Hover)"
+        },
+        {
+          "type": "text",
+          "id": "bullet_2",
+          "label": "Feature Bullet 2 (On Hover)"
+        },
+        {
+          "type": "text",
+          "id": "bullet_3",
+          "label": "Feature Bullet 3 (On Hover)"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Custom CTA Button Text"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom Image"
+        },
+        {
+          "type": "text",
+          "id": "fallback_image_url",
+          "label": "Direct Image URL"
+        },
+        {
+          "type": "url",
+          "id": "custom_link",
+          "label": "Custom Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_banner",
+          "label": "Is Promotional Banner (Hide Overlays)",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "category_key",
+          "label": "Category Key"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by Collection (Sistaco Style)",
+      "blocks": [
+        { "type": "realm_card" },
+        { "type": "realm_card" },
+        { "type": "realm_card" },
+        { "type": "realm_card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

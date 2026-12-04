@@ -1,0 +1,703 @@
+<section class="block video-reels-section" id="factoryVideos">
+  <div class="wrap reels-section-wrap">
+    
+    <!-- HEADER WITH TOP-LEVEL NAVIGATION CONTROLS -->
+    <div class="reels-header-row">
+      <div class="reels-header-text">
+        <span class="eyebrow">{{ section.settings.eyebrow | default: 'FACTORY IN ACTION' }}</span>
+        <h2 class="reels-main-heading">{{ section.settings.heading | default: 'See our custom printing & embroidery in action.' }}</h2>
+        {% if section.settings.subheading != blank %}
+          <p class="reels-subheading">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+
+      <!-- DESKTOP TOP-RIGHT CONTROLS -->
+      <div class="reels-header-controls">
+        <span class="reels-counter-pill" id="reelsCounterPill">⚡ <span id="reelCurrentIndex">1</span> of {{ section.blocks.size }} Reels</span>
+        <div class="reels-nav-group">
+          <button type="button" class="reel-header-nav-btn prev" onclick="slideFactoryReels(-1)" aria-label="Previous Video Reel" title="Previous Reel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="reel-header-nav-btn next" onclick="slideFactoryReels(1)" aria-label="Next Video Reel" title="Next Reel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE CAROUSEL SLIDER WRAPPER -->
+    <div class="reels-slider-container" id="reelsSliderContainer">
+      <!-- FLOATING SIDE NAVIGATION BUTTONS -->
+      <button type="button" class="reel-float-btn prev" id="reelFloatPrev" onclick="slideFactoryReels(-1)" aria-label="Previous Video Reel">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" class="reel-float-btn next" id="reelFloatNext" onclick="slideFactoryReels(1)" aria-label="Next Video Reel">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+
+      <!-- SCROLLABLE CAROUSEL TRACK -->
+      <div class="reels-slider-track" id="reelsTrack" tabindex="0" aria-label="Factory Video Reels Carousel">
+        {% for block in section.blocks %}
+          <div class="reel-card" {{ block.shopify_attributes }} data-reel-index="{{ forloop.index }}">
+            <div class="reel-media">
+              {% if block.settings.video != blank %}
+                {{ block.settings.video | video_tag: image_size: "600x", loop: true, controls: true, playsinline: true, muted: false, class: "reel-native-video", poster: block.settings.video_poster }}
+              {% elsif block.settings.direct_video_url != blank %}
+                <video class="reel-native-video" data-src="{{ block.settings.direct_video_url }}" loop controls playsinline preload="none"></video>
+              {% else %}
+                <div class="reel-video-placeholder">Factory Video</div>
+              {% endif %}
+              <div class="reel-badge-pill">
+                <span class="reel-pulse-dot"></span>
+                <span>FACTORY REEL #{{ forloop.index }}</span>
+              </div>
+            </div>
+            <div class="reel-info">
+              <h4 class="reel-title">{{ block.settings.video_title }}</h4>
+              {% if block.settings.video_text_field != blank %}
+                <div class="reel-desc">{{ block.settings.video_text_field }}</div>
+              {% endif %}
+              
+              <div class="reel-action-box">
+                {% if block.settings.custom_button_url != blank %}
+                  {% assign clean_btn_url = block.settings.custom_button_url | replace: '8320610394', '8320610394' %}
+                  <a class="reel-btn" href="{{ clean_btn_url }}" target="_blank" rel="noopener">
+                    {{ block.settings.custom_button_label | default: 'Inquire on WhatsApp →' }}
+                  </a>
+                {% elsif block.settings.selectvideo_product != blank %}
+                  <a class="reel-btn" href="{{ block.settings.selectvideo_product.url }}">
+                    Order {{ block.settings.selectvideo_product.title }} →
+                  </a>
+                {% else %}
+                  <a class="reel-btn" href="https://wa.me/918320610394?text=Hi%20TFI%2C%20I%20want%20to%20inquire%20about%20custom%20orders%20like%20in%20this%20video" target="_blank" rel="noopener">
+                    Inquire on WhatsApp →
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- MOBILE BOTTOM CONTROLS & PROGRESS INDICATOR -->
+      <div class="reels-mobile-controls">
+        <button type="button" class="reel-mob-btn prev" onclick="slideFactoryReels(-1)" aria-label="Previous Reel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Prev</span>
+        </button>
+        <span class="reels-mob-counter" id="reelsMobCounter">1 / {{ section.blocks.size }}</span>
+        <button type="button" class="reel-mob-btn next" onclick="slideFactoryReels(1)" aria-label="Next Reel">
+          <span>Next</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INTERSECTION OBSERVER LAZY VIDEO STREAMER (SAVES 50+ MB ON PAGE LOAD) -->
+<script>
+(function() {
+  function initVideoLazyLoad() {
+    var lazyVideos = document.querySelectorAll('video.reel-native-video[data-src]');
+    if (!lazyVideos || lazyVideos.length === 0) return;
+
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var vid = entry.target;
+            if (vid.dataset.src && !vid.src) {
+              vid.src = vid.dataset.src;
+              vid.load();
+            }
+            observer.unobserve(vid);
+          }
+        });
+      }, { rootMargin: '300px 0px' });
+
+      lazyVideos.forEach(function(v) {
+        obs.observe(v);
+      });
+    } else {
+      // Fallback: load when user interacts or clicks play
+      lazyVideos.forEach(function(v) {
+        v.addEventListener('click', function() {
+          if (!v.src && v.dataset.src) {
+            v.src = v.dataset.src;
+            v.load();
+            v.play();
+          }
+        }, { once: true });
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initVideoLazyLoad);
+  } else {
+    initVideoLazyLoad();
+  }
+})();
+</script>
+
+
+<style>
+/* ========================================================
+   REFINED FACTORY VIDEO REELS SLIDER - LUXURY DARK DESIGN
+   ======================================================== */
+.video-reels-section {
+  background: #ffffff !important;
+  padding: 60px 0 75px !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.reels-section-wrap {
+  max-width: 1360px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+}
+
+/* Header row layout */
+.reels-header-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+  margin-bottom: 28px !important;
+  gap: 20px !important;
+}
+
+.reels-header-text {
+  flex: 1;
+}
+
+.reels-header-text .eyebrow {
+  display: inline-block;
+  color: #e11d48 !important;
+  font-size: 0.8rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 8px !important;
+}
+
+.reels-main-heading {
+  color: #111111 !important;
+  font-size: 2.1rem !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  margin: 0 0 8px !important;
+  letter-spacing: -0.01em !important;
+}
+
+.reels-subheading {
+  color: #7c736c !important;
+  font-size: 0.98rem !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+  max-width: 640px !important;
+}
+
+/* Header Right Navigation */
+.reels-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.reels-counter-pill {
+  background: rgba(225, 29, 72, 0.12);
+  border: 1px solid #e8b9b2;
+  color: #e11d48;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.reels-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reel-header-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff1f2;
+  border: 1.5px solid #e8b9b2;
+  color: #a15b62;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: none;
+}
+
+.reel-header-nav-btn:hover {
+  background: #a15b62;
+  color: #ffffff;
+  border-color: #a15b62;
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.reel-header-nav-btn:active {
+  transform: scale(0.95);
+}
+
+/* Container & Track */
+.reels-slider-container {
+  position: relative;
+  width: 100%;
+}
+
+.reels-slider-track {
+  display: flex !important;
+  gap: 20px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-behavior: smooth !important;
+  scroll-snap-type: x mandatory !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 12px 4px 20px !important;
+  margin: 0 !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(255, 179, 0, 0.4) transparent !important;
+  cursor: grab;
+}
+
+.reels-slider-track:active {
+  cursor: grabbing;
+}
+
+.reels-slider-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.reels-slider-track::-webkit-scrollbar-track {
+  background: #fff1f2;
+  border-radius: 10px;
+}
+
+.reels-slider-track::-webkit-scrollbar-thumb {
+  background: rgba(225, 29, 72, 0.4);
+  border-radius: 10px;
+}
+
+.reels-slider-track::-webkit-scrollbar-thumb:hover {
+  background: #111111;
+}
+
+/* Floating Arrows (Sistaco Light Blush Controls) */
+.reel-float-btn {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff1f2 !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid #e8b9b2 !important;
+  color: #a15b62 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 30;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 10px rgba(17, 17, 17, 0.08) !important;
+}
+
+.reel-float-btn.prev {
+  left: -20px;
+}
+
+.reel-float-btn.next {
+  right: -20px;
+}
+
+.reel-float-btn:hover {
+  background: #a15b62 !important;
+  color: #ffffff !important;
+  border-color: #a15b62 !important;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 4px 14px rgba(161, 91, 98, 0.25) !important;
+}
+
+.reel-float-btn:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+/* Reel Card styling */
+.reel-card {
+  flex: 0 0 300px !important;
+  max-width: 300px !important;
+  scroll-snap-align: start !important;
+  background: #fff1f2 !important;
+  border: 1px solid #e8b9b2 !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-shadow: none !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease !important;
+  box-sizing: border-box !important;
+}
+
+.reel-card:hover {
+  transform: translateY(-6px) !important;
+  border-color: #e8b9b2 !important;
+  box-shadow: none !important;
+}
+
+/* Media (Video container) */
+.reel-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 14;
+  background: #000000;
+  overflow: hidden;
+}
+
+.reel-native-video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.reel-video-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #7c736c;
+  font-size: 0.9rem;
+  background: #fff1f2;
+}
+
+/* Glassmorphic Live Tag */
+.reel-badge-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(13, 13, 13, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid #e8b9b2;
+  color: #e11d48;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.reel-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: none;
+  animation: reelPulse 1.8s infinite;
+}
+
+@keyframes reelPulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.7; }
+}
+
+/* Reel Info */
+.reel-info {
+  padding: 18px 18px 20px !important;
+  background: #fff1f2 !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+.reel-title {
+  color: #111111 !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  margin: 0 0 8px !important;
+}
+
+.reel-desc,
+.reel-desc p {
+  color: #7c736c !important;
+  font-size: 0.83rem !important;
+  line-height: 1.5 !important;
+  margin: 0 0 14px !important;
+}
+
+/* Action Box & Button */
+.reel-action-box {
+  margin-top: auto;
+}
+
+.reel-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  background: linear-gradient(135deg, #111111 0%, #111111 100%) !important;
+  color: #ffffff !important;
+  font-size: 0.85rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  padding: 12px 14px !important;
+  border-radius: 10px !important;
+  text-decoration: none !important;
+  text-align: center !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: none !important;
+}
+
+.reel-btn:hover {
+  background: linear-gradient(135deg, #111111 0%, #111111 100%) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: none !important;
+}
+
+/* Mobile Controls Row */
+.reels-mobile-controls {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding: 0 6px;
+}
+
+.reel-mob-btn {
+  background: #fff1f2;
+  border: 1px solid #e8b9b2;
+  color: #e11d48;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.reels-mob-counter {
+  color: #7c736c;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .reels-header-controls {
+    display: none !important;
+  }
+  .reel-float-btn {
+    display: none !important;
+  }
+  .reels-mobile-controls {
+    display: flex !important;
+  }
+  .reels-main-heading {
+    font-size: 1.6rem !important;
+  }
+  .reel-card {
+    flex: 0 0 260px !important;
+    max-width: 260px !important;
+  }
+}
+</style>
+
+<script>
+// ========================================================
+// BULLETPROOF FACTORY REELS SLIDER CONTROLS
+// ========================================================
+(function() {
+  function getTrack() {
+    return document.getElementById('reelsTrack') ||
+           document.querySelector('.reels-slider-track') ||
+           document.getElementById('factoryReelsTrack') ||
+           document.querySelector('.video-slider-track');
+  }
+
+  function updateCounter() {
+    var track = getTrack();
+    if (!track) return;
+    
+    var card = track.querySelector('.reel-card');
+    if (!card) return;
+    
+    var cardWidth = card.offsetWidth + 20;
+    var index = Math.round(track.scrollLeft / cardWidth) + 1;
+    var totalCards = track.querySelectorAll('.reel-card').length;
+    if (index < 1) index = 1;
+    if (index > totalCards) index = totalCards;
+
+    var badgeIdx = document.getElementById('reelCurrentIndex');
+    if (badgeIdx) badgeIdx.textContent = index;
+
+    var mobCounter = document.getElementById('reelsMobCounter');
+    if (mobCounter) mobCounter.textContent = index + ' / ' + totalCards;
+  }
+
+  window.slideFactoryReels = function(direction) {
+    var track = getTrack();
+    if (!track) {
+      console.warn('Reels track not found');
+      return;
+    }
+
+    var card = track.querySelector('.reel-card');
+    var scrollStep = card ? (card.offsetWidth + 20) : 320;
+    
+    track.scrollBy({
+      left: direction * scrollStep,
+      behavior: 'smooth'
+    });
+
+    setTimeout(updateCounter, 350);
+  };
+
+  // Keyboard navigation & mouse drag support
+  document.addEventListener('DOMContentLoaded', function() {
+    var track = getTrack();
+    if (!track) return;
+
+    track.addEventListener('scroll', function() {
+      if (window._reelsScrollTimeout) clearTimeout(window._reelsScrollTimeout);
+      window._reelsScrollTimeout = setTimeout(updateCounter, 100);
+    }, { passive: true });
+
+    // Drag to scroll
+    var isDown = false;
+    var startX;
+    var scrollLeft;
+
+    track.addEventListener('mousedown', function(e) {
+      isDown = true;
+      startX = e.pageX - track.offsetLeft;
+      scrollLeft = track.scrollLeft;
+    });
+
+    track.addEventListener('mouseleave', function() {
+      isDown = false;
+    });
+
+    track.addEventListener('mouseup', function() {
+      isDown = false;
+    });
+
+    track.addEventListener('mousemove', function(e) {
+      if (!isDown) return;
+      e.preventDefault();
+      var x = e.pageX - track.offsetLeft;
+      var walk = (x - startX) * 1.5;
+      track.scrollLeft = scrollLeft - walk;
+    });
+
+    updateCounter();
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Factory Video Reels",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "FACTORY IN ACTION"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "See our custom printing & embroidery in action."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Commercial DTF printing, Japanese Tajima 3D embroidery, and customer bulk orders manufactured in our Surat facility."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video Reel",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Shopify Video File"
+        },
+        {
+          "type": "url",
+          "id": "direct_video_url",
+          "label": "Direct Video MP4 URL (Optional Fallback)"
+        },
+        {
+          "type": "image_picker",
+          "id": "video_poster",
+          "label": "Poster Image"
+        },
+        {
+          "type": "text",
+          "id": "video_title",
+          "label": "Video Title",
+          "default": "Custom T-Shirt Printing Process"
+        },
+        {
+          "type": "richtext",
+          "id": "video_text_field",
+          "label": "Description"
+        },
+        {
+          "type": "product",
+          "id": "selectvideo_product",
+          "label": "Featured Product"
+        },
+        {
+          "type": "url",
+          "id": "custom_button_url",
+          "label": "Custom Button URL (e.g. WhatsApp Inquiry)"
+        },
+        {
+          "type": "text",
+          "id": "custom_button_label",
+          "label": "Custom Button Text",
+          "default": "Order Custom Batch →"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Factory Video Reels"
+    }
+  ]
+}
+{% endschema %}

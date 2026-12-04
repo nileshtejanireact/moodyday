@@ -1,0 +1,1054 @@
+<style>
+  /* SISTACO-STYLE FILTER BAR & SLIDE-OUT DRAWER (DESKTOP + MOBILE) */
+  .tfi-coll-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0 18px;
+    border-bottom: 1px solid #f6d4d4;
+    margin-bottom: 22px;
+  }
+  .tfi-coll-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .tfi-coll-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+  }
+  .tfi-filter-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 112px;
+    height: 44px;
+    padding: 0 18px;
+    background: #fff1f2;
+    border: 1px solid #f6d4d4;
+    border-radius: 6px;
+    color: #111111;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .tfi-filter-trigger-btn:hover {
+    border-color: #e11d48;
+    background: #fff1f2;
+    color: #e11d48;
+    background: #fdeae2;
+  }
+  .tfi-filter-count-pill {
+    display: none;
+    background: #e11d48;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 99px;
+    line-height: 1.3;
+  }
+  .tfi-filter-count-pill.on { display: inline-block; }
+
+  .tfi-coll-status-meta {
+    font-size: 0.82rem;
+    color: #7c736c;
+  }
+  .tfi-coll-status-meta strong { color: #e11d48; }
+
+  .tfi-coll-sort-select {
+    height: 44px;
+    padding: 0 16px;
+    background: #fff1f2;
+    color: #111111;
+    border: 1px solid #f6d4d4;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .tfi-coll-sort-select:hover, .tfi-coll-sort-select:focus {
+    border-color: #e8b9b2;
+  }
+
+  /* Active Filter Pills Bar Below Toolbar */
+  .tfi-active-facets-row {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: -8px 0 20px;
+  }
+  .tfi-active-facets-row.on { display: flex; }
+  .tfi-active-facet-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #fdeae2;
+    border: 1px solid #e8b9b2;
+    color: #111111;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .tfi-active-facet-chip:hover {
+    background: rgba(225, 29, 72, 0.16);
+    color: #e11d48;
+  }
+  .tfi-active-clear-inline {
+    background: transparent;
+    border: none;
+    color: #e11d48;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+  .tfi-active-clear-inline:hover { text-decoration: underline; }
+
+  /* DRAWER BACKDROP & SLIDE-OUT PANEL (EXACT SISTACO DESKTOP + MOBILE UX) */
+  .tfi-fd-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+    z-index: 100040;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.26s ease, visibility 0.26s ease;
+  }
+  .tfi-fd-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .tfi-filter-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 390px;
+    max-width: 90vw;
+    height: 100dvh;
+    background: #fff1f2;
+    border-right: 1px solid #e8b9b2;
+    box-shadow: none;
+    z-index: 100050;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-104%);
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    box-sizing: border-box;
+  }
+  .tfi-filter-drawer.open {
+    transform: translateX(0);
+  }
+
+  .tfi-fd-header {
+    padding: 20px 26px 14px;
+    border-bottom: 1px solid #f6d4d4;
+    position: relative;
+  }
+  .tfi-fd-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff1f2;
+    border: 1px solid #f6d4d4;
+    color: #111111;
+    font-size: 1.05rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .tfi-fd-close:hover {
+    background: rgba(225, 29, 72, 0.18);
+    border-color: #e11d48;
+    background: #fff1f2;
+    color: #e11d48;
+  }
+  .tfi-fd-title {
+    font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: 2rem;
+    font-weight: 500;
+    color: #111111;
+    margin: 12px 0 2px;
+    line-height: 1.15;
+  }
+
+  .tfi-fd-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 26px 24px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 179, 0, 0.3) transparent;
+  }
+  .tfi-fd-body::-webkit-scrollbar { width: 5px; }
+  .tfi-fd-body::-webkit-scrollbar-thumb { background: rgba(225, 29, 72, 0.3); border-radius: 4px; }
+
+  .tfi-fd-acc {
+    border-bottom: 1px solid #f6d4d4;
+  }
+  .tfi-fd-acc-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    background: transparent;
+    border: none;
+    color: #111111;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+  .tfi-fd-acc-btn:hover { color: #e11d48; }
+  .tfi-fd-acc-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tfi-fd-acc-badge {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #e11d48;
+  }
+  .tfi-fd-chev {
+    color: #4b443f;
+    transition: transform 0.22s ease;
+    flex-shrink: 0;
+  }
+  .tfi-fd-acc.open .tfi-fd-chev {
+    transform: rotate(180deg);
+    color: #e11d48;
+  }
+
+  .tfi-fd-acc-panel {
+    display: none;
+    padding: 2px 0 20px;
+  }
+  .tfi-fd-acc.open .tfi-fd-acc-panel {
+    display: block;
+  }
+
+  .tfi-fd-opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .tfi-fd-opt {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 0.88rem;
+    color: #4b443f;
+    cursor: pointer;
+    user-select: none;
+  }
+  .tfi-fd-opt:hover { color: #111111; }
+  .tfi-fd-opt input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #111111;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .tfi-fd-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid #f6d4d4;
+    flex-shrink: 0;
+  }
+  .tfi-fd-lbl { flex: 1; }
+  .tfi-fd-cnt { font-size: 0.76rem; color: #7c736c; }
+
+  /* Price Dual Slider inside Drawer */
+  .tfi-fd-price-wrap { padding: 4px 2px; }
+  .tfi-fd-price-track {
+    position: relative;
+    height: 5px;
+    background: #fdeae2;
+    border-radius: 4px;
+    margin: 14px 0 20px;
+  }
+  .tfi-fd-price-fill {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #111111, #111111);
+    border-radius: 4px;
+  }
+  .tfi-fd-range {
+    position: absolute;
+    left: 0;
+    top: -6px;
+    width: 100%;
+    height: 17px;
+    margin: 0;
+    background: none;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .tfi-fd-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2.5px solid #111111;
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow: none;
+  }
+  .tfi-fd-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2.5px solid #111111;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .tfi-fd-price-readout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .tfi-fd-price-box {
+    flex: 1;
+    background: #fff1f2;
+    border: 1px solid #f6d4d4;
+    border-radius: 6px;
+    padding: 8px 10px;
+    text-align: center;
+    color: #111111;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  /* Sticky Drawer Footer: Exact CLEAR ALL + APPLY FILTERS Stacked Pills */
+  .tfi-fd-footer {
+    padding: 16px 26px max(20px, env(safe-area-inset-bottom));
+    border-top: 1px solid #f6d4d4;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tfi-fd-clear-btn {
+    width: 100%;
+    height: 46px;
+    border-radius: 99px;
+    background: #ffffff;
+    border: 1.5px solid #111111;
+    color: #111111;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .tfi-fd-clear-btn:hover {
+    border-color: #e11d48;
+    background: #fff1f2;
+    color: #e11d48;
+  }
+  .tfi-fd-apply-btn {
+    width: 100%;
+    height: 48px;
+    border-radius: 99px;
+    background: #111111;
+    border: none;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .tfi-fd-apply-btn:hover {
+    background: #e11d48;
+    color: #ffffff;
+  }
+
+  .tfi-empty-filter-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 56px 24px;
+    background: #fff1f2;
+    border: 1px solid #f6d4d4;
+    border-radius: 12px;
+  }
+  .tfi-empty-filter-state h3 { color: #111111; margin: 0 0 8px; font-size: 1.2rem; }
+  .tfi-empty-filter-state p { color: #7c736c; font-size: 0.9rem; margin: 0 0 18px; }
+  .tfi-empty-reset-btn {
+    background: #111111;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 11px 24px;
+    border-radius: 99px;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* MOBILE RESPONSIVE TOOLBAR (SAME LEFT FILTERS + RIGHT SORT ROW!) */
+  @media (max-width: 768px) {
+    .tfi-coll-toolbar {
+      flex-wrap: wrap;
+      padding: 10px 0 14px;
+      gap: 10px;
+    }
+    .tfi-coll-toolbar-left { order: 1; }
+    .tfi-coll-toolbar-right { order: 2; }
+    .tfi-coll-status-meta {
+      display: none !important;
+    }
+    .tfi-filter-trigger-btn {
+      min-width: 102px;
+      height: 40px;
+      padding: 0 14px;
+      font-size: 0.84rem;
+    }
+    .tfi-coll-sort-select {
+      height: 40px;
+      padding: 0 12px;
+      font-size: 0.82rem;
+    }
+    .tfi-filter-drawer {
+      width: 100%;
+      max-width: 380px;
+    }
+    .tfi-fd-header { padding: 18px 20px 12px; }
+    .tfi-fd-body { padding: 4px 20px 20px; }
+    .tfi-fd-footer { padding: 14px 20px max(18px, env(safe-area-inset-bottom)); }
+  }
+</style>
+
+<div class="tfi-fd-backdrop" id="tfiFdBackdrop"></div>
+<aside class="tfi-filter-drawer" id="tfiFilterDrawer" aria-hidden="true" aria-label="Filter Products">
+  <div class="tfi-fd-header">
+    <button type="button" class="tfi-fd-close" id="tfiFdCloseBtn" aria-label="Close Filter Drawer">✕</button>
+    <h2 class="tfi-fd-title">Filter by</h2>
+  </div>
+
+  <div class="tfi-fd-body" id="tfiFdBody">
+    <div style="padding: 24px 0; color: #7c736c; font-size: 0.88rem;">Loading filters...</div>
+  </div>
+
+  <div class="tfi-fd-footer">
+    <button type="button" class="tfi-fd-clear-btn" id="tfiFdClearBtn">CLEAR ALL</button>
+    <button type="button" class="tfi-fd-apply-btn" id="tfiFdApplyBtn">APPLY FILTERS</button>
+  </div>
+</aside>
+
+<script>
+(function() {
+  function initTfiFilterDrawer() {
+    if (window.__tfiFilterDrawerBound) return;
+    const HANDLE = {{ collection.handle | json }};
+    const openBtn = document.getElementById('tfiOpenFilterDrawerBtn');
+    const triggerBadge = document.getElementById('tfiFilterCountPill');
+    const backdrop = document.getElementById('tfiFdBackdrop');
+    const drawer = document.getElementById('tfiFilterDrawer');
+    const closeBtn = document.getElementById('tfiFdCloseBtn');
+    const bodyEl = document.getElementById('tfiFdBody');
+    const clearBtn = document.getElementById('tfiFdClearBtn');
+    const applyBtn = document.getElementById('tfiFdApplyBtn');
+    const activeRow = document.getElementById('tfiActiveFacetsRow');
+    const grid = document.getElementById('collectionProductGrid');
+    const countEl = document.getElementById('collCount');
+    const sortSelect = document.getElementById('collectionSortBy');
+
+    if (!openBtn || !drawer || !bodyEl || !grid) return;
+    window.__tfiFilterDrawerBound = true;
+
+    // Move backdrop & drawer to <body> so .wrap overflow-x:hidden on mobile never clips fixed drawer
+    if (backdrop && backdrop.parentElement !== document.body) document.body.appendChild(backdrop);
+    if (drawer && drawer.parentElement !== document.body) document.body.appendChild(drawer);
+
+  const INITIAL_GRID_HTML = grid.innerHTML;
+  const INITIAL_COUNT = countEl ? countEl.textContent : '';
+
+  const COLOR_MAP = [
+    ['Black', ['jet black', 'classic black', 'black'], '#1A1A1A'],
+    ['Navy Blue', ['midnight navy', 'deep navy', 'navy blue', 'navy'], '#1E3A8A'],
+    ['Blue', ['arctic ice', 'sky blue', 'royal blue', 'aqua blue', 'blue'], '#3B82F6'],
+    ['Green', ['olive sage', 'bottle green', 'emerald green', 'olive', 'sage green', 'green'], '#4D7C5B'],
+    ['Maroon / Wine', ['maroon', 'wine', 'burgundy'], '#7F1D1D'],
+    ['Beige / Cream', ['desert beige', 'beige', 'cream', 'khaki', 'sand'], '#D6C7B2'],
+    ['Grey / Charcoal', ['charcoal', 'heather grey', 'grey', 'gray'], '#6B7280'],
+    ['White', ['pure white', 'off white', 'off-white', 'white'], '#F8FAFC'],
+    ['Pink / Rose', ['dusty rose', 'pink', 'peach'], '#E17B93'],
+    ['Yellow / Mustard', ['lemon yellow', 'mustard', 'yellow'], '#EAB308'],
+    ['Brown', ['coffee brown', 'espresso', 'chocolate brown', 'brown'], '#6D4C3D'],
+    ['Purple / Lavender', ['pastel lavender', 'lavender', 'purple', 'lilac'], '#8B82C4'],
+    ['Red', ['crimson red', 'red'], '#DC2626'],
+    ['Orange / Rust', ['rust', 'orange', 'coral'], '#EA580C']
+  ];
+  const FABRIC_LIST = ['Combed Cotton', 'Cotton', 'Waffle', 'Matty', 'Jacquard', 'Fleece', 'Polyester', 'Dry-Fit', 'Terry', 'Twill', 'Ribbed'];
+  const PATTERN_LIST = ['Solid', 'Printed', 'All-Over Printed', 'Polo Collar', 'Mandarin', 'Graphic', 'Self-Design', 'Textured', 'Colorblock', 'Striped', 'Zipper'];
+  const FIT_LIST = ['Oversized', 'Regular Fit', 'Slim Fit', 'Drop Shoulder', 'Relaxed Fit', 'Cargo', 'Bell Bottom'];
+  const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL'];
+
+  let allProducts = [];
+  let dataLoaded = false;
+  let loadPromise = null;
+  let globalMinPrice = 0;
+  let globalMaxPrice = 2000;
+  let filteredRenderLimit = 24;
+
+  function makeEmptyFilterSet() {
+    return {
+      size: new Set(),
+      color: new Set(),
+      type: new Set(),
+      fabric: new Set(),
+      fit: new Set(),
+      pattern: new Set(),
+      occasion: new Set(),
+      gender: new Set(),
+      brand: new Set(),
+      priceMin: globalMinPrice,
+      priceMax: globalMaxPrice
+    };
+  }
+
+  let applied = makeEmptyFilterSet();
+  let draft = makeEmptyFilterSet();
+  const openAccordions = new Set(); // Starts crisp & collapsed like Sistaco Image 2!
+
+  function cloneState(src) {
+    return {
+      size: new Set(src.size),
+      color: new Set(src.color),
+      type: new Set(src.type),
+      fabric: new Set(src.fabric),
+      fit: new Set(src.fit),
+      pattern: new Set(src.pattern),
+      occasion: new Set(src.occasion),
+      gender: new Set(src.gender),
+      brand: new Set(src.brand),
+      priceMin: src.priceMin,
+      priceMax: src.priceMax
+    };
+  }
+
+  function enrichProduct(p) {
+    const titleLow = (p.t || '').toLowerCase();
+    const tagsStr = Array.isArray(p.g) ? p.g.join(' ').toLowerCase() : String(p.g || '').toLowerCase();
+    const blob = titleLow + ' ' + (p.y || '').toLowerCase() + ' ' + tagsStr + ' ' + (p.desc || '');
+
+    let brand = (p.v || 'Tshirt Factory India').trim();
+    if (/t-shirt factory/i.test(brand)) brand = 'Tshirt Factory India';
+
+    let type = 'Round Neck & Graphic Tees';
+    if (blob.includes('polo') || blob.includes('quarter-zip') || blob.includes('quarter zip')) type = 'Polo T-Shirts';
+    else if (blob.includes('oversized') || blob.includes('waffle')) type = 'Oversized T-Shirts';
+    else if (blob.includes('hoodie') || blob.includes('sweatshirt')) type = 'Hoodies & Sweatshirts';
+    else if (blob.includes('kurta')) type = 'Festive Kurtas';
+    else if (blob.includes('night suit') || blob.includes('sleepwear')) type = 'Night Suits';
+    else if (blob.includes('co-ord') || blob.includes('coord')) type = 'Co-ord Sets';
+    else if (blob.includes('bell bottom') || blob.includes('flared')) type = 'Bell Bottom Pants';
+    else if (blob.includes('track pant') || blob.includes('cargo') || blob.includes('trouser')) type = 'Track Pants & Cargos';
+
+    const genders = [];
+    if (/\bwomen\b|\bwomens\b|\bladies\b|\bgirl\b/.test(blob)) genders.push('Women');
+    if (/\bmen\b|\bmens\b|\bmen's\b/.test(blob)) genders.push('Men');
+    if (/\bkid\b|\bkids\b|\bboy\b/.test(blob)) genders.push('Kids');
+    if (blob.includes('unisex')) genders.push('Unisex');
+    if (!genders.length) genders.push(HANDLE.includes('women') ? 'Women' : HANDLE.includes('kid') ? 'Kids' : 'Men');
+
+    const optColors = [];
+    const sizes = [];
+    (p.opts || []).forEach(o => {
+      const n = (o.n || '').toLowerCase();
+      if (n.includes('color') || n.includes('colour')) {
+        (o.vals || []).forEach(v => optColors.push(String(v).toLowerCase()));
+      }
+      if (n.includes('size')) {
+        (o.vals || []).forEach(v => {
+          let sv = String(v).trim().toUpperCase();
+          if (sv === '2XL') sv = 'XXL';
+          sizes.push(sv);
+        });
+      }
+    });
+    const cBlob = titleLow + ' ' + optColors.join(' ');
+    const colors = [];
+    COLOR_MAP.forEach(([cname, kws]) => {
+      if (kws.some(k => new RegExp('\\b' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(cBlob))) {
+        colors.push(cname);
+      }
+    });
+
+    const fabrics = FABRIC_LIST.filter(f => blob.includes(f.toLowerCase()));
+    const patterns = PATTERN_LIST.filter(pt => blob.includes(pt.toLowerCase()));
+    const fits = FIT_LIST.filter(ft => blob.includes(ft.toLowerCase()));
+
+    const occasions = ['Casual Everyday'];
+    if (/festive|diwali|navratri|kurta|garba/.test(blob)) occasions.push('Festive');
+    if (/gym|activewear|sports|dry-fit|track/.test(blob)) occasions.push('Gym / Sports');
+    if (/night suit|sleepwear|lounge/.test(blob)) occasions.push('Sleepwear / Lounge');
+    if (/corporate|uniform|promotional|mandarin|polo/.test(blob)) occasions.push('Corporate / Smart Casual');
+
+    return Object.assign({}, p, {
+      _brand: brand,
+      _type: type,
+      _gender: Array.from(new Set(genders)),
+      _color: Array.from(new Set(colors)),
+      _size: Array.from(new Set(sizes)),
+      _fabric: fabrics,
+      _pattern: patterns,
+      _fit: fits,
+      _occasion: occasions
+    });
+  }
+
+  function loadData() {
+    if (loadPromise) return loadPromise;
+    loadPromise = (async () => {
+      try {
+        const res1 = await fetch('/collections/' + encodeURIComponent(HANDLE) + '?view=filter_data&page=1');
+        if (!res1.ok) throw new Error('HTTP ' + res1.status);
+        const d1 = await res1.json();
+        let raw = d1.items || [];
+        if (d1.pages > 1) {
+          const extras = await Promise.all(
+            Array.from({ length: Math.min(d1.pages, 4) - 1 }, (_, i) =>
+              fetch('/collections/' + encodeURIComponent(HANDLE) + '?view=filter_data&page=' + (i + 2))
+                .then(r => r.json())
+                .then(dj => dj.items || [])
+                .catch(() => [])
+            )
+          );
+          extras.forEach(arr => { raw = raw.concat(arr); });
+        }
+        allProducts = raw.map(enrichProduct);
+        if (allProducts.length > 0) {
+          const ps = allProducts.map(x => Number(x.p) || 0).filter(x => x > 0);
+          globalMinPrice = Math.floor((Math.min(...ps) || 0) / 50) * 50;
+          globalMaxPrice = Math.ceil((Math.max(...ps) || 2000) / 50) * 50;
+          if (globalMaxPrice <= globalMinPrice) globalMaxPrice = globalMinPrice + 500;
+          applied.priceMin = globalMinPrice;
+          applied.priceMax = globalMaxPrice;
+          draft.priceMin = globalMinPrice;
+          draft.priceMax = globalMaxPrice;
+        }
+        dataLoaded = true;
+        renderDrawerBody();
+        updateApplyCount();
+      } catch (err) {
+        console.error('TFI filter load error:', err);
+        bodyEl.innerHTML = '<div style="padding:20px 0;color:#7c736c;">Unable to load filters right now. Please refresh and try again.</div>';
+      }
+    })();
+    return loadPromise;
+  }
+
+  function filterProductsWithState(st) {
+    return allProducts.filter(p => {
+      if (p.p < st.priceMin || p.p > st.priceMax) return false;
+      if (st.brand.size && !st.brand.has(p._brand)) return false;
+      if (st.type.size && !st.type.has(p._type)) return false;
+      if (st.gender.size && !p._gender.some(v => st.gender.has(v))) return false;
+      if (st.color.size && !p._color.some(v => st.color.has(v))) return false;
+      if (st.size.size && !p._size.some(v => st.size.has(v))) return false;
+      if (st.fabric.size && !p._fabric.some(v => st.fabric.has(v))) return false;
+      if (st.pattern.size && !p._pattern.some(v => st.pattern.has(v))) return false;
+      if (st.fit.size && !p._fit.some(v => st.fit.has(v))) return false;
+      if (st.occasion.size && !p._occasion.some(v => st.occasion.has(v))) return false;
+      return true;
+    });
+  }
+
+  function hasActive(st) {
+    const keys = ['size', 'color', 'type', 'fabric', 'fit', 'pattern', 'occasion', 'gender', 'brand'];
+    if (keys.some(k => st[k].size > 0)) return true;
+    return st.priceMin > globalMinPrice || st.priceMax < globalMaxPrice;
+  }
+
+  function countMap(field) {
+    const map = new Map();
+    allProducts.forEach(p => {
+      const val = p['_' + field];
+      if (Array.isArray(val)) val.forEach(v => map.set(v, (map.get(v) || 0) + 1));
+      else if (val) map.set(val, (map.get(val) || 0) + 1);
+    });
+    return map;
+  }
+
+  function updateApplyCount() {
+    if (!dataLoaded || !applyBtn) return;
+    const cnt = filterProductsWithState(draft).length;
+    applyBtn.textContent = hasActive(draft) ? ('APPLY FILTERS (' + cnt + ')') : 'APPLY FILTERS';
+  }
+
+  function renderDrawerBody() {
+    if (!dataLoaded) return;
+    const hexLookup = new Map(COLOR_MAP.map(([name, , hex]) => [name, hex]));
+
+    const groups = [
+      { key: 'size', title: 'Size' },
+      { key: 'price', title: 'Price', isPrice: true },
+      { key: 'color', title: 'Color', hasSwatch: true },
+      { key: 'type', title: 'Category' },
+      { key: 'fabric', title: 'Fabric' },
+      { key: 'fit', title: 'Fit' },
+      { key: 'pattern', title: 'Pattern' },
+      { key: 'occasion', title: 'Occasion' },
+      { key: 'gender', title: 'Gender' },
+      { key: 'brand', title: 'Brand' },
+    ];
+
+    let html = '';
+    groups.forEach(g => {
+      if (g.isPrice) {
+        const isOpen = openAccordions.has('price') || draft.priceMin > globalMinPrice || draft.priceMax < globalMaxPrice;
+        const span = Math.max(1, globalMaxPrice - globalMinPrice);
+        const minPct = ((draft.priceMin - globalMinPrice) / span) * 100;
+        const maxPct = ((draft.priceMax - globalMinPrice) / span) * 100;
+        const badge = (draft.priceMin > globalMinPrice || draft.priceMax < globalMaxPrice) ? '<span class="tfi-fd-acc-badge">•</span>' : '';
+        html += '<div class="tfi-fd-acc ' + (isOpen ? 'open' : '') + '" data-fg="price">' +
+          '<button type="button" class="tfi-fd-acc-btn"><span>Price</span><span class="tfi-fd-acc-meta">' + badge + '<svg class="tfi-fd-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg></span></button>' +
+          '<div class="tfi-fd-acc-panel"><div class="tfi-fd-price-wrap">' +
+            '<div class="tfi-fd-price-track">' +
+              '<div class="tfi-fd-price-fill" id="tfiFdPriceFill" style="left:' + minPct + '%;width:' + Math.max(2, maxPct - minPct) + '%;"></div>' +
+              '<input type="range" class="tfi-fd-range" id="tfiFdPriceMin" min="' + globalMinPrice + '" max="' + globalMaxPrice + '" step="50" value="' + draft.priceMin + '">' +
+              '<input type="range" class="tfi-fd-range" id="tfiFdPriceMax" min="' + globalMinPrice + '" max="' + globalMaxPrice + '" step="50" value="' + draft.priceMax + '">' +
+            '</div>' +
+            '<div class="tfi-fd-price-readout">' +
+              '<div class="tfi-fd-price-box" id="tfiFdMinLbl">₹' + draft.priceMin + '</div>' +
+              '<span style="color:#7c736c;font-size:.8rem;">to</span>' +
+              '<div class="tfi-fd-price-box" id="tfiFdMaxLbl">₹' + draft.priceMax + '</div>' +
+            '</div>' +
+          '</div></div></div>';
+        return;
+      }
+
+      const counts = countMap(g.key);
+      if (counts.size === 0) return;
+      if ((g.key === 'gender' || g.key === 'brand' || g.key === 'type') && counts.size < 2 && draft[g.key].size === 0) return;
+
+      let entries = Array.from(counts.entries());
+      if (g.key === 'size') {
+        entries.sort((a, b) => {
+          const ia = SIZE_ORDER.indexOf(a[0]);
+          const ib = SIZE_ORDER.indexOf(b[0]);
+          if (ia !== -1 && ib !== -1) return ia - ib;
+          if (ia !== -1) return -1;
+          if (ib !== -1) return 1;
+          return b[1] - a[1];
+        });
+      } else {
+        entries.sort((a, b) => b[1] - a[1]);
+      }
+
+      const isOpen = openAccordions.has(g.key) || draft[g.key].size > 0;
+      const badge = draft[g.key].size ? '<span class="tfi-fd-acc-badge">(' + draft[g.key].size + ')</span>' : '';
+      html += '<div class="tfi-fd-acc ' + (isOpen ? 'open' : '') + '" data-fg="' + g.key + '">' +
+        '<button type="button" class="tfi-fd-acc-btn"><span>' + g.title + '</span><span class="tfi-fd-acc-meta">' + badge + '<svg class="tfi-fd-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg></span></button>' +
+        '<div class="tfi-fd-acc-panel"><div class="tfi-fd-opt-list">';
+      entries.forEach(([val, cnt]) => {
+        const checked = draft[g.key].has(val) ? ' checked' : '';
+        const sw = g.hasSwatch ? '<span class="tfi-fd-swatch" style="background:' + (hexLookup.get(val) || '#666') + '"></span>' : '';
+        html += '<label class="tfi-fd-opt">' +
+          '<input type="checkbox" data-fkey="' + g.key + '" value="' + val.replace(/"/g, '&quot;') + '"' + checked + '>' +
+          sw +
+          '<span class="tfi-fd-lbl">' + val + '</span>' +
+          '<span class="tfi-fd-cnt">(' + cnt + ')</span>' +
+        '</label>';
+      });
+      html += '</div></div></div>';
+    });
+
+    bodyEl.innerHTML = html;
+    bindDrawerControls();
+  }
+
+  function bindDrawerControls() {
+    bodyEl.querySelectorAll('.tfi-fd-acc-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const acc = btn.closest('.tfi-fd-acc');
+        const key = acc.dataset.fg;
+        acc.classList.toggle('open');
+        if (acc.classList.contains('open')) openAccordions.add(key);
+        else openAccordions.delete(key);
+      });
+    });
+
+    bodyEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const k = cb.dataset.fkey;
+        if (cb.checked) draft[k].add(cb.value);
+        else draft[k].delete(cb.value);
+        updateApplyCount();
+      });
+    });
+
+    const minSl = document.getElementById('tfiFdPriceMin');
+    const maxSl = document.getElementById('tfiFdPriceMax');
+    const minLbl = document.getElementById('tfiFdMinLbl');
+    const maxLbl = document.getElementById('tfiFdMaxLbl');
+    const fill = document.getElementById('tfiFdPriceFill');
+
+    function syncPrice(fromMin) {
+      let vMin = parseInt(minSl.value, 10);
+      let vMax = parseInt(maxSl.value, 10);
+      if (vMin > vMax - 50) {
+        if (fromMin) { vMin = vMax - 50; minSl.value = vMin; }
+        else { vMax = vMin + 50; maxSl.value = vMax; }
+      }
+      draft.priceMin = vMin;
+      draft.priceMax = vMax;
+      if (minLbl) minLbl.textContent = '₹' + vMin;
+      if (maxLbl) maxLbl.textContent = '₹' + vMax;
+      const span = Math.max(1, globalMaxPrice - globalMinPrice);
+      const p1 = ((vMin - globalMinPrice) / span) * 100;
+      const p2 = ((vMax - globalMinPrice) / span) * 100;
+      if (fill) { fill.style.left = p1 + '%'; fill.style.width = Math.max(2, p2 - p1) + '%'; }
+      updateApplyCount();
+    }
+    if (minSl && maxSl) {
+      minSl.addEventListener('input', () => syncPrice(true));
+      maxSl.addEventListener('input', () => syncPrice(false));
+    }
+  }
+
+  function updateToolbarAndPills() {
+    const chips = [];
+    ['size', 'color', 'type', 'fabric', 'fit', 'pattern', 'occasion', 'gender', 'brand'].forEach(k => {
+      applied[k].forEach(val => chips.push({ k, val, label: val }));
+    });
+    if (applied.priceMin > globalMinPrice || applied.priceMax < globalMaxPrice) {
+      chips.push({ k: 'price', val: 'price', label: '₹' + applied.priceMin + ' – ₹' + applied.priceMax });
+    }
+
+    if (triggerBadge) {
+      triggerBadge.textContent = chips.length;
+      triggerBadge.classList.toggle('on', chips.length > 0);
+    }
+
+    if (!activeRow) return;
+    if (chips.length === 0) {
+      activeRow.classList.remove('on');
+      activeRow.innerHTML = '';
+      return;
+    }
+    activeRow.classList.add('on');
+    activeRow.innerHTML = chips.map(ch =>
+      '<button type="button" class="tfi-active-facet-chip" data-rkey="' + ch.k + '" data-rval="' + ch.val.replace(/"/g, '&quot;') + '">✕ ' + ch.label + '</button>'
+    ).join('') + '<button type="button" class="tfi-active-clear-inline" id="tfiInlineClearAll">Clear All</button>';
+  }
+
+  function renderGridFromApplied() {
+    if (!hasActive(applied)) {
+      grid.innerHTML = INITIAL_GRID_HTML;
+      if (countEl) countEl.textContent = INITIAL_COUNT;
+      if (typeof window.updateAllStorePrices === 'function') window.updateAllStorePrices();
+      updateToolbarAndPills();
+      return;
+    }
+
+    let matches = filterProductsWithState(applied);
+    const sortVal = sortSelect ? sortSelect.value : 'manual';
+    if (sortVal === 'price-ascending') matches.sort((a, b) => a.p - b.p);
+    else if (sortVal === 'price-descending') matches.sort((a, b) => b.p - a.p);
+    else if (sortVal === 'title-ascending') matches.sort((a, b) => a.t.localeCompare(b.t));
+    else if (sortVal === 'created-descending') matches.sort((a, b) => (b.ca || 0) - (a.ca || 0));
+
+    if (countEl) countEl.textContent = matches.length;
+    updateToolbarAndPills();
+
+    if (matches.length === 0) {
+      grid.innerHTML =
+        '<div class="tfi-empty-filter-state">' +
+          '<h3>No matching styles found</h3>' +
+          '<p>Try clearing one of your selected filters or adjusting the price range.</p>' +
+          '<button type="button" class="tfi-empty-reset-btn" id="tfiEmptyResetBtn">Reset Filters</button>' +
+        '</div>';
+      const rb = document.getElementById('tfiEmptyResetBtn');
+      if (rb) rb.addEventListener('click', resetAllFiltersAndApply);
+      return;
+    }
+
+    const slice = matches.slice(0, filteredRenderLimit);
+    let html = slice.map((p, idx) => {
+      const badgeHtml = p.d > 0
+        ? '<span class="tfi-badge-percent-off">' + p.d + '% OFF</span>' +
+          '<span class="tfi-badge-save-circle"><span class="badge-save-label">Save</span><span class="badge-save-amount" data-inr-save="' + p.sv + '">₹' + p.sv + '</span></span>'
+        : '<span class="lot tfi-lot-badge">FACTORY DIRECT</span>';
+      const compHtml = p.c > p.p
+        ? '<del class="card-compare-price" data-inr-price="' + p.c + '">' + p.cm + '</del>'
+        : '';
+      const img2Html = p.i2
+        ? '<img class="img-secondary" src="' + p.i2 + '" width="250" height="312" alt="' + p.t.replace(/"/g, '&quot;') + ' Angle" loading="lazy" decoding="async" />'
+        : '';
+      return '<div class="card product-card-hover" data-product-id="' + p.id + '">' +
+        '<a href="' + p.u + '" rel="nofollow" class="art-link">' +
+          '<div class="art" style="aspect-ratio:' + (p.ar || 0.667) + ';">' +
+            badgeHtml +
+            '<img class="img-primary" src="' + p.i + '" width="250" height="312" alt="' + p.t.replace(/"/g, '&quot;') + '" loading="' + (idx < 6 ? 'eager' : 'lazy') + '" decoding="' + (idx < 6 ? 'sync' : 'async') + '" />' +
+            img2Html +
+          '</div>' +
+        '</a>' +
+        '<div class="meta">' +
+          '<h3 class="card-prod-title"><a href="' + p.u + '">' + p.t + '</a></h3>' +
+          '<div class="ruling"><span>' + p.y + '</span><span class="badge-star">★ 4.9 (240+)</span></div>' +
+          '<div class="foot">' +
+            '<div class="foot-pricing">' + compHtml + '<span class="price" data-inr-price="' + p.p + '">' + p.pm + '</span></div>' +
+            '<a href="' + p.u + '" rel="nofollow" class="btn-quick-customize">CHOOSE SIZE & BUY →</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    if (matches.length > filteredRenderLimit) {
+      html += '<div style="grid-column:1/-1;text-align:center;padding:30px 0;"><button type="button" class="tfi-load-more-btn" id="tfiFilteredMoreBtn">Show More (' + (matches.length - filteredRenderLimit) + ' remaining)</button></div>';
+    }
+    grid.innerHTML = html;
+
+    const mb = document.getElementById('tfiFilteredMoreBtn');
+    if (mb) {
+      mb.addEventListener('click', () => {
+        filteredRenderLimit += 24;
+        renderGridFromApplied();
+      });
+    }
+    if (typeof window.updateAllStorePrices === 'function') window.updateAllStorePrices();
+  }
+
+  function resetAllFiltersAndApply() {
+    applied = makeEmptyFilterSet();
+    draft = makeEmptyFilterSet();
+    filteredRenderLimit = 24;
+    if (dataLoaded) {
+      renderDrawerBody();
+      updateApplyCount();
+    }
+    renderGridFromApplied();
+  }
+
+  function openDrawer() {
+    draft = cloneState(applied);
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    backdrop.classList.add('open');
+    document.body.classList.add('lock');
+    if (!dataLoaded) loadData();
+    else {
+      renderDrawerBody();
+      updateApplyCount();
+    }
+  }
+
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    backdrop.classList.remove('open');
+    document.body.classList.remove('lock');
+  }
+
+  openBtn.addEventListener('click', openDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+  });
+
+  clearBtn.addEventListener('click', () => {
+    draft = makeEmptyFilterSet();
+    if (dataLoaded) {
+      renderDrawerBody();
+      updateApplyCount();
+    }
+    applied = makeEmptyFilterSet();
+    filteredRenderLimit = 24;
+    renderGridFromApplied();
+  });
+
+  applyBtn.addEventListener('click', () => {
+    applied = cloneState(draft);
+    filteredRenderLimit = 24;
+    renderGridFromApplied();
+    closeDrawer();
+  });
+
+  if (activeRow) {
+    activeRow.addEventListener('click', (e) => {
+      if (e.target.id === 'tfiInlineClearAll') {
+        resetAllFiltersAndApply();
+        return;
+      }
+      const chip = e.target.closest('.tfi-active-facet-chip');
+      if (!chip) return;
+      const rk = chip.dataset.rkey;
+      const rv = chip.dataset.rval;
+      if (rk === 'price') {
+        applied.priceMin = globalMinPrice;
+        applied.priceMax = globalMaxPrice;
+      } else if (applied[rk]) {
+        applied[rk].delete(rv);
+      }
+      draft = cloneState(applied);
+      filteredRenderLimit = 24;
+      renderGridFromApplied();
+    });
+  }
+
+  if (sortSelect) {
+    sortSelect.addEventListener('change', (e) => {
+      if (hasActive(applied)) {
+        e.stopImmediatePropagation();
+        renderGridFromApplied();
+      }
+    }, true);
+  }
+
+    window.tfiOpenFilterDrawer = openDrawer;
+    openBtn.addEventListener('mouseenter', loadData, { once: true });
+    openBtn.addEventListener('touchstart', loadData, { once: true, passive: true });
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(loadData, { timeout: 1400 });
+    } else {
+      setTimeout(loadData, 200);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTfiFilterDrawer);
+  } else {
+    initTfiFilterDrawer();
+  }
+})();
+</script>

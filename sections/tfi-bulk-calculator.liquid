@@ -1,0 +1,555 @@
+<!-- ========================================================
+     TSHIRT FACTORY INDIA — B2B WHOLESALE LEAD & CATALOG CAPTURE
+     Collects Email, Mobile & Requirements for Surat Factory Pricing
+     ======================================================== -->
+
+<section class="tfi-lead-capture-section" id="wholesaleInquirySection">
+  <div class="wrap">
+    
+    <!-- SECTION HEADER -->
+    <div class="tlc-header">
+      <span class="eyebrow" style="color:var(--brass-deep)">DIRECT SURAT TEXTILE FACTORY</span>
+      <h2 class="section-title">Get 2026 Wholesale Catalog & GST Price List</h2>
+      <p class="section-subtitle">
+        Enter your mobile number and business email to instantly receive our complete wholesale manufacturing rate sheet, fabric swatches & official GST proforma quotation.
+      </p>
+    </div>
+
+    <!-- MAIN FORM CARD -->
+    <div class="tlc-card">
+      <div class="tlc-grid">
+        
+        <!-- LEFT: TRUST VALUE PILLARS -->
+        <div class="tlc-trust-col">
+          <h3 class="tlc-trust-title">Why 2,400+ Brands Manufacture With Us:</h3>
+          
+          <div class="tlc-pill-list">
+            <div class="tlc-pill-item">
+              <span class="tlc-pill-icon">🏭</span>
+              <div>
+                <b>Direct Surat Mill Rates</b>
+                <p>Cut out retail middlemen. Save 30–45% on bulk apparel orders with true factory pricing.</p>
+              </div>
+            </div>
+
+            <div class="tlc-pill-item">
+              <span class="tlc-pill-icon">⚡</span>
+              <div>
+                <b>Low MOQ (Only 10 Pieces)</b>
+                <p>Start small and scale fast. Mix sizes and colors with full custom DTF & Japanese embroidery.</p>
+              </div>
+            </div>
+
+            <div class="tlc-pill-item">
+              <span class="tlc-pill-icon">📦</span>
+              <div>
+                <b>Fast Doorstep Dispatch</b>
+                <p>5–7 business days production turnaround with express courier across all 28 Indian states & global export.</p>
+              </div>
+            </div>
+
+            <div class="tlc-pill-item">
+              <span class="tlc-pill-icon">📋</span>
+              <div>
+                <b>Official GST Invoice & ITC</b>
+                <p>100% compliant business billing with full GST input tax credit for your enterprise.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tlc-direct-wa-box">
+            <span>Need immediate factory assistance?</span>
+            <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20need%20the%202026%20Wholesale%20Catalog%20and%20Price%20List." target="_blank" rel="noopener" class="tlc-wa-direct-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/></svg>
+              Chat Directly With Factory Manager →
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT: LEAD COLLECTION FORM -->
+        <div class="tlc-form-col">
+          <div class="tlc-form-wrap">
+            <div class="tlc-form-head">
+              <h4>Request Wholesale Price Sheet</h4>
+              <span>Instant Catalog delivery via WhatsApp & Email</span>
+            </div>
+
+            {% form 'contact', id: 'wholesaleLeadCaptureForm' %}
+              {% if form.posted_successfully? %}
+                <div class="tlc-form-success" id="tlcSuccessState">
+                  <span class="tlc-succ-icon">✅</span>
+                  <h4 class="bcalc-heading">Thank You! Your Catalog Request is Confirmed.</h4>
+                  <p>Your 2026 Wholesale Catalog & GST Price List (14 Pages, Full Collections) is ready for instant download:</p>
+                  
+                  <a href="{{ 'Tshirt_Factory_India_Catalog_2026.pdf' | asset_url }}" target="_blank" download="Tshirt_Factory_India_Catalog_2026.pdf" class="tlc-succ-download-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <span>Download 2026 Product Catalog PDF (Instant)</span>
+                  </a>
+
+                  <div style="margin: 12px 0 6px; font-size: 0.82rem; color: #7c736c;">or get custom wholesale volume pricing on WhatsApp:</div>
+
+                  <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20just%20submitted%20the%20catalog%20request.%20Please%20send%20the%20Wholesale%20Price%20List." target="_blank" class="tlc-succ-wa-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/></svg>
+                    <span>Chat on WhatsApp for Wholesale Rates →</span>
+                  </a>
+                </div>
+              {% else %}
+                
+                <div class="tlc-fields">
+                  <!-- FULL NAME / BUSINESS NAME -->
+                  <div class="tlc-input-group">
+                    <label for="leadName">Your Name / Company Name <span class="req">*</span></label>
+                    <input type="text" id="leadName" name="contact[name]" placeholder="e.g. Rahul Sharma / Stylewear D2C" required />
+                  </div>
+
+                  <!-- MOBILE / WHATSAPP NUMBER -->
+                  <div class="tlc-input-group">
+                    <label for="leadPhone">Mobile / WhatsApp Number <span class="req">*</span></label>
+                    <div class="tlc-phone-wrap">
+                      <span class="tlc-phone-prefix">🇮🇳 +91</span>
+                      <input type="tel" id="leadPhone" name="contact[phone]" placeholder="8320610394" pattern="[0-9]{10}" maxlength="10" required />
+                    </div>
+                  </div>
+
+                  <!-- BUSINESS EMAIL -->
+                  <div class="tlc-input-group">
+                    <label for="leadEmail">Email Address <span class="req">*</span></label>
+                    <input type="email" id="leadEmail" name="contact[email]" placeholder="rahul@example.com" required />
+                  </div>
+
+                  <!-- GARMENT TYPE INTEREST -->
+                  <div class="tlc-input-group">
+                    <label for="leadGarmentType">Garment Category <span class="req">*</span></label>
+                    <select id="leadGarmentType" name="contact[garment_category]">
+                      <option value="Cotton Round Neck T-Shirts (180 GSM)">👕 100% Cotton Round Neck T-Shirts (180 GSM)</option>
+                      <option value="Oversized Streetwear Tees (240 GSM)">⚡ Oversized Streetwear Tees (240 GSM)</option>
+                      <option value="Polo T-Shirts / Matty Fabric">👔 Polo T-Shirts / Corporate Matty</option>
+                      <option value="Winter Fleece Hoodies & Sweatshirts">🧥 Heavy Fleece Hoodies & Sweatshirts (320 GSM)</option>
+                      <option value="Track Pants, Joggers & Trousers">👖 Track Pants, Joggers & Trousers</option>
+                      <option value="Women's Western & Graphic Apparel">👗 Women's Western & Graphic Collection</option>
+                      <option value="Custom Uniforms & Full Production Run">🏭 Custom Mill Production / Complete Brand Run</option>
+                    </select>
+                  </div>
+
+                  <!-- ESTIMATED QUANTITY -->
+                  <div class="tlc-input-group">
+                    <label for="leadQty">Estimated Order Quantity</label>
+                    <select id="leadQty" name="contact[quantity]">
+                      <option value="10 – 49 Pieces (Sample / Startup Tier)">10 – 49 Pieces (Sample / Startup Batch)</option>
+                      <option value="50 – 199 Pieces (15% Wholesale Discount)">50 – 199 Pieces (15% Wholesale Discount)</option>
+                      <option value="200 – 499 Pieces (25% Bulk Discount)">200 – 499 Pieces (25% Bulk Discount)</option>
+                      <option value="500+ Pieces (35% Enterprise Mill Direct)">500+ Pieces (35% Enterprise Mill Direct)</option>
+                    </select>
+                  </div>
+
+                  <!-- HIDDEN NOTES -->
+                  <input type="hidden" name="contact[body]" id="leadFullNotes" value="Catalog and Wholesale Pricing Inquiry" />
+
+                  <!-- SUBMIT BUTTON -->
+                  <button type="submit" class="tlc-submit-btn" id="btnSubmitLead">
+                    <span>Get 2026 Wholesale Catalog & Price List →</span>
+                  </button>
+
+                  <div class="tlc-instant-pdf-row">
+                    <span>⚡ Need the catalog immediately?</span>
+                    <a href="{{ 'Tshirt_Factory_India_Catalog_2026.pdf' | asset_url }}" target="_blank" download class="tlc-instant-pdf-link">
+                      Download 2026 Catalog PDF Now →
+                    </a>
+                  </div>
+
+                  <p class="tlc-privacy-note">
+                    🔒 We respect your privacy. No spam. Instant catalog & quotation delivered directly to your WhatsApp & Email.
+                  </p>
+                </div>
+
+              {% endif %}
+            {% endform %}
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION STYLING -->
+<style>
+.tfi-lead-capture-section {
+  padding: 60px 0;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+.tlc-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 36px;
+}
+.tlc-header .section-title {
+  color: #111111 !important;
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin: 8px 0 12px;
+  letter-spacing: -0.02em;
+}
+.tlc-header .section-subtitle {
+  color: #7c736c;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.tlc-card {
+  background: #fff1f2;
+  border: 1px solid #f6d4d4;
+  border-radius: 16px;
+  box-shadow: none;
+  overflow: hidden;
+}
+.tlc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+}
+@media (max-width: 900px) {
+  .tlc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* TRUST COLUMN */
+.tlc-trust-col {
+  padding: 40px;
+  background: #fff1f2;
+  border-right: 1px solid #f6d4d4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+@media (max-width: 600px) {
+  .tlc-trust-col {
+    padding: 24px 20px;
+    border-right: none;
+    border-bottom: 1px solid #f6d4d4;
+  }
+}
+.tlc-trust-title {
+  color: #111111;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+.tlc-pill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.tlc-pill-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.tlc-pill-icon {
+  font-size: 1.4rem;
+  background: #fdeae2;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border: 1px solid #f6d4d4;
+}
+.tlc-pill-item b {
+  color: #111111;
+  font-size: 0.96rem;
+  display: block;
+  margin-bottom: 3px;
+}
+.tlc-pill-item p {
+  color: #7c736c;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.tlc-direct-wa-box {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #f6d4d4;
+}
+.tlc-direct-wa-box span {
+  display: block;
+  color: #7c736c;
+  font-size: 0.82rem;
+  margin-bottom: 8px;
+}
+.tlc-wa-direct-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #15803d !important;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.tlc-wa-direct-btn:hover {
+  opacity: 0.85;
+}
+
+/* FORM COLUMN */
+.tlc-form-col {
+  padding: 40px;
+}
+@media (max-width: 600px) {
+  .tlc-form-col {
+    padding: 24px 20px;
+  }
+}
+.tlc-form-head {
+  margin-bottom: 24px;
+}
+.tlc-form-head h4 {
+  color: #111111;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+.tlc-form-head span {
+  color: #e11d48;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tlc-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.tlc-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tlc-input-group label {
+  color: #3f3a36;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.tlc-input-group label .req {
+  color: #e11d48;
+}
+.tlc-input-group input,
+.tlc-input-group select {
+  width: 100%;
+  background: #fff1f2 !important;
+  border: 1px solid #f6d4d4 !important;
+  color: #111111 !important;
+  border-radius: 8px !important;
+  padding: 12px 14px !important;
+  font-size: 0.94rem !important;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box !important;
+}
+.tlc-input-group input:focus,
+.tlc-input-group select:focus {
+  border-color: #e8b9b2 !important;
+  box-shadow: none;
+}
+
+.tlc-phone-wrap {
+  display: flex;
+  align-items: center;
+  background: #fff1f2;
+  border: 1px solid #f6d4d4;
+  border-radius: 8px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.tlc-phone-prefix {
+  padding: 0 12px;
+  color: #7c736c;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: #fdeae2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid #f6d4d4;
+  user-select: none;
+}
+.tlc-phone-wrap input {
+  border: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding-left: 12px !important;
+}
+
+.tlc-submit-btn {
+  margin-top: 8px;
+  background: linear-gradient(135deg, #111111 0%, #FF8F00 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 15px 20px !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  transition: transform 0.15s, box-shadow 0.2s !important;
+  box-shadow: none;
+  text-align: center;
+}
+.tlc-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.tlc-privacy-note {
+  color: #7c736c;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  text-align: center;
+  margin: 6px 0 0;
+}
+
+/* SUCCESS STATE */
+.tlc-form-success {
+  text-align: center;
+  padding: 30px 20px;
+  background: #ecfdf5;
+  border: 1px solid #f6d4d4;
+  border-radius: 12px;
+}
+.tlc-succ-icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 12px;
+}
+.tlc-form-success h5 {
+  color: #111111;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.tlc-form-success p {
+  color: #A7F3D0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+.tlc-succ-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #15803d;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  font-size: 0.96rem;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+.tlc-succ-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #111111 0%, #FF8F00 100%);
+  color: #ffffff !important;
+  font-weight: 800;
+  font-size: 0.98rem;
+  padding: 13px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: none;
+  transition: transform 0.15s, box-shadow 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+.tlc-succ-download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+.tlc-instant-pdf-row {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: #7c736c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tlc-instant-pdf-link {
+  color: #e11d48 !important;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tlc-instant-pdf-link:hover {
+  color: #111111 !important;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var form = document.getElementById('wholesaleLeadCaptureForm');
+  if (!form) return;
+
+  form.addEventListener('submit', function(e) {
+    var name = (document.getElementById('leadName') || {}).value || '';
+    var phone = (document.getElementById('leadPhone') || {}).value || '';
+    var email = (document.getElementById('leadEmail') || {}).value || '';
+    var garment = (document.getElementById('leadGarmentType') || {}).value || '';
+    var qty = (document.getElementById('leadQty') || {}).value || '';
+
+    var noteField = document.getElementById('leadFullNotes');
+    if (noteField) {
+      noteField.value = 'Wholesale Lead: Name: ' + name + ' | Phone: ' + phone + ' | Email: ' + email + ' | Garment: ' + garment + ' | Qty: ' + qty;
+    }
+    // Pre-trigger catalog PDF download for immediate satisfaction
+    try {
+      var pdfUrl = "{{ 'Tshirt_Factory_India_Catalog_2026.pdf' | asset_url }}";
+      if (pdfUrl) {
+        window.open(pdfUrl, '_blank');
+      }
+    } catch(e) {}
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "B2B Lead Capture",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "DIRECT SURAT TEXTILE FACTORY"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get 2026 Wholesale Catalog & GST Price List"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Enter your mobile number and business email to instantly receive our complete wholesale manufacturing rate sheet, fabric swatches & official GST proforma quotation."
+    }
+  ],
+  "presets": [
+    {
+      "name": "B2B Lead Capture"
+    }
+  ]
+}
+{% endschema %}

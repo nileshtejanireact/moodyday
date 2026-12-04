@@ -1,0 +1,561 @@
+<section class="hero-block hero-luxury-storyboard">
+  <div class="wrap hero-grid">
+    <!-- LEFT COLUMN: VALUE PROPOSITION (B2B + B2C DUAL ARCHITECTURE) -->
+    <div class="hero-copy-col">
+      <!-- TOP FACTORY BADGE -->
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span id="heroBadgeText">{{ section.settings.eyebrow }}</span>
+      </div>
+
+      <!-- MAIN STORYBOARD HEADLINE -->
+      <h1 class="hero-title hero-story-title">
+        <span class="hst-sub">{{ section.settings.heading_line1 }}</span>
+        <span class="hst-gold">{{ section.settings.heading_line2 }}</span>
+      </h1>
+
+      <div class="hero-tagline-wrap">
+        <span class="hero-tagline-text">✨ {{ section.settings.tagline }}</span>
+        <div class="dual-mode-pills">
+          <span class="dmp-badge b2c">✨ 100% Factory Direct Fashion</span>
+          <span class="dmp-badge b2c">🚚 Free Delivery on ₹999+</span>
+        </div>
+      </div>
+
+      <p class="hero-subtext">
+        {{ section.settings.description }}
+      </p>
+
+      <!-- DUAL ACTION BUTTONS (B2B & B2C) -->
+      <div class="hero-dual-cta-row">
+        <a href="#featuredCatalogSection" class="hero-cta-btn b2c-btn" onclick="window.scrollToSection('featuredCatalogSection', event)" style="flex:1.5;">
+          <span>🛍️ Explore New Arrivals →</span>
+          <small>Men's, Women's & Kids Fashion</small>
+        </a>
+        <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India,%20I%20want%20to%20inquire%20about%20a%20bulk%20order." target="_blank" rel="noopener" class="hero-cta-btn b2b-btn" style="flex:1;">
+          <span>📦 Bulk Orders →</span>
+          <small>Direct WhatsApp Inquiry</small>
+        </a>
+      </div>
+
+      <!-- 4 GOLDEN MANUFACTURING PILLARS -->
+      <div class="hero-pillars-grid">
+        <div class="hp-item">
+          <div class="hp-icon">✂️</div>
+          <div class="hp-info">
+            <b>Custom Designs</b>
+            <span>Private Labeling</span>
+          </div>
+        </div>
+        <div class="hp-item">
+          <div class="hp-icon">🧵</div>
+          <div class="hp-info">
+            <b>Tajima 3D Stitch</b>
+            <span>Premium Finishing</span>
+          </div>
+        </div>
+        <div class="hp-item">
+          <div class="hp-icon">💎</div>
+          <div class="hp-info">
+            <b>Combed Cotton</b>
+            <span>Bio-Washed Luxury</span>
+          </div>
+        </div>
+        <div class="hp-item">
+          <div class="hp-icon">🚀</div>
+          <div class="hp-info">
+            <b>Pan-India Express</b>
+            <span>Direct Surat Dispatch</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: DYNAMIC AUTO-ROTATING LIVE FACTORY CATALOG SHOWCASE -->
+    <div class="hero-visual-col">
+      <div class="real-product-story-card" id="rpscLiveContainer">
+        
+        <!-- TOP LUXURY LIVE HEADER WITH BLINKING BROADCAST INDICATOR -->
+        <div class="rpsc-top-bar">
+          <span class="rpsc-live-tag">
+            <span class="rpsc-pulse-live"></span>
+            LIVE FACTORY FEED <small style="opacity:0.75;font-size:0.65rem;">(Auto-Rotating 16+ Products)</small>
+          </span>
+          <span class="rpsc-origin">SURAT · GUJARAT</span>
+        </div>
+
+        <!-- ROTATING SLIDER STAGE CONTAINER -->
+        <div class="rpsc-stage-wrap" id="rpscStageWrap">
+          
+          <!-- ================= BATCH 1: CLASSIC BESTSELLERS & FESTIVE ================= -->
+          <div class="rpsc-batch active" data-batch-index="0">
+            <div class="rpsc-grid">
+              <a href="/products/mens-jacquard-self-design-silk-blend-festive-kurta-yellow" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/ebxt1RhI8SKZa6L.jpg?v=1788240321" 
+                  alt="Men's Festive Silk Kurta" loading="eager" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">🪔 Silk Festive Kurta</span>
+                  <span class="rpsc-rate">₹399 <small>₹1,499</small></span>
+                </div>
+              </a>
+              <a href="/products/mens-all-over-printed-regular-fit-polo-t-shirt-coffee" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/Gbxt1xHjcU1LFpb.jpg?v=1788240491" 
+                  alt="Men's Printed Coffee Polo" loading="eager" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">👔 Printed Coffee Polo</span>
+                  <span class="rpsc-rate">₹699 <small>₹1,899</small></span>
+                </div>
+              </a>
+              <a href="/products/womens-stretch-bell-bottom-flared-pants-chiku" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/61KkqlmxUEL._SL1500.jpg?v=1788239338" 
+                  alt="Women's Flared Bell Bottom Pants" loading="eager" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">👖 Women's Flared Pants</span>
+                  <span class="rpsc-rate">₹799 <small>₹1,899</small></span>
+                </div>
+              </a>
+              <a href="/products/mens-moisture-wicking-raglan-athletic-gym-t-shirt-black" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/Ebxt1hCsWSvorno.jpg?v=1788241246" 
+                  alt="Men's Athletic Gym T-Shirt" loading="eager" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">🏋️ Raglan Gym Activewear</span>
+                  <span class="rpsc-rate">₹399 <small>₹1,299</small></span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- ================= BATCH 2: NEW ARRIVALS & TRENDING BOTTOMS ================= -->
+          <div class="rpsc-batch" data-batch-index="1">
+            <div class="rpsc-grid">
+              <a href="/products/womens-high-waist-wide-leg-trousers-with-adjustable-drawstring-waist-chiku" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/51Bb0xbwaJL.jpg?v=1788504022" 
+                  alt="Women's Wide-Leg Track Pants — Chiku" loading="lazy" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">👖 Track Pants (Chiku)</span>
+                  <span class="rpsc-rate">₹449 <small>₹1,999</small></span>
+                </div>
+              </a>
+              <a href="/products/mandarin-collar-t-shirt-tee-for-men-wine" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/Mandarin_Collar_Tshirt_for_Men_Wine_side2.jpg?v=1786952968" 
+                  alt="Mandarin Collar Tshirt — Wine" loading="lazy" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">🍷 Mandarin Collar Tee</span>
+                  <span class="rpsc-rate">₹499 <small>₹899</small></span>
+                </div>
+              </a>
+              <a href="/products/kids-boys-premium-abstract-print-polo-t-shirt-and-shorts-set-white" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/Lbxt1h3zJhi1TIS.jpg?v=1788491963" 
+                  alt="Kids Boys Abstract Polo & Shorts Set" loading="lazy" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">🧒 Kids Polo Co-Ord Set</span>
+                  <span class="rpsc-rate">₹599 <small>₹1,499</small></span>
+                </div>
+              </a>
+              <a href="/products/mens-all-over-printed-regular-fit-polo-t-shirt-charcoal-grey" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/Ubxt1hp0yF9JhPx.jpg?v=1788240517" 
+                  alt="Men's Printed Charcoal Grey Polo" loading="lazy" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">⚡ Charcoal Printed Polo</span>
+                  <span class="rpsc-rate">₹699 <small>₹1,899</small></span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- ================= BATCH 3: STREETWEAR & WOMEN'S STYLES ================= -->
+          <div class="rpsc-batch" data-batch-index="2">
+            <div class="rpsc-grid">
+              <a href="/products/womens-high-waist-wide-leg-trousers-with-adjustable-drawstring-waist-black" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/51nvTPy3FlL.jpg?v=1788504029" 
+                  alt="Women's Wide-Leg Track Pants — Black" loading="lazy" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">👖 Track Pants (Black)</span>
+                  <span class="rpsc-rate">₹449 <small>₹1,999</small></span>
+                </div>
+              </a>
+              <a href="/products/mandarin-collar-t-shirt-tee-for-men-white" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/Mandarin_Collar_Tshirt_for_Men_White_front.jpg?v=1786953126" 
+                  alt="Mandarin Collar Tshirt — White" loading="lazy" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">🤍 Mandarin Cotton Tee</span>
+                  <span class="rpsc-rate">₹499 <small>₹899</small></span>
+                </div>
+              </a>
+              <a href="/products/womens-high-waist-wide-leg-trousers-with-adjustable-drawstring-waist-navy-blue" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/511XrSC5F_L.jpg?v=1788504041" 
+                  alt="Women's Wide-Leg Track Pants — Navy Blue" loading="lazy" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">👖 Track Pants (Navy)</span>
+                  <span class="rpsc-rate">₹449 <small>₹1,999</small></span>
+                </div>
+              </a>
+              <a href="/products/mens-all-over-printed-regular-fit-polo-t-shirt-maroon" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/3bxt1xvYsuID8GV.jpg?v=1788240483" 
+                  alt="Men's Printed Maroon Polo" loading="lazy" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">👔 Printed Maroon Polo</span>
+                  <span class="rpsc-rate">₹699 <small>₹1,899</small></span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- ================= BATCH 4: ELEGANT COLORWAYS & MORE ================= -->
+          <div class="rpsc-batch" data-batch-index="3">
+            <div class="rpsc-grid">
+              <a href="/products/womens-high-waist-wide-leg-trousers-with-adjustable-drawstring-waist-brown" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/611Ia82X0EL.jpg?v=1788504035" 
+                  alt="Women's Wide-Leg Track Pants — Brown" loading="lazy" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">👖 Track Pants (Brown)</span>
+                  <span class="rpsc-rate">₹449 <small>₹1,999</small></span>
+                </div>
+              </a>
+              <a href="/products/mens-cotton-printed-night-suit-pyjama-set-peach" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/Cotton_Printed_Night_Suit_for_Men_Peach_MAIN.jpg?v=1786949065" 
+                  alt="Men's Cotton Printed Night Suit" loading="lazy" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">🌙 Cotton Night Suit</span>
+                  <span class="rpsc-rate">₹799 <small>₹1,899</small></span>
+                </div>
+              </a>
+              <a href="/products/womens-high-waist-wide-leg-trousers-with-adjustable-drawstring-waist-white" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/519sK4F1OwL.jpg?v=1788504048" 
+                  alt="Women's Wide-Leg Track Pants — White" loading="lazy" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">👖 Track Pants (White)</span>
+                  <span class="rpsc-rate">₹449 <small>₹1,999</small></span>
+                </div>
+              </a>
+              <a href="/products/mens-jacquard-self-design-silk-blend-festive-kurta-dark-green" class="rpsc-item">
+                <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/nbxt1BeBclogZbR.jpg?v=1788240362" 
+                  alt="Men's Festive Silk Kurta — Dark Green" loading="lazy" width="250" height="375" />
+                <div class="rpsc-overlay">
+                  <span class="rpsc-tag">🪔 Silk Kurta (Green)</span>
+                  <span class="rpsc-rate">₹399 <small>₹1,499</small></span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- BOTTOM STORY STRIP WITH INTERACTIVE BATCH PAGINATION DOTS -->
+        <div class="rpsc-footer-bar">
+          <div class="rfb-left">
+            <span class="rfb-icon">🌈</span>
+            <div class="rfb-copy">
+              <b>STREAMING 16+ FACTORY PRODUCTS</b>
+              <span>Auto-cycling fresh designs directly from Surat mills</span>
+            </div>
+          </div>
+          
+          <div class="rpsc-dots-nav" id="rpscDotsNav">
+            <button type="button" class="rpsc-dot active" onclick="window.switchRpscBatch(0)" aria-label="Show Batch 1"></button>
+            <button type="button" class="rpsc-dot" onclick="window.switchRpscBatch(1)" aria-label="Show Batch 2"></button>
+            <button type="button" class="rpsc-dot" onclick="window.switchRpscBatch(2)" aria-label="Show Batch 3"></button>
+            <button type="button" class="rpsc-dot" onclick="window.switchRpscBatch(3)" aria-label="Show Batch 4"></button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTO-ROTATION SCRIPT & STYLES -->
+<style>
+  .real-product-story-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e8b9b2;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: none;
+  }
+
+  .rpsc-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: rgba(24, 24, 24, 0.95);
+    border-bottom: 1px solid #e8b9b2;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .rpsc-pulse-live {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff4757;
+    margin-right: 6px;
+    box-shadow: none;
+    animation: rpscLivePulse 1.6s infinite ease-in-out;
+  }
+
+  @keyframes rpscLivePulse {
+    0% { box-shadow: none; }
+    70% { box-shadow: none; }
+    100% { box-shadow: none; }
+  }
+
+  .rpsc-stage-wrap {
+    position: relative;
+    width: 100%;
+    min-height: 480px;
+  }
+
+  @media (max-width: 640px) {
+    .rpsc-stage-wrap {
+      min-height: 360px;
+    }
+  }
+
+  .rpsc-batch {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform: scale(0.97);
+  }
+
+  .rpsc-batch.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+    position: relative;
+  }
+
+  .rpsc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 240px 240px;
+    gap: 3px;
+    background: rgba(225, 29, 72, 0.2);
+  }
+
+  @media (max-width: 640px) {
+    .rpsc-grid {
+      grid-template-rows: 180px 180px;
+      gap: 3px;
+    }
+  }
+
+  .rpsc-item {
+    position: relative;
+    overflow: hidden;
+    background: #fff1f2;
+    text-decoration: none;
+    display: block;
+  }
+
+  .rpsc-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.45s ease;
+    display: block;
+  }
+
+  .rpsc-item:hover img {
+    transform: scale(1.07);
+  }
+
+  .rpsc-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px 12px;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.88) 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 4px;
+    color: #111111;
+  }
+
+  .rpsc-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #111111;
+    text-shadow: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rpsc-rate {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #e11d48;
+    white-space: nowrap;
+  }
+
+  .rpsc-rate small {
+    font-size: 0.68rem;
+    font-weight: 400;
+    color: #7c736c;
+    text-decoration: line-through;
+    margin-left: 3px;
+  }
+
+  .rpsc-footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: #fff1f2;
+    border-top: 1px solid #e8b9b2;
+  }
+
+  .rfb-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rfb-copy {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.70rem;
+    color: #7c736c;
+    line-height: 1.25;
+  }
+
+  .rfb-copy b {
+    color: #111111;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+
+  .rpsc-dots-nav {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .rpsc-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.25);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .rpsc-dot.active {
+    width: 22px;
+    background: #111111;
+  }
+</style>
+
+<script>
+(function() {
+  var currentBatch = 0;
+  var totalBatches = 4;
+  var autoRotateTimer = null;
+  var isHovered = false;
+
+  window.switchRpscBatch = function(index) {
+    currentBatch = index % totalBatches;
+    var batches = document.querySelectorAll('.rpsc-batch');
+    var dots = document.querySelectorAll('.rpsc-dot');
+
+    batches.forEach(function(b, i) {
+      if (i === currentBatch) {
+        b.classList.add('active');
+      } else {
+        b.classList.remove('active');
+      }
+    });
+
+    dots.forEach(function(d, i) {
+      if (i === currentBatch) {
+        d.classList.add('active');
+      } else {
+        d.classList.remove('active');
+      }
+    });
+  };
+
+  function nextBatch() {
+    if (!isHovered) {
+      window.switchRpscBatch((currentBatch + 1) % totalBatches);
+    }
+  }
+
+  function startRotation() {
+    if (autoRotateTimer) clearInterval(autoRotateTimer);
+    autoRotateTimer = setInterval(nextBatch, 4500);
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var container = document.getElementById('rpscLiveContainer');
+    if (container) {
+      container.addEventListener('mouseenter', function() { isHovered = true; });
+      container.addEventListener('mouseleave', function() { isHovered = false; });
+      container.addEventListener('touchstart', function() { isHovered = true; }, { passive: true });
+      container.addEventListener('touchend', function() {
+        setTimeout(function() { isHovered = false; }, 2500);
+      }, { passive: true });
+    }
+    startRotation();
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Luxury B2B & B2C Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Top Eyebrow",
+      "default": "DIRECT FACTORY APPAREL MANUFACTURER · SURAT, GUJARAT"
+    },
+    {
+      "type": "text",
+      "id": "heading_line1",
+      "label": "Heading Line 1",
+      "default": "PLANNING YOUR NEXT"
+    },
+    {
+      "type": "text",
+      "id": "heading_line2",
+      "label": "Heading Line 2 (Gold Accent)",
+      "default": "APPAREL COLLECTION?"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "We manufacture. You brand."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Direct manufacturer pricing for clothing brands, corporate enterprises & individual shoppers. Japanese Tajima 3D embroidery, HD printing, and premium fabrics — order single retail pieces or bulk wholesale."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury B2B & B2C Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,207 @@
+
+<div class="scrim" id="scrim" onclick="window.closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Quote Cart Drawer">
+  <!-- DRAWER HEADER WITH PROMINENT CLOSE BUTTON -->
+  <div class="dhead">
+    <div class="dh-title">
+      <span class="eyebrow" style="color:var(--brass-deep)">DIRECT FACTORY QUOTE</span>
+      <h3>Your Quote Cart (<span id="drawerCount">0</span>)</h3>
+    </div>
+    <button type="button" class="dclose" id="closeCart" onclick="window.closeCart()" aria-label="Close Cart">
+      ✕
+    </button>
+  </div>
+
+  <!-- DYNAMIC FREE SHIPPING & GIFT PROGRESS BAR -->
+  <div class="drawer-shipping-bar-wrap" id="drawerShippingWrap" data-free-ship="999" data-free-gift="2499">
+    <div class="dsb-message" id="dsbMessage">
+      🚚 Add <b id="dsbAmountLeft">₹999</b> more for <b>FREE Surat Express Delivery!</b>
+    </div>
+    <div class="dsb-progress-track">
+      <div class="dsb-progress-fill" id="dsbProgressFill" style="width: 0%;"></div>
+    </div>
+  </div>
+
+  <!-- SCROLLABLE CART ITEMS LIST -->
+  <div class="ditems" id="ditems">
+    <div style="padding:40px 0;text-align:center;color:var(--shadow)">
+      <p style="font-family:var(--serif);font-size:1.3rem;color:var(--ink);margin-bottom:6px">Your Quote Cart is Empty</p>
+      <p style="font-size:.88rem">Select items from the catalog or request an instant custom quote.</p>
+    </div>
+  </div>
+
+  <!-- DRAWER FOOTER WITH LIVE TOTALS & ACTIONS -->
+  <div class="dfoot" id="dfoot" style="display:none;">
+    <div class="df-row subtotal">
+      <span>Estimated Batch Total:</span>
+      <b id="drawerSubtotalDisplay">₹0</b>
+    </div>
+    <div class="df-gst-note">
+      ✓ Direct factory pricing · GST Invoicing enabled for ITC credit
+    </div>
+    <div class="df-actions">
+      <button type="button" class="df-checkout-btn" id="goPay" onclick="window.triggerPreCheckoutUpsell(event)">
+        Proceed to Official Checkout →
+      </button>
+      <a class="df-wa-btn" id="drawerWaBtn" href="https://wa.me/918320610394" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/></svg>
+        Request GST Proforma on WhatsApp →
+      </a>
+    </div>
+  </div>
+</aside>
+
+<!-- ========================================================
+     PRE-CHECKOUT "TODAY'S DEALS OF THE DAY" UPSELL MODAL
+     ======================================================== -->
+<div id="pcuBackdrop" class="pcu-backdrop" onclick="window.closePreCheckoutUpsell(false)"></div>
+
+<div id="preCheckoutUpsellModal" class="pcu-modal" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+  <!-- TOP LUXURY BRAND HEADER -->
+  <div class="pcu-header">
+    <button type="button" class="pcu-close-x" onclick="window.closePreCheckoutUpsell(false)" aria-label="Close">✕</button>
+    <div class="pcu-timer-pill">
+      <span class="pcu-clock-icon">⏰</span>
+      <span>OFFER ENDS IN</span>
+      <span id="pcuTimerDisplay" class="pcu-timer-box">04 : 59</span>
+    </div>
+    <h3 class="pcu-main-heading">TODAY'S DEALS OF THE DAY</h3>
+    <span class="pcu-subheading">(Exclusive factory direct add-ons for your order)</span>
+  </div>
+
+  <!-- SCROLLABLE DEALS LIST -->
+  <div class="pcu-body">
+    
+    <!-- DEAL 1: GYM T-SHIRT -->
+    <div class="pcu-item-card" id="pcuCard1">
+      <div class="pcu-item-info">
+        <h4 class="pcu-item-title">Men's Moisture-Wicking Raglan Athletic Gym T-Shirt</h4>
+        <div class="pcu-price-row">
+          <b class="pcu-deal-price">₹299</b>
+          <span class="pcu-old-price">₹1,299</span>
+        </div>
+        <div class="pcu-discount-badge">★ 75% off – Save ₹1,000</div>
+        
+        <div class="pcu-size-selector">
+          <label for="pcuSize1">Size:</label>
+          <select id="pcuSize1" class="pcu-select">
+            <option value="S">S (38" Chest)</option>
+            <option value="M" selected>M (40" Chest)</option>
+            <option value="L">L (42" Chest)</option>
+            <option value="XL">XL (44" Chest)</option>
+            <option value="2XL">2XL (46" Chest)</option>
+          </select>
+        </div>
+
+        <button type="button" class="pcu-add-btn" id="pcuBtn1" onclick="window.addUpsellItemToCart('mens-moisture-wicking-raglan-athletic-gym-t-shirt-black', 'Men\'s Athletic Gym T-Shirt - Black', 299, 'pcuSize1', this)">
+          + ADD TO ORDER
+        </button>
+      </div>
+      <div class="pcu-img-wrap">
+        <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/Ebxt1hCsWSvorno.jpg?v=1788241246&width=240" width="100" height="125" alt="Gym T-Shirt — Tshirt Factory India" loading="lazy" decoding="async" />
+      </div>
+    </div>
+
+    <!-- DEAL 2: FESTIVE KURTA -->
+    <div class="pcu-item-card" id="pcuCard2">
+      <div class="pcu-item-info">
+        <h4 class="pcu-item-title">Men's Jacquard Self-Design Silk Blend Festive Kurta</h4>
+        <div class="pcu-price-row">
+          <b class="pcu-deal-price">₹349</b>
+          <span class="pcu-old-price">₹1,499</span>
+        </div>
+        <div class="pcu-discount-badge">★ 77% off – Save ₹1,150</div>
+        
+        <div class="pcu-size-selector">
+          <label for="pcuSize2">Size:</label>
+          <select id="pcuSize2" class="pcu-select">
+            <option value="XS">XS (36" Chest)</option>
+            <option value="S">S (38" Chest)</option>
+            <option value="M" selected>M (40" Chest)</option>
+            <option value="L">L (42" Chest)</option>
+            <option value="XL">XL (44" Chest)</option>
+            <option value="2XL">2XL (46" Chest)</option>
+          </select>
+        </div>
+
+        <button type="button" class="pcu-add-btn" id="pcuBtn2" onclick="window.addUpsellItemToCart('mens-jacquard-self-design-silk-blend-festive-kurta-yellow', 'Men\'s Festive Silk Kurta - Yellow', 349, 'pcuSize2', this)">
+          + ADD TO ORDER
+        </button>
+      </div>
+      <div class="pcu-img-wrap">
+        <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/ebxt1RhI8SKZa6L.jpg?v=1788240321&width=240" width="100" height="125" alt="Festive Silk Kurta — Tshirt Factory India" loading="lazy" decoding="async" />
+      </div>
+    </div>
+
+    <!-- DEAL 3: FLARED PANTS -->
+    <div class="pcu-item-card" id="pcuCard3">
+      <div class="pcu-item-info">
+        <h4 class="pcu-item-title">Women's Stretch Bell Bottom Flared Pants</h4>
+        <div class="pcu-price-row">
+          <b class="pcu-deal-price">₹699</b>
+          <span class="pcu-old-price">₹1,899</span>
+        </div>
+        <div class="pcu-discount-badge">★ 63% off – Save ₹1,200</div>
+        
+        <div class="pcu-size-selector">
+          <label for="pcuSize3">Size:</label>
+          <select id="pcuSize3" class="pcu-select">
+            <option value="28">28 (S)</option>
+            <option value="30" selected>30 (M)</option>
+            <option value="32">32 (L)</option>
+            <option value="34">34 (XL)</option>
+            <option value="36">36 (2XL)</option>
+          </select>
+        </div>
+
+        <button type="button" class="pcu-add-btn" id="pcuBtn3" onclick="window.addUpsellItemToCart('womens-stretch-bell-bottom-flared-pants-chiku', 'Women\'s Flared Pants - Chiku', 699, 'pcuSize3', this)">
+          + ADD TO ORDER
+        </button>
+      </div>
+      <div class="pcu-img-wrap">
+        <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/61KkqlmxUEL._SL1500.jpg?v=1788239338&width=240" width="100" height="125" alt="Flared Pants — Tshirt Factory India" loading="lazy" decoding="async" />
+      </div>
+    </div>
+
+    <!-- DEAL 4: QUARTER ZIP POLO -->
+    <div class="pcu-item-card" id="pcuCard4">
+      <div class="pcu-item-info">
+        <h4 class="pcu-item-title">Men's Quarter-Zip Spread Collar Solid Polo T-Shirt</h4>
+        <div class="pcu-price-row">
+          <b class="pcu-deal-price">₹399</b>
+          <span class="pcu-old-price">₹1,299</span>
+        </div>
+        <div class="pcu-discount-badge">★ 69% off – Save ₹900</div>
+        
+        <div class="pcu-size-selector">
+          <label for="pcuSize4">Size:</label>
+          <select id="pcuSize4" class="pcu-select">
+            <option value="S">S (38" Chest)</option>
+            <option value="M" selected>M (40" Chest)</option>
+            <option value="L">L (42" Chest)</option>
+            <option value="XL">XL (44" Chest)</option>
+            <option value="2XL">2XL (46" Chest)</option>
+          </select>
+        </div>
+
+        <button type="button" class="pcu-add-btn" id="pcuBtn4" onclick="window.addUpsellItemToCart('mens-quarter-zip-spread-collar-solid-polo-t-shirt-white', 'Men\'s Quarter-Zip Polo - White', 399, 'pcuSize4', this)">
+          + ADD TO ORDER
+        </button>
+      </div>
+      <div class="pcu-img-wrap">
+        <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/ebxt1xzAbMyj_1e.jpg?v=1788240786&width=240" width="100" height="125" alt="Quarter-Zip Polo — Tshirt Factory India" loading="lazy" decoding="async" />
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STICKY BOTTOM CHECKOUT BUTTON BAR -->
+  <div class="pcu-footer">
+    <button type="button" class="pcu-checkout-btn" onclick="window.proceedToDirectCheckout()">
+      CONTINUE TO CHECKOUT →
+    </button>
+    <button type="button" class="pcu-skip-link" onclick="window.proceedToDirectCheckout()">
+      No thanks, proceed to checkout without add-ons
+    </button>
+  </div>
+</div>

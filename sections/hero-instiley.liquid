@@ -1,0 +1,348 @@
+<section class="hero-instiley-section" id="HeroInstiley-{{ section.id }}" style="background: {{ section.settings.bg_color | default: '#fff1f2' }}; overflow: hidden;">
+  <div class="hero-instiley-container">
+    
+    <!-- LEFT PANEL (PORTRAIT IMAGE) -->
+    <div class="hero-instiley-col hero-instiley-left">
+      {%- if section.settings.left_link != blank -%}<a href="{{ section.settings.left_link }}" class="hero-img-link">{%- endif -%}
+        {%- if section.settings.left_image != blank -%}
+          <img src="{{ section.settings.left_image | image_url: width: 1200 }}" 
+               alt="{{ section.settings.left_image.alt | default: 'Tshirt Factory India Left Model' | escape }}" 
+               class="hero-panel-img"
+               loading="eager" />
+        {%- else -%}
+          <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/f61756ad62844fe9a3b04599c12b6cf1.jpg?v=1792650841"
+               alt="Tshirt Factory India Fashion Model"
+               class="hero-panel-img"
+               loading="eager" />
+        {%- endif -%}
+      {%- if section.settings.left_link != blank -%}</a>{%- endif -%}
+    </div>
+
+    <!-- CENTER PANEL (EDITORIAL CONTENT & CALL TO ACTIONS) -->
+    <div class="hero-instiley-col hero-instiley-center" style="background: {{ section.settings.center_bg_color | default: '#fff1f2' }}; color: {{ section.settings.center_text_color | default: '#111111' }};">
+      <div class="hero-instiley-inner">
+        {%- if section.settings.eyebrow != blank -%}
+          <div class="hero-eyebrow">{{ section.settings.eyebrow }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h1 class="hero-heading">{{ section.settings.heading }}</h1>
+        {%- endif -%}
+
+        {%- if section.settings.body_text != blank -%}
+          <p class="hero-body">{{ section.settings.body_text }}</p>
+        {%- endif -%}
+
+        <div class="hero-btn-row">
+          {%- if section.settings.btn_1_text != blank -%}
+            <a href="{{ section.settings.btn_1_link | default: '/collections/women-clothes' }}" 
+               class="hero-btn hero-btn-1"
+               style="background: {{ section.settings.btn_bg_color | default: '#111111' }}; color: {{ section.settings.btn_text_color | default: '#ffffff' }};">
+              {{ section.settings.btn_1_text }}
+            </a>
+          {%- endif -%}
+          
+          {%- if section.settings.btn_2_text != blank -%}
+            <a href="{{ section.settings.btn_2_link | default: '/collections/mens-oversized-t-shirts' }}" 
+               class="hero-btn hero-btn-2"
+               style="background: {{ section.settings.btn_bg_color | default: '#111111' }}; color: {{ section.settings.btn_text_color | default: '#ffffff' }};">
+              {{ section.settings.btn_2_text }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL (PORTRAIT IMAGE) -->
+    <div class="hero-instiley-col hero-instiley-right">
+      {%- if section.settings.right_link != blank -%}<a href="{{ section.settings.right_link }}" class="hero-img-link">{%- endif -%}
+        {%- if section.settings.right_image != blank -%}
+          <img src="{{ section.settings.right_image | image_url: width: 1200 }}" 
+               alt="{{ section.settings.right_image.alt | default: 'Tshirt Factory India Right Model' | escape }}" 
+               class="hero-panel-img"
+               loading="eager" />
+        {%- else -%}
+          <img src="https://cdn.shopify.com/s/files/1/0269/9726/0336/files/b11c42327c0d48098e7655d5a9bcc40c.jpg?v=1792650841"
+               alt="Tshirt Factory India Fashion Model"
+               class="hero-panel-img"
+               loading="eager" />
+        {%- endif -%}
+      {%- if section.settings.right_link != blank -%}</a>{%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+<style>
+.hero-instiley-section {
+  width: 100%;
+  position: relative;
+}
+.hero-instiley-container {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  min-height: {{ section.settings.desktop_height | default: '640px' }};
+  width: 100%;
+}
+.hero-instiley-col {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+}
+.hero-img-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+}
+.hero-panel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-instiley-col:hover .hero-panel-img {
+  transform: scale(1.03);
+}
+.hero-instiley-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 36px;
+  text-align: center;
+}
+.hero-instiley-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.hero-instiley-center {
+  border-left: 1px solid #f6d4d4;
+  border-right: 1px solid #f6d4d4;
+}
+.hero-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: #a15b62 !important;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.hero-body {
+  color: #4b443f !important;
+  opacity: 0.95;
+}
+.hero-btn {
+  border-radius: 4px;
+}
+.hero-btn:hover {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #e8b9b2 !important;
+  transform: translateY(-2px);
+  box-shadow: none !important;
+}
+.hero-heading {
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin: 0;
+  color: inherit;
+}
+.hero-body {
+  font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+  line-height: 1.6;
+  opacity: 0.88;
+  margin: 0;
+  max-width: 420px;
+}
+.hero-btn-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+  width: 100%;
+}
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  transition: all 0.25s ease;
+  min-width: 140px;
+}
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: none;
+  filter: brightness(0.96);
+}
+
+@media (max-width: 900px) {
+  .hero-instiley-container {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .hero-instiley-left,
+  .hero-instiley-right {
+    height: 420px;
+  }
+  .hero-instiley-center {
+    padding: 56px 20px;
+    order: -1;
+  }
+  .hero-btn-row {
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero-btn {
+    width: 100%;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Hero 3-Panel Editorial",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Center Content Panel"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Subtitle",
+      "default": "Set Your Style"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "INSTILEY"
+    },
+    {
+      "type": "textarea",
+      "id": "body_text",
+      "label": "Description Text",
+      "default": "Neque porro quisquam est qui dolorem ipsum quia dolor sit amet consectetur adipisci velit sed quia non numquam eius modi tempora incidunto."
+    },
+    {
+      "type": "color",
+      "id": "center_bg_color",
+      "label": "Center Background Color",
+      "default": "#181818"
+    },
+    {
+      "type": "color",
+      "id": "center_text_color",
+      "label": "Center Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Button 1"
+    },
+    {
+      "type": "text",
+      "id": "btn_1_text",
+      "label": "Button 1 Label",
+      "default": "SHOP WOMEN"
+    },
+    {
+      "type": "url",
+      "id": "btn_1_link",
+      "label": "Button 1 Link"
+    },
+    {
+      "type": "header",
+      "content": "Button 2"
+    },
+    {
+      "type": "text",
+      "id": "btn_2_text",
+      "label": "Button 2 Label",
+      "default": "SHOP MEN"
+    },
+    {
+      "type": "url",
+      "id": "btn_2_link",
+      "label": "Button 2 Link"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "Buttons Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "Buttons Text Color",
+      "default": "#181818"
+    },
+    {
+      "type": "header",
+      "content": "Left Panel Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Image"
+    },
+    {
+      "type": "url",
+      "id": "left_link",
+      "label": "Left Image Link"
+    },
+    {
+      "type": "header",
+      "content": "Right Panel Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right Image"
+    },
+    {
+      "type": "url",
+      "id": "right_link",
+      "label": "Right Image Link"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "desktop_height",
+      "label": "Desktop Height",
+      "options": [
+        { "value": "550px", "label": "Compact (550px)" },
+        { "value": "640px", "label": "Medium (640px)" },
+        { "value": "720px", "label": "Tall (720px)" },
+        { "value": "80vh", "label": "Screen Relative (80vh)" }
+      ],
+      "default": "640px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero 3-Panel Editorial"
+    }
+  ]
+}
+{% endschema %}

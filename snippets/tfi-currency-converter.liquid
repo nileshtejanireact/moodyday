@@ -1,0 +1,329 @@
+{%- comment -%}
+  ========================================================
+  TSHIRT FACTORY INDIA — 100% AUTOMATIC 0MS GEO-CURRENCY CONVERTER
+  - Pure 100% automatic detection based on real visitor country (zero manual UI)
+  - Synchronous 0ms timezone & localStorage pre-detection (ZERO FOUC)
+  - Native Shopify /browsing_context_suggestions.json IP Edge validation
+  - Converts ALL prices: PDP, Collection Grids, Carousels, Cart Drawer
+  - Converts ALL Sistaco Save Badges: "Save ₹900" -> "Save $11"
+  - Dynamic Hero Banner swap: Automatic INR banners ⇄ USD banners
+  - Immunity to double-conversion, $0.00 collapse, or Windows emoji glitches
+  ========================================================
+{%- endcomment -%}
+
+<script id="tfi-auto-currency-engine">
+(function() {
+  'use strict';
+
+  // Base live conversion rate (1 USD ~ 86.20 INR)
+  var USD_RATE = 0.0116;
+
+  // Initialize with instant head decision if available, or synchronous fallback
+  var isIndia = (typeof window.tfiInstantDomestic !== 'undefined') ? window.tfiInstantDomestic : true;
+  var currentCountry = window.tfiInstantCountry || 'IN';
+
+  if (typeof window.tfiInstantDomestic === 'undefined') {
+    try {
+      var cached = localStorage.getItem('tfi_geo_country');
+      var tz = '';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
+      var offset = new Date().getTimezoneOffset(); // -330 for IST
+      if (cached) {
+        currentCountry = cached.toUpperCase();
+        isIndia = (currentCountry === 'IN');
+      } else if (tz) {
+        var isTzIn = (tz.indexOf('Calcutta') > -1 || tz.indexOf('Kolkata') > -1);
+        if (!isTzIn && offset !== -330) {
+          isIndia = false;
+          if (tz.indexOf('America/') === 0 || tz.indexOf('US/') === 0) currentCountry = 'US';
+          else if (tz.indexOf('Katmandu') > -1 || tz.indexOf('Kathmandu') > -1) currentCountry = 'NP';
+          else if (tz.indexOf('Dubai') > -1 || tz.indexOf('Muscat') > -1 || tz.indexOf('Riyadh') > -1) currentCountry = 'AE';
+          else if (tz.indexOf('London') > -1 || tz.indexOf('Europe/') === 0) currentCountry = 'GB';
+          else currentCountry = 'INTL';
+        }
+      }
+    } catch(e) {}
+  }
+
+  function formatPrice(inrAmount) {
+    if (isIndia) {
+      return '₹' + Math.round(inrAmount).toLocaleString('en-IN');
+    } else {
+      var usd = inrAmount * USD_RATE;
+      var formatted = usd < 10 ? usd.toFixed(2) : Math.round(usd);
+      return '$' + formatted + ' USD';
+    }
+  }
+
+  function applyCountryState(isDomestic, countryCode) {
+    isIndia = isDomestic;
+    currentCountry = countryCode || (isDomestic ? 'IN' : 'US');
+
+    var docEl = document.documentElement;
+    if (isDomestic) {
+      docEl.classList.add('tfi-geo-in');
+      docEl.classList.remove('tfi-geo-intl', 'tfi-geo-us', 'tfi-geo-ae', 'tfi-geo-uk', 'tfi-geo-global');
+    } else {
+      docEl.classList.add('tfi-geo-intl');
+      docEl.classList.remove('tfi-geo-in');
+      if (currentCountry === 'US') docEl.classList.add('tfi-geo-us');
+      else if (currentCountry === 'AE' || currentCountry === 'GCC') docEl.classList.add('tfi-geo-ae');
+      else if (currentCountry === 'GB' || currentCountry === 'UK') docEl.classList.add('tfi-geo-uk');
+      else docEl.classList.add('tfi-geo-global');
+    }
+
+    // Dynamic Domestic vs Global trust grid on PDP
+    var domTrust = document.querySelector('.tfi-domestic-trust');
+    var globalTrust = document.querySelector('.tfi-global-trust');
+    var globalCallout = document.getElementById('pdpGlobalCallout');
+    if (domTrust) domTrust.style.setProperty('display', isDomestic ? 'contents' : 'none', 'important');
+    if (globalTrust) globalTrust.style.setProperty('display', isDomestic ? 'none' : 'contents', 'important');
+    if (globalCallout) globalCallout.style.setProperty('display', isDomestic ? 'none' : 'block', 'important');
+
+    var gstItem = document.querySelector('.pdp-gst-trust-item');
+    var intlItem = document.querySelector('.pdp-intl-trust-item');
+    if (gstItem) gstItem.style.setProperty('display', isDomestic ? 'flex' : 'none', 'important');
+    if (intlItem) intlItem.style.setProperty('display', isDomestic ? 'none' : 'flex', 'important');
+
+    // Dynamic Cart Drawer trust strip
+    var cartDomTrust = document.querySelector('.tfi-cart-domestic-trust');
+    var cartGlobalTrust = document.querySelector('.tfi-cart-global-trust');
+    if (cartDomTrust) cartDomTrust.style.setProperty('display', isDomestic ? 'flex' : 'none', 'important');
+    if (cartGlobalTrust) cartGlobalTrust.style.setProperty('display', isDomestic ? 'none' : 'flex', 'important');
+
+    // Swap Hero Slider Banners automatically between INR and USD
+    document.querySelectorAll('.hero-slide img[data-src-usd]').forEach(function(img) {
+      var targetSrc = isDomestic ? img.getAttribute('data-src-in') : img.getAttribute('data-src-usd');
+      if (targetSrc && img.getAttribute('src') !== targetSrc) {
+        img.setAttribute('src', targetSrc);
+      }
+    });
+
+    convertPagePrices();
+    updateCartNotice();
+  }
+
+  function convertPagePrices() {
+    // 1. ALL elements with explicit data-inr-price (PDP, Collection Cards, Carousel Cards)
+    var inrEls = document.querySelectorAll('[data-inr-price]');
+    inrEls.forEach(function(el) {
+      if (el.id === 'drawerSubtotalDisplay') return; // Handled separately
+      var val = parseFloat(el.getAttribute('data-inr-price'));
+      if (!isNaN(val) && val > 0) {
+        el.textContent = formatPrice(val);
+      }
+    });
+
+    // 2. Sistaco-style Save Badges (.badge-save-amount and [data-inr-save])
+    var saveBadges = document.querySelectorAll('.badge-save-amount, [data-inr-save]');
+    saveBadges.forEach(function(el) {
+      var rawAttr = el.getAttribute('data-inr-save');
+      var inr = rawAttr ? parseFloat(rawAttr) : parseFloat(el.textContent.replace(/[^0-9.]/g, ''));
+      if (!isNaN(inr) && inr > 0) {
+        if (!rawAttr) el.setAttribute('data-inr-save', inr);
+        if (isIndia) {
+          el.textContent = '₹' + Math.round(inr).toLocaleString('en-IN');
+        } else {
+          var usdSave = Math.max(1, Math.round(inr * USD_RATE));
+          el.textContent = '$' + usdSave;
+        }
+      }
+    });
+
+    // 3. Pre-Checkout Deals Modal in cart drawer
+    document.querySelectorAll('.pcu-discount-badge').forEach(function(el) {
+      var txt = el.textContent || '';
+      var saveMatch = txt.match(/Save\s*₹?([0-9,]+)/i);
+      if (saveMatch && saveMatch[1]) {
+        var inr = parseFloat(saveMatch[1].replace(/,/g, ''));
+        if (!isNaN(inr)) {
+          if (!el.hasAttribute('data-inr-save')) el.setAttribute('data-inr-save', inr);
+          var pctMatch = txt.match(/([0-9]+)%\s*off/i);
+          var pct = pctMatch ? pctMatch[1] : '';
+          if (isIndia) {
+            el.textContent = '★ ' + (pct ? pct + '% off – ' : '') + 'Save ₹' + Math.round(inr).toLocaleString('en-IN');
+          } else {
+            var usd = Math.max(1, Math.round(inr * USD_RATE));
+            el.textContent = '★ ' + (pct ? pct + '% off – ' : '') + 'Save $' + usd;
+          }
+        }
+      }
+    });
+
+    // 4. Specific PDP price IDs (failsafe)
+    var pdpBase = document.getElementById('displayBasePrice');
+    if (pdpBase) {
+      var bInr = parseFloat(pdpBase.getAttribute('data-inr-price'));
+      if (!isNaN(bInr) && bInr > 0) pdpBase.textContent = formatPrice(bInr);
+    }
+    var pdpDisc = document.getElementById('tfiDiscountedPrice');
+    if (pdpDisc) {
+      var dInr = parseFloat(pdpDisc.getAttribute('data-inr-price'));
+      if (!isNaN(dInr) && dInr > 0) pdpDisc.textContent = formatPrice(dInr);
+    }
+    var pdpComp = document.getElementById('displayComparePrice');
+    if (pdpComp) {
+      var cInr = parseFloat(pdpComp.getAttribute('data-inr-price'));
+      if (!isNaN(cInr) && cInr > 0) pdpComp.textContent = formatPrice(cInr);
+    }
+
+    // 5. Fallback for any un-tagged price elements (STRICTLY GUARDED: NEVER PARSE IF USD, NEVER PARSE IF < 50)
+    var untagged = document.querySelectorAll('.price, .compare-price, .card-compare-price, s.compare-price, del.card-compare-price, .pdp-compare-price');
+    untagged.forEach(function(el) {
+      if (el.hasAttribute('data-inr-price')) return; // Already handled
+      if (el.id === 'displayBasePrice' || el.id === 'displayComparePrice' || el.id === 'drawerSubtotalDisplay') return;
+
+      var rawTxt = (el.textContent || '').trim();
+      if (rawTxt.indexOf('$') > -1 || rawTxt.indexOf('USD') > -1) return;
+
+      var numTxt = rawTxt.replace(/,/g, '').replace(/[^0-9.]/g, '');
+      var parsed = parseFloat(numTxt);
+      if (!isNaN(parsed) && parsed >= 50 && parsed <= 100000) {
+        el.setAttribute('data-inr-price', parsed);
+        el.textContent = formatPrice(parsed);
+      }
+    });
+
+    // 6. Cart Drawer Subtotal Display (IMMUNE TO DOUBLE-CONVERSION)
+    var cartSubtotal = document.getElementById('drawerSubtotalDisplay');
+    if (cartSubtotal) {
+      var subInr = parseFloat(cartSubtotal.getAttribute('data-inr-price'));
+      if (!isNaN(subInr) && subInr > 0) {
+        cartSubtotal.textContent = formatPrice(subInr);
+      }
+    }
+  }
+
+  function updateCartNotice() {
+    var existingNotice = document.getElementById('tfi-currency-cart-notice');
+    var cartBody = document.querySelector('.tfi-cart-body') || document.getElementById('tfiCartDrawer');
+    if (!cartBody) return;
+
+    if (!isIndia) {
+      if (!existingNotice) {
+        var notice = document.createElement('div');
+        notice.id = 'tfi-currency-cart-notice';
+        notice.style.cssText = 'background: rgba(255, 85, 0, 0.1); border: 1px solid rgba(255, 85, 0, 0.3); border-radius: 6px; padding: 10px 14px; margin: 12px 16px; font-size: 0.8rem; color: #ffb703; display: flex; align-items: center; gap: 8px;';
+        notice.innerHTML = '<span>🌍</span><span>Prices shown in <strong>USD ($)</strong>. Orders processed at live bank rates with insured international air delivery.</span>';
+        var insertTarget = document.querySelector('.tfi-cart-items-wrap') || cartBody.firstChild;
+        cartBody.insertBefore(notice, insertTarget);
+      } else {
+        existingNotice.style.display = 'flex';
+      }
+    } else if (existingNotice) {
+      existingNotice.style.display = 'none';
+    }
+  }
+
+  // FIRST-PARTY NATIVE SHOPIFY GEO-IP DETECTION (100% AUTOMATIC)
+  function detectGeoLocation() {
+    // 1. URL testing override (?country=US or ?country=IN)
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var q = (params.get('country') || params.get('geo') || '').toUpperCase();
+      if (q === 'US' || q === 'USA' || q === 'UK' || q === 'GB' || q === 'AE' || q === 'NP' || q === 'INTL' || params.get('intl') === '1') {
+        applyCountryState(false, q);
+        return;
+      }
+      if (q === 'IN' || q === 'INDIA') {
+        applyCountryState(true, 'IN');
+        return;
+      }
+    } catch(e) {}
+
+    // Check localStorage cache if previously detected
+    try {
+      var cached = localStorage.getItem('tfi_geo_country');
+      if (cached) {
+        var c = cached.toUpperCase();
+        applyCountryState(c === 'IN', c);
+        return;
+      }
+    } catch(e) {}
+
+    // 2. Native Shopify browsing context suggestions (Real IP Geo Edge CDN)
+    fetch('/browsing_context_suggestions.json')
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data && data.detected_values && data.detected_values.country && data.detected_values.country.handle) {
+          var cHandle = data.detected_values.country.handle.toUpperCase();
+          var detectedIndia = (cHandle === 'IN');
+          try {
+            localStorage.setItem('tfi_geo_country', cHandle);
+          } catch(e) {}
+          applyCountryState(detectedIndia, cHandle);
+        } else {
+          fallbackThirdPartyGeo();
+        }
+      })
+      .catch(function() {
+        fallbackThirdPartyGeo();
+      });
+  }
+
+  function fallbackThirdPartyGeo() {
+    fetch('https://api.country.is/')
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data && data.country) {
+          var c = data.country.toUpperCase();
+          try { localStorage.setItem('tfi_geo_country', c); } catch(e) {}
+          applyCountryState(c === 'IN', c);
+        }
+      })
+      .catch(function() {
+        // Last resort: timezone
+        try {
+          var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          var isTzIndia = (tz.indexOf('Calcutta') > -1 || tz.indexOf('Kolkata') > -1);
+          applyCountryState(isTzIndia, isTzIndia ? 'IN' : 'US');
+        } catch(e) {}
+      });
+  }
+
+  function init() {
+    // Instant 0ms apply from synchronous state
+    applyCountryState(isIndia, currentCountry);
+    detectGeoLocation();
+
+    // Guarded debounced observer
+    var isUpdating = false;
+    var observer = new MutationObserver(function() {
+      if (isUpdating) return;
+      isUpdating = true;
+      requestAnimationFrame(function() {
+        convertPagePrices();
+        isUpdating = false;
+      });
+    });
+
+    if (document.body) {
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  // Programmatic setter if needed
+  window.tfiAutoSetCountry = function(countryCode) {
+    var c = (countryCode || 'IN').toUpperCase();
+    var isDom = (c === 'IN');
+    try { localStorage.setItem('tfi_geo_country', c); } catch(e) {}
+    applyCountryState(isDom, c);
+  };
+
+  // Run immediately if DOM already has content, or on DOMContentLoaded
+  if (document.readyState === 'interactive' || document.readyState === 'complete') {
+    init();
+  } else {
+    document.addEventListener('DOMContentLoaded', init);
+  }
+
+  window.tfiIsIndia = function() {
+    return isIndia;
+  };
+
+  window.tfiFormatMoney = function(inr) {
+    return formatPrice(inr);
+  };
+
+})();
+</script>

@@ -1,8 +1,0 @@
-{%- liquid
-  assign hide_product = false
-  if product.handle == 'exclusive-trio' or product.metafields.inventory.ShappifyHidden or product.tags contains 'not-for-sale' or product.tags contains 'special-day-offer' or product.tags contains 'hidesearch'
-    assign hide_product = true
-  endif
-
-  echo hide_product
--%}

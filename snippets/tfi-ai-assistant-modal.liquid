@@ -1,0 +1,141 @@
+
+<!-- ========================================================
+     TSHIRT FACTORY INDIA — AI FACTORY STYLIST & THINKING ADVISOR
+     AI-Powered Instant Bulk Estimator & Fabric Recommender
+     ======================================================== -->
+<div id="aiAdvisorBackdrop" class="ai-advisor-backdrop" onclick="window.closeAiAdvisorModal()"></div>
+
+<div id="aiAdvisorModal" class="ai-advisor-modal" role="dialog" aria-modal="true" aria-label="AI Factory Stylist & Thinking Advisor">
+  
+  <!-- MODAL HEADER -->
+  <div class="ai-modal-header">
+    <div class="ai-header-left">
+      <div class="ai-pulse-dot"></div>
+      <div>
+        <h3 class="ai-title">🤖 AI Factory Advisor & Stylist</h3>
+        <span class="ai-subtitle">Powered by Surat Textile Intelligence • Live 24/7</span>
+      </div>
+    </div>
+    <button type="button" class="ai-close-btn" onclick="window.closeAiAdvisorModal()" aria-label="Close">✕</button>
+  </div>
+
+  <!-- MODAL BODY -->
+  <div class="ai-modal-body">
+    
+    <!-- STEP 1: INTERACTIVE QUESTIONNAIRE -->
+    <div id="aiStepQuestionnaire">
+      <p class="ai-prompt-text">What are you looking to manufacture or customize today?</p>
+
+      <!-- USE CASE OPTIONS -->
+      <div class="ai-option-grid">
+        <button type="button" class="ai-opt-btn active" data-type="D2C Brand" onclick="selectAiOption(this, 'type')">
+          <span class="ai-opt-icon">🚀</span>
+          <b>D2C Clothing Brand</b>
+          <small>Heavyweight Streetwear, Puff Print, Labels</small>
+        </button>
+
+        <button type="button" class="ai-opt-btn" data-type="Corporate Uniforms" onclick="selectAiOption(this, 'type')">
+          <span class="ai-opt-icon">👔</span>
+          <b>Corporate & Startup</b>
+          <small>Embroidered Polos, Office Merch</small>
+        </button>
+
+        <button type="button" class="ai-opt-btn" data-type="Festive / Ethnic" onclick="selectAiOption(this, 'type')">
+          <span class="ai-opt-icon">🪔</span>
+          <b>Festive & Ethnic</b>
+          <small>Jacquard Silk Kurtas, Mandal Tees</small>
+        </button>
+
+        <button type="button" class="ai-opt-btn" data-type="Gym & Activewear" onclick="selectAiOption(this, 'type')">
+          <span class="ai-opt-icon">🏋️</span>
+          <b>Gym & Activewear</b>
+          <small>Moisture-Wicking Raglan, Dry-Fit</small>
+        </button>
+      </div>
+
+      <!-- QUANTITY SELECTOR -->
+      <div class="ai-input-row">
+        <label for="aiQtyInput">
+          <span>📦 Estimated Quantity (MOQ from 10 pcs):</span>
+        </label>
+        <div class="ai-qty-picker">
+          <button type="button" onclick="adjustAiQty(-10)">-10</button>
+          <input type="number" id="aiQtyInput" value="25" min="10" max="10000" step="5" />
+          <button type="button" onclick="adjustAiQty(10)">+10</button>
+        </div>
+      </div>
+
+      <!-- RUN AI THINKING BUTTON -->
+      <button type="button" id="btnRunAiAdvisor" class="ai-run-btn" onclick="window.runAiAdvisorThinking()">
+        ✨ Run AI Analysis & Generate Recommendation →
+      </button>
+    </div>
+
+    <!-- STEP 2: AI THINKING STATE (ANIMATED NEURAL THINKING MODAL) -->
+    <div id="aiStepThinking" style="display:none;" class="ai-thinking-state">
+      <div class="ai-neural-spinner">
+        <div class="ai-ring ring-1"></div>
+        <div class="ai-ring ring-2"></div>
+        <div class="ai-ring ring-3"></div>
+        <span class="ai-brain-icon">🧠</span>
+      </div>
+      <h4 class="ai-thinking-title" id="aiThinkingStatus">AI is analyzing Surat yarn inventory...</h4>
+      <p class="ai-thinking-sub" id="aiThinkingDetail">Calculating optimal GSM weight, shrinkage-control wash, and Tajima stitch count...</p>
+      
+      <div class="ai-progress-bar">
+        <div class="ai-progress-fill" id="aiProgressFill"></div>
+      </div>
+    </div>
+
+    <!-- STEP 3: AI RECOMMENDATION & QUOTATION RESULT -->
+    <div id="aiStepResult" style="display:none;" class="ai-result-state">
+      <div class="ai-result-badge">🎯 OPTIMAL FACTORY SPECIFICATION</div>
+      
+      <h4 class="ai-result-heading" id="aiResultTitle">240 GSM Super Combed Bio-Washed Heavy Cotton</h4>
+
+      <div class="ai-specs-grid">
+        <div class="ai-spec-card">
+          <span class="ai-sc-lbl">Recommended Fabric</span>
+          <b id="aiSpecFabric">100% Super Combed 240 GSM</b>
+        </div>
+        <div class="ai-spec-card">
+          <span class="ai-sc-lbl">Recommended Craft</span>
+          <b id="aiSpecCraft">Tajima 3D Gold Embroidery / High-Density DTF</b>
+        </div>
+        <div class="ai-spec-card">
+          <span class="ai-sc-lbl">Estimated Factory Price</span>
+          <b id="aiSpecPrice" class="ai-highlight-price">₹280 - ₹340 / Pc</b>
+        </div>
+        <div class="ai-spec-card">
+          <span class="ai-sc-lbl">Estimated Turnaround</span>
+          <b id="aiSpecTime">3 to 4 Days Dispatch</b>
+        </div>
+      </div>
+
+      <!-- AI EXCLUSIVE PERKS -->
+      <div class="ai-result-perks">
+        <span>�� Free 1:1 3D Proof Included</span>
+        <span>🏷️ Free Custom Neck Tags</span>
+        <span>📦 Doorstep Express Delivery</span>
+      </div>
+
+      <!-- DIRECT WHATSAPP ACTION -->
+      <button type="button" class="ai-whatsapp-btn" onclick="window.sendAiQuoteToWhatsApp()">
+        💬 Send AI Specification to Factory WhatsApp (+91 832 061 0394) →
+      </button>
+
+      <button type="button" class="ai-restart-btn" onclick="window.resetAiAdvisor()">
+        ↺ Calculate Another Requirement
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- FLOATING AI THINKING ADVISOR TRIGGER LAUNCHER -->
+
+  <div class="ai-fl-text">
+    <span class="ai-fl-tag">AI STYLIST</span>
+    <b>Instant Quote & Spec</b>
+  </div>
+</div>

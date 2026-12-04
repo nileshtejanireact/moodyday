@@ -1,179 +1,528 @@
-{{- 'main-page.css' | asset_url | stylesheet_tag -}}
+<section class="wrap page-container tfi-dark-page-wrap" style="padding: 40px 0 90px;">
+  <nav class="tfi-page-breadcrumbs" aria-label="Breadcrumbs">
+    <a href="/">Home</a>
+    <span>/</span>
+    <span>{{ page.title }}</span>
+  </nav>
 
-<div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="main-page">
-    <div class="container {{ section.settings.section_width }}">
-      {%- if section.settings.breadcrumbs -%}
-        <div class="main-page__breadcrumbs">
-          {%- render 'breadcrumbs', alignment: 'center' -%}
+  <header class="page-header" style="border-bottom: 1px solid #f6d4d4; padding-bottom: 20px; margin-bottom: 30px;">
+    <h1 style="font-family:var(--sans);font-size:2.4rem;font-weight:800;color:#111111;letter-spacing:-0.02em;">{{ page.title }}</h1>
+  </header>
+
+  <style>
+
+/* ========================================================
+   MASTER DARK LUXURY OVERRIDES FOR ALL SHOPIFY PAGES & RICH TEXT
+   Fixes .intl-fears, .tcard, .factory-address, .problem-bar, .value-card, .founder-box
+   ======================================================== */
+.tfi-dark-page-wrap,
+.page-container,
+.page-content,
+.rte,
+.about-wrap {
+  background-color: transparent !important;
+  color: #4b443f !important;
+}
+
+/* HEADINGS */
+.page-content h1, .rte h1, .about-wrap h1,
+.page-content h2, .rte h2, .about-wrap h2,
+.page-content h3, .rte h3, .about-wrap h3,
+.page-content h4, .rte h4, .about-wrap h4 {
+  color: #111111 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* 1. INTL FEARS / FIRST TIME ORDERING CARD (Image 1) */
+.intl-fears {
+  background: #fff1f2 !important;
+  background-color: #fff1f2 !important;
+  border: 1px solid #e8b9b2 !important;
+  border-radius: 14px !important;
+  padding: 24px 28px !important;
+  margin: 32px 0 !important;
+  box-shadow: none !important;
+}
+.intl-fears h3 {
+  color: #e11d48 !important;
+  font-size: 1.2rem !important;
+  font-weight: 800 !important;
+  margin-top: 0 !important;
+  margin-bottom: 16px !important;
+}
+.intl-fears ul {
+  margin: 0 !important;
+  padding-left: 20px !important;
+  list-style: none !important;
+}
+.intl-fears li {
+  color: #4b443f !important;
+  font-size: 0.96rem !important;
+  line-height: 1.7 !important;
+  margin-bottom: 10px !important;
+}
+.intl-fears strong, .intl-fears b {
+  color: #111111 !important;
+  font-weight: 700 !important;
+}
+
+/* 2. TESTIMONIALS / REVIEW CARDS (Image 2) */
+.testimonials {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  gap: 18px !important;
+  margin: 32px 0 !important;
+}
+.tcard {
+  background: #fff1f2 !important;
+  background-color: #fff1f2 !important;
+  border: 1px solid #f6d4d4 !important;
+  border-radius: 14px !important;
+  padding: 22px !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.tcard:hover {
+  border-color: #e8b9b2 !important;
+  background: #fff1f2 !important;
+  transform: translateY(-3px) !important;
+  box-shadow: none !important;
+}
+.tcard .stars {
+  color: #ffb813 !important;
+  font-size: 1.15rem !important;
+  margin-bottom: 10px !important;
+  letter-spacing: 2px !important;
+}
+.tcard .tquote {
+  color: #4b443f !important;
+  font-size: 0.94rem !important;
+  line-height: 1.65 !important;
+  font-style: italic !important;
+  margin: 0 0 14px 0 !important;
+  flex: 1 !important;
+}
+.tcard .tname {
+  color: #111111 !important;
+  font-weight: 800 !important;
+  font-size: 0.95rem !important;
+  margin-top: 8px !important;
+}
+.tcard .tcountry {
+  color: #7c736c !important;
+  font-size: 0.82rem !important;
+  margin-top: 2px !important;
+}
+
+/* 3. FACTORY ADDRESS BOX (Image 3) */
+.factory-address {
+  background: #fff1f2 !important;
+  background-color: #fff1f2 !important;
+  border: 1px solid rgba(255, 107, 53, 0.4) !important;
+  border-radius: 12px !important;
+  padding: 18px 24px !important;
+  margin: 28px 0 !important;
+  font-size: 0.98rem !important;
+  line-height: 1.6 !important;
+  color: #4b443f !important;
+  box-shadow: none !important;
+}
+.factory-address strong {
+  color: #e11d48 !important;
+  font-weight: 800 !important;
+}
+
+/* 4. TRUST BADGES ROW */
+.trust-badges {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin: 24px 0 32px !important;
+  justify-content: center !important;
+}
+.badge {
+  background: #fdeae2 !important;
+  color: #111111 !important;
+  border: 1px solid #f6d4d4 !important;
+  border-radius: 24px !important;
+  padding: 8px 18px !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.2px !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+/* 5. PROBLEM BAR */
+.problem-bar {
+  background: rgba(255, 71, 87, 0.1) !important;
+  border: 1px solid rgba(255, 71, 87, 0.3) !important;
+  border-left: 4px solid #FF4757 !important;
+  padding: 16px 20px !important;
+  border-radius: 8px !important;
+  margin-bottom: 28px !important;
+  font-size: 1.05rem !important;
+  color: #111111 !important;
+}
+
+/* 6. HERO CTA & TWO-COL */
+.hero-cta {
+  display: flex !important;
+  align-items: center !important;
+  gap: 30px !important;
+  margin-bottom: 36px !important;
+  flex-wrap: wrap !important;
+}
+.hero-cta img, .two-col img {
+  border-radius: 14px !important;
+  border: 1px solid #f6d4d4 !important;
+  box-shadow: none !important;
+}
+.hero-cta-text h1, .two-col-text h2 {
+  color: #111111 !important;
+  font-size: 1.7rem !important;
+  line-height: 1.3 !important;
+  font-weight: 800 !important;
+}
+.hero-cta-text p, .two-col-text p, .two-col-text li {
+  color: #4b443f !important;
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+}
+.two-col-text strong {
+  color: #111111 !important;
+}
+.cta-primary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #15803d !important;
+  color: #FFFFFF !important;
+  padding: 14px 32px !important;
+  border-radius: 8px !important;
+  text-decoration: none !important;
+  font-weight: 800 !important;
+  margin-top: 14px !important;
+  font-size: 1.05rem !important;
+  box-shadow: none !important;
+  transition: transform 0.2s ease, background 0.2s ease !important;
+}
+.cta-primary:hover {
+  background: #166534 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+}
+
+/* 7. VALUES GRID & VALUE CARDS */
+.values-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  gap: 18px !important;
+  margin: 28px 0 !important;
+}
+.value-card {
+  background: #fff1f2 !important;
+  background-color: #fff1f2 !important;
+  border: 1px solid #f6d4d4 !important;
+  border-radius: 14px !important;
+  padding: 22px !important;
+  box-shadow: none !important;
+  transition: transform 0.2s ease, border-color 0.2s ease !important;
+}
+.value-card:hover {
+  border-color: #e8b9b2 !important;
+  background: #fff1f2 !important;
+  transform: translateY(-2px) !important;
+}
+.value-card h3 {
+  color: #111111 !important;
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+.value-card p {
+  color: #4b443f !important;
+  font-size: 0.94rem !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+}
+
+/* 8. FOUNDER BOX */
+.founder-box {
+  display: flex !important;
+  align-items: center !important;
+  gap: 26px !important;
+  background: #fff1f2 !important;
+  background-color: #fff1f2 !important;
+  border: 1px solid #f6d4d4 !important;
+  border-radius: 16px !important;
+  padding: 26px !important;
+  margin: 36px 0 !important;
+  box-shadow: none !important;
+  flex-wrap: wrap !important;
+}
+.founder-photo {
+  width: 110px !important;
+  height: 110px !important;
+  min-width: 110px !important;
+  min-height: 110px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 3px solid #e8b9b2 !important;
+  box-shadow: none !important;
+  background: #fdeae2 !important;
+}
+.founder-text {
+  flex: 1 !important;
+}
+.founder-text h3 {
+  color: #111111 !important;
+  font-size: 1.25rem !important;
+  font-weight: 800 !important;
+  margin-top: 0 !important;
+  margin-bottom: 10px !important;
+}
+.founder-text p {
+  color: #4b443f !important;
+  font-size: 0.96rem !important;
+  line-height: 1.7 !important;
+  margin: 0 0 10px !important;
+}
+.founder-text strong {
+  color: #e11d48 !important;
+  font-weight: 700 !important;
+}
+
+/* 9. CTA BOX */
+.cta-box {
+  background: linear-gradient(135deg, #fff1f2, #fff1f2) !important;
+  border: 1px solid #e8b9b2 !important;
+  border-radius: 16px !important;
+  padding: 36px 24px !important;
+  margin: 36px 0 !important;
+  text-align: center !important;
+  box-shadow: none !important;
+}
+.cta-box h2 {
+  color: #111111 !important;
+  font-size: 1.75rem !important;
+  font-weight: 800 !important;
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+}
+.cta-box p {
+  color: #4b443f !important;
+  font-size: 1.05rem !important;
+  margin-bottom: 20px !important;
+}
+.cta-links {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  justify-content: center !important;
+  margin-top: 16px !important;
+}
+.cta-links a {
+  padding: 12px 24px !important;
+  border-radius: 8px !important;
+  text-decoration: none !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  transition: transform 0.2s ease, opacity 0.2s ease !important;
+}
+.cta-links a:hover {
+  transform: translateY(-2px) !important;
+  opacity: 0.92 !important;
+}
+.cta-links a:nth-child(1) {
+  background: #15803d !important;
+  color: #FFFFFF !important;
+}
+.cta-links a:nth-child(2) {
+  background: #111111 !important;
+  color: #ffffff !important;
+}
+.cta-links a:nth-child(3) {
+  background: #fdeae2 !important;
+  color: #111111 !important;
+  border: 1px solid #f6d4d4 !important;
+}
+
+/* 10. VIDEO SECTION */
+.video-section {
+  margin: 36px 0 !important;
+  text-align: center !important;
+}
+.video-section h2 {
+  color: #111111 !important;
+  font-size: 1.6rem !important;
+  font-weight: 800 !important;
+}
+.video-section p {
+  color: #7c736c !important;
+  margin-top: 12px !important;
+  font-size: 0.95rem !important;
+}
+.video-row {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  gap: 16px !important;
+  margin: 28px 0 !important;
+}
+.video-row video {
+  width: 100% !important;
+  border-radius: 12px !important;
+  border: 1px solid #f6d4d4 !important;
+  background: #000000 !important;
+  box-shadow: none !important;
+}
+
+/* 11. GENERAL RICH TEXT ELEMENTS */
+.page-content p, .rte p {
+  color: #4b443f !important;
+  line-height: 1.75 !important;
+}
+.page-content strong, .rte strong, .page-content b, .rte b {
+  color: #111111 !important;
+}
+.page-content ul, .rte ul {
+  padding-left: 20px !important;
+  margin: 16px 0 !important;
+}
+.page-content li, .rte li {
+  color: #4b443f !important;
+  margin-bottom: 8px !important;
+  line-height: 1.7 !important;
+}
+.page-content li strong, .rte li strong {
+  color: #111111 !important;
+}
+
+  </style>
+
+{% capture dual_founders %}
+<!-- DUAL CO-FOUNDERS LEADERSHIP (MAULIK KIKANI & ALPESH TEJANI) -->
+<div class="tfi-about-dual-founders" style="margin: 48px 0 56px;">
+  <div style="text-align: center; margin-bottom: 32px;">
+    <span style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #e11d48; display: block; margin-bottom: 8px;">CO-FOUNDERS &amp; TEXTILE CRAFTSMANSHIP &bull; SURAT, INDIA</span>
+    <h2 style="color: #111111; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin: 0 0 12px; line-height: 1.25;">Behind Every Thread: Two Craftsmen, One Mill, <span style="background: linear-gradient(135deg, #ffd54f 0%, #111111 50%, #111111 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Zero Middlemen.</span></h2>
+    <p style="color: #7c736c; font-size: 1rem; max-width: 740px; margin: 0 auto; line-height: 1.65;">At T-Shirt Factory India, our co-founders lead daily operations directly on the factory floor and in our client showrooms. When you partner with us, you work directly with true textile manufacturers.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+    
+    <!-- MAULIK KIKANI -->
+    <div class="founder-card-item" style="background: #fff1f2; border: 1px solid #e8b9b2; border-radius: 16px; padding: 28px 24px; box-shadow: none; display: flex; flex-direction: column; gap: 18px;">
+      <div style="display: flex; align-items: center; gap: 18px;">
+        <img src="{{ 'tfi-founder-maulik.jpg' | asset_url }}" alt="Maulik Kikani — Co-Founder &amp; Head of Manufacturing Unit" style="width: 100px; height: 100px; min-width: 100px; border-radius: 50%; object-fit: cover; object-position: center 15%; border: 3px solid #e8b9b2; box-shadow: none;">
+        <div>
+          <h3 style="color: #111111; font-size: 1.3rem; font-weight: 800; margin: 0 0 4px;">Maulik Kikani</h3>
+          <span style="display: inline-block; background: rgba(225, 29, 72, 0.15); color: #e11d48; border: 1px solid #e8b9b2; border-radius: 20px; padding: 3px 10px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;">Head of Manufacturing Unit</span>
+          <div style="color: #7c736c; font-size: 0.8rem; margin-top: 5px;">Surat Mill Floor &bull; Tajima Embroidery &bull; Quality Control</div>
         </div>
-      {%- endif -%}
-
-      {%- if section.settings.show_page_title -%}
-        <h1 class="main-page__title h1 {{ section.settings.page_title_alignment }}">{{- page.title -}}</h1>
-      {%- endif -%}
-
-      <div class="main-page__content rte">
-        {{- page.content -}}
       </div>
-
-      {%- if section.settings.info_title != blank or section.settings.info_content != blank -%}
-        <div class="main-page__foot rte">
-          {%- if section.settings.info_title != blank -%}
-            <h2 class="main-page__foot-title h4">
-              {{- section.settings.info_title -}}
-            </h2>
-          {%- endif -%}
-
-          {%- if section.settings.info_content != blank -%}
-            {{- section.settings.info_content -}}
-          {%- endif -%}
-        </div>
-      {%- endif -%}
+      <div style="background: #fff1f2; border: 1px solid #f6d4d4; border-radius: 8px; padding: 10px 14px; font-size: 0.82rem; color: #4b443f; display: flex; align-items: flex-start; gap: 8px; line-height: 1.45;">
+        <span style="color: #e11d48; font-size: 1rem; line-height: 1.2;">🏭</span>
+        <div><strong style="color: #111111;">Factory Unit:</strong> Plot 40-43 Sukhvihar Industrial, Parab, Gam Umbhel, Gujarat - 394325</div>
+      </div>
+      <p style="color: #4b443f; font-size: 0.94rem; line-height: 1.65; margin: 0;">Maulik oversees daily production at our Sukhvihar Industrial plant in Umbhel, Surat. From testing yarn tensile strength to calibrating multi-head Japanese Tajima embroidery machines and supervising automated laser fabric cutting, he ensures every custom run meets military-grade stitching tolerances.</p>
+      <blockquote style="margin: 0; padding: 12px 16px; background: #fff1f2; border-left: 3px solid #e8b9b2; border-radius: 0 8px 8px 0; color: #4b443f; font-size: 0.88rem; font-style: italic; line-height: 1.55;">
+        &ldquo;If a single seam isn&rsquo;t reinforced or the fabric fails our 100-wash colorfastness standard, it does not leave Surat. True manufacturing is about pride in every stitch.&rdquo;
+      </blockquote>
     </div>
+
+    <!-- ALPESH TEJANI -->
+    <div class="founder-card-item" style="background: #fff1f2; border: 1px solid #e8b9b2; border-radius: 16px; padding: 28px 24px; box-shadow: none; display: flex; flex-direction: column; gap: 18px;">
+      <div style="display: flex; align-items: center; gap: 18px;">
+        <img src="{{ 'tfi-founder-alpesh.jpg' | asset_url }}" alt="Alpesh Tejani — Co-Founder &amp; Head of Sales and Client Partnerships" style="width: 100px; height: 100px; min-width: 100px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 3px solid #e8b9b2; box-shadow: none;">
+        <div>
+          <h3 style="color: #111111; font-size: 1.3rem; font-weight: 800; margin: 0 0 4px;">Alpesh Tejani</h3>
+          <span style="display: inline-block; background: rgba(225, 29, 72, 0.15); color: #e11d48; border: 1px solid #e8b9b2; border-radius: 20px; padding: 3px 10px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;">Head of Sales &amp; Partnerships</span>
+          <div style="color: #7c736c; font-size: 0.8rem; margin-top: 5px;">18+ Yrs Experience &bull; Corporate Orders &bull; Direct-from-Mill</div>
+        </div>
+      </div>
+      <div style="background: rgba(225, 29, 72, 0.08); border: 1px solid #e8b9b2; border-radius: 8px; padding: 10px 14px; font-size: 0.82rem; color: #4b443f; display: flex; align-items: flex-start; gap: 8px; line-height: 1.45;">
+        <span style="color: #e11d48; font-size: 1rem; line-height: 1.2;">📍</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap;gap:6px;">
+          <div><strong style="color: #e11d48;">Office Address:</strong> 16, Anthem Business Park-3, Anthem Circle, Puna Valthan Canel Road, Surat - 395013</div>
+          <a href="https://maps.app.goo.gl/PMoZEgxi4xmZXogJA" target="_blank" rel="noopener" style="color:#e11d48;text-decoration:none;font-weight:700;font-size:0.76rem;display:inline-flex;align-items:center;gap:4px;background:rgba(225, 29, 72,0.12);padding:2px 8px;border-radius:4px;border:1px solid #e8b9b2;">
+            🗺️ View Map &rarr;
+          </a>
+        </div>
+      </div>
+      <p style="color: #4b443f; font-size: 0.94rem; line-height: 1.65; margin: 0;">In the Surat apparel trade since 2006, Alpesh leads our corporate solutions and client partnerships. He works directly with brand directors, founders, and procurement heads across India and internationally to craft custom apparel collections with low MOQs, transparent mill rates, and strict delivery timelines.</p>
+      <blockquote style="margin: 0; padding: 12px 16px; background: #fff1f2; border-left: 3px solid #e8b9b2; border-radius: 0 8px 8px 0; color: #4b443f; font-size: 0.88rem; font-style: italic; line-height: 1.55;">
+        &ldquo;We built T-Shirt Factory India to break the cycle of high middlemen markups and false promises. When you order from us, you deal directly with the founders.&rdquo;
+      </blockquote>
+    </div>
+
   </div>
 </div>
+{% endcapture %}
+  <div class="rte page-content tfi-rich-dark-content" style="font-size:1.02rem;line-height:1.75;color:#4b443f;">
+    {% if page.handle == 'about-us' or page.handle == 'about' %}
+      {% assign content_parts = page.content | split: '<div class="founder-box">' %}
+      {% if content_parts.size > 1 %}
+        {% assign after_founder = content_parts[1] | split: '</div>
+</div>' %}
+        {% if after_founder.size > 1 %}
+          {{ content_parts[0] }}
+          {{ dual_founders }}
+          {{ after_founder[1] }}
+        {% else %}
+          {% assign after_founder_v2 = content_parts[1] | split: '— Nilesh Tejani, Founder, Tshirt Factory India</strong></p>
+  </div>
+</div>' %}
+          {% if after_founder_v2.size > 1 %}
+            {{ content_parts[0] }}
+            {{ dual_founders }}
+            {{ after_founder_v2[1] }}
+          {% else %}
+            {{ page.content }}
+            {{ dual_founders }}
+          {% endif %}
+        {% endif %}
+      {% else %}
+        {{ page.content }}
+        {{ dual_founders }}
+      {% endif %}
+    {% else %}
+      {{ page.content }}
+    {% endif %}
+  </div>
+
+  <script>
+    // Fail-safe DOM replacement to guarantee dual founders replace old single founder on about-us
+    if (window.location.pathname.indexOf('/pages/about') !== -1) {
+      function swapFounders() {
+        var oldBox = document.querySelector('.founder-box');
+        var newBox = document.querySelector('.tfi-about-dual-founders');
+        if (oldBox && newBox && oldBox !== newBox) {
+          oldBox.style.display = 'none';
+        }
+      }
+      swapFounders();
+      document.addEventListener('DOMContentLoaded', swapFounders);
+      window.addEventListener('load', swapFounders);
+    }
+  </script>
+</section>
 
 {% schema %}
 {
-  "name": "t:sections.main-page.name",
-  "tag": "section",
-  "settings": [
+  "name": "Page Content",
+  "settings": [],
+  "presets": [
     {
-      "type": "checkbox",
-      "id": "breadcrumbs",
-      "label": "t:sections.global.element.breadcrumbs.show_breadcrumbs.label",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_page_title",
-      "label": "t:sections.main-page.settings.show_page_title.label",
-      "info": "t:sections.main-page.settings.show_page_title.info",
-      "default": true
-    },
-    {
-      "type": "select",
-      "id": "page_title_alignment",
-      "label": "t:sections.global.content.alignment.for__page_title.label",
-      "options": [
-        {
-          "value": "text-start",
-          "label": "t:sections.global.content.alignment.options.start.label"
-        },
-        {
-          "value": "text-center",
-          "label": "t:sections.global.content.alignment.options.center.label"
-        },
-        {
-          "value": "text-end",
-          "label": "t:sections.global.content.alignment.options.end.label"
-        }
-      ],
-      "default": "text-center"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.global.header.end_of_page_content.content"
-    },
-    {
-      "type": "inline_richtext",
-      "id": "info_title",
-      "label": "t:sections.global.element.heading.label"
-    },
-    {
-      "type": "richtext",
-      "id": "info_content",
-      "label": "t:sections.global.element.text.label"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.global.header.settings.content",
-      "info": "t:sections.global.header.settings.info"
-    },
-    {
-      "type": "select",
-      "id": "section_width",
-      "options": [
-        {
-          "value": "max-w-page",
-          "label": "t:sections.global.settings.section_width.options__1.label"
-        },
-        {
-          "value": "max-w-narrower",
-          "label": "t:sections.global.settings.section_width.options__4.label"
-        },
-        {
-          "value": "max-w-fluid",
-          "label": "t:sections.global.settings.section_width.options__2.label"
-        }
-      ],
-      "default": "max-w-narrower",
-      "label": "t:sections.global.settings.section_width.label"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "default": "scheme-1",
-      "label": "t:sections.global.color_scheme.label"
-    },
-    {
-      "type": "select",
-      "id": "spacing_top",
-      "label": "t:sections.global.settings.spacing.settings.spacing_top.label",
-      "options": [
-        {
-          "value": "0",
-          "label": "No"
-        },
-        {
-          "value": "1",
-          "label": "S"
-        },
-        {
-          "value": "2",
-          "label": "M"
-        },
-        {
-          "value": "4",
-          "label": "L"
-        },
-        {
-          "value": "6",
-          "label": "XL"
-        }
-      ],
-      "default": "2"
-    },
-    {
-      "type": "select",
-      "id": "spacing_bottom",
-      "label": "t:sections.global.settings.spacing.settings.spacing_bottom.label",
-      "options": [
-        {
-          "value": "0",
-          "label": "No"
-        },
-        {
-          "value": "1",
-          "label": "S"
-        },
-        {
-          "value": "2",
-          "label": "M"
-        },
-        {
-          "value": "4",
-          "label": "L"
-        },
-        {
-          "value": "6",
-          "label": "XL"
-        }
-      ],
-      "default": "2"
+      "name": "Page Content"
     }
   ]
 }
 {% endschema %}
-

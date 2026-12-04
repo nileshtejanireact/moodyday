@@ -1,0 +1,182 @@
+﻿<!-- TSHIRT FACTORY INDIA: UNIVERSAL DYNAMIC UPI PAYMENT ROUTER -->
+<script>
+(function() {
+  var path = window.location.pathname.toLowerCase();
+  var search = window.location.search;
+
+  var isPayRoute = path === '/pages/pay-upi' || 
+                    path === '/pages/pay-upi/' || 
+                    path === '/pages/pay' || 
+                    path === '/pages/pay/' || 
+                    path === '/pay' ||
+                    search.indexOf('pay=upi') !== -1;
+
+  if (!isPayRoute) return;
+
+  document.title = "Pay via UPI • Tshirt Factory India";
+
+  var VPA = 'nileshtejani2010@oksbi';
+  var PAYEE_NAME = 'Tshirt Factory India';
+  var PHONE = '918320610394';
+
+  var params = new URLSearchParams(window.location.search);
+  var order = (params.get('order') || params.get('order_id') || params.get('ref') || '').replace('#', '');
+  var amount = params.get('amount') || params.get('total') || '';
+  var name = params.get('name') || '';
+
+  var formattedAmount = amount && !isNaN(parseFloat(amount)) ? parseFloat(amount).toFixed(2) : '';
+  var displayOrder = order ? '#' + order : '#PENDING';
+  var displayAmount = formattedAmount ? '₹' + formattedAmount : '₹0.00';
+
+  // Base UPI URI
+  var upiUri = 'upi://pay?pa=' + encodeURIComponent(VPA) +
+               '&pn=' + encodeURIComponent(PAYEE_NAME) +
+               (formattedAmount ? '&am=' + encodeURIComponent(formattedAmount) : '') +
+               '&cu=INR' +
+               (order ? '&tn=' + encodeURIComponent('Order ' + order + ' Tshirt Factory India') : '&tn=Tshirt%20Factory%20India%20Order');
+
+  var qrUrl = formattedAmount ? 
+    'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=' + encodeURIComponent(upiUri) :
+    'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=' + encodeURIComponent('upi://pay?pa=' + VPA + '&pn=' + encodeURIComponent(PAYEE_NAME) + '&cu=INR');
+
+  var waMsg = 'Hi Nilesh, I have completed the UPI payment' + (formattedAmount ? ' of ₹' + formattedAmount : '') + (order ? ' for Order #' + order : '') + ' on Tshirt Factory India. Here is my payment screenshot:';
+  var waUrl = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(waMsg);
+
+  var html = `
+  <div style="min-height:90vh;background:#0d0d0d;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:30px 16px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">
+    <div style="max-width:480px;width:100%;background:#161616;border:1px solid #2a2a2a;border-radius:22px;padding:32px 24px;box-shadow:0 25px 60px rgba(0,0,0,0.85);text-align:center;">
+      
+      <!-- Top Badge -->
+      <div style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#eab308;font-weight:700;margin-bottom:8px;">Official Payment Desk</div>
+      <h1 style="font-size:24px;font-weight:800;letter-spacing:-0.5px;margin:0 0 6px 0;color:#fff;">TSHIRT FACTORY INDIA</h1>
+      <p style="font-size:13px;color:#888;margin:0 0 20px 0;">Direct Surat Mill • Instant UPI Verification</p>
+
+      <!-- Order Summary Card -->
+      <div style="background:#202020;border:1px solid #333;border-radius:14px;padding:16px 18px;margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;color:#aaa;">
+          <span>Order Reference:</span>
+          <span id="tfi-live-order" style="font-weight:700;color:#fff;font-size:15px;">${displayOrder}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#aaa;">
+          <span>Payable Amount:</span>
+          <span id="tfi-live-amount" style="font-weight:800;color:#22c55e;font-size:22px;">${displayAmount}</span>
+        </div>
+      </div>
+
+      <!-- Manual Input if needed -->
+      <div id="tfi-input-box" style="display:${formattedAmount ? 'none' : 'block'};background:#202020;border:1px dashed #444;border-radius:14px;padding:16px;margin-bottom:20px;text-align:left;">
+        <div style="font-size:12px;color:#fbbf24;font-weight:600;margin-bottom:10px;">Enter order info to generate payment QR:</div>
+        <div style="margin-bottom:10px;">
+          <label style="font-size:11px;color:#888;text-transform:uppercase;">Order Number</label>
+          <input type="text" id="inp-order" placeholder="e.g. 1042" value="${order}" style="width:100%;padding:10px;border-radius:8px;background:#111;border:1px solid #333;color:#fff;font-size:14px;box-sizing:border-box;">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:11px;color:#888;text-transform:uppercase;">Amount (₹ INR)</label>
+          <input type="number" id="inp-amount" placeholder="e.g. 1299" value="${formattedAmount}" style="width:100%;padding:10px;border-radius:8px;background:#111;border:1px solid #333;color:#fff;font-size:14px;box-sizing:border-box;">
+        </div>
+        <button id="inp-btn" style="width:100%;padding:12px;border-radius:8px;background:#eab308;color:#000;font-weight:700;border:none;cursor:pointer;font-size:14px;">Generate Live UPI QR</button>
+      </div>
+
+      <!-- QR Box -->
+      <div style="background:#fff;padding:16px;border-radius:16px;display:inline-block;margin-bottom:20px;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
+        <img id="tfi-live-qr" src="${qrUrl}" alt="UPI QR Code" style="width:200px;height:200px;display:block;">
+        <div style="font-size:11px;color:#333;margin-top:8px;font-weight:700;">Scan with Any UPI App</div>
+      </div>
+
+      <!-- VPA Copy Bar -->
+      <div style="background:#1f1f1f;border:1px solid #333;border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <div style="text-align:left;">
+          <div style="font-size:10px;color:#777;text-transform:uppercase;letter-spacing:1px;">Official UPI ID (VPA)</div>
+          <div style="font-size:14px;font-weight:700;color:#fff;font-family:monospace;">${VPA}</div>
+        </div>
+        <button id="tfi-copy-action" style="background:#2a2a2a;border:1px solid #444;color:#eab308;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">Copy</button>
+      </div>
+
+      <!-- 1-Tap Mobile Buttons -->
+      <div style="margin-bottom:20px;">
+        <div style="font-size:11px;color:#777;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">Fast 1-Tap Mobile Payment</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+          <a id="link-gpay" href="${upiUri}" style="display:flex;align-items:center;justify-content:center;background:#2563eb;color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-size:13px;font-weight:700;">GPay</a>
+          <a id="link-phonepe" href="${upiUri}" style="display:flex;align-items:center;justify-content:center;background:#5f259f;color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-size:13px;font-weight:700;">PhonePe</a>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <a id="link-paytm" href="${upiUri}" style="display:flex;align-items:center;justify-content:center;background:#00b9f1;color:#002e6e;text-decoration:none;padding:12px;border-radius:10px;font-size:13px;font-weight:700;">Paytm</a>
+          <a id="link-bhim" href="${upiUri}" style="display:flex;align-items:center;justify-content:center;background:#22c55e;color:#000;text-decoration:none;padding:12px;border-radius:10px;font-size:13px;font-weight:700;">Other UPI</a>
+        </div>
+      </div>
+
+      <!-- WhatsApp Screenshot Verification -->
+      <div style="border-top:1px solid #2a2a2a;padding-top:20px;">
+        <a id="link-wa" href="${waUrl}" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;background:#15803d;color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-size:14px;font-weight:700;box-shadow:0 4px 15px rgba(21,128,61,0.4);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.531 1.832.813 2.796.813 3.18 0 5.767-2.586 5.767-5.766.001-3.182-2.585-5.766-5.767-5.766zm9.969 5.766c0 5.514-4.486 10-10 10-1.823 0-3.539-.493-5.019-1.353l-6.981 1.828 1.865-6.817c-.931-1.528-1.465-3.32-1.465-5.238 0-5.514 4.486-10 10-10s10 4.486 10 10z"/></svg>
+          <span>Paid? Send Screenshot on WhatsApp</span>
+        </a>
+        <div style="font-size:11px;color:#777;margin-top:10px;">Direct WhatsApp: +91 832 061 0394 | Call Support: +91 832 061 0394</div>
+      </div>
+
+    </div>
+  </div>
+  `;
+
+  function mountGateway() {
+    var main = document.querySelector('main') || document.getElementById('MainContent') || document.body;
+    if (main) {
+      main.innerHTML = html;
+      
+      // Copy handler
+      var copyBtn = document.getElementById('tfi-copy-action');
+      if (copyBtn) {
+        copyBtn.onclick = function() {
+          navigator.clipboard.writeText(VPA).then(function() {
+            copyBtn.innerText = 'Copied!';
+            copyBtn.style.background = '#22c55e';
+            copyBtn.style.color = '#000';
+            setTimeout(function() {
+              copyBtn.innerText = 'Copy';
+              copyBtn.style.background = '#2a2a2a';
+              copyBtn.style.color = '#eab308';
+            }, 2000);
+          });
+        };
+      }
+
+      // Manual generate handler
+      var inpBtn = document.getElementById('inp-btn');
+      if (inpBtn) {
+        inpBtn.onclick = function() {
+          var o = document.getElementById('inp-order').value || 'DIRECT';
+          var a = document.getElementById('inp-amount').value;
+          if (!a || parseFloat(a) <= 0) {
+            alert('Please enter a valid amount');
+            return;
+          }
+          var fa = parseFloat(a).toFixed(2);
+          var newUpi = 'upi://pay?pa=' + encodeURIComponent(VPA) +
+                       '&pn=' + encodeURIComponent(PAYEE_NAME) +
+                       '&am=' + encodeURIComponent(fa) +
+                       '&cu=INR&tn=' + encodeURIComponent('Order ' + o + ' Tshirt Factory India');
+
+          document.getElementById('tfi-live-order').innerText = '#' + o;
+          document.getElementById('tfi-live-amount').innerText = '₹' + fa;
+          document.getElementById('tfi-live-qr').src = 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=' + encodeURIComponent(newUpi);
+          
+          document.getElementById('link-gpay').href = newUpi;
+          document.getElementById('link-phonepe').href = newUpi;
+          document.getElementById('link-paytm').href = newUpi;
+          document.getElementById('link-bhim').href = newUpi;
+
+          var newWaMsg = 'Hi Nilesh, I have completed the UPI payment of ₹' + fa + ' for Order #' + o + ' on Tshirt Factory India. Here is my payment screenshot:';
+          document.getElementById('link-wa').href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(newWaMsg);
+        };
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountGateway);
+  } else {
+    mountGateway();
+  }
+})();
+</script>
+

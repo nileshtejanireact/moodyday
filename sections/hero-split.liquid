@@ -1,0 +1,1060 @@
+
+<style>
+  /* HERO PREDICTIVE SEARCH AUTO-SUGGESTIONS (DARK LUXURY THEME) */
+  .herosearch {
+    margin-top: 20px;
+    position: relative;
+    max-width: 36rem;
+    z-index: 30;
+  }
+  .herosearch .field {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid var(--line, #f6d4d4);
+    background: var(--paper, #fff1f2);
+    padding: 14px 20px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+  .herosearch .field:focus-within {
+    border-color: var(--brass, #e8b9b2);
+    box-shadow: none;
+  }
+  .herosearch .field svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--brass, #a15b62);
+  }
+  .herosearch input#heroSearchInput {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.98rem;
+    color: var(--ink, #111111);
+  }
+  .herosearch input#heroSearchInput::placeholder {
+    color: var(--shadow, #7c736c);
+    opacity: 0.8;
+  }
+  .herosearch .go#heroSearchGo {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brass, #a15b62);
+    background: transparent;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.25s ease;
+  }
+  .herosearch .go#heroSearchGo:hover {
+    background: var(--brass, #111111);
+    color: #ffffff;
+  }
+  .herosuggest {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .herosuggest a {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    background: var(--panel, #fff1f2);
+    border: 1px solid var(--line, #f6d4d4);
+    border-radius: 20px;
+    color: var(--shadow, #7c736c);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .herosuggest a:hover {
+    border-color: var(--brass, #e8b9b2);
+    color: var(--ink, #111111);
+    background: var(--panel-2, #fdeae2);
+  }
+  /* AUTO-SUGGESTION DROPDOWN - PINNED DIRECTLY BELOW SEARCH BOX & MATCHING WIDTH */
+  .hero-search-box-wrap {
+    position: relative !important;
+    width: 100% !important;
+  }
+  .hero-search-box-wrap .results,
+  .herosearch .results {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: calc(100% + 6px) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background: #fff1f2 !important;
+    border: 1px solid #e8b9b2 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    z-index: 1000 !important;
+    max-height: 380px !important;
+    overflow-y: auto !important;
+    display: none;
+  }
+  .hero-search-box-wrap .results.on,
+  .herosearch .results.on {
+    display: block !important;
+  }
+  .hero-slide-link {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    z-index: 3 !important;
+    cursor: pointer !important;
+  }
+  .herosearch .results .ri {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line, #f6d4d4);
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--ink, #111111);
+    transition: background 0.2s ease;
+  }
+  .herosearch .results .ri:last-child {
+    border-bottom: none;
+  }
+  .herosearch .results .ri:hover {
+    background: var(--panel-2, #fdeae2);
+  }
+  .herosearch .results .ri .th {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--panel, #fff1f2);
+    border: 1px solid var(--line, #f6d4d4);
+  }
+  .herosearch .results .ri .th img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .herosearch .results .ri .nm {
+    font-size: 0.92rem;
+    font-weight: 500;
+    flex: 1;
+    color: var(--ink, #111111);
+    line-height: 1.35;
+  }
+  .herosearch .results .ri .nm small {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--shadow, #7c736c);
+    margin-top: 3px;
+  }
+  .herosearch .results .ri .pr {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--brass, #a15b62);
+  }
+  .herosearch .results .none {
+    padding: 20px 16px;
+    color: var(--shadow, #7c736c);
+    font-size: 0.88rem;
+    text-align: center;
+  }
+  .herosearch .results .all {
+    display: block;
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass, #a15b62);
+    font-weight: 700;
+    border-top: 1px solid var(--line, #f6d4d4);
+    background: var(--panel, #fff1f2);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+  .herosearch .results .all:hover {
+    background: var(--panel-2, #fdeae2);
+  }
+
+
+  /* HERO FIRST-3-SECONDS PRIMARY CRO CTAs */
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .hero-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #111111 0%, #111111 100%);
+    color: #ffffff !important;
+    font-size: 0.90rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hero-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: none;
+  }
+  .hero-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    background: #fff1f2;
+    border: 1.5px solid #e8b9b2;
+    color: #e11d48 !important;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .hero-btn-secondary:hover {
+    background: rgba(225, 29, 72, 0.16);
+    border-color: #e8b9b2;
+  }
+  @media (min-width: 769px) {
+    .hero-mobile-overlay { display: none !important; }
+  }
+  .hero-mob-cta {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: flex-start !important;
+    margin-top: 14px !important;
+    padding: 11px 22px !important;
+    border-radius: 8px !important;
+    background: linear-gradient(135deg, #111111 0%, #111111 100%) !important;
+    color: #ffffff !important;
+    font-size: 0.84rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    pointer-events: auto !important;
+    box-shadow: none !important;
+  }
+
+  /* HERO PORTRAIT BADGE READABILITY FIX */
+  .hero-slide .spec,
+  .portrait .spec {
+    position: absolute !important;
+    top: 16px !important;
+    left: 16px !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    color: #111111 !important;
+    background: rgba(18, 18, 18, 0.85) !important;
+    border: 1px solid #e8b9b2 !important;
+    padding: 7px 16px !important;
+    border-radius: 20px !important;
+    font-weight: 700 !important;
+    z-index: 10 !important;
+    box-shadow: none !important;
+    backdrop-filter: blur(8px) !important;
+    display: inline-block !important;
+  }
+
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const heroInput = document.getElementById('heroSearchInput');
+  const heroGo = document.getElementById('heroSearchGo');
+  const heroSuggest = document.querySelector('.herosuggest');
+  const heroResults = document.getElementById('results');
+
+  if (!heroInput || !heroResults) return;
+
+  let searchTimer = null;
+
+  function doSearch(query) {
+    query = (query || '').trim();
+    if (!query) {
+      window.location.href = '/collections/all';
+      return;
+    }
+    window.location.href = '/search?q=' + encodeURIComponent(query);
+  }
+
+  function fetchSuggestions(query) {
+    query = (query || '').trim();
+    if (query.length < 2) {
+      heroResults.innerHTML = '';
+      heroResults.classList.remove('on');
+      return;
+    }
+
+    heroResults.innerHTML = '<div class="none">Searching direct factory apparel...</div>';
+    heroResults.classList.add('on');
+
+    fetch('/search/suggest.json?q=' + encodeURIComponent(query) + '&resources[type]=product&resources[limit]=6')
+      .then(res => res.json())
+      .then(data => {
+        const prods = (data.resources && data.resources.results && data.resources.results.products) || [];
+        if (prods.length === 0) {
+          heroResults.innerHTML = '<div class="none">No products found for "' + query.replace(/</g, '&lt;') + '". Press Enter to view all.</div>';
+          heroResults.classList.add('on');
+          return;
+        }
+
+        let html = '';
+        prods.forEach(p => {
+          const imgUrl = p.featured_image ? p.featured_image.url : (p.image || '');
+          const imgHtml = imgUrl ? '<img src="' + imgUrl + '" alt="' + (p.title || '').replace(/"/g, '&quot;') + '" width="44" height="44" />' : '';
+          const price = p.price ? (window.tfiFormatMoney ? window.tfiFormatMoney(parseFloat(p.price)) : ('₹' + p.price)) : '';
+          const vendor = p.vendor || 'Tshirt Factory India';
+
+          html += '<a href="' + p.url + '" class="ri">' +
+                    '<div class="th">' + imgHtml + '</div>' +
+                    '<div class="nm">' + (p.title || '').replace(/Men['’]s/gi, 'Men').replace(/Women['’]s|Woman['’]s/gi, 'Women') + '<small>' + vendor + '</small></div>' +
+                    '<div class="pr">' + price + '</div>' +
+                  '</a>';
+        });
+
+        html += '<a href="/search?q=' + encodeURIComponent(query) + '" class="all">View All Results for "' + query.replace(/</g, '&lt;') + '" →</a>';
+        heroResults.innerHTML = html;
+        heroResults.classList.add('on');
+      })
+      .catch(err => {
+        console.error('Suggest search failed:', err);
+        heroResults.classList.remove('on');
+      });
+  }
+
+  // Input event with 220ms debounce
+  heroInput.addEventListener('input', function() {
+    clearTimeout(searchTimer);
+    const q = this.value;
+    searchTimer = setTimeout(() => {
+      fetchSuggestions(q);
+    }, 220);
+  });
+
+  // Enter key in input
+  heroInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      doSearch(this.value);
+    }
+  });
+
+  // Search button click
+  if (heroGo) {
+    heroGo.addEventListener('click', function(e) {
+      e.preventDefault();
+      doSearch(heroInput.value);
+    });
+  }
+
+  // Suggestion tags click
+  if (heroSuggest) {
+    heroSuggest.addEventListener('click', function(e) {
+      const tag = e.target.closest('a');
+      if (tag) {
+        e.preventDefault();
+        const q = tag.getAttribute('data-q') || tag.textContent.trim();
+        heroInput.value = q;
+        fetchSuggestions(q);
+        setTimeout(() => {
+          doSearch(q);
+        }, 150);
+      }
+    });
+  }
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.herosearch')) {
+      heroResults.classList.remove('on');
+    }
+  });
+});
+</script>
+<section class="hero" id="Hero-{{ section.id }}">
+  <div class="wrap hero-grid">
+    <!-- LEFT PART: CONTENT & SEARCH (HIDDEN ON MOBILE, VISIBLE ON DESKTOP) -->
+    <div class="reveal in hero-left-content">
+      <div class="eyebrow">{{ section.settings.eyebrow | default: 'DIRECT SURAT MILL · RETAIL & WHOLESALE' }}</div>
+      <h1>{{ section.settings.heading | default: 'Heavyweight Tees & Hoodies,<br><span class="ital">Direct from the Mill.</span>' }}</h1>
+      <p class="lede">{{ section.settings.lede | default: '240 GSM combed cotton oversized tees, polos & 350 GSM fleece at factory-direct prices. Single-piece COD & GST bulk orders.' }}</p>
+
+      <div class="hero-cta-row">
+        <a href="{{ section.settings.cta_primary_link | default: '/collections/all' }}" class="hero-btn-primary">
+          {{ section.settings.cta_primary_label | default: 'Shop Bestsellers →' }}
+        </a>
+        {% if section.settings.cta_secondary_label != blank %}
+          <a href="{{ section.settings.cta_secondary_link | default: '/pages/bulk-quote' }}" class="hero-btn-secondary">
+            {{ section.settings.cta_secondary_label | default: 'Bulk & Custom Orders' }}
+          </a>
+        {% endif %}
+      </div>
+
+      {% if section.settings.enable_search %}
+        <div class="herosearch">
+          <div class="hero-search-box-wrap">
+            <div class="field">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.7"/></svg>
+              <input id="heroSearchInput" type="text" placeholder="{{ section.settings.search_placeholder | default: 'Search Polo, 240 GSM Oversized, Hoodies, Co-ord Sets…' }}" autocomplete="off" />
+              <span class="go" id="heroSearchGo">Search</span>
+            </div>
+            <div class="results" id="results"></div>
+          </div>
+          
+          <div class="herosuggest">
+            {% if section.blocks.size > 0 %}
+              {% for block in section.blocks %}
+                {% if block.type == 'search_tag' %}
+                  <a data-q="{{ block.settings.tag_query | escape }}" {{ block.shopify_attributes }}>{{ block.settings.title }}</a>
+                {% endif %}
+              {% endfor %}
+            {% else %}
+              <a data-q="5 Mukhi">5 Mukhi</a>
+              <a data-q="Kantha">Kanthas</a>
+              <a data-q="Pendant">Pendants</a>
+              <a data-q="Amethyst">Amethyst</a>
+              <a data-q="Shankh">Shankh</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- RIGHT PART: IMAGE SLIDER (SHOWN ON BOTH MOBILE & DESKTOP) -->
+    <div class="portrait reveal in hero-slider-wrapper">
+      {% assign slide_blocks = section.blocks | where: "type", "slide" %}
+      
+      <div class="hero-slider-track" id="heroSliderTrack-{{ section.id }}">
+        {% if slide_blocks.size > 0 %}
+          {% for block in slide_blocks %}
+            <div class="hero-slide {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              {% if block.settings.link != blank %}
+                <a href="{{ block.settings.link }}" class="hero-slide-link" aria-label="{{ block.settings.badge | default: 'Shop Collection' | escape }}">
+              {% endif %}
+              {% if block.settings.image != blank %}
+                <img src="{{ block.settings.image | image_url: width: 1200 }}" alt="{{ block.settings.badge | default: 'Factory Direct Apparel' | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" {% if forloop.first %}fetchpriority="high" decoding="sync"{% else %}decoding="async"{% endif %} width="600" height="750" />
+              {% elsif block.settings.fallback_image_url != blank %}
+                {% assign usd_img_url = block.settings.fallback_image_url | replace: ".jpg", "-usd.jpg" %}<img src="{{ block.settings.fallback_image_url }}" data-src-in="{{ block.settings.fallback_image_url }}" data-src-usd="{{ usd_img_url }}" alt="{{ block.settings.badge | default: 'Factory Direct Apparel' | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" {% if forloop.first %}fetchpriority="high" decoding="sync"{% else %}decoding="async"{% endif %} width="600" height="750" />
+              {% else %}
+                <img src="{{ 'hero-portrait.jpg' | asset_url }}" alt="Factory Direct Apparel" loading="eager" width="600" height="750" />
+              {% endif %}
+              {% if block.settings.badge != blank %}
+                <span class="spec">{{ block.settings.badge }}</span>
+              {% endif %}
+              {% if block.settings.link != blank %}
+                </a>
+              {% endif %}
+            </div>
+          {% endfor %}
+        {% else %}
+          <!-- DEFAULT SLIDES (Default Ambassador + Fallback) -->
+          <div class="hero-slide active" data-index="0">
+            {%- if section.settings.portrait_link != blank -%}
+              <a href="{{ section.settings.portrait_link }}" class="hero-slide-link" aria-label="Slide 1">
+            {%- endif -%}
+            {%- if section.settings.portrait_image != blank -%}
+              <img src="{{ section.settings.portrait_image | image_url: width: 1200 }}" alt="{{ section.settings.heading | escape }}" loading="eager" fetchpriority="high" decoding="sync" width="600" height="750" />
+            {%- else -%}
+              <img src="{{ 'hero-portrait.jpg' | asset_url }}" alt="Direct Surat Mill Craft" loading="eager" width="600" height="750" />
+            {%- endif -%}
+            <span class="spec">{{ section.settings.portrait_badge | default: 'Direct Factory Rate · Surat' }}</span>
+            {%- if section.settings.portrait_link != blank -%}</a>{%- endif -%}
+          </div>
+          {%- if section.settings.slide_2_image != blank -%}
+            <div class="hero-slide" data-index="1">
+              {%- if section.settings.slide_2_link != blank -%}<a href="{{ section.settings.slide_2_link }}" class="hero-slide-link" aria-label="Slide 2">{%- endif -%}
+              <img src="{{ section.settings.slide_2_image | image_url: width: 1200 }}" alt="100% Combed Cotton" loading="lazy" width="600" height="750" />
+              <span class="spec">{{ section.settings.slide_2_badge | default: '100% Combed Cotton' }}</span>
+              {%- if section.settings.slide_2_link != blank -%}</a>{%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if section.settings.slide_3_image != blank -%}
+            <div class="hero-slide" data-index="2">
+              {%- if section.settings.slide_3_link != blank -%}<a href="{{ section.settings.slide_3_link }}" class="hero-slide-link" aria-label="Slide 3">{%- endif -%}
+              <img src="{{ section.settings.slide_3_image | image_url: width: 1200 }}" alt="240 GSM Luxury Heavyweight" loading="lazy" width="600" height="750" />
+              <span class="spec">{{ section.settings.slide_3_badge | default: '240 GSM Heavyweight' }}</span>
+              {%- if section.settings.slide_3_link != blank -%}</a>{%- endif -%}
+            </div>
+          {%- endif -%}
+        {% endif %}
+      </div>
+
+      <!-- SLIDER DOTS (ONLY DOTS, NO ARROWS) -->
+      
+      <!-- MOBILE HERO OVERLAY (CRISP 3-SECOND HOOK + DIRECT SHOP CTA) -->
+      <div class="hero-mobile-overlay">
+        <span class="hero-mob-eyebrow">{{ section.settings.eyebrow | default: 'DIRECT SURAT MILL · FACTORY PRICES' }}</span>
+        <h1 class="hero-mob-heading">{{ section.settings.heading | default: 'Heavyweight Tees & Hoodies,<br><span class="ital">Direct from the Mill.</span>' }}</h1>
+        {% if section.settings.lede != blank %}
+          <p class="hero-mob-lede">{{ section.settings.lede | truncate: 95 }}</p>
+        {% endif %}
+        <a href="{{ section.settings.cta_primary_link | default: '/collections/all' }}" class="hero-mob-cta">
+          {{ section.settings.cta_primary_label | default: 'Shop Bestsellers →' }}
+        </a>
+      </div>
+    
+      <div class="hero-slider-nav">
+        <div class="hero-slider-dots" id="heroSliderDots-{{ section.id }}"></div>
+      </div>
+
+      <div class="ticks"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* HERO SLIDER ESSENTIAL STYLES */
+  .hero-slider-wrapper {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 9 / 13; max-height: 620px;
+    background: var(--paper, #fff1f2);
+    width: 100%;
+    border: 1px solid var(--line, #f6d4d4);
+  }
+
+  .hero-slider-track {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0;
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: scale(1.02);
+    pointer-events: none;
+  }
+
+  .hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+    z-index: 1;
+  }
+
+  .hero-slide img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+    display: block !important;
+  }
+
+  /* SLIDER DOTS */
+  .hero-slider-nav {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    pointer-events: auto;
+  }
+
+  .hero-slider-nav {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    pointer-events: auto;
+  }
+
+  .hero-slider-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid #f6d4d4;
+    padding: 5px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    box-shadow: none;
+  }
+
+  .hero-slider-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s, width 0.3s;
+  }
+
+  .hero-slider-dot.active {
+    background: var(--brass, #111111);
+    width: 22px;
+    border-radius: 6px;
+    transform: scale(1);
+  }
+
+  /* RESPONSIVE: ON MOBILE HIDE LEFT PART, SHOW RIGHT PART FULL-WIDTH AS SLIDER */
+  /* MOBILE FULL-WIDTH EDGE-TO-EDGE BANNER (ZERO TOP/LEFT/RIGHT/BOTTOM SPACE) */
+  @media (max-width: 768px) {
+    .hero {
+      padding: 0 !important;
+      margin: 0 !important;
+      display: block !important;
+      width: 100% !important;
+      overflow: hidden !important;
+    }
+
+    .hero .wrap,
+    .hero-grid {
+      grid-template-columns: 1fr !important;
+      gap: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+
+    /* HIDE SEPARATE DESKTOP LEFT COLUMN ON MOBILE */
+    .hero-left-content {
+      display: none !important;
+    }
+
+    /* BANNER IS 100% FULL BLEED EDGE-TO-EDGE WITH ZERO CROP */
+    .hero-slider-wrapper {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      aspect-ratio: 750 / 1080 !important;
+      height: auto !important;
+      min-height: unset !important;
+      max-height: 85vh !important;
+      background: var(--canvas, #ffffff) !important;
+      position: relative !important;
+    }
+
+    .hero-slide img {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: top center !important;
+      border-radius: 0 !important;
+    }
+
+    /* SWADESH LUXURY GRADIENT OVERLAY & TYPOGRAPHY AT BOTTOM-LEFT */
+    .hero-mobile-overlay {
+      position: absolute !important;
+      inset: 0 !important;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%) !important;
+      z-index: 4 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      padding: 32px 22px 50px !important;
+      box-sizing: border-box !important;
+      pointer-events: none !important;
+    }
+
+    .hero-mob-eyebrow {
+      font-family: var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+      font-size: 0.72rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.24em !important;
+      text-transform: uppercase !important;
+      color: #111111 !important;
+      opacity: 0.9 !important;
+      margin-bottom: 8px !important;
+      display: block !important;
+    }
+
+    .hero-mob-heading {
+      font-family: var(--serif, 'Cinzel', serif) !important;
+      font-size: 2.15rem !important;
+      font-weight: 400 !important;
+      line-height: 1.15 !important;
+      color: #111111 !important;
+      margin: 0 0 8px !important;
+      letter-spacing: 0.02em !important;
+      text-shadow: none;
+    }
+
+    .hero-mob-heading .ital {
+      font-style: italic !important;
+      color: var(--brass, #a15b62) !important;
+    }
+
+    .hero-mob-lede {
+      font-family: var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+      font-size: 0.88rem !important;
+      line-height: 1.5 !important;
+      color: rgba(255, 255, 255, 0.85) !important;
+      margin: 0 !important;
+      max-width: 320px !important;
+    }
+
+    .hero-slider-nav {
+      bottom: 16px !important;
+      right: 18px !important;
+      left: auto !important;
+      width: auto !important;
+      justify-content: flex-end !important;
+      z-index: 6 !important;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const sectionId = "{{ section.id }}";
+    const track = document.getElementById('heroSliderTrack-' + sectionId);
+    if (!track) return;
+
+    const slides = track.querySelectorAll('.hero-slide');
+    const dotsContainer = document.getElementById('heroSliderDots-' + sectionId);
+
+    if (slides.length <= 1) {
+      const nav = track.parentElement.querySelector('.hero-slider-nav');
+      if (nav) nav.style.display = 'none';
+      return;
+    }
+
+    let currentIndex = 0;
+    let autoSlideInterval = null;
+
+    // Build dots
+    dotsContainer.innerHTML = '';
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'hero-slider-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+      dot.addEventListener('click', () => {
+        goToSlide(i);
+        resetAutoSlide();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll('.hero-slider-dot');
+
+    function goToSlide(index) {
+      slides[currentIndex].classList.remove('active');
+      dots[currentIndex].classList.remove('active');
+      currentIndex = (index + slides.length) % slides.length;
+      slides[currentIndex].classList.add('active');
+      dots[currentIndex].classList.add('active');
+    }
+
+    function startAutoSlide() {
+      autoSlideInterval = setInterval(() => {
+        goToSlide(currentIndex + 1);
+      }, 5000);
+    }
+
+    function resetAutoSlide() {
+      clearInterval(autoSlideInterval);
+      startAutoSlide();
+    }
+
+    startAutoSlide();
+
+    // Touch Swipe Gesture for Mobile
+    let startX = 0;
+    let endX = 0;
+    const wrapper = track.parentElement;
+
+    wrapper.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+
+    wrapper.addEventListener('touchend', (e) => {
+      endX = e.changedTouches[0].clientX;
+      const diff = startX - endX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) {
+          goToSlide(currentIndex + 1);
+        } else {
+          goToSlide(currentIndex - 1);
+        }
+        resetAutoSlide();
+      }
+    }, { passive: true });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Hero Split",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "The Art of Spiritual Living"
+    },
+    {
+      "type": "html",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ancient wisdom,<br>worn <span class=\"ital\">close.</span>"
+    },
+    {
+      "type": "textarea",
+      "id": "lede",
+      "label": "Lede Paragraph",
+      "default": "Certified, consecrated rudraksha, crystals and shankh — each piece read by its mukhi and awakened before it reaches you."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_search",
+      "label": "Enable Search Bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Placeholder",
+      "default": "Search Polo, 240 GSM Oversized, Hoodies, Co-ord Sets…"
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "Primary CTA Button Label",
+      "default": "Shop Bestsellers →"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_link",
+      "label": "Primary CTA Button Link"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "Secondary CTA Button Label",
+      "default": "Bulk & Custom Orders"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_link",
+      "label": "Secondary CTA Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Right Side Slider Images (Fallback if no blocks)"
+    },
+    {
+      "type": "image_picker",
+      "id": "portrait_image",
+      "label": "Slide 1 Image (Default)"
+    },
+    {
+      "type": "text",
+      "id": "portrait_badge",
+      "label": "Slide 1 Badge",
+      "default": "Ambassador · portrait 4:5"
+    },
+    {
+      "type": "url",
+      "id": "portrait_link",
+      "label": "Slide 1 Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_2_image",
+      "label": "Slide 2 Image"
+    },
+    {
+      "type": "text",
+      "id": "slide_2_badge",
+      "label": "Slide 2 Badge",
+      "default": "Consecrated · Sacred Living"
+    },
+    {
+      "type": "url",
+      "id": "slide_2_link",
+      "label": "Slide 2 Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_3_image",
+      "label": "Slide 3 Image"
+    },
+    {
+      "type": "text",
+      "id": "slide_3_badge",
+      "label": "Slide 3 Badge",
+      "default": "Single Origin Nepal"
+    },
+    {
+      "type": "url",
+      "id": "slide_3_link",
+      "label": "Slide 3 Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "search_tag",
+      "name": "Search Suggestion Tag",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tag Title",
+          "default": "5 Mukhi"
+        },
+        {
+          "type": "text",
+          "id": "tag_query",
+          "label": "Search Query",
+          "default": "5 Mukhi"
+        }
+      ]
+    },
+    {
+      "type": "slide",
+      "name": "Hero Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Slide Image"
+        },
+        {
+          "type": "text",
+          "id": "fallback_image_url",
+          "label": "Direct Image URL / CDN Link"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge Text",
+          "default": "Ambassador · portrait 4:5"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Slide Link (Optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Split",
+      "blocks": [
+        {
+          "type": "search_tag",
+          "settings": {
+            "title": "5 Mukhi",
+            "tag_query": "5 Mukhi"
+          }
+        },
+        {
+          "type": "search_tag",
+          "settings": {
+            "title": "Kanthas",
+            "tag_query": "Kantha"
+          }
+        },
+        {
+          "type": "search_tag",
+          "settings": {
+            "title": "Pendants",
+            "tag_query": "Pendant"
+          }
+        },
+        {
+          "type": "search_tag",
+          "settings": {
+            "title": "Amethyst",
+            "tag_query": "Amethyst"
+          }
+        },
+        {
+          "type": "search_tag",
+          "settings": {
+            "title": "Shankh",
+            "tag_query": "Shankh"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+<style>
+/* MOBILE HERO OVERLAY SISTACO HIGH-CONTRAST POLISH */
+@media (max-width: 768px) {
+  .hero-mobile-overlay {
+    background: linear-gradient(to top, rgba(17, 17, 17, 0.92) 0%, rgba(17, 17, 17, 0.72) 55%, rgba(17, 17, 17, 0.25) 85%, transparent 100%) !important;
+  }
+  .hero-mobile-overlay .eyebrow,
+  .hero-mobile-overlay .hero-mob-eyebrow {
+    color: #f6d4d4 !important;
+  }
+  .hero-mobile-overlay h1,
+  .hero-mobile-overlay .hero-mob-title {
+    color: #ffffff !important;
+    text-shadow: 0 2px 10px rgba(17, 17, 17, 0.55) !important;
+  }
+  .hero-mobile-overlay h1 .ital,
+  .hero-mobile-overlay .hero-mob-title .ital {
+    color: #f6d4d4 !important;
+  }
+  .hero-mobile-overlay p,
+  .hero-mobile-overlay .hero-mob-lede {
+    color: #f8fafc !important;
+  }
+  .hero-mob-cta {
+    background: #111111 !important;
+    color: #ffffff !important;
+    border: 1.5px solid #ffffff !important;
+  }
+  .hero-mob-cta:hover {
+    background: #e11d48 !important;
+    border-color: #e11d48 !important;
+    color: #ffffff !important;
+  }
+}
+</style>

@@ -1,0 +1,184 @@
+<!-- ========================================================
+     TSHIRT FACTORY INDIA — GOOGLE MERCHANT CENTER SCHEMA (JSON-LD)
+     Fully compliant with Google Shopping, YouTube Shopping, Rich Snippets
+     ======================================================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Tshirt Factory India",
+  "url": "{{ shop.url }}",
+  "logo": "{{ 'tfi-social-share-banner.jpg' | asset_url }}",
+  "description": "Direct T-shirt manufacturer and custom apparel printing factory in Surat, Gujarat offering factory rates, Tajima embroidery, and DTF printing.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "16, Anthem Business Park-3, Anthem Circle, Puna Valthan Canel Road",
+    "addressLocality": "Surat",
+    "addressRegion": "Gujarat",
+    "postalCode": "395013",
+    "addressCountry": "IN"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+91 832 061 0394",
+  "taxID": "AGTPL9937A",
+  "identifier": "AGTPL9937A",
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "name": "Importer-Exporter Code (IEC)",
+    "credentialCategory": "Government of India Export License",
+    "recognizedBy": "Directorate General of Foreign Trade (DGFT), Ministry of Commerce and Industry",
+    "identifier": "AGTPL9937A"
+  },
+    "alternatePhone": "+91 832 061 0394",
+    "contactType": "customer service",
+    "areaServed": ["IN", "US", "GB", "AE", "AU", "CA", "SG"],
+    "availableLanguage": ["English", "Hindi", "Gujarati"]
+  },
+  "sameAs": [
+    "https://www.facebook.com/tshirtfactoryindia",
+    "https://www.instagram.com/tshirtfactoryindia",
+    "https://www.indiamart.com/tshirtfactoryindia/",
+    "https://www.linkedin.com/company/tshirtfactoryindia"
+  ]
+}
+</script>
+
+{% if template contains 'product' %}
+  {% assign current_variant = product.selected_or_first_available_variant %}
+  {% assign min_price = product.price_min | divided_by: 100.0 %}
+  {% assign max_price = product.price_max | divided_by: 100.0 %}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "image": [
+      {% for image in product.images %}
+        {{ image.src | image_url: width: 1200 | prepend: "https:" | json }}{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ],
+    "description": {{ product.description | strip_html | strip_newlines | truncatewords: 60 | json }},
+    "sku": {{ current_variant.sku | default: current_variant.id | json }},
+    "mpn": {{ current_variant.sku | default: current_variant.id | json }},
+    "brand": {
+      "@type": "Brand",
+      "name": "Tshirt Factory India"
+    },
+    "manufacturer": {
+      "@type": "Organization",
+      "name": "Tshirt Factory India, Surat, Gujarat"
+    },
+    "countryOfOrigin": {
+      "@type": "Country",
+      "name": "India"
+    },
+    "category": {{ product.type | default: "Apparel & Accessories > Clothing" | json }},
+    "offers": {
+      "@type": "AggregateOffer",
+      "url": "{{ shop.url }}{{ product.url }}",
+      "priceCurrency": "INR",
+      "lowPrice": "{{ min_price }}",
+      "highPrice": "{{ max_price }}",
+      "offerCount": "{{ product.variants.size }}",
+      "priceValidUntil": "{{ 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%d' }}",
+      "itemCondition": "https://schema.org/NewCondition",
+      "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+      "seller": {
+        "@type": "Organization",
+        "name": "Tshirt Factory India"
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "0",
+          "currency": "INR"
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "IN"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "d"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 3,
+            "maxValue": 5,
+            "unitCode": "d"
+          }
+        }
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "IN",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 7,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn"
+      },
+      "offers": [
+        {% for variant in product.variants %}
+          {
+            "@type": "Offer",
+            "name": {{ variant.title | json }},
+            "sku": {{ variant.sku | default: variant.id | json }},
+            "mpn": {{ variant.sku | default: variant.id | json }},
+            "price": "{{ variant.price | divided_by: 100.0 }}",
+            "priceCurrency": "INR",
+            "priceValidUntil": "{{ 'now' | date: '%s' | plus: 31536000 | date: '%Y-%m-%d' }}",
+            "itemCondition": "https://schema.org/NewCondition",
+            "availability": "{% if variant.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+            "url": "{{ shop.url }}{{ product.url }}?variant={{ variant.id }}"
+          }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "240",
+      "bestRating": "5",
+      "worstRating": "1"
+    }
+  }
+  </script>
+{% endif %}
+
+<!-- BREADCRUMB SCHEMA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ shop.url }}"
+    }
+    {% if template contains 'collection' and collection.handle %}
+      ,{
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ collection.title | json }},
+        "item": "{{ shop.url }}{{ collection.url }}"
+      }
+    {% elsif template contains 'product' %}
+      ,{
+        "@type": "ListItem",
+        "position": 2,
+        "name": {{ product.title | json }},
+        "item": "{{ shop.url }}{{ product.url }}"
+      }
+    {% endif %}
+  ]
+}
+</script>

@@ -1,168 +1,130 @@
-{%- render 'css', css: 'main-404.css', section_index: section.index -%}
-
-{%- style -%}
-  #shopify-section-{{ section.id }} > div {
-    padding-block-start: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_top }});
-    padding-block-end: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_bottom }});
+<script>
+(function() {
+  var p = (window.location.pathname || '').toLowerCase();
+  // Automatic smart routing for common bulk & guide queries
+  if (p.indexOf('bulk-orders') !== -1 || p.indexOf('bulk-order') !== -1) {
+    window.location.replace('/pages/bulk-quote');
+    return;
   }
-{%- endstyle -%}
+  if (p.indexOf('printing-charges') !== -1 || p.indexOf('print-charges') !== -1 || p.indexOf('print-size') !== -1 || p.indexOf('printing-guide') !== -1) {
+    document.write('<style>#tfi-standard-404 { display: none !important; } #tfi-routed-print-guide { display: block !important; }</style>');
+    document.title = "Custom T-Shirt Printing Charges and Size Guide | Direct Surat Mill | Tshirt Factory India";
+  } else if (p.indexOf('fabric-gsm-guide') !== -1) {
+    document.write('<style>#tfi-standard-404 { display: none !important; } #tfi-routed-fabric-guide { display: block !important; }</style>');
+    document.title = "Master Fabric & GSM Guide | Direct Surat Textile Mill | Tshirt Factory India";
+  } else if (p.indexOf('newsroom') !== -1) {
+    document.write('<style>#tfi-standard-404 { display: none !important; } #tfi-routed-newsroom { display: block !important; }</style>');
+    document.title = "Press & Industry Newsroom | Tshirt Factory India";
+  }
+})();
+</script>
 
-<div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="main-404">
-    <div class="container {{ section.settings.section_width }} center">
-      <h1 class="main-404__title h1">{{- section.settings.heading -}}</h1>
-
-      {%- if section.settings.text != blank -%}
-        <div class="main-404__subtext rte">
-          {{- section.settings.text -}}
-        </div>
-      {%- endif -%}
-
-      {%- if section.settings.button_label != blank -%}
-        {%- assign value = section.settings.button_label -%}
-        {%- render 'button', type: 'link', value: value, href: section.settings.button_link, class: 'button', button_style: section.settings.button_style -%}
-        {%- assign value = nil -%}
-      {%- endif -%}
-    </div>
-  </div>
+<div id="tfi-routed-print-guide" style="display:none;">
+  {% render 'tfi-printing-charges-guide-content' %}
 </div>
+
+<div id="tfi-routed-fabric-guide" style="display:none;">
+  {% render 'tfi-fabric-gsm-guide-content' %}
+</div>
+
+<div id="tfi-routed-newsroom" style="display:none;">
+  {% render 'tfi-press-newsroom-content' %}
+</div>
+
+<section id="tfi-standard-404" class="tfi-404-section" style="background: #ffffff !important; color: #111111 !important; min-height: 80vh; padding: 70px 20px 100px; text-align: center; position: relative; overflow: hidden;">
+  <!-- Ambient background glow -->
+  <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 700px; height: 350px; background: radial-gradient(circle, rgba(225, 29, 72, 0.12) 0%, rgba(10, 10, 10, 0) 70%); pointer-events: none; z-index: 1;"></div>
+
+  <div class="wrap tfi-404-container" style="max-width: 960px; margin: 0 auto; position: relative; z-index: 2;">
+    
+    <!-- Top Factory Eyebrow Badge -->
+    <div class="tfi-404-badge-wrap" style="margin-bottom: 24px;">
+      <span class="tfi-404-eyebrow" style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; letter-spacing: 0.16em; font-weight: 700; text-transform: uppercase; color: #e11d48 !important; background: rgba(225, 29, 72, 0.12); border: 1px solid #e8b9b2; padding: 7px 18px; border-radius: 99px;">
+        🏭 DIRECT TEXTILE MILL · SURAT GUJARAT
+      </span>
+      <h1 class="tfi-404-big-num" style="font-family: 'Cinzel', serif, Georgia; font-size: clamp(5.5rem, 15vw, 9.5rem); font-weight: 900; line-height: 0.92; margin: 16px 0 0; letter-spacing: -0.03em; color: #111111 !important;">
+        4<span style="color: #a15b62 !important;">0</span>4
+      </h1>
+    </div>
+
+    <!-- Editorial Heading & Description -->
+    <h2 class="tfi-404-title" style="font-family: 'Cinzel', serif, Georgia; font-size: clamp(1.4rem, 3.5vw, 2.1rem); font-weight: 700; margin: 18px auto 14px; max-width: 760px; line-height: 1.35; color: #111111 !important;">
+      This Garment Moved to Another Rack in Our Factory
+    </h2>
+    <p class="tfi-404-desc" style="font-size: 1.05rem; line-height: 1.7; color: #3f3a36 !important; max-width: 660px; margin: 0 auto 36px;">
+      The item or page you requested may have updated in our 2026 mill catalog. Explore our featured Surat textile collections below, search directly, or reach our factory desk on WhatsApp.
+    </p>
+
+    <!-- Sleek High-Contrast Search Bar -->
+    <div class="tfi-404-search-box" style="max-width: 580px; margin: 0 auto 40px;">
+      <form action="/search" method="get" class="tfi-404-search-form" role="search" style="display: flex; background: #fff1f2; border: 1px solid #e8b9b2; border-radius: 10px; overflow: hidden; box-shadow: none;">
+        <input 
+          type="search" 
+          name="q" 
+          aria-label="Search factory catalog" 
+          class="tfi-404-search-input" 
+          placeholder="Search Polos, Hoodies, Oversized Tees, GSM, or Colors..." 
+          autocomplete="off" 
+          required 
+          style="flex: 1; padding: 15px 20px; border: none; font-size: 0.98rem; outline: none; color: #111111 !important; background: transparent;"
+        />
+        <input type="hidden" name="type" value="product" />
+        <button type="submit" class="tfi-404-search-btn" aria-label="Search" style="background: linear-gradient(135deg, #fff1f2 0%, #B8860B 100%); color: #0a0a0a !important; border: none; padding: 0 24px; font-weight: 800; font-size: 0.92rem; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: filter 0.2s ease;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span style="color: #0a0a0a !important; font-weight: 800;">Search Catalog</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="tfi-404-categories-wrap" style="margin-bottom: 42px;">
+      <span class="tfi-404-cat-label" style="display: block; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em; color: #e11d48 !important; font-weight: 700; margin-bottom: 16px;">
+        ✨ Popular Surat Factory Collections:
+      </span>
+      <div class="tfi-404-cat-pills" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+        <a href="/pages/signature-collection" class="tfi-404-pill" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: #fff1f2; border: 1px solid #e8b9b2; border-radius: 99px; font-size: 0.9rem; font-weight: 600; color: #111111 !important; text-decoration: none;">
+          💎 The Signature Edit
+        </a>
+        <a href="/collections/mens-clothes" class="tfi-404-pill" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: #fff1f2; border: 1px solid #f6d4d4; border-radius: 99px; font-size: 0.9rem; font-weight: 600; color: #111111 !important; text-decoration: none;">
+          👔 Men's Collection
+        </a>
+        <a href="/collections/women-clothes" class="tfi-404-pill" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: #fff1f2; border: 1px solid #f6d4d4; border-radius: 99px; font-size: 0.9rem; font-weight: 600; color: #111111 !important; text-decoration: none;">
+          👗 Women's Collection
+        </a>
+        <a href="/collections/kids-wear" class="tfi-404-pill" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: #fff1f2; border: 1px solid #f6d4d4; border-radius: 99px; font-size: 0.9rem; font-weight: 600; color: #111111 !important; text-decoration: none;">
+          🧸 Kids' Collection
+        </a>
+        <a href="/collections/polo-t-shirt" class="tfi-404-pill" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: #fff1f2; border: 1px solid #f6d4d4; border-radius: 99px; font-size: 0.9rem; font-weight: 600; color: #111111 !important; text-decoration: none;">
+          👕 240 GSM Lacosta Polos
+        </a>
+        <a href="/pages/bulk-quote" class="tfi-404-pill" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: #fff1f2; border: 1px solid #e8b9b2; border-radius: 99px; font-size: 0.9rem; font-weight: 600; color: #a15b62 !important; text-decoration: none;">
+          📋 Bulk & OEM Quote
+        </a>
+      </div>
+    </div>
+
+    <!-- Dual Actions (Return Home & WhatsApp Factory Floor) -->
+    <div class="tfi-404-actions" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 10px;">
+      <a href="/" class="tfi-btn-primary" style="display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; background: #fff1f2; color: #111111 !important; border: 1px solid #f6d4d4; border-radius: 8px; font-weight: 700; font-size: 0.96rem; text-decoration: none; transition: border 0.2s ease;">
+        <span>← Return to Home Page</span>
+      </a>
+      <a href="https://wa.me/918320610394?text=Hi%20Tshirt%20Factory%20India%2C%20I%20am%20looking%20for%20a%20garment%20from%20your%20factory" target="_blank" rel="noopener" class="tfi-btn-whatsapp" style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: #15803d !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; border-radius: 8px; font-weight: 700; font-size: 0.96rem; text-decoration: none; box-shadow: none;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="fill: #FFFFFF !important;">
+          <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2z"/>
+        </svg>
+        <span style="color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;">Chat on WhatsApp Factory Floor (+91 832 061 0394)</span>
+      </a>
+    </div>
+
+  </div>
+</section>
 
 {% schema %}
 {
-  "name": "t:sections.main-404.name",
-  "tag": "section",
-  "settings": [
-    {
-      "type": "inline_richtext",
-      "id": "heading",
-      "label": "t:sections.global.element.heading.label",
-      "default": "404 - Page not found"
-    },
-    {
-      "type": "richtext",
-      "id": "text",
-      "label": "t:sections.global.element.text.label",
-      "default": "<p>Sorry, the page you are looking for does not exist.</p>"
-    },
-    {
-      "type": "text",
-      "id": "button_label",
-      "label": "t:sections.global.element.button_label.label",
-      "default": "Continue shopping"
-    },
-    {
-      "type": "url",
-      "id": "button_link",
-      "label": "t:sections.global.element.button.link.label",
-      "default": "/collections/all"
-    },
-    {
-      "type": "select",
-      "id": "button_style",
-      "label": "t:sections.global.element.button.style.label",
-      "options": [
-        {
-          "value": "button--filled",
-          "label": "t:sections.global.element.button.style.options.filled.label"
-        },
-        {
-          "value": "button--outlined",
-          "label": "t:sections.global.element.button.style.options.outlined.label"
-        },
-        {
-          "value": "button--text",
-          "label": "t:sections.global.element.button.style.options.text.label"
-        }
-      ],
-      "default": "button--filled"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.global.header.settings.content",
-      "info": "t:sections.global.header.settings.info"
-    },
-    {
-      "type": "select",
-      "id": "section_width",
-      "options": [
-        {
-          "value": "max-w-page",
-          "label": "t:sections.global.settings.section_width.options__1.label"
-        },
-        {
-          "value": "max-w-narrower",
-          "label": "t:sections.global.settings.section_width.options__5.label"
-        },
-        {
-          "value": "max-w-fluid",
-          "label": "t:sections.global.settings.section_width.options__2.label"
-        }
-      ],
-      "default": "max-w-narrower",
-      "label": "t:sections.global.settings.section_width.label"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "default": "scheme-1",
-      "label": "t:sections.global.color_scheme.label"
-    },
-    {
-      "type": "select",
-      "id": "spacing_top",
-      "label": "t:sections.global.settings.spacing.settings.spacing_top.label",
-      "options": [
-        {
-          "value": "0",
-          "label": "No"
-        },
-        {
-          "value": "1",
-          "label": "S"
-        },
-        {
-          "value": "2",
-          "label": "M"
-        },
-        {
-          "value": "4",
-          "label": "L"
-        },
-        {
-          "value": "6",
-          "label": "XL"
-        }
-      ],
-      "default": "2"
-    },
-    {
-      "type": "select",
-      "id": "spacing_bottom",
-      "label": "t:sections.global.settings.spacing.settings.spacing_bottom.label",
-      "options": [
-        {
-          "value": "0",
-          "label": "No"
-        },
-        {
-          "value": "1",
-          "label": "S"
-        },
-        {
-          "value": "2",
-          "label": "M"
-        },
-        {
-          "value": "4",
-          "label": "L"
-        },
-        {
-          "value": "6",
-          "label": "XL"
-        }
-      ],
-      "default": "2"
-    }
-  ]
+  "name": "404 Main Section",
+  "settings": []
 }
 {% endschema %}

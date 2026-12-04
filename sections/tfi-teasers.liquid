@@ -1,0 +1,83 @@
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="teasers">
+      {% for block in section.blocks %}
+        <div class="teaser" {{ block.shopify_attributes }}>
+          <span class="tn">{{ block.settings.num }}</span>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.desc }}</p>
+          <span class="go">Learn More →</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Factory Highlights",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "highlight",
+      "name": "Highlight Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "num",
+          "label": "Number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Custom Fabric & GSM"
+        },
+        {
+          "type": "textarea",
+          "id": "desc",
+          "label": "Description",
+          "default": "Choose from 180 to 240+ GSM 100% combed cotton, French Terry, and Poly-Spandex blends."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Factory Highlights",
+      "blocks": [
+        {
+          "type": "highlight",
+          "settings": {
+            "num": "01",
+            "title": "Custom Fabric & GSM",
+            "desc": "Choose from 180 to 240+ GSM 100% combed cotton, French Terry, and Poly-Spandex blends."
+          }
+        },
+        {
+          "type": "highlight",
+          "settings": {
+            "num": "02",
+            "title": "Precision Color Matching",
+            "desc": "Pantone-matched reactive dyeing and screen inks that never fade or bleed after washes."
+          }
+        },
+        {
+          "type": "highlight",
+          "settings": {
+            "num": "03",
+            "title": "Doorstep Global Export",
+            "desc": "Customs-cleared express air delivery with full DHL / FedEx tracking to 50+ countries."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

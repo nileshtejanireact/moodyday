@@ -1,554 +1,271 @@
-{{ 'section-article.css' | asset_url | stylesheet_tag }}
+{% comment %}
+  TSHIRT FACTORY INDIA — NEIL PATEL STYLE CRO BLOG ARTICLE TEMPLATE
+  With Sticky Sidebar Table of Contents, ScrollSpy, Lead Magnets & FAQ Schema
+{% endcomment %}
 
-{%- style -%}
-  #shopify-section-{{ section.id }} > div {
-    padding-block-start: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_top }});
-    padding-block-end: calc(var(--section-spacing-unit-size) * {{ section.settings.spacing_bottom }});
-  }
-{%- endstyle -%}
+<!-- Reading Scroll Progress Bar -->
+<div id="tfi-reading-progress" class="tfi-reading-progress" aria-hidden="true"></div>
 
-<div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="article {% unless blog.comments_enabled? -%}article--comments-disabled{%- endunless -%}" itemscope itemtype="https://schema.org/BlogPosting">
+<article class="wrap article-container" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <!-- Breadcrumbs -->
+  <nav class="pdp-breadcrumbs article-breadcrumbs" aria-label="Breadcrumbs">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span class="sep">/</span>
+    <a href="{{ blog.url }}">{{ blog.title }}</a>
+    <span class="sep">/</span>
+    <span class="crumb-active">{{ article.title }}</span>
+  </nav>
 
-    {%- if settings.enable_breadcrumbs_on_other_pages -%}
-      <div class="article__breadcrumbs">
-        {%- render 'breadcrumbs', alignment: 'center' -%}
+  <!-- Article Header & Authority Metadata (Neil Patel Style) -->
+  <header class="article-header">
+    <div class="article-meta-tags">
+      <span class="eyebrow-badge">{{ blog.title | default: "MANUFACTURING GUIDE" }}</span>
+      <span class="article-read-badge">⏱️ {{ article.content | strip_html | split: ' ' | size | divided_by: 200 | at_least: 3 }} Min Read</span>
+      <span class="article-date">📅 {{ article.published_at | date: "%B %d, %Y" }}</span>
+    </div>
+    
+    <h1 class="article-title" itemprop="headline">
+      {{ article.title }}
+    </h1>
+
+    <!-- Author & Trust Bar -->
+    <div class="article-author-trust-bar">
+      <div class="author-avatar-badge">
+        <span class="author-icon">🏭</span>
       </div>
-    {%- endif -%}
+      <div class="author-info-meta">
+        <div class="author-name-row">
+          <span class="author-label">Written by</span>
+          <strong class="author-name">{{ article.author | default: "Nilesh Tejani & Surat Mill Team" }}</strong>
+          <span class="verified-pill">✓ Verified Surat Manufacturer</span>
+        </div>
+        <div class="author-subtext">Direct Textile Mills & High-Precision Garment Manufacturing Hub, Surat (Gujarat)</div>
+      </div>
 
-    {%- for block in section.blocks -%}
-      {%- case block.type -%}
-        {%- when '@app' -%}
-          <div class="container max-w-narrow">
-            {% render block %}
-          </div>
-        {%- when 'featured_image'-%}
-          {%- style -%}
-            #shopify-section-{{ section.id }} .article__media {
-              aspect-ratio: {{ block.settings.media_aspect_ratio }};
-            }
-          {%- endstyle -%}
-          {%- if article.image -%}
-            <div class="article__hero container js-article-hero-media max-w-narrow" {{ block.shopify_attributes }}>
-              <div class="article__media media" itemprop="image">
-                {%- render 'image', image: article.image, alt: article.image.alt -%}
-              </div>
+      <!-- Quick Social Share (Neil Patel Style) -->
+      <div class="article-header-share">
+        <button type="button" class="btn-share-icon btn-share-wa" onclick="window.shareOnWhatsApp()" title="Share on WhatsApp" aria-label="Share on WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.067-1.111-.067-.258-.083-.591-.212-1.018-.396-1.802-.777-2.969-2.616-3.059-2.736-.09-.12-.734-.977-.734-1.861 0-.884.463-1.32.628-1.499.165-.179.36-.224.48-.224.12 0 .24.001.345.006.11.005.258-.042.404.308.15.36.51 1.244.555 1.334.045.09.075.195.015.315-.06.12-.09.195-.18.3-.09.105-.189.234-.27.315-.09.09-.184.187-.079.367.105.18.468.772 1.005 1.25.692.616 1.275.807 1.455.897.18.09.285.075.39-.045.105-.12.45-.525.57-.705.12-.18.24-.15.405-.09.165.06 1.05.495 1.23.585.18.09.3.135.345.21.045.075.045.435-.099.84z"/></svg>
+        </button>
+        <button type="button" class="btn-share-icon btn-share-copy" onclick="window.copyArticleLink()" title="Copy Link" aria-label="Copy Article Link">
+          🔗
+        </button>
+      </div>
+    </div>
+
+    <!-- Direct Mill Insight Box -->
+    <div class="article-factory-badge">
+      <div class="af-icon">🏭</div>
+      <div class="af-text">
+        <strong>Direct Manufacturer Insight:</strong> All fabric GSM weights (180 to 280+ GSM), bio-wash finishing, Tajima embroidery, and commercial DTF printing mentioned in this guide are manufactured in-house at our Surat textile facility.
+      </div>
+    </div>
+  </header>
+
+  {% if article.image %}
+    <div class="article-featured-media">
+      <img src="{{ article.image | image_url: width: 1400 }}" alt="{{ article.title | escape }}" itemprop="image" loading="eager" />
+    </div>
+  {% endif %}
+
+  <!-- 2-COLUMN ARTICLE LAYOUT WITH STICKY SIDEBAR -->
+  <div class="article-grid-layout">
+    
+    <!-- MAIN ARTICLE CONTENT COLUMN -->
+    <div class="article-main-column">
+      
+      <!-- ARTICLE BODY -->
+      <div class="article-body-wrapper">
+        <div class="article-content rte" id="articleContentBody" itemprop="articleBody">
+          {{ article.content }}
+        </div>
+
+        <!-- HIGH-CONVERTING MID-ARTICLE B2B CUSTOM APPAREL & LEAD MAGNET -->
+        <div class="article-b2b-box">
+          <div class="ab-header">
+            <span class="ab-icon">🧵</span>
+            <div>
+              <span class="ab-eyebrow">Surat Mill Direct Pricing</span>
+              <h3 class="ab-title">Ready to Print Your Custom T-Shirts or Merch?</h3>
             </div>
-          {%- endif -%}
-        {%- when 'tags'-%}
-          {%- if article.tags != null -%}
-            <ul class="article__tags list-unstyled text-navigation-button" {{ block.shopify_attributes }}>
-              {%- for tag in article.tags -%}
-                <li class="article__tags-item">
-                  {%- assign tag_output = tag -%}
-                  {%- if block.settings.blog_tags_type == 'links' -%}
-                    {%- assign tag_output = tag | link_to_tag: tag -%}
-                  {%- endif -%}
-                  {{- tag_output -}}
-                </li>
-              {%- endfor -%}
-            </ul>
-          {%- endif -%}
-
-        {%- when 'title'-%}
-          <div class="article__head container {{ section.settings.section_width }}" {{ block.shopify_attributes }}>
-            <h1 class="article__title h2" itemprop="headline">
-              {{- article.title | escape -}}
-            </h1>
-
-            {%- if block.settings.blog_show_date or block.settings.blog_show_author -%}
-              <div class="article__meta">
-                <span class="article__author">
-                  {{- 'blog.posted' | t | append: ' ' -}}
-                  {%- if block.settings.blog_show_author -%}
-                    {{- 'blog.posted_by' | t: author: article.author -}}
-                  {%- endif -%}
-                </span>
-                {%- if block.settings.blog_show_date -%}
-                  {%- assign date_format = 'theme.date.format_short' | t -%}
-                  {%- assign published_at = article.published_at | date: date_format -%}
-                  <span class="article__date">
-                    {{- 'blog.posted_on' | t: date: published_at | prepend: ' ' -}}
-                  </span>
-                {%- endif -%}
-              </div>
-            {%- endif -%}
           </div>
+          
+          <p class="ab-desc">
+            Skip the middlemen brokers. Get direct mill pricing on 240+ GSM Super Combed Cotton T-Shirts, Embroidered Polos, and Luxury Streetwear Hoodies with MOQ starting from just <strong>10 Pieces</strong>. Free digital 3D mockup within 2 hours.
+          </p>
 
-        {%- when 'content'-%}
-          <div class="article__content js-article-content container {{ section.settings.section_width }}" itemprop="articleBody" {{ block.shopify_attributes }}>
-            <div class="article__content-inner">{{- article.content -}}</div>
-          </div>
-      {%- endcase -%}
-    {%- endfor -%}
-
-    {%- if section.settings.show_socials_sharing -%}
-      {% assign share_class = 'article__socials article__share article__share--' | append: section.settings.share_layout %}
-      {%- render 'socials-sharing', class: share_class -%}
-    {%- endif -%}
-
-    {%- if section.settings.show_back_to_blog_button -%}
-      <div class="article__back text-navigation-button container {{ section.settings.section_width }}">
-        <a href="{{- blog.url -}}" class="button button--outlined article__back-link">
-          {%- liquid
-            assign value = 'blog.back_to_blog' | t: blog: blog.title
-            render 'icon', icon_name: 'theme-chevron', class: 'icon--rotate-180', text: value
-            assign value = nil
-          -%}
-        </a>
-      </div>
-    {%- endif -%}
-
-    {%- if blog.comments_enabled? -%}
-      {%- assign no_comments = true -%}
-
-      {%- if article.comments_count > 0 -%}
-        {%- assign no_comments = false -%}
-      {%- endif -%}
-
-      <div class="color-{{ section.settings.color_scheme_comments }} gradient">
-        <div class="container {{ section.settings.section_width }} {% if blog.moderated? %} article__comments-wrapper--moderated{% endif %}{% if no_comments %} article__comments-wrapper--no-comments{% endif %}">
-          <div id="comments" class="article__comments-wrapper">
-            {%- if article.comments_count > 0 -%}
-              {%- assign anchor_id = '#Comments-' | append: article.id -%}
-
-              <h2 class="article__comments-title h3 text-center" id="Comments-{{- article.id -}}" tabindex="-1">
-                {{- 'blog.comment_count' | t: count: article.comments_count -}}
-              </h2>
-
-              {%- paginate article.comments by section.settings.comments_per_page -%}
-                <div class="article__comments">
-
-                  {%- for comment in article.comments -%}
-                    {%- if comment.status == 'pending' and comment.content -%}
-                      <article id="{{- comment.id -}}" class="article__comment">
-                        {{- comment.content -}}
-                        <footer class="article__comment-foot">
-                          <span class="article__comment-author">
-                            {{- comment.author -}}
-                          </span>
-                        </footer>
-                      </article>
-                    {%- endif -%}
-
-                    <article id="{{- comment.id -}}" class="article__comment">
-                      {{- comment.content -}}
-                      <footer class="article__comment-foot">
-                        <span class="article__comment-author">
-                          {{- comment.author -}},
-                        </span>
-
-                        <span class="article__comment-date">
-                          {%- assign date_format = 'theme.date.format_short' | t -%}
-                          {{- comment.created_at | time_tag: format: 'date' -}}
-                        </span>
-                      </footer>
-                    </article>
-                  {%- endfor -%}
-
-                  {% render 'pagination-alt', paginate: paginate, anchor: anchor_id, class: 'article__comments-pagination-alt' %}
-                </div>
-              {%- endpaginate -%}
-            {%- endif -%}
-
-            {% form 'new_comment', article %}
-              {%- liquid
-                assign post_message = 'blog.comment_success' | t
-                if blog.moderated? and comment.status == 'unapproved'
-                  assign post_message = 'blog.comment_success_moderated' | t
-                endif
-              -%}
-              <h2 class="h4">{{- 'blog.comment_form_title' | t -}}</h2>
-              {%- if form.errors -%}
-                <div class="article__comments-message article__comments-message--error" role="alert">
-                  <p class="form__message" tabindex="-1" autofocus>
-                    {%- liquid
-                      assign value = 'theme.form.error_heading' | t
-                      render 'icon', icon_name: 'theme-close', class: 'icon', text: value
-                      assign value = nil
-                    -%}
-                  </p>
-                </div>
-
-              {%- elsif form.posted_successfully? -%}
-                <div class="article__comments-message" role="status">
-                  <p class="form__message" tabindex="-1" autofocus>
-                    {%- liquid
-                      render 'icon', icon_name: 'theme-check-circle', class: 'icon', text: post_message
-                    -%}
-                  </p>
-                </div>
-              {%- endif -%}
-
-              <div class="article__comments-fields">
-                <div class="form-row form-row--double">
-                  <div class="field field--with-error">
-                    <label class="field__label" for="CommentForm-author">
-                      {{- 'blog.name' | t -}} <span aria-hidden="true">*</span>
-                    </label>
-
-                    <input
-                      type="text"
-                      name="comment[author]"
-                      id="CommentForm-author"
-                      class="field__input"
-                      autocomplete="name"
-                      value="{{ form.author }}"
-                      aria-required="true"
-                      {% if form.errors contains 'author' %}
-                        aria-invalid="true"
-                        aria-describedby="CommentForm-author-error"
-                      {% endif %}
-                    >
-
-                    {%- if form.errors contains 'author' -%}
-                      <small id="CommentForm-author-error" class="form__row-error">
-                        <span class="form__message form__message--error">
-                          {{ 'blog.name' | t }} {{ form.errors.messages['author'] }}.
-                        </span>
-                      </small>
-                    {%- endif -%}
-                  </div>
-
-                  <div class="field field--with-error">
-                    <label class="field__label" for="CommentForm-email">
-                      {{- 'blog.email' | t -}} <span aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      name="comment[email]"
-                      id="CommentForm-email"
-                      autocomplete="email"
-                      class="field__input"
-                      value="{{ form.email }}"
-                      autocorrect="off"
-                      autocapitalize="off"
-                      aria-required="true"
-                      {% if form.errors contains 'email' %}
-                        aria-invalid="true"
-                        aria-describedby="CommentForm-email-error"
-                      {% endif %}
-                    >
-                    {%- if form.errors contains 'email' -%}
-                      <small id="CommentForm-email-error" class="form__row-error">
-                        <span class="form__message form__message--error">
-                          {{ 'blog.email' | t }} {{ form.errors.messages['email'] }}.
-                        </span>
-                      </small>
-                    {%- endif -%}
-                  </div>
-                </div>
-
-                <div class="form-row">
-                  <div class="field field--with-error">
-                    <label class="form__label field__label" for="CommentForm-body">
-                      {{- 'blog.comment' | t -}} <span aria-hidden="true">*</span>
-                    </label>
-
-                    <textarea
-                      rows="5"
-                      name="comment[body]"
-                      id="CommentForm-body"
-                      class="text-area field__input"
-                      aria-required="true"
-                      {% if form.errors contains 'body' %}
-                        aria-invalid="true"
-                        aria-describedby="CommentForm-body-error"
-                      {% endif %}
-                      >{{ form.body }}</textarea>
-                  </div>
-
-                  {%- if form.errors contains 'body' -%}
-                    <small id="CommentForm-body-error" class="form__row-error">
-                      <span class="form__message form__message--error">
-                        {{ 'blog.comment' | t }} {{ form.errors.messages['body'] }}.
-                      </span>
-                    </small>
-                  {%- endif -%}
-                </div>
-              </div>
-
-              {%- liquid
-                if blog.moderated?
-                  echo '<p class="article__comments-warning">'
-                  echo 'blog.comment_moderated' | t
-                  echo '</p>'
-                endif
-
-                assign button_text = 'blog.comment_button_label' | t
-                render 'button', type: 'submit', value: button_text, class: 'button', style: 'solid'
-                assign button_text = nil
-              -%}
-            {% endform %}
+          <div class="ab-actions">
+            <a href="https://wa.me/918320610394?text=Hello%20Tshirt%20Factory%20India!%20I%20just%20read%20your%20custom%20apparel%20guide%20and%20want%20to%20get%20a%20free%203D%20quote%20for%20my%20bulk%20order." target="_blank" class="ab-btn-whatsapp">
+              💬 WhatsApp Instant Quote (+91 832 061 0394) →
+            </a>
+            <a href="/pages/bulk-quote" class="ab-btn-catalog">
+              Request Free B2B Swatch Box →
+            </a>
           </div>
         </div>
-      </div>
-    {%- endif -%}
-  </div>
-</div>
 
-<script type="application/ld+json">
+        <!-- AUTHOR EXPERTISE BIO CARD (NEIL PATEL STYLE) -->
+        <div class="article-author-bio-card">
+          <div class="a-bio-avatar">
+            <span class="a-bio-icon">🏭</span>
+          </div>
+          <div class="a-bio-content">
+            <span class="a-bio-tag">ABOUT THE AUTHOR & MANUFACTURER</span>
+            <h4 class="a-bio-name">Tshirt Factory India (Surat Mill & Manufacturing Hub)</h4>
+            <p class="a-bio-desc">
+              We are India’s premier direct-from-mill manufacturer of 100% Super Combed Cotton t-shirts, oversized streetwear, heavyweight fleece hoodies, and corporate uniforms. Operating out of Surat's textile hub with state-of-the-art Tajima embroidery machines and industrial DTF printers, we supply 500+ D2C clothing brands, colleges, corporate firms, and global exporters.
+            </p>
+            <div class="a-bio-stats">
+              <div class="a-stat"><strong>10M+</strong> T-Shirts Produced</div>
+              <div class="a-stat"><strong>10 Pcs</strong> Low Factory MOQ</div>
+              <div class="a-stat"><strong>Pan-India & Global</strong> Express Delivery</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK FACTORY FAQ ACCORDION -->
+        <div class="article-faq-container">
+          <div class="afq-head">
+            <span class="afq-tag">DIRECT FACTORY KNOWLEDGE</span>
+            <h3 class="afq-title">Frequently Asked Questions (FAQ)</h3>
+          </div>
+          
+          <details class="article-faq-item">
+            <summary>What is the minimum order quantity (MOQ) for custom t-shirt printing in India? <span class="afq-chevron">▾</span></summary>
+            <p>At Tshirt Factory India, our direct factory MOQ starts at just <strong>10 pieces</strong> per design for custom Tajima embroidery or high-definition DTF printing.</p>
+          </details>
+
+          <details class="article-faq-item">
+            <summary>Do you offer 240+ GSM heavyweight cotton for D2C clothing brands? <span class="afq-chevron">▾</span></summary>
+            <p>Yes, we manufacture 240+ GSM 100% Super Combed Compact Cotton with bio-wash and silicon softening for international luxury streetwear drape.</p>
+          </details>
+
+          <details class="article-faq-item">
+            <summary>Do you provide door delivery across India and internationally? <span class="afq-chevron">▾</span></summary>
+            <p>Yes! We provide express doorstep courier delivery across all Indian pin codes (via Bluedart & Delhivery) and worldwide air export to USA, UK, UAE, Australia, and Canada.</p>
+          </details>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- STICKY SIDEBAR COLUMN (TOC ONLY IN SIDEBAR) -->
+    <aside class="article-sidebar-column">
+      <div class="article-sticky-sidebar-inner">
+        
+        <!-- Sticky Table of Contents Card -->
+        <div class="article-toc-card article-toc-sticky" id="articleTocContainer" style="display:none;">
+          <div class="toc-header">
+            <span class="toc-title">📑 Table of Contents</span>
+            <span class="toc-indicator-pill">Quick Jump</span>
+          </div>
+          <div class="toc-list" id="articleTocList">
+            <!-- Populated dynamically with ScrollSpy -->
+          </div>
+        </div>
+
+        <!-- Sticky Sidebar High-Converting B2B Quote Card -->
+        <div class="article-sidebar-b2b-card">
+          <div class="asb-tag">🏭 SURAT DIRECT MILL</div>
+          <h4 class="asb-title">Need Custom T-Shirts or Corporate Merch?</h4>
+          <p class="asb-desc">Get wholesale factory pricing from ₹120/pc with Tajima embroidery & DTF printing.</p>
+          <ul class="asb-features">
+            <li>✓ MOQ starts at just 10 pieces</li>
+            <li>✓ 240+ GSM Super Combed Cotton</li>
+            <li>✓ Free 3D digital mockup in 2 hrs</li>
+          </ul>
+          <a href="https://wa.me/918320610394?text=Hello%20Tshirt%20Factory%20India!%20I%20am%20reading%20your%20guide%20and%20need%20a%20direct%20factory%20quote." target="_blank" class="asb-btn-wa">
+            💬 WhatsApp Instant Quote →
+          </a>
+          <a href="/pages/bulk-quote" class="asb-btn-quote">
+            Request Free Sample Kit →
+          </a>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- RELATED GUIDES / NEXT ARTICLES (FULL WIDTH BOTTOM) -->
+  {% if blog.articles.size > 1 %}
+    <div class="article-related-section">
+      <div class="ars-head">
+        <span class="ars-eyebrow">CONTINUE EXPLORING</span>
+        <h3 class="ars-title">Related Manufacturing Guides & Apparel Insights</h3>
+      </div>
+      <div class="article-related-grid">
+        {% assign count = 0 %}
+        {% for rel_article in blog.articles %}
+          {% unless rel_article.id == article.id %}
+            {% if count < 3 %}
+              {% assign count = count | plus: 1 %}
+              <div class="rel-article-card">
+                {% if rel_article.image %}
+                  <a href="{{ rel_article.url }}" class="rel-art-img">
+                    <img src="{{ rel_article.image | image_url: width: 600 }}" alt="{{ rel_article.title | escape }}" loading="lazy" />
+                  </a>
+                {% endif %}
+                <div class="rel-art-body">
+                  <span class="rel-art-date">📅 {{ rel_article.published_at | date: "%B %d, %Y" }}</span>
+                  <h4 class="rel-art-title"><a href="{{ rel_article.url }}">{{ rel_article.title }}</a></h4>
+                  <p class="rel-art-excerpt">{{ rel_article.excerpt_or_content | strip_html | truncatewords: 16 }}</p>
+                  <a href="{{ rel_article.url }}" class="rel-art-link">Read Full Guide →</a>
+                </div>
+              </div>
+            {% endif %}
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- STICKY FLOATING BOTTOM CONVERSION BAR (MOBILE & SCROLL) -->
+  <div class="article-floating-lead-bar" id="articleFloatingBar">
+    <div class="aflb-inner">
+      <div class="aflb-text">
+        <span class="aflb-badge">⚡ SURAT DIRECT MILL</span>
+        <span class="aflb-msg">Need Custom T-Shirts or Merch? Get Direct Mill Quote (MOQ 10 pcs)</span>
+      </div>
+      <div class="aflb-ctas">
+        <a href="https://wa.me/918320610394?text=Hello%20Tshirt%20Factory%20India!%20I%20am%20reading%20your%20guide%20and%20want%20a%20quick%20quote." target="_blank" class="aflb-btn-wa">
+          💬 WhatsApp Quote
+        </a>
+        <a href="/pages/bulk-quote" class="aflb-btn-quote">
+          Get Free Mockup →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTICLE SCHEMA (GOOGLE JSON-LD) -->
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "articleBody": {{ article.content | strip_html | json }},
+    "@type": "BlogPosting",
+    "headline": {{ article.title | json }},
+    "description": {{ article.excerpt_or_content | strip_html | truncatewords: 40 | json }},
+    "image": "{{ article.image | image_url: width: 1200 }}",
+    "datePublished": "{{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+    "dateModified": "{{ article.updated_at | default: article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+    "author": {
+      "@type": "Organization",
+      "name": "Tshirt Factory India"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tshirt Factory India",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://cdn.shopify.com/s/files/1/0269/9726/0336/t/22/assets/tfi-social-share-banner.jpg"
+      }
+    },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": {{ shop.url | append: page.url | json }}
-    },
-    "headline": {{ article.title | json }},
-    {% if article.excerpt != blank %}
-      "description": {{ article.excerpt | strip_html | json }},
-    {% endif %}
-    {% if article.image %}
-      {% assign image_size = article.image.width | append: 'x' %}
-      "image": [
-        {{ article | image_url: image_size | prepend: "https:" | json }}
-      ],
-    {% endif %}
-    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
-    "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
-    "author": {
-      "@type": "Person",
-      "name": {{ article.author | json }}
+      "@id": "{{ canonical_url }}"
     }
   }
-</script>
+  </script>
 
-{% schema %}
-{
-  "name": "t:sections.main-article.name",
-  "tag": "article",
-  "settings": [
-    {
-      "type": "header",
-      "content": "t:sections.global.header.general.content"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_back_to_blog_button",
-      "default": true,
-      "label": "t:sections.main-article.settings.show_back_to_blog_button.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_socials_sharing",
-      "default": true,
-      "label": "t:sections.main-article.settings.show_socials_sharing.label"
-    },
-    {
-      "type": "select",
-      "id": "share_layout",
-      "label": "t:sections.main-article.settings.share_layout.label",
-      "info": "t:sections.main-article.settings.share_layout.info",
-      "options": [
-        {
-          "value": "normal",
-          "label": "t:sections.main-article.settings.share_layout.options.normal.label"
-        },
-        {
-          "value": "sticky",
-          "label": "t:sections.main-article.settings.share_layout.options.sticky.label"
-        }
-      ],
-      "default": "sticky"
-    },
-    {
-      "type": "range",
-      "id": "comments_per_page",
-      "label": "t:sections.main-article.settings.comments_per_page.label",
-      "min": 2,
-      "max": 20,
-      "step": 1,
-      "default": 5
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme_comments",
-      "default": "scheme-1",
-      "label": "t:sections.global.color_scheme.label"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.global.header.settings.content",
-      "info": "t:sections.global.header.settings.info"
-    },
-    {
-      "type": "select",
-      "id": "section_width",
-      "options": [
-        {
-          "value": "max-w-page",
-          "label": "t:sections.global.settings.section_width.options__1.label"
-        },
-        {
-          "value": "max-w-narrower",
-          "label": "t:sections.global.settings.section_width.options__5.label"
-        },
-        {
-          "value": "max-w-fluid",
-          "label": "t:sections.global.settings.section_width.options__2.label"
-        }
-      ],
-      "default": "max-w-narrower",
-      "label": "t:sections.global.settings.section_width.label"
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "default": "scheme-1",
-      "label": "t:sections.global.color_scheme.label"
-    },
-    {
-      "type": "select",
-      "id": "spacing_top",
-      "label": "t:sections.global.settings.spacing.settings.spacing_top.label",
-      "options": [
-        {
-          "value": "0",
-          "label": "No"
-        },
-        {
-          "value": "1",
-          "label": "S"
-        },
-        {
-          "value": "2",
-          "label": "M"
-        },
-        {
-          "value": "4",
-          "label": "L"
-        },
-        {
-          "value": "6",
-          "label": "XL"
-        }
-      ],
-      "default": "2"
-    },
-    {
-      "type": "select",
-      "id": "spacing_bottom",
-      "label": "t:sections.global.settings.spacing.settings.spacing_bottom.label",
-      "options": [
-        {
-          "value": "0",
-          "label": "No"
-        },
-        {
-          "value": "1",
-          "label": "S"
-        },
-        {
-          "value": "2",
-          "label": "M"
-        },
-        {
-          "value": "4",
-          "label": "L"
-        },
-        {
-          "value": "6",
-          "label": "XL"
-        }
-      ],
-      "default": "2"
-    }
-  ],
-  "blocks": [
-    {
-      "type": "@app"
-    },
-    {
-      "type": "featured_image",
-      "name": "t:sections.main-article.blocks.featured_image.name",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "select",
-          "id": "media_aspect_ratio",
-          "label": "t:sections.global.aspect_ratio.for__media.label",
-          "options": [
-            {
-              "value": "auto",
-              "label": "t:sections.global.aspect_ratio.options.auto.label"
-            },
-            {
-              "value": "1/1",
-              "label": "1:1"
-            },
-            {
-              "value": "4/3",
-              "label": "3:4"
-            },
-            {
-              "value": "16/9",
-              "label": "9:16"
-            }
-          ],
-          "default": "16/9"
-        }
-      ]
-    },
-    {
-      "type": "title",
-      "name": "t:sections.main-article.blocks.title.name",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "checkbox",
-          "id": "blog_show_date",
-          "default": true,
-          "label": "t:sections.main-article.blocks.title.settings.blog_show_date.label"
-        },
-        {
-          "type": "checkbox",
-          "id": "blog_show_author",
-          "default": true,
-          "label": "t:sections.main-article.blocks.title.settings.blog_show_author.label"
-        }
-      ]
-    },
-    {
-      "type": "content",
-      "name": "t:sections.main-article.blocks.content.name",
-      "limit": 1
-    },
-    {
-      "type": "tags",
-      "name": "t:sections.main-article.blocks.tags.name",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "select",
-          "id": "blog_tags_type",
-          "label": "t:sections.main-article.blocks.tags.settings.blog_tags_type.label",
-          "options": [
-            {
-              "value": "links",
-              "label": "t:sections.main-article.blocks.tags.settings.blog_tags_type.options__1.label"
-            },
-            {
-              "value": "text",
-              "label": "t:sections.main-article.blocks.tags.settings.blog_tags_type.options__2.label"
-            }
-          ],
-          "default": "links"
-        }
-      ]
-    }
-  ]
-}
-{% endschema %}
-{% comment %}
-
-This file has been rewritten to preserve the original behavior.
-
----
-Changes:
-- from: "{%- render 'image', image: article.image, alt: article.image.alt | escape
-    -%}"
-  to: "{%- render 'image', image: article.image, alt: article.image.alt -%}"
-  position: 1415..1483
-{% endcomment %}
+</article>

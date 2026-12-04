@@ -1,0 +1,403 @@
+<!-- ========================================================
+     TSHIRT FACTORY INDIA — SPIN & WIN + WHATSAPP VIRAL SURPRISE GIFT
+     HTML5 Canvas Precision Fortune Wheel + Viral WhatsApp Tracker
+     ======================================================== -->
+
+<!-- MODAL BACKDROP -->
+<div id="tfiGiftBackdrop" class="tfi-gift-backdrop" onclick="window.closeSurpriseGiftModal()"></div>
+
+<!-- MAIN MODAL -->
+<div id="tfiSurpriseGiftModal" class="tfi-gift-modal" role="dialog" aria-modal="true" aria-label="Spin and Win Free Surprise Factory Gift">
+  <button type="button" class="tfi-gift-close" onclick="window.closeSurpriseGiftModal()" aria-label="Close">✕</button>
+
+  <div class="tfi-gift-content">
+    
+    <!-- ================= STEP 1: SPIN THE WHEEL ================= -->
+    <div id="tfiSpinWheelStep" class="tfi-gift-step active">
+      <div class="tfi-gift-badge">🔥 FESTIVE SURAT MILL SPECIAL</div>
+      <h3 class="tfi-gift-title">Spin & Win a Free <span class="tfi-gift-glow">Surprise Factory Gift!</span> 🎁</h3>
+      <p class="tfi-gift-desc">
+        Direct from our Surat Garment Mill! Spin the wheel to reveal your mystery factory gift!
+      </p>
+
+      <!-- PRECISION HTML5 CANVAS WHEEL -->
+      <div class="tfi-wheel-wrapper">
+        <div class="tfi-wheel-pointer">▼</div>
+        <div class="tfi-wheel-canvas-container">
+          <canvas id="tfiWheelCanvas" width="560" height="560"></canvas>
+          <button type="button" class="tfi-center-spin-btn" onclick="window.handleSpinWheel()" aria-label="Spin Wheel">
+            <span>SPIN</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SPIN BUTTON -->
+      <button type="button" class="tfi-spin-btn" id="tfiSpinBtn" onclick="window.handleSpinWheel()">
+        🎡 TAP TO SPIN THE WHEEL NOW!
+      </button>
+      <div class="tfi-gift-trust-strip">
+        <span>⚡ 100% Free Mill Spin</span>
+        <span>🎁 Guaranteed Surprise Gift</span>
+      </div>
+    </div>
+
+    <!-- ================= STEP 2: WHATSAPP VIRAL SHARE TRACKER ================= -->
+    <div id="tfiGiftShareStep" class="tfi-gift-step" style="display: none;">
+      <div class="tfi-gift-unlocked-badge">🎉 YOU WON: SURAT MILL SURPRISE GIFT!</div>
+      <h3 class="tfi-gift-title">Share to Unlock Your <span class="tfi-gift-glow">Gift Claim</span> 📲</h3>
+      <p class="tfi-gift-desc">
+        Congratulations! To prevent bots and verify genuine customers, <b>share with 5 WhatsApp Groups or 10 Friends</b> to unlock your delivery claim form.
+      </p>
+
+      <!-- PROGRESS CARD -->
+      <div class="tfi-gift-progress-card">
+        <div class="tfi-gift-progress-header">
+          <span class="tfi-gift-progress-title">WhatsApp Verification Status:</span>
+          <span class="tfi-gift-progress-pct" id="tfiGiftPctText">0%</span>
+        </div>
+        <div class="tfi-gift-progress-bar-bg">
+          <div class="tfi-gift-progress-fill" id="tfiGiftProgressFill" style="width: 0%;"></div>
+        </div>
+        <div class="tfi-gift-progress-status" id="tfiGiftProgressStatus">
+          Click below to share (0 / 5 Groups)
+        </div>
+      </div>
+
+      <!-- WHATSAPP SHARE BUTTON -->
+      <button type="button" class="tfi-gift-wa-btn" id="tfiGiftShareBtn" onclick="window.handleWhatsAppGiftShare()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zM12.05 20.21c-1.5 0-2.98-.4-4.27-1.16l-.31-.18-3.17.83.85-3.09-.2-.32a8.046 8.046 0 01-1.24-4.28c0-4.45 3.63-8.08 8.09-8.08 2.16 0 4.19.84 5.72 2.37a8.04 8.04 0 012.37 5.71c0 4.46-3.63 8.1-8.04 8.1zm4.43-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.95-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.73-.65-1.22-1.45-1.36-1.69-.14-.24-.02-.37.1-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.41-.41-.55-.42-.14-.01-.31-.01-.47-.01-.16 0-.43.06-.66.31-.22.24-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.21-.16-.45-.28z"/>
+        </svg>
+        <span id="tfiGiftBtnText">SHARE ON WHATSAPP (STEP 1/5)</span>
+      </button>
+
+      <div class="tfi-gift-trust-strip">
+        <span>🛡️ 100% Free Verification</span>
+        <span>🚚 Surat Factory Dispatch</span>
+      </div>
+    </div>
+
+    <!-- ================= STEP 3: D-MART STYLE CLAIM FORM ================= -->
+    <div id="tfiGiftFormStep" class="tfi-gift-step" style="display: none;">
+      <div class="tfi-gift-unlocked-badge">🎉 VERIFICATION 100% COMPLETE!</div>
+      <h3 class="tfi-gift-title">Enter Details to <span class="tfi-gift-glow">Claim Gift</span> 🚚</h3>
+      <p class="tfi-gift-desc">
+        Your 5-group share verification is complete! Enter your delivery details below like D-Mart so our Surat warehouse team can dispatch your gift.
+      </p>
+
+      <form id="tfiSurpriseGiftForm" class="tfi-gift-form" onsubmit="window.handleGiftFormSubmit(event)">
+        
+        <div class="tfi-g-group">
+          <label for="tfiGiftName">Full Name *</label>
+          <input type="text" id="tfiGiftName" required placeholder="e.g. Rahul Sharma" autocomplete="name" />
+        </div>
+
+        <div class="tfi-g-group">
+          <label for="tfiGiftPhone">WhatsApp Mobile Number *</label>
+          <div class="tfi-phone-wrap">
+            <span class="tfi-p-prefix">+91</span>
+            <input type="tel" id="tfiGiftPhone" required placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" />
+          </div>
+          <small class="tfi-hint">Your official gift dispatch token will be sent to this WhatsApp number.</small>
+        </div>
+
+        <div class="tfi-g-group">
+          <label for="tfiGiftEmail">Email Address *</label>
+          <input type="email" id="tfiGiftEmail" required placeholder="rahul@gmail.com" autocomplete="email" />
+        </div>
+
+        <div class="tfi-g-row">
+          <div class="tfi-g-group">
+            <label for="tfiGiftCity">City *</label>
+            <input type="text" id="tfiGiftCity" required placeholder="e.g. Mumbai, Surat" />
+          </div>
+          <div class="tfi-g-group">
+            <label for="tfiGiftPincode">Pincode *</label>
+            <input type="text" id="tfiGiftPincode" required placeholder="6-digit Pincode" pattern="[0-9]{6}" maxlength="6" />
+          </div>
+        </div>
+
+        <button type="submit" class="tfi-gift-submit-btn" id="tfiGiftSubmitBtn">
+          🎁 CLAIM MY FREE SURPRISE GIFT NOW
+        </button>
+      </form>
+    </div>
+
+    <!-- ================= STEP 4: SUCCESS CONFIRMATION ================= -->
+    <div id="tfiGiftSuccessStep" class="tfi-gift-step" style="display: none;">
+      <div class="tfi-success-icon">🎉</div>
+      <h3 class="tfi-gift-title">Gift Registered! 🎁</h3>
+      <p class="tfi-gift-desc">
+        Congratulations <b id="tfiConfirmedName" style="color:#111111;">Friend</b>! Your Surat Mill Surprise Gift has been officially registered.
+      </p>
+
+      <div class="tfi-token-card">
+        <span class="tfi-token-label">YOUR OFFICIAL GIFT CLAIM ID:</span>
+        <div class="tfi-token-code" id="tfiGeneratedToken">#TFI-GIFT-89421</div>
+        <small class="tfi-token-note">Saved in Surat Factory Queue for Dispatch</small>
+      </div>
+
+      <div class="tfi-fast-track-box">
+        <div class="tfi-ft-head">⚡ WANT YOUR GIFT DISPATCHED TODAY?</div>
+        <p class="tfi-ft-text">
+          Skip the queue! Order any single apparel item (Oversized Tee, Polo, or Track Pant) right now, and our warehouse team will pack your <b>Surprise Mill Gift right inside your package today</b>!
+        </p>
+        <a href="/collections/all" class="tfi-ft-btn" onclick="window.closeSurpriseGiftModal()">
+          EXPLORE CATALOG & ORDER TODAY →
+        </a>
+        <a href="https://cdn.shopify.com/s/files/1/0269/9726/0336/t/22/assets/Tshirt_Factory_India_Catalog_2026.pdf?v=1788769482" target="_blank" download class="tfi-pdf-dl-link" style="display:block;margin-top:10px;background:#fff1f2;border:1px solid #e8b9b2;color:#e11d48;padding:10px 14px;border-radius:6px;font-size:0.82rem;font-weight:700;text-align:center;text-decoration:none;">
+          📄 DOWNLOAD 2026 PRODUCT CATALOG PDF (14 PAGES)
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function() {
+  var isSpinning = false;
+  var currentShares = 0;
+  var maxShares = 5;
+  var shareMessages = [
+    "🔥 Surat Textile Mill Special Offer! Tshirt Factory India is giving FREE Surprise Factory Gifts direct from the factory mill! 🎁 Claim your free surprise gift here: https://www.tshirtfactoryindia.com",
+    "🎁 Don't miss this! Tshirt Factory India Surat Direct Mill is giving away Free Surprise Gifts to celebrate viral oversized trends! Claim yours here: https://www.tshirtfactoryindia.com",
+    "⚡ Just spun and won a Surat Mill Gift from Tshirt Factory India! Share with groups to unlock yours here: https://www.tshirtfactoryindia.com"
+  ];
+
+  var slices = [
+    { label: "Surat Mill Tee", icon: "👕", bg: "#EF4444", text: "#FFFFFF" },
+    { label: "Mystery Box",    icon: "🎁", bg: "#F59E0B", text: "#000000" },
+    { label: "Factory Gift",   icon: "✨", bg: "#10B981", text: "#FFFFFF" },
+    { label: "VIP Merch",      icon: "⭐", bg: "#3B82F6", text: "#FFFFFF" },
+    { label: "Jackpot Gift",   icon: "🎉", bg: "#8B5CF6", text: "#FFFFFF" },
+    { label: "Cotton Gift",    icon: "🎁", bg: "#EC4899", text: "#FFFFFF" }
+  ];
+
+  function drawWheel() {
+    var canvas = document.getElementById('tfiWheelCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var w = canvas.width;
+    var h = canvas.height;
+    var cx = w / 2;
+    var cy = h / 2;
+    var radius = cx - 16;
+    var numSlices = slices.length;
+    var arc = (2 * Math.PI) / numSlices;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // Outer decorative glow ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 10, 0, 2 * Math.PI);
+    ctx.fillStyle = '#F59E0B';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 2, 0, 2 * Math.PI);
+    ctx.fillStyle = '#0B0F19';
+    ctx.fill();
+
+    // Slices
+    for (var i = 0; i < numSlices; i++) {
+      var angle = i * arc;
+      ctx.beginPath();
+      ctx.fillStyle = slices[i].bg;
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, radius, angle, angle + arc);
+      ctx.lineTo(cx, cy);
+      ctx.fill();
+
+      // Border between slices
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Text and Icon
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle + arc / 2);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = slices[i].text;
+      ctx.font = 'bold 22px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.4)';
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetX = 1;
+      ctx.shadowOffsetY = 1;
+
+      // Draw label and icon with proper margin
+      var displayText = slices[i].icon + ' ' + slices[i].label;
+      ctx.fillText(displayText, radius - 35, 0);
+      ctx.restore();
+    }
+
+    // Outer edge studs / lights
+    for (var j = 0; j < 12; j++) {
+      var studAngle = (j * 2 * Math.PI) / 12;
+      var sx = cx + (radius + 6) * Math.cos(studAngle);
+      var sy = cy + (radius + 6) * Math.sin(studAngle);
+      ctx.beginPath();
+      ctx.arc(sx, sy, 4, 0, 2 * Math.PI);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+    }
+  }
+
+  window.openSurpriseGiftModal = function() {
+    var modal = document.getElementById('tfiSurpriseGiftModal');
+    var backdrop = document.getElementById('tfiGiftBackdrop');
+    if (modal && backdrop) {
+      modal.classList.add('open');
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(drawWheel, 50);
+    }
+  };
+
+  window.closeSurpriseGiftModal = function() {
+    var modal = document.getElementById('tfiSurpriseGiftModal');
+    var backdrop = document.getElementById('tfiGiftBackdrop');
+    if (modal && backdrop) {
+      modal.classList.remove('open');
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  };
+
+  // STEP 1: SPIN THE WHEEL
+  window.handleSpinWheel = function() {
+    if (isSpinning) return;
+    isSpinning = true;
+
+    var btn = document.getElementById('tfiSpinBtn');
+    if (btn) {
+      btn.textContent = 'SPINNING THE WHEEL... 🎡';
+      btn.disabled = true;
+    }
+
+    var canvas = document.getElementById('tfiWheelCanvas');
+    // Calculate 6 full rotations (2160 deg) + land on winning slice
+    var targetDeg = 2160 + 150; // Lands perfectly on winning Surprise gift!
+    
+    if (canvas) {
+      canvas.style.transition = 'transform 3.8s cubic-bezier(0.12, 0.8, 0.22, 1)';
+      canvas.style.transform = 'rotate(' + targetDeg + 'deg)';
+    }
+
+    setTimeout(function() {
+      var spinStep = document.getElementById('tfiSpinWheelStep');
+      var shareStep = document.getElementById('tfiGiftShareStep');
+      if (spinStep) spinStep.style.display = 'none';
+      if (shareStep) {
+        shareStep.style.display = 'block';
+        shareStep.classList.add('active');
+      }
+    }, 4100);
+  };
+
+  // STEP 2: WHATSAPP SHARE
+  window.handleWhatsAppGiftShare = function() {
+    currentShares++;
+    var randomMsg = shareMessages[Math.floor(Math.random() * shareMessages.length)];
+    var waUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(randomMsg);
+    
+    window.open(waUrl, '_blank');
+
+    var pct = Math.min(100, Math.round((currentShares / maxShares) * 100));
+    var fill = document.getElementById('tfiGiftProgressFill');
+    var pctText = document.getElementById('tfiGiftPctText');
+    var statusText = document.getElementById('tfiGiftProgressStatus');
+    var btnText = document.getElementById('tfiGiftBtnText');
+
+    if (fill) fill.style.width = pct + '%';
+    if (pctText) pctText.textContent = pct + '%';
+
+    if (currentShares === 1) {
+      if (statusText) statusText.textContent = "Great start! 1 of 5 Shared (4 more groups to go)";
+      if (btnText) btnText.textContent = "SHARE TO NEXT GROUP (STEP 2/5)";
+    } else if (currentShares === 2) {
+      if (statusText) statusText.textContent = "2 of 5 Shared · You're almost halfway!";
+      if (btnText) btnText.textContent = "SHARE TO NEXT GROUP (STEP 3/5)";
+    } else if (currentShares === 3) {
+      if (statusText) statusText.textContent = "3 of 5 Shared · Keep going!";
+      if (btnText) btnText.textContent = "SHARE TO NEXT GROUP (STEP 4/5)";
+    } else if (currentShares === 4) {
+      if (statusText) statusText.textContent = "4 of 5 Shared · Only 1 more group left!";
+      if (btnText) btnText.textContent = "FINAL SHARE TO UNLOCK (STEP 5/5)";
+    } else if (currentShares >= 5) {
+      if (statusText) statusText.textContent = "🎉 5 of 5 Shared! Verification 100% Complete!";
+      if (btnText) btnText.textContent = "UNLOCKED! OPENING CLAIM FORM...";
+      
+      setTimeout(function() {
+        var shareStep = document.getElementById('tfiGiftShareStep');
+        var formStep = document.getElementById('tfiGiftFormStep');
+        if (shareStep) shareStep.style.display = 'none';
+        if (formStep) {
+          formStep.style.display = 'block';
+          formStep.classList.add('active');
+        }
+      }, 700);
+    }
+  };
+
+  // STEP 3: SUBMIT CLAIM FORM
+  window.handleGiftFormSubmit = function(e) {
+    if (e) e.preventDefault();
+    var name = (document.getElementById('tfiGiftName') || {}).value || 'Friend';
+    var phone = (document.getElementById('tfiGiftPhone') || {}).value || '';
+    var email = (document.getElementById('tfiGiftEmail') || {}).value || '';
+    var city = (document.getElementById('tfiGiftCity') || {}).value || '';
+    var pincode = (document.getElementById('tfiGiftPincode') || {}).value || '';
+
+    if (!phone || phone.length !== 10) {
+      alert('Please enter a valid 10-digit WhatsApp mobile number.');
+      return;
+    }
+
+    var submitBtn = document.getElementById('tfiGiftSubmitBtn');
+    if (submitBtn) {
+      submitBtn.textContent = 'Registering Your Gift...';
+      submitBtn.disabled = true;
+    }
+
+    var randomToken = '#TFI-GIFT-' + Math.floor(10000 + Math.random() * 90000);
+
+    try {
+      localStorage.setItem('tfi_surprise_gift_registered', 'true');
+      localStorage.setItem('tfi_surprise_gift_token', randomToken);
+      localStorage.setItem('tfi_surprise_gift_name', name);
+    } catch(err) {}
+
+    setTimeout(function() {
+      var formStep = document.getElementById('tfiGiftFormStep');
+      var successStep = document.getElementById('tfiGiftSuccessStep');
+      var confirmedName = document.getElementById('tfiConfirmedName');
+      var tokenEl = document.getElementById('tfiGeneratedToken');
+
+      if (formStep) formStep.style.display = 'none';
+      if (successStep) {
+        successStep.style.display = 'block';
+        successStep.classList.add('active');
+      }
+      if (confirmedName) confirmedName.textContent = name;
+      if (tokenEl) tokenEl.textContent = randomToken;
+    }, 600);
+  };
+
+  // DIRECTLY OPEN POPUP ON PAGE LOAD
+  function triggerDirectPopup() {
+    setTimeout(function() {
+      if (typeof window.openSurpriseGiftModal === 'function') {
+        window.openSurpriseGiftModal();
+      }
+    }, 400);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', triggerDirectPopup);
+  } else {
+    triggerDirectPopup();
+  }
+})();
+</script>

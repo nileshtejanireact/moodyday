@@ -1,0 +1,340 @@
+{% comment %}
+  Tshirt Factory India - Dynamic Related Products Section
+  100% Metafield (Search & Discovery) + Theme Customizer Settings + Strict Gender Isolation
+{% endcomment %}
+
+{% if section.settings.show_section %}
+{% assign current_prod_id = product.id %}
+{% assign prod_t = product.title | downcase %}
+{% assign prod_type = product.type | downcase %}
+{% assign prod_tags = product.tags | join: ' ' | downcase %}
+{% assign prod_limit = section.settings.products_limit | default: 4 | plus: 0 %}
+
+{% assign target_gender = 'men' %}
+{% if prod_t contains 'women' or prod_t contains 'girl' or prod_type contains 'women' or prod_tags contains 'women' %}
+  {% assign target_gender = 'women' %}
+{% elsif prod_t contains 'kid' or prod_t contains 'boy' or prod_type contains 'kid' or prod_tags contains 'kid' %}
+  {% assign target_gender = 'kids' %}
+{% endif %}
+
+{% if target_gender == 'women' %}
+  {% assign source_col = section.settings.override_women_col | default: collections['women-clothes'] %}
+{% elsif target_gender == 'kids' %}
+  {% assign source_col = section.settings.override_kids_col | default: collections['kids-wear'] %}
+{% else %}
+  {% assign source_col = section.settings.override_men_col | default: collections['mens-clothes'] %}
+{% endif %}
+
+{% if source_col == blank or source_col.products_count < 2 %}
+  {% if target_gender == 'women' %}
+    {% assign source_col = collections['homepage-women-catalog'] %}
+  {% elsif target_gender == 'kids' %}
+    {% assign source_col = collections['homepage-kids-catalog'] %}
+  {% else %}
+    {% assign source_col = collections['homepage-men-catalog'] %}
+  {% endif %}
+{% endif %}
+
+{% assign mf_related = product.metafields['shopify--discovery--product_recommendation'].related_products.value %}
+
+<section class="tfi-related-section" id="tfiRelatedSection" aria-label="Related Products">
+  <div class="wrap tfi-related-container">
+    <div class="tfi-related-header">
+      <div class="tfi-related-badge">
+        <span class="tfi-rb-icon">✨</span>
+        <span>
+          {% if target_gender == 'women' %}
+            {{ section.settings.badge_women | default: "COMPLETE YOUR WARDROBE · WOMEN'S TRENDING PICKS" }}
+          {% elsif target_gender == 'kids' %}
+            {{ section.settings.badge_kids | default: "COMPLETE YOUR WARDROBE · KIDS' TRENDING PICKS" }}
+          {% else %}
+            {{ section.settings.badge_men | default: "COMPLETE YOUR WARDROBE · MEN'S TRENDING PICKS" }}
+          {% endif %}
+        </span>
+      </div>
+      <h2 class="tfi-related-title">
+        {% if target_gender == 'women' %}
+          {{ section.settings.heading_women | default: "Handcrafted Women's Mill Collections" }}
+        {% elsif target_gender == 'kids' %}
+          {{ section.settings.heading_kids | default: "Handcrafted Kids' Comfort Apparel" }}
+        {% else %}
+          {{ section.settings.heading_men | default: "Direct Surat Mill Pairings & Trending Men's Styles" }}
+        {% endif %}
+      </h2>
+      <p class="tfi-related-subtitle">{{ section.settings.subtitle | default: 'Premium bio-washed combed cotton & fleece engineered with luxury textures and direct factory pricing.' }}</p>
+    </div>
+
+    <div class="tfi-related-grid">
+      {% assign count = 0 %}
+      {% assign shown_ids = ',' %}
+
+      {% comment %} 1. PRIORITY: Per-Product Curated Related Metafield (Search & Discovery), respecting gender {% endcomment %}
+      {% if mf_related != blank and mf_related.size > 0 %}
+        {% for rel_prod in mf_related %}
+          {% if rel_prod.id != current_prod_id and rel_prod.available %}
+            {% assign cand_t = rel_prod.title | downcase %}
+            {% assign cand_type = rel_prod.type | downcase %}
+            {% assign cand_tags = rel_prod.tags | join: ' ' | downcase %}
+            {% assign cand_gender = 'men' %}
+            {% if cand_t contains 'women' or cand_t contains 'girl' or cand_type contains 'women' or cand_tags contains 'women' %}{% assign cand_gender = 'women' %}
+            {% elsif cand_t contains 'kid' or cand_t contains 'boy' or cand_type contains 'kid' or cand_tags contains 'kid' %}{% assign cand_gender = 'kids' %}{% endif %}
+            {% if cand_gender == target_gender %}
+              <div class="tfi-rel-card-wrap">{% render 'tfi-product-card', product: rel_prod %}</div>
+              {% assign count = count | plus: 1 %}
+              {% assign shown_ids = shown_ids | append: rel_prod.id | append: ',' %}
+              {% if count >= prod_limit %}{% break %}{% endif %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+
+      {% comment %} 2. FALLBACK FILL FROM GENDER COLLECTION {% endcomment %}
+      {% if count < prod_limit %}
+        {% for rel_prod in source_col.products %}
+          {% assign id_token = ',' | append: rel_prod.id | append: ',' %}
+          {% if rel_prod.id != current_prod_id and rel_prod.available %}
+            {% unless shown_ids contains id_token %}
+              {% assign cand_t = rel_prod.title | downcase %}
+              {% assign cand_type = rel_prod.type | downcase %}
+              {% assign cand_tags = rel_prod.tags | join: ' ' | downcase %}
+              {% assign cand_gender = 'men' %}
+              {% if cand_t contains 'women' or cand_t contains 'girl' or cand_type contains 'women' or cand_tags contains 'women' %}{% assign cand_gender = 'women' %}
+              {% elsif cand_t contains 'kid' or cand_t contains 'boy' or cand_type contains 'kid' or cand_tags contains 'kid' %}{% assign cand_gender = 'kids' %}{% endif %}
+              {% if cand_gender == target_gender %}
+                <div class="tfi-rel-card-wrap">{% render 'tfi-product-card', product: rel_prod %}</div>
+                {% assign count = count | plus: 1 %}
+                {% if count >= prod_limit %}{% break %}{% endif %}
+              {% endif %}
+            {% endunless %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<style>
+.tfi-related-section {
+  padding: 60px 0 80px;
+  background: #ffffff;
+  border-top: 1px solid #e8b9b2;
+  border-bottom: 1px solid #f6d4d4;
+}
+.tfi-related-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.tfi-related-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 36px;
+}
+.tfi-related-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(225, 29, 72, 0.12);
+  border: 1px solid #e8b9b2;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #e11d48;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.tfi-related-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 600;
+  color: #111111;
+  margin: 0 0 10px;
+  line-height: 1.2;
+}
+.tfi-related-subtitle {
+  font-size: 0.90rem;
+  color: #7c736c;
+  margin: 0;
+  line-height: 1.5;
+}
+.tfi-related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.tfi-rel-card-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.tfi-rel-card-wrap .card {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: #fff1f2 !important;
+  border: 1px solid #f6d4d4 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+.tfi-rel-card-wrap .card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: none !important;
+  border-color: #e8b9b2 !important;
+}
+.tfi-rel-card-wrap .card .art {
+  position: relative !important;
+  aspect-ratio: 3 / 4.1 !important;
+  background: #fff1f2 !important;
+  overflow: hidden !important;
+}
+.tfi-rel-card-wrap .card .art img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+.tfi-rel-card-wrap .card .meta {
+  padding: 14px 16px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+}
+.tfi-rel-card-wrap .card-prod-title {
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  margin: 0 0 6px !important;
+  color: #111111 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+.tfi-rel-card-wrap .card-prod-title a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+.tfi-rel-card-wrap .card .ruling {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  font-size: 0.72rem !important;
+  color: #7c736c !important;
+  margin-bottom: 12px !important;
+}
+.tfi-rel-card-wrap .card .ruling .badge-star {
+  color: #ffb813 !important;
+  font-weight: 700 !important;
+}
+.tfi-rel-card-wrap .card .foot {
+  margin-top: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+.tfi-rel-card-wrap .card .foot-pricing {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+}
+.tfi-rel-card-wrap .card .foot-pricing .price {
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  color: #111111 !important;
+}
+.tfi-rel-card-wrap .card .card-compare-price {
+  font-size: 0.82rem !important;
+  color: #7c736c !important;
+  text-decoration: line-through !important;
+}
+.tfi-rel-card-wrap .btn-quick-customize {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+  background: #fff1f2 !important;
+  border: 1px solid #e8b9b2 !important;
+  color: #111111 !important;
+  padding: 8px 12px !important;
+  border-radius: 6px !important;
+  font-size: 0.76rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+}
+.tfi-rel-card-wrap .btn-quick-customize:hover {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #111111 !important;
+}
+
+@media (max-width: 1024px) {
+  .tfi-related-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
+  }
+}
+@media (max-width: 640px) {
+  .tfi-related-section {
+    padding: 36px 0 54px !important;
+  }
+  .tfi-related-container {
+    padding: 0 10px !important;
+  }
+  .tfi-related-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+  .tfi-related-header {
+    margin-bottom: 20px !important;
+  }
+  .tfi-related-title {
+    font-size: 1.45rem !important;
+  }
+  .tfi-related-subtitle {
+    font-size: 0.78rem !important;
+  }
+  .tfi-rel-card-wrap .card .meta {
+    padding: 10px 10px 12px !important;
+  }
+  .tfi-rel-card-wrap .card-prod-title {
+    font-size: 0.80rem !important;
+  }
+  .tfi-rel-card-wrap .card .foot-pricing .price {
+    font-size: 1.0rem !important;
+  }
+  .tfi-rel-card-wrap .btn-quick-customize {
+    font-size: 0.68rem !important;
+    padding: 6px 8px !important;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "TFI Related Products",
+  "settings": [
+    { "type": "checkbox", "id": "show_section", "label": "Show Related Products", "default": true },
+    { "type": "range", "id": "products_limit", "label": "Products to Show", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "text", "id": "badge_men", "label": "Men's Eyebrow Badge", "default": "COMPLETE YOUR WARDROBE · MEN'S TRENDING PICKS" },
+    { "type": "text", "id": "badge_women", "label": "Women's Eyebrow Badge", "default": "COMPLETE YOUR WARDROBE · WOMEN'S TRENDING PICKS" },
+    { "type": "text", "id": "badge_kids", "label": "Kids' Eyebrow Badge", "default": "COMPLETE YOUR WARDROBE · KIDS' TRENDING PICKS" },
+    { "type": "text", "id": "heading_men", "label": "Men's Heading", "default": "Direct Surat Mill Pairings & Trending Men's Styles" },
+    { "type": "text", "id": "heading_women", "label": "Women's Heading", "default": "Handcrafted Women's Mill Collections" },
+    { "type": "text", "id": "heading_kids", "label": "Kids' Heading", "default": "Handcrafted Kids' Comfort Apparel" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Premium bio-washed combed cotton & fleece engineered with luxury textures and direct factory pricing." },
+    { "type": "collection", "id": "override_men_col", "label": "Override Men's Collection (Optional)" },
+    { "type": "collection", "id": "override_women_col", "label": "Override Women's Collection (Optional)" },
+    { "type": "collection", "id": "override_kids_col", "label": "Override Kids' Collection (Optional)" }
+  ],
+  "presets": [
+    { "name": "TFI Related Products" }
+  ]
+}
+{% endschema %}
