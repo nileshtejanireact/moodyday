@@ -620,6 +620,20 @@ window.validateSingleQty = function(input) {
   input.value = Math.max(1, Math.min(99, val));
 };
 
+window.selectMixMatchTier = function(btn, qty) {
+  var wrap = btn ? btn.closest('.tfi-mixmatch-box') : document.getElementById('tfiMixMatchPromo');
+  if (wrap) {
+    wrap.querySelectorAll('.tfi-mm-tier').forEach(function(el) {
+      el.classList.remove('is-selected');
+    });
+  }
+  if (btn) btn.classList.add('is-selected');
+  var qtyInput = document.getElementById('singleQtyInput');
+  if (qtyInput && qty) {
+    qtyInput.value = Math.max(1, Math.min(99, parseInt(qty, 10) || 1));
+  }
+};
+
 window.stepQty = function(variantId, delta) {
   var input = document.getElementById('qty-' + variantId);
   if (!input) return;
@@ -1595,9 +1609,9 @@ window.renderCartDrawer = function(cart) {
 
   if (cart.item_count === 0) {
     if (ditems) {
-      ditems.innerHTML = '<div style="padding:48px 16px;text-align:center;color:#94A3B8;">' +
+      ditems.innerHTML = '<div style="padding:48px 16px;text-align:center;color:#7c736c;">' +
         '<div style="font-size:2.4rem;margin-bottom:12px;">🛍️</div>' +
-        '<p style="font-size:1.35rem;font-weight:700;color:#FFFFFF;margin-bottom:6px">Your Cart is Empty</p>' +
+        '<p style="font-size:1.35rem;font-weight:700;color:#111111;margin-bottom:6px">Your Cart is Empty</p>' +
         '<p style="font-size:.86rem;color:#64748B;line-height:1.4;">Explore our factory-direct solid polos, festive silk kurtas, and luxury apparel.</p>' +
         '<a href="/collections/mens-clothes" onclick="window.closeCart()" style="display:inline-block;margin-top:18px;padding:11px 24px;background:#1A1815;color:#FAF8F5;border-radius:6px;text-decoration:none;font-size:0.86rem;font-weight:700;letter-spacing:0.04em;">Explore Collection →</a>' +
         '</div>';
@@ -1706,7 +1720,7 @@ window.renderCartDrawer = function(cart) {
           '</div>' +
         '</div>';
       } else {
-        priceHtml = '<b class="ditem-price" style="color:#FFFFFF;font-size:1.05rem;font-weight:800;">' + formatCur(payLineRupees) + '</b>';
+        priceHtml = '<b class="ditem-price" style="color:#111111;font-size:1.05rem;font-weight:800;">' + formatCur(payLineRupees) + '</b>';
       }
 
       html += '<div class="ditem-card" data-line="' + (idx + 1) + '">' +
@@ -2564,9 +2578,16 @@ document.addEventListener('DOMContentLoaded', function() {
     fetch('/cart/add.js', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ id: variantId, quantity: 1 })
+      body: JSON.stringify({ id: parseInt(variantId, 10) || variantId, quantity: 1 })
     })
-    .then(function(res) { return res.json(); })
+    .then(function(res) {
+      if (!res.ok) {
+        return res.json().then(function(err) {
+          throw new Error(err.description || err.message || 'Could not add item');
+        });
+      }
+      return res.json();
+    })
     .then(function(item) {
       btn.classList.remove('is-loading');
       btn.innerHTML = 'ADDED ✓';
@@ -2581,14 +2602,11 @@ document.addEventListener('DOMContentLoaded', function() {
         btn.innerHTML = originalText;
       }, 2000);
 
-      if (typeof window.renderCartDrawer === 'function') {
-        window.renderCartDrawer();
+      if (typeof window.openCart === 'function') {
+        window.openCart();
+      } else if (typeof window.updateCartDrawer === 'function') {
+        window.updateCartDrawer();
       }
-      if (typeof window.openCartDrawer === 'function') {
-        window.openCartDrawer();
-      }
-      var drawer = document.getElementById('tfiCartDrawer');
-      if (drawer) drawer.classList.add('is-open');
     })
     .catch(function(err) {
       btn.classList.remove('is-loading');

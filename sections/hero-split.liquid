@@ -514,7 +514,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <!-- MOBILE HERO OVERLAY (CRISP 3-SECOND HOOK + DIRECT SHOP CTA) -->
       <div class="hero-mobile-overlay">
         <span class="hero-mob-eyebrow">{{ section.settings.eyebrow | default: 'DIRECT SURAT MILL · FACTORY PRICES' }}</span>
-        <h1 class="hero-mob-heading">{{ section.settings.heading | default: 'Heavyweight Tees & Hoodies,<br><span class="ital">Direct from the Mill.</span>' }}</h1>
+        <h2 class="hero-mob-heading">{{ section.settings.heading | default: 'Heavyweight Tees & Hoodies,<br><span class="ital">Direct from the Mill.</span>' }}</h2>
         {% if section.settings.lede != blank %}
           <p class="hero-mob-lede">{{ section.settings.lede | truncate: 95 }}</p>
         {% endif %}

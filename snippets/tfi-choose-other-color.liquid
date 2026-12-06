@@ -5,6 +5,14 @@
 {% endcomment %}
 
 {% assign choose_colors = product.metafields.custom.choose_other_color.value %}
+{% assign visible_color_count = 1 %}
+{% if choose_colors != blank and choose_colors.size > 0 %}
+  {% for sib in choose_colors %}
+    {% if sib.handle != product.handle %}
+      {% assign visible_color_count = visible_color_count | plus: 1 %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
 {% assign cur_color_name = '' %}
 {% for opt in product.options_with_values %}
   {% assign opt_d = opt.name | downcase %}
@@ -40,7 +48,7 @@
     <div style="display:inline-flex;align-items:center;gap:8px;">
       {% if choose_colors != blank and choose_colors.size > 0 %}
         <span class="pdp-swatch-badge" style="font-size:0.68rem;font-weight:700;color:#a15b62;background:rgba(225, 29, 72,0.12);border:1px solid #e8b9b2;padding:2px 8px;border-radius:12px;letter-spacing:0.04em;">
-          {{ choose_colors.size }} Colors
+          {{ visible_color_count }} Colors
         </span>
       {% endif %}
       {% if choose_colors != blank and choose_colors.size > 3 %}

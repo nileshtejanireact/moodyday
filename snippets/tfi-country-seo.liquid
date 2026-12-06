@@ -456,14 +456,7 @@
 
 <!-- CANONICAL URL (PREVENTS DUPLICATE PARAMETER INDEXATION) -->
 <link rel="canonical" href="{{ canonical }}">
-
-<!-- HREFLANG MULTI-COUNTRY TAGS -->
 <link rel="alternate" hreflang="en-IN" href="{{ canonical }}" />
-<link rel="alternate" hreflang="en-US" href="{{ canonical }}" />
-<link rel="alternate" hreflang="en-GB" href="{{ canonical }}" />
-<link rel="alternate" hreflang="en-AE" href="{{ canonical }}" />
-<link rel="alternate" hreflang="en-AU" href="{{ canonical }}" />
-<link rel="alternate" hreflang="en-CA" href="{{ canonical }}" />
 <link rel="alternate" hreflang="x-default" href="{{ canonical }}" />
 
 <!-- GEOGRAPHIC COORDINATES (SURAT TEXTILE HUB) -->
@@ -684,9 +677,10 @@
       {% endif %}
       "description": {{ product.description | strip_html | default: product.title | json }},
       "sku": {{ product.selected_or_first_available_variant.sku | default: product.id | json }},
+      "category": {{ product.type | default: "T-Shirts & Apparel" | json }},
       "brand": {
         "@type": "Brand",
-        "name": "Tshirt Factory India"
+        "name": {{ product.vendor | default: "Divra Clothing" | json }}
       },
       "countryOfOrigin": {
         "@type": "Country",
@@ -698,13 +692,15 @@
         "@type": "Organization",
         "name": "Tshirt Factory India"
       },
+      {% if product.metafields.reviews.rating.value != blank and product.metafields.reviews.rating_count.value != blank %}
       "aggregateRating": {
         "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "185",
+        "ratingValue": {{ product.metafields.reviews.rating.value.rating | json }},
+        "reviewCount": {{ product.metafields.reviews.rating_count.value | json }},
         "bestRating": "5",
         "worstRating": "1"
       },
+      {% endif %}
       "offers": {
         "@type": "Offer",
         "priceCurrency": {{ cart.currency.iso_code | default: "INR" | json }},
@@ -721,7 +717,7 @@
           "@type": "OfferShippingDetails",
           "shippingRate": {
             "@type": "MonetaryAmount",
-            "value": "0",
+            "value": "{% if product.price >= 99900 %}0{% else %}80{% endif %}",
             "currency": "INR"
           },
           "shippingDestination": {
