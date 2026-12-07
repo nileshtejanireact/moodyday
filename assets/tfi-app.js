@@ -290,11 +290,14 @@ window.checkThumbArrows = function() {
   }
 
   if (isVertical) {
-    // Match vertical rail height cleanly to the featured image height
+    // Match vertical rail height cleanly to the featured image height (override CSS !important)
     var mainH = mainWrap ? mainWrap.clientHeight : 0;
     if (mainH > 120) {
-      track.style.maxHeight = mainH + 'px';
-      if (wrap) wrap.style.maxHeight = mainH + 'px';
+      track.style.setProperty('max-height', mainH + 'px', 'important');
+      if (wrap) {
+        wrap.style.setProperty('max-height', mainH + 'px', 'important');
+        wrap.style.setProperty('height', mainH + 'px', 'important');
+      }
     }
 
     // Only show arrows when thumbnail list genuinely exceeds featured image height
