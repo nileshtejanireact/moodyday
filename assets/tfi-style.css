@@ -20674,3 +20674,59 @@ a[href*="whatsapp.com"][style*="background"]:not(.tfi-nav-link):not(.tfi-nav-bul
     height: 24px !important;
   }
 }
+
+/* =========================================================================
+   MIX & MATCH OFFER STRIP ACROSS PRODUCT CARDS & SLIDERS
+   ========================================================================= */
+.tfi-card-mm-bar {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 8 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 5px 8px !important;
+  background: rgba(24, 19, 20, 0.9) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 10.5px !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.01em !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  pointer-events: none !important;
+}
+.tfi-card-mm-bar .mm-tag {
+  color: #fbbf24 !important;
+  font-weight: 700 !important;
+}
+.tfi-card-mm-bar .mm-tiers {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+.swadesh-card:hover .pcard-hover-quick-add,
+.swadesh-img-wrap:hover .pcard-hover-quick-add,
+.pcard:hover .pcard-hover-quick-add,
+.pcard .art:hover .pcard-hover-quick-add,
+.card:hover .pcard-hover-quick-add {
+  bottom: 34px !important;
+}
+.swadesh-card .swadesh-title,
+.swadesh-card .swadesh-title a {
+  color: #111111 !important;
+}
+@media (max-width: 640px) {
+  .tfi-card-mm-bar {
+    padding: 4px 5px !important;
+    gap: 4px !important;
+    font-size: 8.8px !important;
+    letter-spacing: 0 !important;
+  }
+}
