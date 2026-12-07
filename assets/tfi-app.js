@@ -271,6 +271,7 @@ window.checkThumbArrows = function() {
   if (!track || !prev || !next) return;
 
   var wrap = track.closest('.pdp-thumbs-slider-wrap');
+  var mainWrap = document.getElementById('mainImageContainer');
   var thumbs = track.querySelectorAll('.thumb-btn:not([style*="display: none"])');
   var count = thumbs.length;
   var cs = window.getComputedStyle ? window.getComputedStyle(track) : null;
@@ -278,16 +279,42 @@ window.checkThumbArrows = function() {
 
   if (wrap) wrap.setAttribute('data-thumb-count', count);
 
+  function setArrowState(el, show) {
+    if (show) {
+      el.classList.add('is-visible');
+      el.style.display = 'flex';
+    } else {
+      el.classList.remove('is-visible');
+      el.style.display = 'none';
+    }
+  }
+
   if (isVertical) {
-    if (count <= 1 || track.scrollHeight <= (track.clientHeight + 5)) {
-      prev.style.display = 'none';
-      next.style.display = 'none';
+    // Match vertical rail height cleanly to the featured image height
+    var mainH = mainWrap ? mainWrap.clientHeight : 0;
+    if (mainH > 120) {
+      track.style.maxHeight = mainH + 'px';
+      if (wrap) wrap.style.maxHeight = mainH + 'px';
+    }
+
+    // Only show arrows when thumbnail list genuinely exceeds featured image height
+    var naturalContentH = 0;
+    thumbs.forEach(function(th, idx) {
+      naturalContentH += th.offsetHeight || 0;
+      if (idx > 0) naturalContentH += 8;
+    });
+    var fitsWithinFeature = (mainH > 120 && naturalContentH <= mainH + 4) || (track.scrollHeight <= track.clientHeight + 4);
+
+    if (count <= 1 || fitsWithinFeature) {
+      setArrowState(prev, false);
+      setArrowState(next, false);
       return;
     }
+
     var scrollTop = track.scrollTop;
     var maxScrollY = track.scrollHeight - track.clientHeight;
-    prev.style.display = scrollTop > 8 ? 'flex' : 'none';
-    next.style.display = scrollTop < (maxScrollY - 8) ? 'flex' : 'none';
+    setArrowState(prev, scrollTop > 8);
+    setArrowState(next, scrollTop < (maxScrollY - 8));
     return;
   }
 
@@ -300,16 +327,39 @@ window.checkThumbArrows = function() {
   }
 
   if (count <= minThumbs || track.scrollWidth <= (track.clientWidth + 5)) {
-    prev.style.display = 'none';
-    next.style.display = 'none';
+    setArrowState(prev, false);
+    setArrowState(next, false);
     return;
   }
 
   var scrollLeft = track.scrollLeft;
   var maxScroll = track.scrollWidth - track.clientWidth;
-  prev.style.display = scrollLeft > 8 ? 'flex' : 'none';
-  next.style.display = scrollLeft < (maxScroll - 8) ? 'flex' : 'none';
+  setArrowState(prev, scrollLeft > 8);
+  setArrowState(next, scrollLeft < (maxScroll - 8));
 };
+
+(function() {
+  function bindThumbArrowSync() {
+    if (typeof window.checkThumbArrows !== 'function') return;
+    window.checkThumbArrows();
+    setTimeout(window.checkThumbArrows, 300);
+    setTimeout(window.checkThumbArrows, 900);
+    var mainWrap = document.getElementById('mainImageContainer');
+    if (mainWrap && typeof ResizeObserver !== 'undefined' && !mainWrap._tfiThumbRO) {
+      mainWrap._tfiThumbRO = new ResizeObserver(function() {
+        window.checkThumbArrows();
+      });
+      mainWrap._tfiThumbRO.observe(mainWrap);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindThumbArrowSync);
+  } else {
+    bindThumbArrowSync();
+  }
+  window.addEventListener('load', bindThumbArrowSync);
+  window.addEventListener('resize', bindThumbArrowSync);
+})();
 
 // ================= 3. PDP MULTI-OPTION & VARIANT SELECTOR CONTROLLER =================
 window.selectPdpOption = function(btn, optionIndex, value) {

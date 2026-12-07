@@ -9606,7 +9606,7 @@ header.nav .wrap.navrow {
   background: rgba(255, 255, 255, 0.95) !important;
   border: 1px solid var(--line, #f6d4d4) !important;
   box-shadow: none !important;
-  display: grid !important;
+  display: none;
   place-items: center !important;
   z-index: 8 !important;
   cursor: pointer !important;
@@ -9667,7 +9667,7 @@ header.nav .wrap.navrow {
   background: #ffffff !important;
   border: 1px solid var(--line, #f6d4d4) !important;
   box-shadow: none !important;
-  display: flex !important;
+  display: none !important;
   align-items: center !important;
   justify-content: center !important;
   z-index: 10 !important;
@@ -20597,14 +20597,14 @@ a[href*="whatsapp.com"][style*="background"]:not(.tfi-nav-link):not(.tfi-nav-bul
   flex-direction: column !important;
   align-items: center !important;
   align-self: start !important;
-  max-height: 600px !important;
+  max-height: 640px !important;
 }
 .pdp-visuals .pdp-thumbs {
   display: flex !important;
   flex-direction: column !important;
   gap: 8px !important;
   width: 76px !important;
-  max-height: 580px !important;
+  max-height: 640px !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
   scroll-snap-type: y mandatory !important;
@@ -20618,12 +20618,16 @@ a[href*="whatsapp.com"][style*="background"]:not(.tfi-nav-link):not(.tfi-nav-bul
   padding: 0 !important;
 }
 .pdp-visuals .pdp-thumb-arrow {
+  display: none !important;
   left: 50% !important;
   right: auto !important;
   transform: translateX(-50%) !important;
   width: 28px !important;
   height: 28px !important;
   z-index: 12 !important;
+}
+.pdp-visuals .pdp-thumb-arrow.is-visible {
+  display: flex !important;
 }
 .pdp-visuals .pdp-thumb-arrow:hover {
   background: #111111 !important;
@@ -20649,11 +20653,11 @@ a[href*="whatsapp.com"][style*="background"]:not(.tfi-nav-link):not(.tfi-nav-bul
   }
   .pdp-visuals .pdp-thumbs-slider-wrap {
     width: 58px !important;
-    max-height: 410px !important;
+    max-height: 520px !important;
   }
   .pdp-visuals .pdp-thumbs {
     width: 58px !important;
-    max-height: 390px !important;
+    max-height: 520px !important;
     gap: 6px !important;
   }
   .pdp-visuals .thumb-btn {
