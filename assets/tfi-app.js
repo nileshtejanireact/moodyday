@@ -227,7 +227,12 @@ window.setMainImage = function(src, btn) {
   }
   var allThumbs = document.querySelectorAll('.thumb-btn, .pdp-thumb');
   allThumbs.forEach(function(t) { t.classList.remove('active'); });
-  if (btn) btn.classList.add('active');
+  if (btn) {
+    btn.classList.add('active');
+    if (typeof btn.scrollIntoView === 'function') {
+      try { btn.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); } catch (e) {}
+    }
+  }
 
   // If thumbnail has color association, sync color swatch button
   if (btn) {
@@ -246,12 +251,17 @@ window.setMainImage = function(src, btn) {
 
 window.scrollThumbnails = function(direction) {
   var track = document.getElementById('pdpThumbTrack');
-  if (track) {
+  if (!track) return;
+  var cs = window.getComputedStyle ? window.getComputedStyle(track) : null;
+  var isVertical = cs && cs.flexDirection === 'column';
+  if (isVertical) {
+    track.scrollBy({ top: direction * 180, behavior: 'smooth' });
+  } else {
     track.scrollBy({ left: direction * 150, behavior: 'smooth' });
-    setTimeout(function() {
-      if (window.checkThumbArrows) window.checkThumbArrows();
-    }, 250);
   }
+  setTimeout(function() {
+    if (window.checkThumbArrows) window.checkThumbArrows();
+  }, 250);
 };
 
 window.checkThumbArrows = function() {
@@ -263,12 +273,25 @@ window.checkThumbArrows = function() {
   var wrap = track.closest('.pdp-thumbs-slider-wrap');
   var thumbs = track.querySelectorAll('.thumb-btn:not([style*="display: none"])');
   var count = thumbs.length;
-  var w = window.innerWidth;
+  var cs = window.getComputedStyle ? window.getComputedStyle(track) : null;
+  var isVertical = cs && cs.flexDirection === 'column';
 
-  // Thresholds:
-  // Desktop (>1024px): only show when more than 5 thumbnails (>5)
-  // Tablet (768px-1024px): only show when more than 4 thumbnails (>4)
-  // Mobile (<768px): only show when more than 3 thumbnails (>3)
+  if (wrap) wrap.setAttribute('data-thumb-count', count);
+
+  if (isVertical) {
+    if (count <= 1 || track.scrollHeight <= (track.clientHeight + 5)) {
+      prev.style.display = 'none';
+      next.style.display = 'none';
+      return;
+    }
+    var scrollTop = track.scrollTop;
+    var maxScrollY = track.scrollHeight - track.clientHeight;
+    prev.style.display = scrollTop > 8 ? 'flex' : 'none';
+    next.style.display = scrollTop < (maxScrollY - 8) ? 'flex' : 'none';
+    return;
+  }
+
+  var w = window.innerWidth;
   var minThumbs = 5;
   if (w < 768) {
     minThumbs = 3;
@@ -276,16 +299,12 @@ window.checkThumbArrows = function() {
     minThumbs = 4;
   }
 
-  if (wrap) wrap.setAttribute('data-thumb-count', count);
-
-  // If count is less than or equal to threshold, or no overflow: ALWAYS hide
   if (count <= minThumbs || track.scrollWidth <= (track.clientWidth + 5)) {
     prev.style.display = 'none';
     next.style.display = 'none';
     return;
   }
 
-  // Overflowing with > threshold images:
   var scrollLeft = track.scrollLeft;
   var maxScroll = track.scrollWidth - track.clientWidth;
   prev.style.display = scrollLeft > 8 ? 'flex' : 'none';

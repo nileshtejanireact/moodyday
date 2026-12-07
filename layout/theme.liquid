@@ -163,13 +163,14 @@
       .pdp-breadcrumbs{display:flex;align-items:center;gap:8px;font-size:.78rem;color:#7c736c;margin-bottom:16px;flex-wrap:wrap}
       .pdp-breadcrumbs a{color:#7c736c;text-decoration:none}
       .pdp-breadcrumbs .curr{color:#111111;font-weight:600}
-      .pdp-layout{display:grid;grid-template-columns:500px 1fr;gap:48px;align-items:start;max-width:1200px;margin:0 auto}
+      .pdp-layout{display:grid;grid-template-columns:520px 1fr;gap:44px;align-items:start;max-width:1220px;margin:0 auto}
+      .pdp-visuals:not(.pdp-visuals--single){display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start}
       .pdp-main-image-wrap{position:relative;width:100%;aspect-ratio:2/3;max-height:640px;border:1px solid #f6d4d4;border-radius:14px;overflow:hidden;background:#fff1f2;box-shadow:0 10px 28px rgba(17,17,17,.08)}
       .pdp-main-image-wrap img#mainProductImg{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;border-radius:14px}
-      .pdp-thumbs-slider-wrap{position:relative;display:flex;align-items:center;gap:6px;margin-top:10px}
-      .pdp-thumbs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;width:100%}
+      .pdp-thumbs-slider-wrap{position:relative;display:flex;flex-direction:column;align-items:center;align-self:start;width:76px;margin-top:0}
+      .pdp-thumbs{display:flex;flex-direction:column;gap:8px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:2px;width:76px;max-height:580px}
       .pdp-thumbs::-webkit-scrollbar{display:none}
-      .thumb-btn{width:68px;height:85px;min-width:68px;padding:0;border:1.5px solid #e8b9b2;border-radius:8px;overflow:hidden;background:#fff1f2;cursor:pointer}
+      .thumb-btn{width:72px;height:90px;min-width:72px;padding:0;border:1.5px solid #e8b9b2;border-radius:8px;overflow:hidden;background:#fff1f2;cursor:pointer;flex:0 0 auto}
       .thumb-btn.active{border-color:#111111;box-shadow:0 0 0 1px #111111}
       .thumb-btn img{width:100%;height:100%;object-fit:cover;display:block}
       .pdp-title{font-family:var(--serif);font-size:clamp(1.65rem,2.5vw,2.2rem);line-height:1.2;color:#111111;margin:4px 0 8px;font-weight:600}
@@ -188,7 +189,7 @@
       .size-pill.selected,#b2cSizeSelector .size-pill.selected{background:#111111;color:#FFFFFF;border-color:#111111;box-shadow:0 4px 12px rgba(17,17,17,.18)}
       .pdp-btn-atc,#btnSingleAddToCart{flex:1;height:54px;padding:0 24px;background:#111111;color:#FFFFFF;font-size:1rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:none;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
       @media(max-width:992px){.pdp-layout{grid-template-columns:1fr;gap:24px}}
-      @media(max-width:768px){.wrap{padding:0 12px}.pdp-breadcrumbs{display:none}.pdp-main-image-wrap{max-height:520px;border-radius:12px}.thumb-btn{width:58px;height:72px;min-width:58px}}
+      @media(max-width:768px){.wrap{padding:0 12px}.pdp-breadcrumbs{display:none}.pdp-visuals:not(.pdp-visuals--single){grid-template-columns:58px minmax(0,1fr);gap:8px}.pdp-thumbs-slider-wrap,.pdp-thumbs{width:58px;max-height:390px}.pdp-main-image-wrap{max-height:520px;border-radius:12px}.thumb-btn{width:54px;height:68px;min-width:54px}}
     </style>
     <link rel="stylesheet" href="{{ 'tfi-style.css' | asset_url }}" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600&display=swap" media="print" onload="this.media='all'">

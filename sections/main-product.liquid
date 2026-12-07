@@ -21,11 +21,11 @@ body,
 @media (min-width: 993px) {
   .pdp-layout {
     display: grid !important;
-    grid-template-columns: 500px 1fr !important;
+    grid-template-columns: 520px 1fr !important;
     align-items: start !important;
-    gap: 48px !important;
+    gap: 44px !important;
     position: relative !important;
-    max-width: 1200px !important;
+    max-width: 1220px !important;
     margin: 0 auto !important;
     padding-top: 0 !important;
   }
@@ -37,9 +37,15 @@ body,
     height: fit-content !important;
     z-index: 20 !important;
     width: 100% !important;
-    max-width: 500px !important;
+    max-width: 520px !important;
     margin-top: 0 !important;
     padding-top: 0 !important;
+  }
+  .pdp-visuals:not(.pdp-visuals--single) {
+    display: grid !important;
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+    gap: 12px !important;
+    align-items: start !important;
   }
   .pdp-details {
     position: relative !important;
@@ -517,36 +523,9 @@ body,
   </nav>
 
   <div class="wrap pdp-layout">
-    <!-- LEFT: REAL GARMENT PHOTO + THUMBNAIL SLIDER -->
-    <div class="pdp-visuals">
-      <div class="pdp-main-image-wrap" id="mainImageContainer">
-        {% assign pdp_card_var = product.selected_or_first_available_variant | default: product.variants.first %}
-        {% assign pdp_card_comp = pdp_card_var.compare_at_price | default: product.compare_at_price %}
-        {% if pdp_card_comp and pdp_card_comp > product.price %}
-          {% assign discount_pct = pdp_card_comp | minus: product.price | times: 100.0 | divided_by: pdp_card_comp | round %}
-          {% assign save_amt = pdp_card_comp | minus: product.price | divided_by: 100.0 | round %}
-          <span class="tfi-badge-percent-off" id="pdpImgPercentOff">{{ discount_pct }}% OFF</span>
-          <span class="tfi-badge-save-circle" id="pdpImgSaveCircle">
-            <span class="badge-save-label">Save</span>
-            <span class="badge-save-amount" id="pdpImgSaveAmount" data-inr-save="{{ save_amt }}">₹{{ save_amt }}</span>
-          </span>
-        {% endif %}
-        {% if product.featured_image %}
-          <img id="mainProductImg" 
-            src="{{ product.featured_image | image_url: width: 800, format: 'webp' }}" 
-            srcset="{{ product.featured_image | image_url: width: 500, format: 'webp' }} 500w, {{ product.featured_image | image_url: width: 800, format: 'webp' }} 800w, {{ product.featured_image | image_url: width: 1000, format: 'webp' }} 1000w"
-            sizes="(max-width: 768px) 100vw, 50vw"
-            width="500" height="625"
-            alt="{{ product.title | escape }} — Tshirt Factory India Direct Manufacturer Surat" 
-            loading="eager" 
-            fetchpriority="high" 
-            decoding="sync" />
-        {% else %}
-          <div style="width:100%;height:100%;background:var(--panel-2);display:grid;place-items:center">Product Image</div>
-        {% endif %}
-      </div>
-
-      <!-- LUXURY THUMBNAIL CAROUSEL SLIDER -->
+    <!-- LEFT: VERTICAL LEFT-TOP THUMBNAIL SLIDER + FEATURED GARMENT PHOTO -->
+    <div class="pdp-visuals{% if product.images.size <= 1 %} pdp-visuals--single{% endif %}">
+      <!-- VERTICAL THUMBNAIL SLIDER (LEFT TOP OF FEATURED IMAGE) -->
       {% if product.images.size > 1 %}
         <div class="pdp-thumbs-slider-wrap">
           <button type="button" class="pdp-thumb-arrow pdp-thumb-prev" id="thumbPrevBtn" onclick="window.scrollThumbnails(-1)" aria-label="Previous Image" style="display:none;">
@@ -589,6 +568,33 @@ body,
           </button>
         </div>
       {% endif %}
+
+      <div class="pdp-main-image-wrap" id="mainImageContainer">
+        {% assign pdp_card_var = product.selected_or_first_available_variant | default: product.variants.first %}
+        {% assign pdp_card_comp = pdp_card_var.compare_at_price | default: product.compare_at_price %}
+        {% if pdp_card_comp and pdp_card_comp > product.price %}
+          {% assign discount_pct = pdp_card_comp | minus: product.price | times: 100.0 | divided_by: pdp_card_comp | round %}
+          {% assign save_amt = pdp_card_comp | minus: product.price | divided_by: 100.0 | round %}
+          <span class="tfi-badge-percent-off" id="pdpImgPercentOff">{{ discount_pct }}% OFF</span>
+          <span class="tfi-badge-save-circle" id="pdpImgSaveCircle">
+            <span class="badge-save-label">Save</span>
+            <span class="badge-save-amount" id="pdpImgSaveAmount" data-inr-save="{{ save_amt }}">₹{{ save_amt }}</span>
+          </span>
+        {% endif %}
+        {% if product.featured_image %}
+          <img id="mainProductImg" 
+            src="{{ product.featured_image | image_url: width: 800, format: 'webp' }}" 
+            srcset="{{ product.featured_image | image_url: width: 500, format: 'webp' }} 500w, {{ product.featured_image | image_url: width: 800, format: 'webp' }} 800w, {{ product.featured_image | image_url: width: 1000, format: 'webp' }} 1000w"
+            sizes="(max-width: 768px) 100vw, 50vw"
+            width="500" height="625"
+            alt="{{ product.title | escape }} — Tshirt Factory India Direct Manufacturer Surat" 
+            loading="eager" 
+            fetchpriority="high" 
+            decoding="sync" />
+        {% else %}
+          <div style="width:100%;height:100%;background:var(--panel-2);display:grid;place-items:center">Product Image</div>
+        {% endif %}
+      </div>
       
     </div>
 
