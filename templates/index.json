@@ -94,10 +94,14 @@
       ],
       "settings": {
         "eyebrow": "DIRECT SURAT MILL · RETAIL & WHOLESALE",
-        "heading": "Heavyweight Tees & Hoodies,<br><span class=\"ital\">Direct from the Mill.<\/span>",
+        "heading": "Heavyweight Tees &amp; Hoodies,<br><span class=\"ital\">Direct from the Mill.<\/span>",
         "lede": "240 GSM combed cotton oversized tees, polos & 350 GSM fleece at factory-direct prices. Single-piece COD & GST bulk orders.",
         "enable_search": true,
         "search_placeholder": "Search Polo, 240 GSM Oversized, Hoodies, Co-ord Sets...",
+        "cta_primary_label": "Shop Bestsellers →",
+        "cta_primary_link": "\/collections\/all",
+        "cta_secondary_label": "Bulk & Custom Orders",
+        "cta_secondary_link": "\/pages\/bulk-quote",
         "portrait_image": "shopify:\/\/shop_images\/DnSJMq8g_5012a9b2d7944be9b0931c52f3d342c1.jpg",
         "portrait_badge": "",
         "portrait_link": "shopify:\/\/products\/mens-polo-collar-t-shirt-green-44283576",
@@ -106,11 +110,7 @@
         "slide_2_link": "\/products\/mens-textured-waffle-self-design-oversized-t-shirt-dusty-rose-pink",
         "slide_3_image": "shopify:\/\/shop_images\/s-hoodie-divra-clothing-original-imafz2kf3zse8vuu.jpg",
         "slide_3_badge": "Winter Fleece & French Terry",
-        "slide_3_link": "\/products\/mens-fleece-hoodie-navy-blue",
-        "cta_primary_label": "Shop Bestsellers →",
-        "cta_primary_link": "\/collections\/all",
-        "cta_secondary_label": "Bulk & Custom Orders",
-        "cta_secondary_link": "\/pages\/bulk-quote"
+        "slide_3_link": "\/products\/mens-fleece-hoodie-navy-blue"
       }
     },
     "hero_instiley": {
@@ -142,6 +142,108 @@
         "creed_text": "Zero middleman markups. 100% super combed cotton spun, bio-washed, and precision stitched at our factory — direct to your doorstep worldwide.",
         "bg_color": "#a15b62",
         "text_color": "#ffffff"
+      }
+    },
+    "shankh_iconic_pieces_fzQ3Dj": {
+      "type": "shankh-iconic-pieces",
+      "name": "Women's Collection Slider",
+      "settings": {
+        "eyebrow": "350 GSM FLEECE & COMBED COTTON",
+        "heading": "Graphic Hoodies",
+        "collection": "womens-hoodies-sweatshirts"
+      }
+    },
+    "shankh_iconic_pieces_etm6pq": {
+      "type": "shankh-iconic-pieces",
+      "disabled": true,
+      "name": "Women's Collection Slider",
+      "settings": {
+        "eyebrow": "350 GSM FLEECE & COMBED COTTON",
+        "heading": "Graphic Hoodies For Men",
+        "collection": "mens-hoodies"
+      }
+    },
+    "tabbed_collection": {
+      "type": "tabbed-collection",
+      "blocks": {
+        "tab_all": {
+          "type": "category_tab",
+          "settings": {
+            "title": "ALL",
+            "category_key": "all",
+            "collection": "all-collection"
+          }
+        },
+        "tab_polo": {
+          "type": "category_tab",
+          "settings": {
+            "title": "POLO T-SHIRTS",
+            "category_key": "polo",
+            "collection": "polo-t-shirt"
+          }
+        },
+        "tab_oversized": {
+          "type": "category_tab",
+          "settings": {
+            "title": "OVERSIZED TEES",
+            "category_key": "oversized",
+            "collection": "mens-oversized-t-shirts"
+          }
+        },
+        "tab_hoodies": {
+          "type": "category_tab",
+          "settings": {
+            "title": "HOODIES",
+            "category_key": "hoodies",
+            "collection": "mens-hoodies-sweatshirts"
+          }
+        },
+        "tab_women": {
+          "type": "category_tab",
+          "settings": {
+            "title": "WOMEN",
+            "category_key": "women",
+            "collection": "women-clothes"
+          }
+        },
+        "tab_coord": {
+          "type": "category_tab",
+          "settings": {
+            "title": "CO-ORD SETS",
+            "category_key": "coord",
+            "collection": "womens-coord-sets"
+          }
+        },
+        "tab_sleepwear": {
+          "type": "category_tab",
+          "settings": {
+            "title": "NIGHT SUITS",
+            "category_key": "sleepwear",
+            "collection": "mens-night-suit-india"
+          }
+        },
+        "tab_custom": {
+          "type": "category_tab",
+          "settings": {
+            "title": "Gym & Activewear",
+            "category_key": "",
+            "collection": "gym-activewear"
+          }
+        }
+      },
+      "block_order": [
+        "tab_all",
+        "tab_polo",
+        "tab_oversized",
+        "tab_hoodies",
+        "tab_women",
+        "tab_coord",
+        "tab_sleepwear",
+        "tab_custom"
+      ],
+      "settings": {
+        "eyebrow": "DIRECT FACTORY RATES · SINGLE PIECE & BULK",
+        "heading": "Bestselling T-Shirts, Polos &amp; Oversized Blanks"
       }
     },
     "realms": {
@@ -297,98 +399,6 @@
       "settings": {
         "eyebrow": "FACTORY DIRECT APPAREL",
         "heading": "Shop by Collection"
-      }
-    },
-    "shankh_iconic_pieces_fzQ3Dj": {
-      "type": "shankh-iconic-pieces",
-      "name": "Women's Collection Slider",
-      "settings": {
-        "eyebrow": "350 GSM FLEECE & COMBED COTTON",
-        "heading": "Graphic Hoodies",
-        "collection": "womens-hoodies-sweatshirts"
-      }
-    },
-    "tabbed_collection": {
-      "type": "tabbed-collection",
-      "blocks": {
-        "tab_all": {
-          "type": "category_tab",
-          "settings": {
-            "title": "ALL",
-            "category_key": "all",
-            "collection": "all-collection"
-          }
-        },
-        "tab_polo": {
-          "type": "category_tab",
-          "settings": {
-            "title": "POLO T-SHIRTS",
-            "category_key": "polo",
-            "collection": "polo-t-shirt"
-          }
-        },
-        "tab_oversized": {
-          "type": "category_tab",
-          "settings": {
-            "title": "OVERSIZED TEES",
-            "category_key": "oversized",
-            "collection": "mens-oversized-t-shirts"
-          }
-        },
-        "tab_hoodies": {
-          "type": "category_tab",
-          "settings": {
-            "title": "HOODIES",
-            "category_key": "hoodies",
-            "collection": "mens-hoodies-sweatshirts"
-          }
-        },
-        "tab_women": {
-          "type": "category_tab",
-          "settings": {
-            "title": "WOMEN",
-            "category_key": "women",
-            "collection": "women-clothes"
-          }
-        },
-        "tab_coord": {
-          "type": "category_tab",
-          "settings": {
-            "title": "CO-ORD SETS",
-            "category_key": "coord",
-            "collection": "womens-coord-sets"
-          }
-        },
-        "tab_sleepwear": {
-          "type": "category_tab",
-          "settings": {
-            "title": "NIGHT SUITS",
-            "category_key": "sleepwear",
-            "collection": "mens-night-suit-india"
-          }
-        },
-        "tab_custom": {
-          "type": "category_tab",
-          "settings": {
-            "title": "Gym & Activewear",
-            "category_key": "",
-            "collection": "gym-activewear"
-          }
-        }
-      },
-      "block_order": [
-        "tab_all",
-        "tab_polo",
-        "tab_oversized",
-        "tab_hoodies",
-        "tab_women",
-        "tab_coord",
-        "tab_sleepwear",
-        "tab_custom"
-      ],
-      "settings": {
-        "eyebrow": "DIRECT FACTORY RATES · SINGLE PIECE & BULK",
-        "heading": "Bestselling T-Shirts, Polos &amp; Oversized Blanks"
       }
     },
     "shankh_iconic_pieces_Fmgt34": {
@@ -788,7 +798,44 @@
     },
     "founders": {
       "type": "tfi-founders",
-      "settings": {}
+      "settings": {
+        "eyebrow": "FOUNDERS & TEXTILE CRAFTSMANSHIP • SURAT, INDIA",
+        "heading_prefix": "Behind Every Thread: Two Craftsmen, One Mill,",
+        "heading_highlight": "Zero Middlemen.",
+        "subtitle": "Most apparel suppliers are internet brokers who mark up prices by 40% and have never operated a circular knitting loom. At T-Shirt Factory India, our co-founders lead daily operations directly on the factory floor and in our client showrooms.",
+        "stat_1_num": "18+",
+        "stat_1_label": "Years Surat Textile Legacy (Since 2006)",
+        "stat_2_num": "500,000+",
+        "stat_2_label": "Custom Garments Manufactured",
+        "stat_3_num": "2,500+",
+        "stat_3_label": "Corporate Clients & D2C Labels",
+        "stat_4_num": "100%",
+        "stat_4_label": "Direct From Surat Mill (Zero Markups)",
+        "f1_name": "Maulik Kikani",
+        "f1_role": "HEAD OF MANUFACTURING UNIT",
+        "f1_badge": "Factory Lead",
+        "f1_focus": "Shop Floor Operations • Circular Knitting • Tajima Embroidery • QC",
+        "f1_address": "Plot 40-43 Sukhvihar Ind., Parab, Surat - 394325",
+        "f1_specialty": "240–380 GSM Heavyweight & Zero-Defect Stitch",
+        "f1_bio": "Maulik oversees daily production at our Sukhvihar Industrial plant in Umbhel, Surat. From testing yarn tensile strength to calibrating multi-head Japanese Tajima embroidery machines, he ensures every custom run meets strict stitching tolerances.",
+        "f1_quote": "If a single seam isn't reinforced or the fabric fails our 100-wash colorfastness standard, it does not leave Surat. True manufacturing isn't about taking cuts—it's about pride in every single stitch.",
+        "f2_name": "Alpesh Tejani",
+        "f2_role": "HEAD OF SALES & PARTNERSHIPS",
+        "f2_badge": "18+ Yrs Experience",
+        "f2_focus": "B2B Corporate Accounts • D2C Brand Scalability • Direct Mill Pricing",
+        "f2_address": "16, Anthem Business Park-3, Anthem Circle, Surat - 395013",
+        "f2_map_url": "https:\/\/maps.app.goo.gl\/PMoZEgxi4xmZXogJA",
+        "f2_network": "Pan-India Dispatches • Global Export Compliant",
+        "f2_bio": "In the Surat apparel trade since 2006, Alpesh leads our corporate solutions and fashion client partnerships, working directly with brands and corporate procurement teams.",
+        "f2_quote": "We built T-Shirt Factory India to break the cycle of high middlemen markups and inconsistent fabric quality. When you order from us, you deal directly with the founders.",
+        "cta_micro": "READY TO EXPERIENCE REAL TEXTILE QUALITY?",
+        "cta_heading": "Speak Directly With Our Founders Regarding Your Bulk Order",
+        "cta_sub": "Whether you need 50 custom oversized tees or 5,000 corporate polos, Maulik and Alpesh are ready to consult with you directly.",
+        "whatsapp_number": "918320610394",
+        "cta_btn_label": "Chat With Founders on WhatsApp",
+        "cta_secondary_label": "Explore Our Factory & Mill Capabilities →",
+        "cta_secondary_url": ""
+      }
     },
     "newsroom": {
       "type": "tfi-press-newsroom",
@@ -797,7 +844,11 @@
     },
     "faq": {
       "type": "tfi-home-faq",
-      "settings": {}
+      "settings": {
+        "eyebrow": "💡 FACTORY DIRECT FAQ · RETAIL & B2B ANSWERS",
+        "heading": "Frequently Asked Questions: Retail & Custom Manufacturing",
+        "subheading": "Clear answers on single-piece retail shopping, 10-piece custom private label MOQs, fabric GSM comparisons, and worldwide express dispatch."
+      }
     },
     "blogs": {
       "type": "tfi-featured-blog",
@@ -814,9 +865,10 @@
     "hero_split",
     "hero_instiley",
     "creed",
-    "realms",
-    "tabbed_collection",
     "shankh_iconic_pieces_fzQ3Dj",
+    "shankh_iconic_pieces_etm6pq",
+    "tabbed_collection",
+    "realms",
     "shankh_iconic_pieces_Fmgt34",
     "shankh_iconic_pieces",
     "tfi_manufacturing_solutions",

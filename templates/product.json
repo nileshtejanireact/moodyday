@@ -2,7 +2,6 @@
   "sections": {
     "main_product": {
       "type": "main-product",
-      "settings": {},
       "blocks": {
         "rev_1": {
           "type": "review_card",
@@ -78,19 +77,100 @@
         "rev_4",
         "rev_5",
         "rev_6"
-      ]
+      ],
+      "settings": {
+        "default_eyebrow": "",
+        "default_rating_text": "(4.9\/5 · 240+ Verified Reviews)",
+        "show_gst_badge": true,
+        "gst_badge_text": "GST Invoicing Available",
+        "price_subtitle": "",
+        "show_mix_match": true,
+        "mm_heading": "MIX & MATCH",
+        "mm_subheading": "add anything from the store",
+        "mm_tier1_qty": 2,
+        "mm_tier1_label": "2 items",
+        "mm_tier1_off": "8% off",
+        "mm_tier2_qty": 3,
+        "mm_tier2_label": "3–4 items",
+        "mm_tier2_off": "17% off",
+        "mm_tier3_qty": 5,
+        "mm_tier3_label": "5+ items",
+        "mm_tier3_off": "26% off",
+        "mm_cta_label": "Build your combo →",
+        "mm_cta_url": "",
+        "mm_note": "The best discount applies automatically at checkout.",
+        "show_complete_look_section": true,
+        "default_combo_bottom": "",
+        "combo_heading": "COMPLETE THE LOOK · 2-PIECE SET",
+        "combo_discount_amount": 100,
+        "combo_discount_code": "COMBO100",
+        "combo_cta_label": "ADD 2-PIECE SET TO CART",
+        "show_trust_grid": true,
+        "domestic_trust_1": "Cash on delivery from ₹2,000",
+        "domestic_trust_2": "Free shipping on ₹999+",
+        "domestic_trust_3": "7-Day Easy Size Exchange",
+        "domestic_trust_4": "Official GST Tax Invoice",
+        "intl_trust_1": "DHL Air Express (4–6 Days)",
+        "intl_trust_2": "Visa \/ Mastercard \/ PayPal",
+        "intl_trust_3": "Export Customs Handled",
+        "intl_trust_4": "100% Combed Cotton Mill Rate",
+        "acc_desc_heading": "📋 Product Overview & Description",
+        "acc_desc_fallback": "Direct manufacturer apparel engineered with industrial-grade precision, durable stitching, and premium finishing directly from our Surat factory.",
+        "acc_fabric_heading": "🧵 Fabric & Material Quality",
+        "acc_fit_heading": "✂️ Fit & Precision Sizing",
+        "acc_care_heading": "🧼 Garment Wash & Care Instructions",
+        "default_wash_care": "Machine wash cold (30°C) with mild liquid detergent and similar colors.\nTurn garment inside out before washing to preserve color intensity and fabric texture.\nDo not bleach or use aggressive chemical stain removers.\nTumble dry low or hang dry in shade; warm iron on reverse side if needed.",
+        "acc_shipping_heading": "🚚 Shipping, GST & Return Policy",
+        "shipping_dispatch_text": "In-stock garments dispatch in 24–48 hours from Surat; custom bulk batches dispatch in 5–7 business days.",
+        "shipping_gst_text": "Official B2B GST invoice provided with every order to claim full Input Tax Credit (ITC).",
+        "shipping_exchange_text": "7-day easy size exchange support. Message our factory team on WhatsApp:",
+        "whatsapp_number": "918320610394",
+        "whatsapp_display": "+91 832 061 0394",
+        "show_price_transparency": true,
+        "acc_price_heading": "💎 Radical Price Transparency · Factory Direct vs Retail",
+        "price_trans_intro": "We believe in 100% price honesty. Traditional luxury retail marks up apparel by 2.5x to 4x for distributor cuts, store rent, and middlemen. Here is exactly what goes into our direct Surat factory pricing:",
+        "pt_label_1": "🧵 Raw Super Combed Cotton & Yarn Weaving",
+        "pt_val_1": "₹280",
+        "pt_label_2": "🎨 Precision Reactive Dyeing & Bio-Polishing",
+        "pt_val_2": "₹120",
+        "pt_label_3": "✂️ Master Tailoring & Chain Stitching",
+        "pt_val_3": "₹190",
+        "pt_label_4": "💎 Design Detailing & Artwork",
+        "pt_val_4": "₹180",
+        "pt_label_5": "📦 Eco Packaging & Multi-Point Quality Audit",
+        "pt_val_5": "₹90",
+        "retail_mrp_range": "₹2,499 – ₹3,299",
+        "show_reviews_showcase": true,
+        "reviews_badge": "⭐ VERIFIED CUSTOMER REVIEWS",
+        "reviews_heading": "Loved by Over 2,400+ Retailers, Brands & Shoppers",
+        "reviews_subtitle": "Real feedback from retail customers, boutique owners, corporate clients, and fitness enthusiasts across India.",
+        "reviews_avg_score": "4.9 \/ 5.0",
+        "reviews_total_count": "(1,850+ Verified Ratings)"
+      }
     },
     "anatomy": {
       "type": "tfi-fabric-hotspots",
-      "settings": {}
+      "settings": {
+        "show_section": true,
+        "eyebrow": "🔬 100% FACTORY CRAFTSMANSHIP",
+        "heading": "Engineered Down to the Last Stitch",
+        "subtitle_prefix": "Discover the precision tailoring, certified materials, and factory-direct durability built into every",
+        "c1_icon": "🧵",
+        "c1_title": "",
+        "c1_desc": "",
+        "c2_icon": "✂️",
+        "c2_title": "",
+        "c2_desc": "",
+        "c3_icon": "🌿",
+        "c3_title": "",
+        "c3_desc": "",
+        "c4_icon": "🏭",
+        "c4_title": "",
+        "c4_desc": ""
+      }
     },
     "faq": {
       "type": "tfi-product-faq",
-      "settings": {
-        "eyebrow": "FREQUENTLY ASKED QUESTIONS",
-        "heading": "Everything You Need to Know Before Ordering",
-        "subheading": "Have questions about fabric, custom printing, GST invoices, or sample orders? We've got answers."
-      },
       "blocks": {
         "fq_1": {
           "type": "faq_item",
@@ -142,11 +222,35 @@
         "fq_4",
         "fq_5",
         "fq_6"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "FREQUENTLY ASKED QUESTIONS",
+        "heading": "Everything You Need to Know Before Ordering",
+        "subheading": "Have questions about fabric, custom printing, GST invoices, or sample orders? We've got answers.",
+        "show_help_bar": true,
+        "help_heading": "Need customized sizing, special fabric blend, or urgent event delivery?",
+        "help_subtext": "Speak directly with our Surat factory production manager on WhatsApp.",
+        "help_btn_text": "Chat on WhatsApp →",
+        "whatsapp_number": "918320610394",
+        "whatsapp_prefill": "Hi Tshirt Factory India, I have a question regarding product customization."
+      }
     },
     "related": {
       "type": "tfi-related-products",
-      "settings": {}
+      "settings": {
+        "show_section": true,
+        "products_limit": 4,
+        "badge_men": "COMPLETE YOUR WARDROBE · MEN'S TRENDING PICKS",
+        "badge_women": "COMPLETE YOUR WARDROBE · WOMEN'S TRENDING PICKS",
+        "badge_kids": "COMPLETE YOUR WARDROBE · KIDS' TRENDING PICKS",
+        "heading_men": "Direct Surat Mill Pairings & Trending Men's Styles",
+        "heading_women": "Handcrafted Women's Mill Collections",
+        "heading_kids": "Handcrafted Kids' Comfort Apparel",
+        "subtitle": "Premium bio-washed combed cotton & fleece engineered with luxury textures and direct factory pricing.",
+        "override_men_col": "",
+        "override_women_col": "",
+        "override_kids_col": ""
+      }
     }
   },
   "order": [
