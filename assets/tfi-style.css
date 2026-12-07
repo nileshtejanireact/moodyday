@@ -19486,6 +19486,7 @@ iframe[title*="Customer Reviews"] {
 .pdp-key-benefits-box {
   background: #ffffff !important;
   border: none !important;
+  margin: 0px 0 0px 0 !important;
   padding: 4px 0 !important;
 }
 
