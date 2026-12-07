@@ -1541,6 +1541,90 @@ window.closeCart = function() {
   document.body.style.overflow = '';
 };
 
+window.tfiCompareCache = window.tfiCompareCache || {};
+window._tfiFetchedHandles = window._tfiFetchedHandles || {};
+
+window._tfiSeedCompareCache = function() {
+  try {
+    var stored = sessionStorage.getItem('tfi_cmp_v1');
+    if (stored) {
+      var parsed = JSON.parse(stored);
+      for (var k in parsed) {
+        if (Object.prototype.hasOwnProperty.call(parsed, k) && window.tfiCompareCache[k] === undefined) {
+          window.tfiCompareCache[k] = Number(parsed[k]) || 0;
+        }
+      }
+    }
+  } catch (e) {}
+
+  var seedEl = document.getElementById('tfiCartCompareSeed');
+  if (seedEl && !seedEl.dataset.seeded) {
+    seedEl.dataset.seeded = '1';
+    try {
+      var seed = JSON.parse(seedEl.textContent || '{}');
+      for (var sv in seed) {
+        if (Object.prototype.hasOwnProperty.call(seed, sv)) {
+          window.tfiCompareCache[String(sv)] = Number(seed[sv]) || 0;
+        }
+      }
+    } catch (e) {}
+  }
+
+  var pdpEl = document.getElementById('pdpProductJson');
+  if (pdpEl && !pdpEl.dataset.cmpSeeded) {
+    pdpEl.dataset.cmpSeeded = '1';
+    try {
+      var pData = JSON.parse(pdpEl.textContent || '{}');
+      if (pData && Array.isArray(pData.variants)) {
+        pData.variants.forEach(function(v) {
+          window.tfiCompareCache[String(v.id)] = Number(v.compare_at_price) || 0;
+        });
+      }
+    } catch (e) {}
+  }
+};
+
+window.tfiEnsureComparePrices = function(cart, onDone) {
+  window._tfiSeedCompareCache();
+  if (!cart || !Array.isArray(cart.items) || cart.items.length === 0) return;
+
+  var missingHandles = [];
+  cart.items.forEach(function(item) {
+    var vid = String(item.variant_id || item.id || '');
+    if (!vid || window.tfiCompareCache[vid] !== undefined) return;
+    var h = item.handle || '';
+    if (!h && item.url && item.url.indexOf('/products/') !== -1) {
+      h = item.url.split('/products/')[1].split('?')[0].split('/')[0];
+    }
+    if (h && !window._tfiFetchedHandles[h] && missingHandles.indexOf(h) === -1) {
+      missingHandles.push(h);
+    }
+  });
+
+  if (missingHandles.length === 0) return;
+
+  Promise.all(missingHandles.map(function(handle) {
+    window._tfiFetchedHandles[handle] = true;
+    return fetch('/products/' + encodeURIComponent(handle) + '.js')
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(prod) {
+        if (!prod || !Array.isArray(prod.variants)) return false;
+        prod.variants.forEach(function(v) {
+          window.tfiCompareCache[String(v.id)] = Number(v.compare_at_price) || 0;
+        });
+        return true;
+      })
+      .catch(function() { return false; });
+  })).then(function(results) {
+    try {
+      sessionStorage.setItem('tfi_cmp_v1', JSON.stringify(window.tfiCompareCache));
+    } catch (e) {}
+    if (results.some(Boolean) && typeof onDone === 'function') {
+      onDone();
+    }
+  });
+};
+
 window.updateCartDrawer = function() {
   fetch('/cart.js?t=' + Date.now(), { cache: 'no-store' })
     .then(function(res) { return res.json(); })
@@ -1552,8 +1636,9 @@ window.updateCartDrawer = function() {
     });
 };
 
-window.renderCartDrawer = function(cart) {
+window.renderCartDrawer = function(cart, _skipCompareFetch) {
   if (!cart) return;
+  window._tfiSeedCompareCache();
 
   var countEl = document.getElementById('drawerCount');
   var ditems = document.getElementById('ditems');
@@ -1622,43 +1707,81 @@ window.renderCartDrawer = function(cart) {
 
   if (dfoot) dfoot.style.display = 'block';
 
-  // Calculate Cart Level Totals (Original, Savings, Final Pay)
-  var originalTotalCents = cart.original_total_price || cart.total_price || 0;
+  // Calculate Cart Level Totals (MRP Compare-At + Promo Discounts + Final Pay)
+  var sellingTotalCents = cart.original_total_price || cart.total_price || 0;
   var finalTotalCents = cart.total_price || 0;
-  var totalDiscountCents = cart.total_discount || 0;
+  var promoDiscountCents = cart.total_discount || 0;
 
-  var sumItemOriginal = 0;
-  var sumItemFinal = 0;
+  var sumItemSellingCents = 0;
+  var sumItemMrpCents = 0;
   cart.items.forEach(function(it) {
-    var origLine = it.original_line_price || (it.original_price ? it.original_price * it.quantity : it.price * it.quantity);
-    var finalLine = (typeof it.line_price === 'number' && it.line_price < origLine) ? it.line_price : (it.final_line_price || it.line_price || origLine);
-    sumItemOriginal += origLine;
-    sumItemFinal += finalLine;
+    var qty = it.quantity || 1;
+    var unitSelling = it.original_price || it.price || 0;
+    var sellingLine = it.original_line_price || (unitSelling * qty);
+    var cachedCmp = Number(window.tfiCompareCache[String(it.variant_id || it.id || '')] || 0);
+    var unitMrp = (cachedCmp > unitSelling) ? cachedCmp : unitSelling;
+    sumItemSellingCents += sellingLine;
+    sumItemMrpCents += (unitMrp * qty);
   });
 
-  if (sumItemOriginal > originalTotalCents) {
-    originalTotalCents = sumItemOriginal;
+  if (sumItemSellingCents > sellingTotalCents) {
+    sellingTotalCents = sumItemSellingCents;
   }
-  if (totalDiscountCents === 0 && originalTotalCents > finalTotalCents) {
-    totalDiscountCents = originalTotalCents - finalTotalCents;
+  if (promoDiscountCents === 0 && sellingTotalCents > finalTotalCents) {
+    promoDiscountCents = sellingTotalCents - finalTotalCents;
   }
+
+  var mrpTotalCents = Math.max(sumItemMrpCents, sellingTotalCents);
+  var totalSavingsCents = Math.max(0, mrpTotalCents - finalTotalCents);
 
   var finalTotalRupees = Math.round(finalTotalCents / 100);
-  var originalTotalRupees = Math.round(originalTotalCents / 100);
-  var totalSavingsRupees = Math.round(totalDiscountCents / 100);
+  var mrpTotalRupees = Math.round(mrpTotalCents / 100);
+  var promoDiscountRupees = Math.round(promoDiscountCents / 100);
+  var totalSavingsRupees = Math.max(0, mrpTotalRupees - finalTotalRupees);
 
-  // Update Footer Dual Pricing Elements
+  // Update Footer Dual Pricing & Savings Elements
   var savingsRow = document.getElementById('drawerSavingsRow');
   var originalDisplay = document.getElementById('drawerOriginalDisplay');
   var discountDisplay = document.getElementById('drawerDiscountDisplay');
+  var codeDiscRow = document.getElementById('drawerCodeDiscountRow');
+  var codeDiscDisplay = document.getElementById('drawerCodeDiscountDisplay');
+  var savingsBanner = document.getElementById('drawerSavingsBanner');
+  var bannerSaveAmt = document.getElementById('drawerBannerSaveAmt');
+  var bannerSavePct = document.getElementById('drawerBannerSavePct');
 
-  if (totalSavingsRupees > 0 && originalTotalRupees > finalTotalRupees) {
-    var totalSavingsPercent = Math.round((totalSavingsRupees / originalTotalRupees) * 100);
+  if (totalSavingsRupees > 0 && mrpTotalRupees > finalTotalRupees) {
+    var totalSavingsPercent = Math.round((totalSavingsRupees / mrpTotalRupees) * 100);
     if (savingsRow) savingsRow.style.display = 'flex';
-    if (originalDisplay) originalDisplay.textContent = formatCur(originalTotalRupees);
-    if (discountDisplay) discountDisplay.textContent = 'Save ' + formatCur(totalSavingsRupees) + (totalSavingsPercent > 0 ? ' (' + totalSavingsPercent + '% OFF)' : '');
+    if (originalDisplay) {
+      originalDisplay.setAttribute('data-inr-price', mrpTotalRupees);
+      originalDisplay.textContent = formatCur(mrpTotalRupees);
+    }
+    if (discountDisplay) {
+      discountDisplay.textContent = '−' + formatCur(totalSavingsRupees) + (totalSavingsPercent > 0 ? ' (' + totalSavingsPercent + '% OFF)' : '');
+    }
+    if (savingsBanner) {
+      savingsBanner.style.display = 'block';
+      if (bannerSaveAmt) {
+        bannerSaveAmt.setAttribute('data-inr-price', totalSavingsRupees);
+        bannerSaveAmt.textContent = formatCur(totalSavingsRupees);
+      }
+      if (bannerSavePct) {
+        bannerSavePct.textContent = totalSavingsPercent > 0 ? '(' + totalSavingsPercent + '% OFF)' : '';
+      }
+    }
   } else {
     if (savingsRow) savingsRow.style.display = 'none';
+    if (savingsBanner) savingsBanner.style.display = 'none';
+  }
+
+  if (codeDiscRow && codeDiscDisplay) {
+    if (promoDiscountRupees > 0) {
+      codeDiscRow.style.display = 'flex';
+      codeDiscDisplay.setAttribute('data-inr-price', promoDiscountRupees);
+      codeDiscDisplay.textContent = '−' + formatCur(promoDiscountRupees);
+    } else {
+      codeDiscRow.style.display = 'none';
+    }
   }
 
   if (subtotalDisplay) {
@@ -1666,31 +1789,40 @@ window.renderCartDrawer = function(cart) {
     subtotalDisplay.textContent = formatCur(finalTotalRupees);
   }
 
-  // Render Line Items with Dual Pricing (Original vs Client Pay Price)
+  // Render Line Items with Dual Pricing (Compare-At MRP + Discount vs Client Pay Price)
   if (ditems) {
     var html = '';
     cart.items.forEach(function(item, idx) {
-      var origLineCents = item.original_line_price || (item.original_price ? item.original_price * item.quantity : item.price * item.quantity);
+      var qty = item.quantity || 1;
+      var unitSellingCents = item.original_price || item.price || 0;
+      var sellingLineCents = item.original_line_price || (unitSellingCents * qty);
       var payLineCents = item.line_price;
       if (typeof item.final_line_price === 'number' && item.final_line_price < payLineCents) {
         payLineCents = item.final_line_price;
       }
-      var itemDiscountCents = 0;
+
+      var cachedCmpCents = Number(window.tfiCompareCache[String(item.variant_id || itIdFallback(item))] || 0);
+      function itIdFallback(x) { return x.id || ''; }
+      var unitMrpCents = (cachedCmpCents > unitSellingCents) ? cachedCmpCents : unitSellingCents;
+      var mrpLineCents = unitMrpCents * qty;
+
+      var itemPromoCents = 0;
       if (item.discounts && item.discounts.length > 0) {
-        item.discounts.forEach(function(d) { itemDiscountCents += (d.amount || 0); });
+        item.discounts.forEach(function(d) { itemPromoCents += (d.amount || 0); });
       }
-      if (itemDiscountCents === 0 && origLineCents > payLineCents) {
-        itemDiscountCents = origLineCents - payLineCents;
+      if (itemPromoCents === 0 && sellingLineCents > payLineCents) {
+        itemPromoCents = sellingLineCents - payLineCents;
       }
-      if (payLineCents >= origLineCents && totalDiscountCents > 0 && originalTotalCents > 0) {
-        var lineRatio = origLineCents / originalTotalCents;
-        itemDiscountCents = Math.round(totalDiscountCents * lineRatio);
-        payLineCents = origLineCents - itemDiscountCents;
+      if (payLineCents >= sellingLineCents && promoDiscountCents > 0 && sellingTotalCents > 0) {
+        var lineRatio = sellingLineCents / sellingTotalCents;
+        itemPromoCents = Math.round(promoDiscountCents * lineRatio);
+        payLineCents = Math.max(0, sellingLineCents - itemPromoCents);
       }
 
-      var origLineRupees = Math.round(origLineCents / 100);
+      var mrpLineRupees = Math.round(mrpLineCents / 100);
       var payLineRupees = Math.round(payLineCents / 100);
-      var itemDiscountRupees = Math.round(itemDiscountCents / 100);
+      var itemPromoRupees = Math.round(itemPromoCents / 100);
+      var itemSavingsRupees = Math.max(0, mrpLineRupees - payLineRupees);
 
       var img = item.featured_image ? item.featured_image.url || item.image : '';
       var variantTitle = item.variant_title || '';
@@ -1700,27 +1832,27 @@ window.renderCartDrawer = function(cart) {
       var hiddenKeys = ['purchase type', 'selected garment', 'placement', 'print_type', 'moq', 'tier'];
       for (var p in properties) {
         var pLower = p.toLowerCase().trim();
-        // Exclude internal properties requested by user
         if (properties[p] && p.indexOf('_') !== 0 && hiddenKeys.indexOf(pLower) === -1) {
-          propsHtml += '<div class="ditem-prop" style="font-size:0.75rem; color:#94A3B8; margin-top:2px;">' + p + ': ' + properties[p] + '</div>';
+          propsHtml += '<div class="ditem-prop" style="font-size:0.75rem; color:#7c736c; margin-top:2px;">' + p + ': ' + properties[p] + '</div>';
         }
       }
 
       // Dual Price Display Block for Line Item
       var priceHtml = '';
-      if (itemDiscountRupees > 0 && origLineRupees > payLineRupees) {
-        var discPct = Math.round((itemDiscountRupees / origLineRupees) * 100);
+      if (itemSavingsRupees > 0 && mrpLineRupees > payLineRupees) {
+        var discPct = Math.round((itemSavingsRupees / mrpLineRupees) * 100);
         priceHtml = '<div class="ditem-price-block" style="text-align:right;">' +
           '<div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;">' +
-            '<s class="ditem-orig-price" style="color:#94A3B8;font-size:0.86rem;font-weight:600;text-decoration:line-through;">' + formatCur(origLineRupees) + '</s>' +
-            '<b class="ditem-pay-price" style="color:#22C55E;font-size:1.1rem;font-weight:800;">' + formatCur(payLineRupees) + '</b>' +
+            '<s class="ditem-orig-price" data-inr-price="' + mrpLineRupees + '" style="color:#7c736c;font-size:0.84rem;font-weight:600;text-decoration:line-through;">' + formatCur(mrpLineRupees) + '</s>' +
+            '<b class="ditem-pay-price" data-inr-price="' + payLineRupees + '" style="color:#111111;font-size:1.08rem;font-weight:800;">' + formatCur(payLineRupees) + '</b>' +
           '</div>' +
-          '<div class="ditem-savings-tag" style="display:inline-block;color:#4ADE80;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);border-radius:4px;font-size:0.72rem;font-weight:700;padding:2px 6px;margin-top:2px;">' +
-            'Save ' + formatCur(itemDiscountRupees) + (discPct > 0 ? ' (' + discPct + '% OFF)' : '') +
+          '<div class="ditem-savings-tag" style="display:inline-block;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:4px;font-size:0.71rem;font-weight:800;padding:2px 6px;margin-top:3px;">' +
+            'Save ' + formatCur(itemSavingsRupees) + (discPct > 0 ? ' (' + discPct + '% OFF)' : '') +
           '</div>' +
+          (itemPromoRupees > 0 ? '<div style="font-size:0.68rem;color:#047857;font-weight:700;margin-top:2px;">🏷️ Includes −' + formatCur(itemPromoRupees) + ' extra discount</div>' : '') +
         '</div>';
       } else {
-        priceHtml = '<b class="ditem-price" style="color:#111111;font-size:1.05rem;font-weight:800;">' + formatCur(payLineRupees) + '</b>';
+        priceHtml = '<b class="ditem-price" data-inr-price="' + payLineRupees + '" style="color:#111111;font-size:1.05rem;font-weight:800;">' + formatCur(payLineRupees) + '</b>';
       }
 
       html += '<div class="ditem-card" data-line="' + (idx + 1) + '">' +
@@ -1746,6 +1878,12 @@ window.renderCartDrawer = function(cart) {
       '</div>';
     });
     ditems.innerHTML = html;
+  }
+
+  if (!_skipCompareFetch) {
+    window.tfiEnsureComparePrices(cart, function() {
+      window.renderCartDrawer(cart, true);
+    });
   }
 };
 

@@ -31,20 +31,40 @@
     </div>
   </div>
 
+  <!-- SEED INITIAL COMPARE-AT PRICES FOR INSTANT SAVINGS RENDER -->
+  <script id="tfiCartCompareSeed" type="application/json">
+    {
+      {%- for item in cart.items -%}
+        "{{ item.variant_id }}": {{ item.variant.compare_at_price | default: 0 | json }}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  </script>
+
   <!-- DRAWER FOOTER WITH LIVE TOTALS & ACTIONS -->
-    <!-- COMPACT ULTRA-SLEEK DRAWER FOOTER -->
+  <!-- COMPACT ULTRA-SLEEK DRAWER FOOTER -->
   <div class="dfoot" id="dfoot" style="display:none; padding:12px 18px !important; border-top:1px solid #f6d4d4 !important; background:#ffffff !important;">
     
-    <!-- DUAL PRICING ROW: REGULAR VS DISCOUNT (COMPACT SINGLE ROW) -->
-    <div id="drawerSavingsRow" style="display:none; justify-content:space-between; align-items:center; font-size:0.78rem; margin-bottom:4px;">
-      <span style="color:#7c736c;">Regular: <s id="drawerOriginalDisplay" style="color:#7c736c; text-decoration:line-through;">₹0</s></span>
-      <span style="color:#047857; font-weight:700;" id="drawerDiscountDisplay">−₹0</span>
+    <!-- DUAL PRICING ROW: COMPARE MRP VS TOTAL SAVINGS -->
+    <div id="drawerSavingsRow" style="display:none; justify-content:space-between; align-items:center; font-size:0.79rem; margin-bottom:4px;">
+      <span style="color:#7c736c;">Compare Price (MRP): <s id="drawerOriginalDisplay" data-inr-price="0" style="color:#7c736c; text-decoration:line-through;">₹0</s></span>
+      <span style="color:#047857; font-weight:800;" id="drawerDiscountDisplay">−₹0</span>
+    </div>
+
+    <!-- EXTRA AUTOMATIC / COUPON DISCOUNT ROW (WHEN APPLICABLE) -->
+    <div id="drawerCodeDiscountRow" style="display:none; justify-content:space-between; align-items:center; font-size:0.78rem; margin-bottom:4px;">
+      <span style="color:#4b443f;">🏷️ Promo / Combo Discount:</span>
+      <span style="color:#047857; font-weight:800;" id="drawerCodeDiscountDisplay">−₹0</span>
     </div>
 
     <!-- TOTAL TO PAY -->
     <div class="df-row total" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
       <span style="font-size:0.96rem; font-weight:800; color:#111111;">Total to Pay:</span>
       <b id="drawerSubtotalDisplay" style="color:#e11d48; font-size:1.22rem; font-weight:900;">₹0</b>
+    </div>
+
+    <!-- HIGH-VISIBILITY SAVINGS PILL BANNER -->
+    <div id="drawerSavingsBanner" style="display:none; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; border-radius:6px; padding:5px 10px; font-size:0.77rem; font-weight:700; text-align:center; margin-bottom:7px;">
+      🎉 You save <b id="drawerBannerSaveAmt" style="color:#047857; font-weight:900;">₹0</b> <span id="drawerBannerSavePct"></span> on this order!
     </div>
     
     <!-- COMPACT 1-LINE TRUST INDICATOR (DOMESTIC VS GLOBAL ADAPTIVE) -->
