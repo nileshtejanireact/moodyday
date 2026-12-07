@@ -19599,7 +19599,7 @@ a[style*="background:#25d366"] span {
 }
 
 a[href*="whatsapp.com"] svg,
-a[href*="wa.me"] svg,
+a[href*="wa.me"]:not(.fs-icon-btn):not([style*="color:#e11d48"]) svg,
 .tfi-btn-whatsapp svg,
 .tfi-float-wa-btn svg {
   fill: #FFFFFF !important;
@@ -20013,6 +20013,8 @@ footer .ftag, footer .f-seo-title, footer b { color: #a15b62 !important; }
 footer p, footer a:not(.footer-map-btn), footer span, footer .fbot, footer .f-seo-text, .footer-legal-links a { color: #111111 !important; }
 footer a:not(.footer-map-btn):hover { color: #a15b62 !important; }
 footer .fs-icon-btn { background: transparent !important; border: none !important; color: #111111 !important; }
+footer a.fs-icon-btn[href*="wa.me"] svg,
+footer .fs-icon-btn svg:not([fill="none"]) { fill: currentColor !important; color: inherit !important; }
 footer .fs-icon-btn:hover { background: transparent !important; border: none !important; color: #a15b62 !important; }
 footer .footer-map-btn, footer a.footer-map-btn { background: #111111 !important; color: #ffffff !important; }
 footer .footer-map-btn:hover, footer a.footer-map-btn:hover { background: #a15b62 !important; color: #ffffff !important; }
