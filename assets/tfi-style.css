@@ -8227,9 +8227,9 @@ header.nav .wrap.navrow {
 }
 
 .sm-close-btn:hover {
-  background: var(--ink) !important;
-  color: #111111 !important;
-  border-color: var(--ink) !important;
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #111111 !important;
   transform: rotate(90deg) !important;
 }
 
@@ -9618,8 +9618,8 @@ header.nav .wrap.navrow {
 }
 
 .pdp-thumb-arrow:hover {
-  background: var(--ink, #ffffff) !important;
-  color: #111111 !important;
+  background: #111111 !important;
+  color: #ffffff !important;
   transform: translateY(-50%) scale(1.1) !important;
 }
 
@@ -9677,8 +9677,8 @@ header.nav .wrap.navrow {
 }
 
 .pdp-thumb-arrow:hover {
-  background: var(--ink, #ffffff) !important;
-  color: #111111 !important;
+  background: #111111 !important;
+  color: #ffffff !important;
   transform: translateY(-50%) scale(1.1) !important;
 }
 
@@ -17883,7 +17883,8 @@ aside.drawer.on, aside.drawer.open, aside.drawer.active,
 }
 .dclose:hover {
   background: #111111 !important;
-  border-color: #e8b9b2 !important;
+  color: #ffffff !important;
+  border-color: #111111 !important;
 }
 
 .ditems {
