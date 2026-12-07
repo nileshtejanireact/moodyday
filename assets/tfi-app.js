@@ -542,6 +542,7 @@ window.selectPdpOption = function(btn, optionIndex, value) {
         }
         if (qtyInput) qtyInput.disabled = true;
         if (qtyStepper) qtyStepper.style.opacity = '0.5';
+        if (typeof window.tfiSyncBuyNowState === 'function') window.tfiSyncBuyNowState(false);
       } else {
         if (atcBtn) {
           atcBtn.innerHTML = '<span>ADD TO CART</span> <span class="btn-arrow">→</span>';
@@ -554,6 +555,7 @@ window.selectPdpOption = function(btn, optionIndex, value) {
         }
         if (qtyInput) qtyInput.disabled = false;
         if (qtyStepper) qtyStepper.style.opacity = '1';
+        if (typeof window.tfiSyncBuyNowState === 'function') window.tfiSyncBuyNowState(true);
       }
     } else {
       if (atcBtn) {
@@ -660,6 +662,7 @@ window.selectB2CSize = function(btn) {
     }
     if (qtyInput) qtyInput.disabled = true;
     if (qtyStepper) qtyStepper.style.opacity = '0.5';
+    if (typeof window.tfiSyncBuyNowState === 'function') window.tfiSyncBuyNowState(false);
   } else {
     if (atcBtn) {
       atcBtn.innerHTML = '<span>ADD TO CART</span> <span class="btn-arrow">→</span>';
@@ -672,7 +675,16 @@ window.selectB2CSize = function(btn) {
     }
     if (qtyInput) qtyInput.disabled = false;
     if (qtyStepper) qtyStepper.style.opacity = '1';
+    if (typeof window.tfiSyncBuyNowState === 'function') window.tfiSyncBuyNowState(true);
   }
+};
+
+window.tfiSyncBuyNowState = function(isAvail) {
+  var buyBtn = document.getElementById('btnSingleBuyNow');
+  if (!buyBtn) return;
+  buyBtn.disabled = !isAvail;
+  buyBtn.classList.toggle('sold-out', !isAvail);
+  buyBtn.innerHTML = isAvail ? '<span>BUY IT NOW</span>' : '<span>SOLD OUT</span>';
 };
 
 // PDP STEPPERS & ACCORDIONS
@@ -1052,15 +1064,27 @@ window.handleDirectBuyNow = function() {
 
   fetch('/cart/add.js', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({ items: [item] })
+  })
+  .then(function(res) {
+    if (!res.ok) {
+      return res.json().then(function(errJson) {
+        throw new Error(errJson.description || errJson.message || 'Item is currently out of stock');
+      });
+    }
+    return res.json();
   })
   .then(function() {
     window.location.href = '/checkout';
   })
   .catch(function(err) {
     console.error('Direct checkout add error:', err);
-    window.location.href = '/checkout';
+    if (buyBtn) {
+      buyBtn.innerHTML = '<span>BUY IT NOW</span>';
+      buyBtn.disabled = false;
+    }
+    alert(err.message || 'Could not add item to checkout. Please select an in-stock size.');
   });
 };
 

@@ -49,7 +49,9 @@
       {% else %}
         <div style="width:100%;height:100%;background:var(--panel-2)"></div>
       {% endif %}
-      <span class="tfi-card-mm-bar" aria-label="Mix and Match bundle savings: 2 items 8% off, 3-4 items 17% off, 5+ items 26% off"><b>Mix &amp; Match</b> <span>2: 8% · <span class="tfi-mm-more">3–4: 17% · </span>5+: 26% off</span></span>
+      {%- assign mm_p2_inr = product.price | times: 184 | divided_by: 10000.0 | round -%}
+      {%- assign mm_p3_inr = product.price | times: 249 | divided_by: 10000.0 | round -%}
+      <span class="tfi-card-mm-bar" aria-label="Combo offer: 2 for ₹{{ mm_p2_inr }} (8% off), 3 for ₹{{ mm_p3_inr }} (17% off)"><b>Combo</b> <span><span class="tfi-mm-more">2 for <span data-inr-price="{{ mm_p2_inr }}">{{ mm_p2_inr | times: 100 | money_without_trailing_zeros }}</span> · </span>3 for <span data-inr-price="{{ mm_p3_inr }}">{{ mm_p3_inr | times: 100 | money_without_trailing_zeros }}</span></span></span>
     </div>
   </a>
 

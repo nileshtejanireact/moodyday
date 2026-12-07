@@ -20749,11 +20749,17 @@ a[href*="whatsapp.com"][style*="background"]:not(.tfi-nav-link):not(.tfi-nav-bul
   border-color: #a15b62 !important;
   color: #ffffff !important;
 }
+.pdp-btn-buynow:disabled,
+#btnSingleBuyNow:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+}
 @media (max-width: 640px) {
   .tfi-card-mm-bar {
-    padding: 5px 6px !important;
-    gap: 4px !important;
-    font-size: 9.8px !important;
+    padding: 5.5px 6px !important;
+    gap: 5px !important;
+    font-size: 10.5px !important;
     letter-spacing: 0 !important;
   }
   .tfi-card-mm-bar .tfi-mm-more {

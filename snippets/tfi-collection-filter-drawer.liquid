@@ -914,13 +914,15 @@
       const img2Html = p.i2
         ? '<img class="img-secondary" src="' + p.i2 + '" width="250" height="312" alt="' + p.t.replace(/"/g, '&quot;') + ' Angle" loading="lazy" decoding="async" />'
         : '';
+      const mmP2 = Math.round(p.p * 2 * 0.92);
+      const mmP3 = Math.round(p.p * 3 * 0.83);
       return '<div class="card product-card-hover" data-product-id="' + p.id + '">' +
         '<a href="' + p.u + '" rel="nofollow" class="art-link">' +
           '<div class="art" style="aspect-ratio:' + (p.ar || 0.667) + ';">' +
             badgeHtml +
             '<img class="img-primary" src="' + p.i + '" width="250" height="312" alt="' + p.t.replace(/"/g, '&quot;') + '" loading="' + (idx < 6 ? 'eager' : 'lazy') + '" decoding="' + (idx < 6 ? 'sync' : 'async') + '" />' +
             img2Html +
-            '<span class="tfi-card-mm-bar" aria-label="Mix and Match bundle savings: 2 items 8% off, 3-4 items 17% off, 5+ items 26% off"><b>Mix &amp; Match</b> <span>2: 8% · <span class="tfi-mm-more">3–4: 17% · </span>5+: 26% off</span></span>' +
+            '<span class="tfi-card-mm-bar" aria-label="Combo offer: 2 for ₹' + mmP2 + ' (8% off), 3 for ₹' + mmP3 + ' (17% off)"><b>Combo</b> <span><span class="tfi-mm-more">2 for <span data-inr-price="' + mmP2 + '">₹' + mmP2.toLocaleString('en-IN') + '</span> · </span>3 for <span data-inr-price="' + mmP3 + '">₹' + mmP3.toLocaleString('en-IN') + '</span></span></span>' +
           '</div>' +
         '</a>' +
         '<div class="meta">' +
