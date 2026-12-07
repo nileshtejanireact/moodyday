@@ -19,14 +19,20 @@ body,
 }
 
 @media (min-width: 993px) {
+  .pdp-breadcrumbs.wrap,
+  .wrap.pdp-layout {
+    max-width: 1280px !important;
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
   .pdp-layout {
     display: grid !important;
-    grid-template-columns: 520px 1fr !important;
+    grid-template-columns: 540px 1fr !important;
     align-items: start !important;
     gap: 44px !important;
     position: relative !important;
-    max-width: 1220px !important;
-    margin: 0 auto !important;
     padding-top: 0 !important;
   }
   .pdp-visuals {
@@ -37,8 +43,8 @@ body,
     height: fit-content !important;
     z-index: 20 !important;
     width: 100% !important;
-    max-width: 520px !important;
-    margin-top: 0 !important;
+    max-width: 540px !important;
+    margin: 0 !important;
     padding-top: 0 !important;
   }
   .pdp-visuals:not(.pdp-visuals--single) {

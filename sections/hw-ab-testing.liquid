@@ -1,8 +1,14 @@
-<script src="https://www.googletagmanager.com/gtag/js?id=G-FZHT25TGBF"></script>
-<script src="https://cdn.thumbmarkjs.com/latest/Thumbmark.js"></script>
-<script type="lazyload2">
 {%- if settings.hw-enable-abt -%}
-ThumbmarkJS.getFingerprint().then(
+<script src="https://www.googletagmanager.com/gtag/js?id=G-FZHT25TGBF"></script>
+<script type="lazyload2">
+(function() {
+  var existingId = '';
+  try { existingId = localStorage.getItem('hw_abt_uid') || ''; } catch(e) {}
+  if (!existingId) {
+    existingId = 'tfi-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    try { localStorage.setItem('hw_abt_uid', existingId); } catch(e) {}
+  }
+  Promise.resolve(existingId).then(
   function(fp) {
     var user_id = fp;
     document.cookie = `hw-abt-user=` + user_id + `; path=/; max-age=${60 * 60 * 24 * 60};`;
@@ -343,9 +349,9 @@ ThumbmarkJS.getFingerprint().then(
       
 
 });
-{% endif %}
-
+})();
 </script>
+{% endif %}
 
 {% schema %}
   {

@@ -11945,10 +11945,10 @@ header.nav .wrap.navrow {
    ======================================================== */
 .pdp-layout {
   display: grid !important;
-  grid-template-columns: 480px 1fr !important;
-  gap: 48px !important;
+  grid-template-columns: 540px 1fr !important;
+  gap: 44px !important;
   align-items: start !important;
-  max-width: 1200px !important;
+  max-width: 1280px !important;
   margin: 0 auto !important;
 }
 
@@ -11956,8 +11956,8 @@ header.nav .wrap.navrow {
   position: sticky !important;
   top: 100px !important;
   width: 100% !important;
-  max-width: 480px !important;
-  margin: 0 auto !important;
+  max-width: 540px !important;
+  margin: 0 !important;
 }
 
 .pdp-main-image-wrap {
@@ -20612,7 +20612,7 @@ a[href*="whatsapp.com"][style*="background"]:not(.tfi-nav-link):not(.tfi-nav-bul
   overflow-y: auto !important;
   overflow-x: hidden !important;
   scroll-snap-type: y mandatory !important;
-  padding: 2px !important;
+  padding: 2px 4px 2px 0 !important;
 }
 .pdp-visuals .thumb-btn {
   width: 72px !important;
