@@ -58,6 +58,8 @@
   function applyCountryState(isDomestic, countryCode) {
     isIndia = isDomestic;
     currentCountry = countryCode || (isDomestic ? 'IN' : 'US');
+    window.tfiInstantDomestic = isIndia;
+    window.tfiInstantCountry = currentCountry;
 
     var docEl = document.documentElement;
     if (isDomestic) {
@@ -222,14 +224,33 @@
       var params = new URLSearchParams(window.location.search);
       var q = (params.get('country') || params.get('geo') || '').toUpperCase();
       if (q === 'US' || q === 'USA' || q === 'UK' || q === 'GB' || q === 'AE' || q === 'NP' || q === 'INTL' || params.get('intl') === '1') {
+        try { localStorage.setItem('tfi_geo_country', q === 'INTL' || params.get('intl') === '1' ? 'US' : q); } catch(e) {}
         applyCountryState(false, q);
         return;
       }
       if (q === 'IN' || q === 'INDIA') {
+        try { localStorage.setItem('tfi_geo_country', 'IN'); } catch(e) {}
         applyCountryState(true, 'IN');
         return;
       }
     } catch(e) {}
+
+    // 1.5 Shopify Localization / Preview Bar Country Check
+    var shopifyIso = ({{ localization.country.iso_code | default: 'IN' | upcase | json }} || (window.Shopify && window.Shopify.country) || 'IN').toUpperCase();
+    if (shopifyIso && shopifyIso !== 'IN') {
+      try { localStorage.setItem('tfi_geo_country', shopifyIso); } catch(e) {}
+      applyCountryState(false, shopifyIso);
+      return;
+    }
+    if (typeof window.tfiInstantDomestic !== 'undefined' && window.tfiInstantCountry === 'IN') {
+      var prevIso = '';
+      try { prevIso = localStorage.getItem('tfi_last_shopify_iso') || ''; } catch(e) {}
+      if (prevIso && prevIso !== 'IN') {
+        try { localStorage.setItem('tfi_geo_country', 'IN'); } catch(e) {}
+        applyCountryState(true, 'IN');
+        return;
+      }
+    }
 
     // Check localStorage cache if previously detected
     try {
@@ -316,6 +337,9 @@
   } else {
     document.addEventListener('DOMContentLoaded', init);
   }
+
+  window.updateAllStorePrices = convertPagePrices;
+  window.tfiConvertPrices = convertPagePrices;
 
   window.tfiIsIndia = function() {
     return isIndia;

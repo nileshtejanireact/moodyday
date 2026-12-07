@@ -22,7 +22,13 @@
       try {
         var params = new URLSearchParams(window.location.search);
         var q = (params.get('country') || params.get('geo') || '').toUpperCase();
-        var cached = localStorage.getItem('tfi_geo_country');
+        var shopifyIso = {{ localization.country.iso_code | default: 'IN' | upcase | json }};
+        var prevShopifyIso = null;
+        try { prevShopifyIso = localStorage.getItem('tfi_last_shopify_iso'); } catch(e) {}
+        try { localStorage.setItem('tfi_last_shopify_iso', shopifyIso); } catch(e) {}
+
+        var cached = null;
+        try { cached = localStorage.getItem('tfi_geo_country'); } catch(e) {}
         var tz = '';
         try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
         var offset = new Date().getTimezoneOffset(); // -330 for IST
@@ -36,7 +42,15 @@
         else if (q === 'GB' || q === 'UK') { isDomestic = false; country = 'GB'; }
         else if (q === 'INTL' || params.get('intl') === '1') { isDomestic = false; country = 'INTL'; }
         else if (q === 'IN' || q === 'INDIA') { isDomestic = true; country = 'IN'; }
-        else if (cached) {
+        else if (shopifyIso && shopifyIso !== 'IN') {
+          isDomestic = false;
+          country = shopifyIso;
+          try { localStorage.setItem('tfi_geo_country', country); } catch(e) {}
+        } else if (shopifyIso === 'IN' && prevShopifyIso && prevShopifyIso !== 'IN') {
+          isDomestic = true;
+          country = 'IN';
+          try { localStorage.setItem('tfi_geo_country', 'IN'); } catch(e) {}
+        } else if (cached) {
           country = cached.toUpperCase();
           isDomestic = (country === 'IN');
         } else if (tz) {

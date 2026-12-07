@@ -1077,10 +1077,10 @@ body,
                 <span class="tfi-bundle-flame">🔥</span>
                 <span class="tfi-bundle-title">{{ section.settings.combo_heading | default: 'COMPLETE THE LOOK · 2-PIECE SET' }}</span>
               </div>
-              <span class="tfi-bundle-tag">SAVE EXTRA ₹{{ combo_disc_round }}</span>
+              <span class="tfi-bundle-tag">SAVE EXTRA <span data-inr-save="{{ combo_disc_round }}">₹{{ combo_disc_round }}</span></span>
             </div>
 
-            <p class="tfi-bundle-desc">Pair this <strong>{{ product.title | truncate: 25 }}</strong> with our factory-direct <strong>{{ combo_bottom.title | truncate: 30 }}</strong> and get instant ₹{{ combo_disc_round }} combo discount!</p>
+            <p class="tfi-bundle-desc">Pair this <strong>{{ product.title | truncate: 25 }}</strong> with our factory-direct <strong>{{ combo_bottom.title | truncate: 30 }}</strong> and get instant <span data-inr-save="{{ combo_disc_round }}">₹{{ combo_disc_round }}</span> combo discount!</p>
 
             <div class="tfi-bundle-cards-row">
               <div class="tfi-bc-item">
@@ -1090,7 +1090,7 @@ body,
                 </div>
                 <div class="tfi-bc-info">
                   <span class="tfi-bc-title">{{ product.title | truncate: 28 }}</span>
-                  <div class="tfi-bc-price">{{ product.price | money }}</div>
+                  <div class="tfi-bc-price" data-inr-price="{{ product.price | divided_by: 100.0 }}">{{ product.price | money }}</div>
                   <div class="tfi-bc-selected-size">Selected Size: <strong id="tfiBundleTopSize">{{ product.selected_or_first_available_variant.title | default: 'S' }}</strong></div>
                 </div>
               </div>
@@ -1106,7 +1106,7 @@ body,
                 </div>
                 <div class="tfi-bc-info">
                   <span class="tfi-bc-title">{{ combo_bottom.title | truncate: 28 }}</span>
-                  <div class="tfi-bc-price">{{ combo_bottom.price | money }}</div>
+                  <div class="tfi-bc-price" data-inr-price="{{ combo_bottom.price | divided_by: 100.0 }}">{{ combo_bottom.price | money }}</div>
                   <div class="tfi-bc-size-picker">
                     <label for="tfiBottomSizeSelect">Size:</label>
                     <select id="tfiBottomSizeSelect" class="tfi-bc-select" onchange="window.handleBottomVariantChange(this)">
@@ -1125,15 +1125,15 @@ body,
               <div class="tfi-bundle-price-cluster">
                 <span class="tfi-bundle-total-label">Combo Bundle Total:</span>
                 <div class="tfi-bundle-price-numbers">
-                  <s class="tfi-bp-was" id="tfiBundleWasPrice">₹{{ reg_total_val | round }}</s>
-                  <span class="tfi-bp-now" id="tfiBundleNowPrice">₹{{ combo_total_val | round }}</span>
-                  <span class="tfi-bp-save">Save ₹{{ combo_disc_round }}</span>
+                  <s class="tfi-bp-was" id="tfiBundleWasPrice" data-inr-price="{{ reg_total_val | round }}">₹{{ reg_total_val | round }}</s>
+                  <span class="tfi-bp-now" id="tfiBundleNowPrice" data-inr-price="{{ combo_total_val | round }}">₹{{ combo_total_val | round }}</span>
+                  <span class="tfi-bp-save">Save <span data-inr-save="{{ combo_disc_round }}">₹{{ combo_disc_round }}</span></span>
                 </div>
               </div>
 
               <button type="button" class="tfi-btn-add-combo" id="tfiBtnAddCombo" onclick="window.addTopBottomComboToCart()">
                 <span class="tfi-bac-text">🛍️ {{ section.settings.combo_cta_label | default: 'ADD 2-PIECE SET TO CART' }}</span>
-                <span class="tfi-bac-sub">Save Extra ₹{{ combo_disc_round }} Instantly →</span>
+                <span class="tfi-bac-sub">Save Extra <span data-inr-save="{{ combo_disc_round }}">₹{{ combo_disc_round }}</span> Instantly →</span>
               </button>
             </div>
             <div id="tfiBundleSuccessMsg" class="tfi-bundle-success" style="display:none;">
@@ -2333,8 +2333,14 @@ window.tfiToggleSpecAccordion = window.togglePdpAccordion;
 
     var wasEl = document.getElementById('tfiBundleWasPrice');
     var nowEl = document.getElementById('tfiBundleNowPrice');
-    if (wasEl) wasEl.textContent = '₹' + regTotal;
-    if (nowEl) nowEl.textContent = '₹' + comboTotal;
+    if (wasEl) {
+      wasEl.setAttribute('data-inr-price', regTotal);
+      wasEl.textContent = (typeof window.tfiFormatMoney === 'function') ? window.tfiFormatMoney(regTotal) : ('₹' + regTotal);
+    }
+    if (nowEl) {
+      nowEl.setAttribute('data-inr-price', comboTotal);
+      nowEl.textContent = (typeof window.tfiFormatMoney === 'function') ? window.tfiFormatMoney(comboTotal) : ('₹' + comboTotal);
+    }
   };
 
   window.addTopBottomComboToCart = function() {
