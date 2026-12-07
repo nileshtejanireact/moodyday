@@ -1007,10 +1007,12 @@ window.handleDirectBuyNow = function() {
   }
 
   if (!targetVariantId) {
-    var firstPill = document.querySelector('#b2cSizeSelector .size-pill:not(.sold-out)') || document.querySelector('#b2cSizeSelector .size-pill');
+    var firstPill = document.querySelector('#b2cSizeSelector .size-pill.selected') ||
+                    document.querySelector('#b2cSizeSelector .size-pill:not(.sold-out)') ||
+                    document.querySelector('#b2cSizeSelector .size-pill');
     if (firstPill) {
       if (typeof window.selectB2CSize === 'function') window.selectB2CSize(firstPill);
-      targetVariantId = window.TFI ? window.TFI.selectedSingleVariantId : null;
+      targetVariantId = (window.TFI && window.TFI.selectedSingleVariantId) || firstPill.getAttribute('data-variant-id');
     }
   }
 

@@ -20725,6 +20725,30 @@ a[href*="whatsapp.com"][style*="background"]:not(.tfi-nav-link):not(.tfi-nav-bul
 .swadesh-card .swadesh-title a {
   color: #111111 !important;
 }
+.pdp-btn-buynow,
+#btnSingleBuyNow {
+  width: 100% !important;
+  height: 52px !important;
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 1px solid #111111 !important;
+  border-radius: 9999px !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: background 0.2s ease, border-color 0.2s ease !important;
+}
+.pdp-btn-buynow:hover,
+#btnSingleBuyNow:hover {
+  background: #a15b62 !important;
+  border-color: #a15b62 !important;
+  color: #ffffff !important;
+}
 @media (max-width: 640px) {
   .tfi-card-mm-bar {
     padding: 5px 6px !important;
