@@ -2632,7 +2632,7 @@ aside.drawer.on{
 .spec-acc-icon{
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--brass-deep);
+  color: #111111;
 }
 .spec-acc-body{
   display: none;
@@ -17728,8 +17728,9 @@ h1.page-title,
     cursor: pointer !important;
     user-select: none !important;
   }
+  .pdp-specs-accordion-wrap .spec-acc-icon,
   .pdp-specs-accordion-wrap .spec-acc-item.active .spec-acc-icon {
-    color: #e11d48 !important;
+    color: #111111 !important;
   }
   
 
