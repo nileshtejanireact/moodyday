@@ -719,17 +719,23 @@
     window.addEventListener('resize', updateProgress);
     updateProgress();
 
+    function getPageStep() {
+      if (typeof window.tfiGetCarouselPageStep === 'function') {
+        return window.tfiGetCarouselPageStep(track, '.swadesh-card', 22);
+      }
+      const card = track.querySelector('.swadesh-card');
+      return card ? card.offsetWidth + 22 : 320;
+    }
+
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
-        const cardWidth = track.querySelector('.swadesh-card') ? track.querySelector('.swadesh-card').offsetWidth + 22 : 320;
-        track.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+        track.scrollBy({ left: -getPageStep(), behavior: 'smooth' });
       });
     }
 
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        const cardWidth = track.querySelector('.swadesh-card') ? track.querySelector('.swadesh-card').offsetWidth + 22 : 320;
-        track.scrollBy({ left: cardWidth, behavior: 'smooth' });
+        track.scrollBy({ left: getPageStep(), behavior: 'smooth' });
       });
     }
   });

@@ -517,6 +517,9 @@
     if (!track) return;
 
     const getScrollStep = () => {
+      if (typeof window.tfiGetCarouselPageStep === 'function') {
+        return window.tfiGetCarouselPageStep(track, '.sistaco-coll-slide', 16);
+      }
       const slide = track.querySelector('.sistaco-coll-slide');
       return slide ? slide.offsetWidth + 16 : 300;
     };

@@ -2863,4 +2863,19 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
+  /** Compute smooth horizontal scroll step equal to the number of full cards currently visible in track. */
+  window.tfiGetCarouselPageStep = function(track, cardSelector, fallbackGap) {
+    if (!track) return 320;
+    var cards = track.querySelectorAll(cardSelector);
+    if (!cards.length) return track.clientWidth || 320;
+    var gap = fallbackGap || 20;
+    var stepUnit = cards[0].offsetWidth + gap;
+    if (cards.length > 1) {
+      var delta = cards[1].offsetLeft - cards[0].offsetLeft;
+      if (delta > 0) stepUnit = delta;
+    }
+    var visibleCount = Math.max(1, Math.floor((track.clientWidth + gap + 4) / stepUnit));
+    return stepUnit * visibleCount;
+  };
+
 })();

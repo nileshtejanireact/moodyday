@@ -568,8 +568,9 @@
       return;
     }
 
-    var card = track.querySelector('.reel-card');
-    var scrollStep = card ? (card.offsetWidth + 20) : 320;
+    var scrollStep = (typeof window.tfiGetCarouselPageStep === 'function')
+      ? window.tfiGetCarouselPageStep(track, '.reel-card', 20)
+      : (function() { var c = track.querySelector('.reel-card'); return c ? (c.offsetWidth + 20) : 320; })();
     
     track.scrollBy({
       left: direction * scrollStep,
