@@ -4,7 +4,7 @@
       "tfi-announcement": {
         "type": "tfi-announcement",
         "settings": {
-          "domestic_text": "Factory Direct Prices · Free Shipping on ₹999+ · Cash on Delivery Available · 7-Day Easy Exchange",
+          "domestic_text": "Factory Direct Prices · Extra 10% OFF (Code: WELCOME10) · Free Shipping on ₹999+ · 7-Day Easy Exchange",
           "us_text": "Direct Factory Fashion to USA · Express 4-6 Days DHL Air Delivery · Premium Fabrics",
           "ae_text": "Direct Factory Fashion to Dubai & UAE · Express 3-Day GCC Delivery · Premium Fabrics",
           "uk_text": "Direct Factory Fashion to UK · 240 GSM Heavyweight Cotton · Express Heathrow Air Cargo",
@@ -30,7 +30,7 @@
           "phone_display": "+91 832 061 0394",
           "search_placeholder": "Search polo t-shirts, kurtas, track pants, night suits, hoodies...",
           "mob_drawer_sub": "Direct Surat Mill",
-          "mob_trust_text": "Factory-Direct Fashion: Pan-India Delivery · COD · 7-Day Exchange"
+          "mob_trust_text": "Factory-Direct Fashion: Pan-India Delivery · Extra 10% OFF (WELCOME10) · 7-Day Exchange"
         }
       },
       "tfi-dispatch": {
@@ -135,6 +135,26 @@
           "video-title": "",
           "use-variant": "false"
         }
+      },
+      "3557650678667880288": {
+        "type": "shopify:\/\/apps\/razorpay-cod-magic-checkout\/blocks\/magicx-script\/c13c688d-5c45-4054-b95f-1edd63faa705",
+        "disabled": false,
+        "settings": {}
+      },
+      "2166187066657961218": {
+        "type": "shopify:\/\/apps\/razorpay-cod-magic-checkout\/blocks\/review-widget-embed\/c13c688d-5c45-4054-b95f-1edd63faa705",
+        "disabled": false,
+        "settings": {
+          "enable_reviews": true,
+          "enable_star_rating": true,
+          "primary_color": "",
+          "star_color": ""
+        }
+      },
+      "17844675666580048712": {
+        "type": "shopify:\/\/apps\/razorpay-cod-magic-checkout\/blocks\/sso-script\/c13c688d-5c45-4054-b95f-1edd63faa705",
+        "disabled": false,
+        "settings": {}
       }
     }
   }

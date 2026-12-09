@@ -1752,7 +1752,7 @@
     <div class="tfi-mob-infobox" style="background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin:12px 16px;">
       <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#334155;">
         <span>✨</span>
-        <span><b>Factory-Direct Fashion:</b> Pan-India Delivery · Cash on Delivery · 7-Day Easy Exchange</span>
+        <span>{{ section.settings.mob_trust_text | default: 'Factory-Direct Fashion: Pan-India Delivery · Extra 10% OFF (WELCOME10) · 7-Day Easy Exchange' }}</span>
       </div>
     </div>
     {% endif %}
@@ -1902,7 +1902,7 @@
     { "type": "header", "content": "Search & Mobile Drawer" },
     { "type": "text", "id": "search_placeholder", "label": "Search Placeholder Text", "default": "Search polo t-shirts, kurtas, track pants, night suits, hoodies..." },
     { "type": "text", "id": "mob_drawer_sub", "label": "Mobile Drawer Subtitle", "default": "Direct Surat Mill" },
-    { "type": "text", "id": "mob_trust_text", "label": "Mobile Drawer Trust Banner", "default": "Factory-Direct Fashion: Pan-India Delivery · COD · 7-Day Exchange" }
+    { "type": "text", "id": "mob_trust_text", "label": "Mobile Drawer Trust Banner", "default": "Factory-Direct Fashion: Pan-India Delivery · Extra 10% OFF (WELCOME10) · 7-Day Easy Exchange" }
   ]
 }
 {% endschema %}
