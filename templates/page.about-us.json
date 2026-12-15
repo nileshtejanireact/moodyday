@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "about_main": {
+      "type": "tfi-about-page",
+      "settings": {}
+    },
+    "founders": {
+      "type": "tfi-founders",
+      "settings": {}
+    }
+  },
+  "order": [
+    "about_main",
+    "founders"
+  ]
+}
