@@ -392,7 +392,7 @@
 .tfi-ab-hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(17,17,17,0.72) 0%, rgba(17,17,17,0.62) 100%);
+  background: linear-gradient(180deg, rgba(17,17,17,0.78) 0%, rgba(17,17,17,0.68) 100%);
 }
 .tfi-ab-hero-inner {
   position: relative;
@@ -404,12 +404,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.8rem;
-  color: rgba(255,255,255,0.75);
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.88) !important;
   margin-bottom: 14px;
 }
-.tfi-ab-breadcrumbs a {
-  color: #ffffff;
+.tfi-ab-breadcrumbs a,
+.tfi-ab-breadcrumbs span {
+  color: rgba(255,255,255,0.9) !important;
   text-decoration: none;
 }
 .tfi-ab-breadcrumbs a:hover {
@@ -417,8 +418,8 @@
 }
 .tfi-ab-hero-eyebrow {
   display: inline-block;
-  background: rgba(225, 29, 72, 0.9);
-  color: #ffffff;
+  background: rgba(225, 29, 72, 0.94);
+  color: #ffffff !important;
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -435,8 +436,9 @@
   line-height: 1.15;
   margin: 0 0 14px;
 }
+.tfi-ab-hero p.tfi-ab-hero-sub,
 .tfi-ab-hero-sub {
-  color: rgba(255,255,255,0.9);
+  color: rgba(255,255,255,0.95) !important;
   font-size: 1.05rem;
   line-height: 1.65;
   margin: 0 auto;
