@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "showroom_3d": {
+      "type": "tfi-3d-showroom",
+      "settings": {
+        "eyebrow": "INTERACTIVE 3D ATELIER · SURAT DIRECT MILL",
+        "heading": "3D Interactive Apparel Showroom",
+        "subtext": "Sweep across the rail to rotate pieces forward. Click any garment to spin angles in 3D and order at direct factory rates."
+      }
+    }
+  },
+  "order": [
+    "showroom_3d"
+  ]
+}

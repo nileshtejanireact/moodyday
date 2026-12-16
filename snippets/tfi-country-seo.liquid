@@ -423,6 +423,11 @@
         assign meta_description = "Tshirt Factory India: Premier clothing manufacturers in Surat. 100% bio-washed cotton, Japanese DTF printing & direct mill rates across India. Learn more!"
         assign meta_keywords = "clothing manufacturers, clothing manufacturers india, clothing manufacturers surat, top clothing manufacturers in india, garment factories, apparel manufacturers, top apparel manufacturers in india"
 
+      when '3d-showroom'
+        assign meta_title = "Interactive 3D Apparel Showroom | Tshirt Factory India"
+        assign meta_description = "Explore our interactive 3D apparel showroom. Inspect hoodies, oversized tees & knitwear in 3D at direct Surat factory rates with GST invoice. Shop now!"
+        assign meta_keywords = "3d apparel showroom, interactive hoodie rack, tshirt factory india 3d, custom hoodies surat, oversized cotton tees india"
+
       else
         assign meta_title = page.title | append: " | " | append: shop.name
         assign meta_description = page.content | strip_html | truncate: 155
