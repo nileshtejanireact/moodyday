@@ -1130,13 +1130,13 @@
     gap: 4px;
   }
   .tfi-sr-rack-ghost .tfi-sr-hanger {
-    flex: 0 0 156px;
-    width: 156px;
+    flex: 0 0 144px;
+    width: 144px;
     margin: 0;
   }
   .tfi-sr-rack-ghost .tfi-sr-hanger.is-focused {
-    flex: 0 0 206px;
-    width: 206px;
+    flex: 0 0 184px;
+    width: 184px;
   }
 }
 
@@ -1264,7 +1264,7 @@
     var items = Array.prototype.slice.call(rack.querySelectorAll('.tfi-sr-hanger'));
     if (items.length) {
       var isActiveInit = rack.classList.contains('is-active') && !rack.hidden;
-      var startIdx = rack.classList.contains('tfi-sr-rack-ghost') ? Math.floor(items.length / 2) : 0;
+      var startIdx = (rack.classList.contains('tfi-sr-rack-ghost') && window.innerWidth > 960) ? Math.floor(items.length / 2) : 0;
       setFocusedHanger(rack, items[startIdx], isActiveInit, false);
     }
 
