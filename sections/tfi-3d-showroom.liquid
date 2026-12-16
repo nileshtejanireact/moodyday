@@ -1,8 +1,442 @@
 <!-- ========================================================
      TSHIRT FACTORY INDIA — 3D ATELIER HANGING RACK SHOWROOM
-     Transparent Ghost-Hanger Cutouts on Steel Rail (Zero Card Boxes)
-     Interactive 3D Profile Fan-Out, One-by-One Slider & Spin Modal
+     Top-Mounted Critical CSS (0ms First Paint, Zero FOUC)
+     Transparent WebP Ghost-Hanger Cutouts + 360° Spin Modal
      ======================================================== -->
+
+<style id="tfi-showroom-css">
+.tfi-sr-page {
+  position: relative;
+  min-height: calc(100vh - 105px);
+  background: radial-gradient(circle at 50% 35%, #f8f8f6 0%, #eae9e5 65%, #e2e0db 100%);
+  color: #111111;
+  padding: 16px 0 34px;
+  overflow-x: hidden;
+  font-family: var(--font-body, 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+.tfi-sr-page .wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+.tfi-sr-header {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 10px;
+}
+.tfi-sr-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: #7c736c;
+  margin-bottom: 6px;
+}
+.tfi-sr-crumb a { color: #3f3a36; text-decoration: none; }
+.tfi-sr-crumb a:hover { text-decoration: underline; }
+.tfi-sr-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.tfi-sr-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #e11d48;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.tfi-sr-title {
+  color: #111111 !important;
+  font-family: var(--serif, var(--font-heading, 'Cormorant Garamond', Georgia, serif));
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 4px;
+}
+.tfi-sr-sub {
+  color: #57534e;
+  font-size: 0.88rem;
+  margin: 0;
+  max-width: 580px;
+}
+.tfi-sr-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tfi-sr-tab {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #d1cfc9;
+  color: #292524;
+  font-size: 0.79rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.tfi-sr-tab:hover { border-color: #111111; }
+.tfi-sr-tab.is-active { background: #111111; border-color: #111111; color: #ffffff; }
+
+/* STEEL RAIL STAGE */
+.tfi-sr-stage-outer { position: relative; padding: 20px 0 10px; }
+.tfi-sr-rail-wire {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(180deg, #6e6e6e 0%, #c8c8c8 45%, #555555 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+  z-index: 1;
+}
+.tfi-sr-slider-shell {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 54px;
+  z-index: 2;
+}
+.tfi-sr-nav-btn {
+  position: absolute;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 14;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.92);
+  color: #111111;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+.tfi-sr-nav-btn:hover { background: #111111; color: #ffffff; border-color: #111111; }
+.tfi-sr-nav-prev { left: 8px; }
+.tfi-sr-nav-next { right: 8px; }
+.tfi-sr-viewport {
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 0 8px 18px;
+}
+.tfi-sr-viewport::-webkit-scrollbar { display: none; }
+.tfi-sr-rack {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  perspective: 1600px;
+  min-width: 100%;
+}
+.tfi-sr-rack[hidden] { display: none !important; }
+.tfi-sr-rack-ghost { width: 100%; gap: 0; min-height: 332px; }
+.tfi-sr-rack-slider { width: max-content; gap: 14px; min-height: 316px; }
+
+.tfi-sr-hanger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  outline: none;
+  position: relative;
+  transition:
+    flex 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tfi-sr-rack-ghost .tfi-sr-hanger { flex: 1 1 0; min-width: 82px; margin: 0 -10px; }
+.tfi-sr-rack-slider .tfi-sr-hanger { flex: 0 0 180px; width: 180px; }
+
+.tfi-sr-tag {
+  position: relative;
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.94);
+  color: #111111;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+  margin-bottom: -14px;
+  transition: all 0.25s ease;
+}
+
+.tfi-sr-garment-sprite {
+  position: relative;
+  width: 100%;
+  height: 318px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transform: rotateY(56deg) translateZ(-16px) scale(0.94);
+  transform-origin: center center;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.14));
+}
+.tfi-sr-garment-sprite img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  user-select: none;
+  pointer-events: none;
+}
+
+.tfi-sr-garment-card {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  margin-top: 22px;
+  background: #ffffff;
+  border: 1px solid #e5e3de;
+  border-radius: 12px;
+  overflow: hidden;
+  transform: rotateY(22deg) scale(0.94);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+.tfi-sr-garment-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: center center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.tfi-sr-inspect-pill {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: rgba(17, 17, 17, 0.92);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.tfi-sr-rack-ghost .tfi-sr-hanger.is-focused,
+.tfi-sr-rack-ghost .tfi-sr-hanger:hover,
+.tfi-sr-rack-ghost .tfi-sr-hanger:focus-visible { flex: 2.35 1 0; margin: 0 6px; z-index: 10; }
+.tfi-sr-rack-slider .tfi-sr-hanger.is-focused,
+.tfi-sr-rack-slider .tfi-sr-hanger:hover,
+.tfi-sr-rack-slider .tfi-sr-hanger:focus-visible { flex: 0 0 225px; width: 225px; z-index: 10; }
+
+.tfi-sr-hanger.is-focused .tfi-sr-garment-sprite,
+.tfi-sr-hanger:hover .tfi-sr-garment-sprite,
+.tfi-sr-hanger:focus-visible .tfi-sr-garment-sprite {
+  transform: rotateY(0deg) translateZ(36px) scale(1.06);
+  filter: drop-shadow(0 26px 22px rgba(0, 0, 0, 0.22));
+}
+.tfi-sr-hanger.is-focused .tfi-sr-garment-card,
+.tfi-sr-hanger:hover .tfi-sr-garment-card,
+.tfi-sr-hanger:focus-visible .tfi-sr-garment-card {
+  transform: rotateY(0deg) translateZ(26px) scale(1.04);
+  box-shadow: 0 22px 34px rgba(0, 0, 0, 0.16);
+}
+.tfi-sr-hanger.is-focused .tfi-sr-tag,
+.tfi-sr-hanger:hover .tfi-sr-tag,
+.tfi-sr-hanger:focus-visible .tfi-sr-tag { background: #111111; color: #ffffff; border-color: #111111; }
+.tfi-sr-hanger.is-focused .tfi-sr-inspect-pill,
+.tfi-sr-hanger:hover .tfi-sr-inspect-pill,
+.tfi-sr-hanger:focus-visible .tfi-sr-inspect-pill { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.tfi-sr-hanger.is-sway-left .tfi-sr-garment-sprite { transform: rotateY(64deg) rotateZ(-2deg) translateZ(-22px) scale(0.92); }
+.tfi-sr-hanger.is-sway-right .tfi-sr-garment-sprite { transform: rotateY(50deg) rotateZ(2deg) translateZ(-22px) scale(0.92); }
+
+.tfi-sr-floor-shadow {
+  max-width: 1080px;
+  height: 16px;
+  margin: 0 auto;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0) 72%);
+  pointer-events: none;
+}
+
+/* HUD */
+.tfi-sr-hud {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  flex-wrap: wrap;
+}
+.tfi-sr-hud-top { display: flex; align-items: center; gap: 10px; margin-bottom: 3px; }
+.tfi-sr-hud-kicker { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; color: #e11d48; text-transform: uppercase; }
+.tfi-sr-counter {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #292524;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #d6d3cd;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+.tfi-sr-hud-title { font-size: 1.05rem; font-weight: 800; color: #111111; margin-bottom: 3px; }
+.tfi-sr-hud-price-row { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; }
+.tfi-sr-hud-price { font-weight: 800; color: #111111; }
+.tfi-sr-hud-cmp { color: #78716c; font-size: 0.84rem; }
+.tfi-sr-hud-off { color: #047857; font-weight: 800; font-size: 0.82rem; }
+.tfi-sr-hud-right { text-align: right; }
+.tfi-sr-hud-craft { font-size: 0.84rem; color: #44403c; margin: 0 0 5px; }
+.tfi-sr-hud-actions { display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-wrap: wrap; }
+.tfi-sr-hint { font-size: 0.75rem; color: #78716c; }
+.tfi-sr-shop-link { color: #111111; font-weight: 800; font-size: 0.84rem; text-decoration: underline; }
+
+/* MODAL */
+.tfi-sr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.tfi-sr-modal[hidden] { display: none !important; }
+.tfi-sr-modal-backdrop { position: absolute; inset: 0; background: rgba(17, 17, 17, 0.56); backdrop-filter: blur(6px); }
+.tfi-sr-modal-sheet {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1040px;
+  max-height: 90vh;
+  background: #f8f7f4;
+  border-radius: 18px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.3);
+}
+.tfi-sr-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #d6d3cd;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.tfi-sr-close:hover { background: #111111; color: #ffffff; }
+.tfi-sr-viewer-pane {
+  position: relative;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eae9e5 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 46px 24px 20px;
+  perspective: 1400px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.tfi-sr-viewer-pane:active { cursor: grabbing; }
+.tfi-sr-drag-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  max-width: calc(100% - 120px);
+  background: rgba(17, 17, 17, 0.08);
+  color: #292524;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tfi-sr-spin-stage { width: 100%; max-width: 390px; height: 410px; display: flex; align-items: center; justify-content: center; perspective: 1400px; }
+.tfi-sr-card3d { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.14s ease-out; filter: drop-shadow(0 24px 26px rgba(0, 0, 0, 0.18)); }
+.tfi-sr-card3d img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
+.tfi-sr-viewer-controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.tfi-sr-angle-arrow { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #d6d3cd; background: #ffffff; color: #111111; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.tfi-sr-angle-dots { display: flex; gap: 6px; }
+.tfi-sr-angle-dot { width: 8px; height: 8px; border-radius: 50%; background: #c7c4be; border: none; padding: 0; cursor: pointer; }
+.tfi-sr-angle-dot.is-active { background: #111111; width: 20px; border-radius: 999px; }
+
+.tfi-sr-buy-pane { background: #ffffff; padding: 46px 32px 28px; display: flex; flex-direction: column; overflow-y: auto; }
+.tfi-sr-buy-meta { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; color: #e11d48; text-transform: uppercase; margin-bottom: 6px; }
+.tfi-sr-buy-title { color: #111111 !important; font-size: 1.35rem; font-weight: 800; line-height: 1.28; margin: 0 0 12px; }
+.tfi-sr-buy-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+.tfi-sr-buy-price { font-size: 1.5rem; font-weight: 900; color: #111111; }
+.tfi-sr-buy-cmp { font-size: 1rem; color: #78716c; }
+.tfi-sr-buy-off { background: #ecfdf5; color: #047857; font-size: 0.76rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+.tfi-sr-combo-bar { background: #fff1f2; border: 1px solid #f6d4d4; border-radius: 8px; padding: 9px 12px; font-size: 0.78rem; color: #4b443f; margin-bottom: 18px; }
+.tfi-sr-combo-bar code { background: #ffffff; color: #e11d48; font-weight: 800; padding: 1px 6px; border-radius: 4px; border: 1px solid #f6d4d4; }
+.tfi-sr-size-block { margin-bottom: 18px; }
+.tfi-sr-size-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; color: #3f3a36; margin-bottom: 8px; }
+.tfi-sr-size-head a { color: #e11d48; text-decoration: underline; font-size: 0.78rem; }
+.tfi-sr-size-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.tfi-sr-size-pill { min-width: 46px; height: 38px; padding: 0 12px; border-radius: 8px; border: 1.5px solid #d6d3cd; background: #ffffff; color: #111111; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+.tfi-sr-size-pill.is-selected { border-color: #111111; background: #111111; color: #ffffff; }
+.tfi-sr-size-pill:disabled { opacity: 0.4; text-decoration: line-through; cursor: not-allowed; }
+.tfi-sr-qty-cta-row { display: flex; gap: 10px; margin-bottom: 14px; }
+.tfi-sr-qty-box { display: inline-flex; align-items: center; border: 1.5px solid #d6d3cd; border-radius: 8px; height: 46px; }
+.tfi-sr-qty-box button { width: 34px; height: 100%; border: none; background: transparent; color: #111111; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.tfi-sr-qty-box span { min-width: 26px; text-align: center; font-weight: 800; font-size: 0.92rem; }
+.tfi-sr-atc-btn { flex: 1; height: 46px; background: #111111; color: #ffffff; border: none; border-radius: 8px; font-weight: 800; font-size: 0.9rem; letter-spacing: 0.06em; cursor: pointer; transition: background 0.15s ease; }
+.tfi-sr-atc-btn:hover { background: #e11d48; }
+.tfi-sr-atc-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.tfi-sr-full-pdp-link { display: inline-block; color: #111111; font-size: 0.84rem; font-weight: 700; text-decoration: underline; margin-bottom: 16px; }
+.tfi-sr-buy-trust { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f0ec; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.74rem; color: #57534e; font-weight: 600; }
+
+@media (max-width: 960px) {
+  .tfi-sr-rack-ghost { width: max-content; gap: 4px; min-height: 260px; }
+  .tfi-sr-rack-ghost .tfi-sr-hanger { flex: 0 0 144px; width: 144px; margin: 0; }
+  .tfi-sr-rack-ghost .tfi-sr-hanger.is-focused { flex: 0 0 184px; width: 184px; }
+}
+@media (max-width: 820px) {
+  .tfi-sr-page .wrap { padding: 0 12px; }
+  .tfi-sr-slider-shell { padding: 0 38px; }
+  .tfi-sr-nav-btn { width: 34px; height: 34px; font-size: 1.25rem; }
+  .tfi-sr-nav-prev { left: 4px; }
+  .tfi-sr-nav-next { right: 4px; }
+  .tfi-sr-rail-wire { top: 41px; }
+  .tfi-sr-garment-sprite { height: 245px; transform: rotateY(22deg) scale(0.95); }
+  .tfi-sr-hud-right { text-align: left; }
+  .tfi-sr-hud-actions { justify-content: flex-start; }
+  .tfi-sr-modal-sheet { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; }
+  .tfi-sr-viewer-pane { padding: 54px 16px 16px; }
+  .tfi-sr-spin-stage { height: 260px; }
+  .tfi-sr-buy-pane { padding: 20px 18px; }
+}
+</style>
 
 {%- liquid
   assign c_hoodies = collections['mens-hoodies']
@@ -19,7 +453,18 @@
     assign c_oversized = c_all
   endif
 
-  assign cur_pairs = 'mens-spider-printed-cotton-hoodie-black|tfi-3d-spider-black.png,unisex-hooded-fleece-sweatshirt-white|tfi-3d-fleece-white.png,mens-ribbed-slim-fit-knitted-turtleneck-sweater-charcoal-grey|tfi-3d-turt-charcoal.png,unisex-hooded-fleece-sweatshirt-olive|tfi-3d-fleece-olive.png,mens-spider-printed-cotton-hoodie-red|tfi-3d-spider-red.png,mens-ribbed-slim-fit-knitted-turtleneck-sweater-grey-melange|tfi-3d-turt-melange.png,mens-spider-printed-cotton-hoodie-navy-blue|tfi-3d-spider-navy.png,womens-ribbed-slim-fit-knitted-turtleneck-sweater-maroon|tfi-3d-turt-maroon.png,mens-ribbed-slim-fit-knitted-turtleneck-sweater-neon-green|tfi-3d-turt-neon.png,mens-textured-waffle-self-design-oversized-t-shirt-desert-beige|tfi-3d-waffle-beige.png' | split: ','
+  assign cur_pairs = 'mens-spider-printed-cotton-hoodie-black|tfi-3d-spider-black.webp,unisex-hooded-fleece-sweatshirt-white|tfi-3d-fleece-white.webp,mens-ribbed-slim-fit-knitted-turtleneck-sweater-charcoal-grey|tfi-3d-turt-charcoal.webp,unisex-hooded-fleece-sweatshirt-olive|tfi-3d-fleece-olive.webp,mens-spider-printed-cotton-hoodie-red|tfi-3d-spider-red.webp,mens-ribbed-slim-fit-knitted-turtleneck-sweater-grey-melange|tfi-3d-turt-melange.webp,mens-spider-printed-cotton-hoodie-navy-blue|tfi-3d-spider-navy.webp,womens-ribbed-slim-fit-knitted-turtleneck-sweater-maroon|tfi-3d-turt-maroon.webp,mens-ribbed-slim-fit-knitted-turtleneck-sweater-neon-green|tfi-3d-turt-neon.webp,mens-textured-waffle-self-design-oversized-t-shirt-desert-beige|tfi-3d-waffle-beige.webp' | split: ','
+
+  assign init_p = all_products['mens-ribbed-slim-fit-knitted-turtleneck-sweater-grey-melange']
+  assign init_title = init_p.title | replace: 'BAGHADBILLO ', '' | replace: 'WearIndia ', '' | default: '3D Hanging Collection'
+  assign init_var = init_p.selected_or_first_available_variant
+  assign init_price_inr = init_var.price | divided_by: 100.0 | round
+  assign init_cmp_inr = init_var.compare_at_price | default: init_var.price | divided_by: 100.0 | round
+  assign init_pct = 0
+  if init_cmp_inr > init_price_inr
+    assign init_diff = init_cmp_inr | minus: init_price_inr
+    assign init_pct = init_diff | times: 100 | divided_by: init_cmp_inr
+  endif
 -%}
 
 <section class="tfi-sr-page" id="tfiShowroom-{{ section.id }}">
@@ -57,19 +502,18 @@
 
   <!-- 3D HANGING GARMENT RAIL STAGE -->
   <div class="tfi-sr-stage-outer">
-    <!-- HORIZONTAL STEEL BAR THAT GARMENT HOOKS HANG FROM -->
     <div class="tfi-sr-rail-wire" aria-hidden="true"></div>
 
     <div class="tfi-sr-slider-shell">
       <button type="button" class="tfi-sr-nav-btn tfi-sr-nav-prev" id="tfiSrPrev" aria-label="Previous piece">‹</button>
 
       <div class="tfi-sr-viewport" id="tfiSrViewport">
-        <!-- RACK 0: CURATED 10-PIECE TRANSPARENT GHOST-HANGER GALLERY RAIL (MATCHES REFERENCE VIDEO) -->
+        <!-- RACK 0: CURATED 10-PIECE TRANSPARENT WEBP GHOST-HANGER RAIL -->
         <div class="tfi-sr-rack tfi-sr-rack-ghost is-active" id="tfiRack-atelier" data-rack-key="atelier">
           {% for pair in cur_pairs %}
             {%- assign kv = pair | split: '|' -%}
             {%- assign h_key = kv[0] -%}
-            {%- assign asset_png = kv[1] -%}
+            {%- assign asset_img = kv[1] -%}
             {%- assign p = all_products[h_key] -%}
             {% if p != blank and p.title != blank %}
               {%- assign clean_p_title = p.title | replace: 'BAGHADBILLO ', '' | replace: 'WearIndia ', '' -%}
@@ -80,8 +524,10 @@
                 {%- assign diff = cmp | minus: first_var.price -%}
                 {%- assign pct = diff | times: 100 | divided_by: cmp -%}
               {%- endif -%}
+              {%- assign init_cls = '' -%}
+              {%- if forloop.index == 6 -%}{%- assign init_cls = 'is-focused' -%}{%- elsif forloop.index == 5 -%}{%- assign init_cls = 'is-sway-left' -%}{%- elsif forloop.index == 7 -%}{%- assign init_cls = 'is-sway-right' -%}{%- endif -%}
               <article
-                class="tfi-sr-hanger tfi-sr-ghost-item"
+                class="tfi-sr-hanger tfi-sr-ghost-item {{ init_cls }}"
                 tabindex="0"
                 role="button"
                 aria-label="Inspect {{ clean_p_title | escape }} in 3D"
@@ -96,11 +542,13 @@
                 <span class="tfi-sr-tag" data-inr-price="{{ first_var.price | divided_by: 100.0 | round }}">₹{{ first_var.price | divided_by: 100.0 | round }}</span>
                 <div class="tfi-sr-garment-sprite">
                   <img
-                    src="{{ asset_png | asset_url }}"
+                    src="{{ asset_img | asset_url }}"
                     alt="{{ clean_p_title | escape }} - Tshirt Factory India 3D Hanging Garment"
                     width="680"
                     height="907"
                     loading="eager"
+                    decoding="async"
+                    {% if forloop.index == 6 or forloop.index == 1 %}fetchpriority="high"{% endif %}
                   >
                   <span class="tfi-sr-inspect-pill">Click to 3D Spin ↗</span>
                 </div>
@@ -109,8 +557,8 @@
           {% endfor %}
         </div>
 
-        <!-- RACK 1: HOODIES & KNITWEAR (WITH GHOST HANGER OVERRIDES WHERE AVAILABLE) -->
-        <div class="tfi-sr-rack tfi-sr-rack-slider" id="tfiRack-hoodies" data-rack-key="hoodies" hidden>
+        <!-- RACK 1: HOODIES & KNITWEAR -->
+        <div class="tfi-sr-rack tfi-sr-rack-slider" id="tfiRack-hoodies" data-rack-key="hoodies" hidden style="display:none">
           {% for p in c_hoodies.products limit: 16 %}
             {%- assign clean_p_title = p.title | replace: 'BAGHADBILLO ', '' | replace: 'WearIndia ', '' -%}
             {%- assign first_var = p.selected_or_first_available_variant -%}
@@ -141,9 +589,9 @@
               <span class="tfi-sr-tag" data-inr-price="{{ first_var.price | divided_by: 100.0 | round }}">₹{{ first_var.price | divided_by: 100.0 | round }}</span>
               <div class="{% if matched_ghost != '' %}tfi-sr-garment-sprite{% else %}tfi-sr-garment-card{% endif %}">
                 {% if matched_ghost != '' %}
-                  <img src="{{ matched_ghost | asset_url }}" alt="{{ clean_p_title | escape }}" width="680" height="907" loading="lazy">
+                  <img src="{{ matched_ghost | asset_url }}" alt="{{ clean_p_title | escape }}" width="680" height="907" loading="lazy" decoding="async">
                 {% elsif p.featured_image %}
-                  <img src="{{ p.featured_image | image_url: width: 640 }}" alt="{{ clean_p_title | escape }}" width="480" height="640" loading="lazy">
+                  <img src="{{ p.featured_image | image_url: width: 640 }}" alt="{{ clean_p_title | escape }}" width="480" height="640" loading="lazy" decoding="async">
                 {% endif %}
                 <span class="tfi-sr-inspect-pill">Inspect 360° ↗</span>
               </div>
@@ -152,7 +600,7 @@
         </div>
 
         <!-- RACK 2: WINTER FLEECE -->
-        <div class="tfi-sr-rack tfi-sr-rack-slider" id="tfiRack-unisex" data-rack-key="unisex" hidden>
+        <div class="tfi-sr-rack tfi-sr-rack-slider" id="tfiRack-unisex" data-rack-key="unisex" hidden style="display:none">
           {% for p in c_unisex.products limit: 16 %}
             {%- assign clean_p_title = p.title | replace: 'BAGHADBILLO ', '' | replace: 'WearIndia ', '' -%}
             {%- assign first_var = p.selected_or_first_available_variant -%}
@@ -183,9 +631,9 @@
               <span class="tfi-sr-tag" data-inr-price="{{ first_var.price | divided_by: 100.0 | round }}">₹{{ first_var.price | divided_by: 100.0 | round }}</span>
               <div class="{% if matched_ghost != '' %}tfi-sr-garment-sprite{% else %}tfi-sr-garment-card{% endif %}">
                 {% if matched_ghost != '' %}
-                  <img src="{{ matched_ghost | asset_url }}" alt="{{ clean_p_title | escape }}" width="680" height="907" loading="lazy">
+                  <img src="{{ matched_ghost | asset_url }}" alt="{{ clean_p_title | escape }}" width="680" height="907" loading="lazy" decoding="async">
                 {% elsif p.featured_image %}
-                  <img src="{{ p.featured_image | image_url: width: 640 }}" alt="{{ clean_p_title | escape }}" width="480" height="640" loading="lazy">
+                  <img src="{{ p.featured_image | image_url: width: 640 }}" alt="{{ clean_p_title | escape }}" width="480" height="640" loading="lazy" decoding="async">
                 {% endif %}
                 <span class="tfi-sr-inspect-pill">Inspect 360° ↗</span>
               </div>
@@ -194,7 +642,7 @@
         </div>
 
         <!-- RACK 3: OVERSIZED WAFFLE TEES -->
-        <div class="tfi-sr-rack tfi-sr-rack-slider" id="tfiRack-oversized" data-rack-key="oversized" hidden>
+        <div class="tfi-sr-rack tfi-sr-rack-slider" id="tfiRack-oversized" data-rack-key="oversized" hidden style="display:none">
           {% for p in c_oversized.products limit: 16 %}
             {%- assign clean_p_title = p.title | replace: 'BAGHADBILLO ', '' | replace: 'WearIndia ', '' -%}
             {%- assign first_var = p.selected_or_first_available_variant -%}
@@ -225,9 +673,9 @@
               <span class="tfi-sr-tag" data-inr-price="{{ first_var.price | divided_by: 100.0 | round }}">₹{{ first_var.price | divided_by: 100.0 | round }}</span>
               <div class="{% if matched_ghost != '' %}tfi-sr-garment-sprite{% else %}tfi-sr-garment-card{% endif %}">
                 {% if matched_ghost != '' %}
-                  <img src="{{ matched_ghost | asset_url }}" alt="{{ clean_p_title | escape }}" width="680" height="907" loading="lazy">
+                  <img src="{{ matched_ghost | asset_url }}" alt="{{ clean_p_title | escape }}" width="680" height="907" loading="lazy" decoding="async">
                 {% elsif p.featured_image %}
-                  <img src="{{ p.featured_image | image_url: width: 640 }}" alt="{{ clean_p_title | escape }}" width="480" height="640" loading="lazy">
+                  <img src="{{ p.featured_image | image_url: width: 640 }}" alt="{{ clean_p_title | escape }}" width="480" height="640" loading="lazy" decoding="async">
                 {% endif %}
                 <span class="tfi-sr-inspect-pill">Inspect 360° ↗</span>
               </div>
@@ -242,18 +690,23 @@
     <div class="tfi-sr-floor-shadow" aria-hidden="true"></div>
   </div>
 
-  <!-- STUDIO HUD BAR -->
+  <!-- STUDIO HUD BAR (PRE-POPULATED FOR 0ms ZERO-SHIFT RENDER) -->
   <div class="wrap tfi-sr-hud">
     <div class="tfi-sr-hud-left">
       <div class="tfi-sr-hud-top">
-        <span class="tfi-sr-hud-kicker" id="tfiSrHudKicker">SURAT MILL · ON RAIL</span>
-        <span class="tfi-sr-counter" id="tfiSrCounter">1 / 10</span>
+        <span class="tfi-sr-hud-kicker" id="tfiSrHudKicker">{{ init_p.type | default: 'SURAT MILL' | upcase }} · ON RAIL</span>
+        <span class="tfi-sr-counter" id="tfiSrCounter">6 / 10</span>
       </div>
-      <div class="tfi-sr-hud-title" id="tfiSrHudTitle">Hover a piece or use arrows to browse</div>
+      <div class="tfi-sr-hud-title" id="tfiSrHudTitle">{{ init_title }}</div>
       <div class="tfi-sr-hud-price-row">
-        <span class="tfi-sr-hud-price" id="tfiSrHudPrice"></span>
-        <s class="tfi-sr-hud-cmp" id="tfiSrHudCmp"></s>
-        <span class="tfi-sr-hud-off" id="tfiSrHudOff"></span>
+        <span class="tfi-sr-hud-price" id="tfiSrHudPrice" data-inr-price="{{ init_price_inr }}">₹{{ init_price_inr }}</span>
+        {% if init_cmp_inr > init_price_inr %}
+          <s class="tfi-sr-hud-cmp" id="tfiSrHudCmp" data-inr-price="{{ init_cmp_inr }}">₹{{ init_cmp_inr }}</s>
+          <span class="tfi-sr-hud-off" id="tfiSrHudOff">{{ init_pct }}% OFF</span>
+        {% else %}
+          <s class="tfi-sr-hud-cmp" id="tfiSrHudCmp" style="display:none"></s>
+          <span class="tfi-sr-hud-off" id="tfiSrHudOff"></span>
+        {% endif %}
       </div>
     </div>
 
@@ -266,7 +719,7 @@
     </div>
   </div>
 
-  <!-- PRODUCT JSON CATALOG DATA (INJECTING GHOST HANGER SPRITE AS FIRST 3D VIEW + BACK/FIT ANGLES) -->
+  <!-- PRODUCT JSON CATALOG DATA -->
   <script type="application/json" id="tfiShowroomCatalogJson">
     {
       {%- assign emitted_ids = ',' -%}
@@ -347,13 +800,12 @@
     }
   </script>
 
-  <!-- 360° SPLIT QUICK-INSPECT MODAL -->
-  <div class="tfi-sr-modal" id="tfiSrModal" role="dialog" aria-modal="true" aria-labelledby="tfiSrModalTitle" hidden>
+  <!-- 360° SPLIT QUICK-INSPECT MODAL (INLINE DISPLAY:NONE GUARD AGAINST UNSTYLED FLASH) -->
+  <div class="tfi-sr-modal" id="tfiSrModal" role="dialog" aria-modal="true" aria-labelledby="tfiSrModalTitle" hidden style="display:none">
     <div class="tfi-sr-modal-backdrop" id="tfiSrModalBackdrop"></div>
     <div class="tfi-sr-modal-sheet">
       <button type="button" class="tfi-sr-close" id="tfiSrCloseBtn" aria-label="Close 3D Inspector">Close ✕</button>
 
-      <!-- LEFT: DRAG-TO-ROTATE 3D GARMENT VIEWER -->
       <div class="tfi-sr-viewer-pane" id="tfiSrViewerPane">
         <div class="tfi-sr-drag-badge">↔ Drag to rotate 360°</div>
         <div class="tfi-sr-spin-stage" id="tfiSrSpinStage">
@@ -369,7 +821,6 @@
         </div>
       </div>
 
-      <!-- RIGHT: FACTORY BUY BOX -->
       <div class="tfi-sr-buy-pane">
         <div class="tfi-sr-buy-meta">Divra Clothing · Surat Mill Direct</div>
         <h2 class="tfi-sr-buy-title" id="tfiSrModalTitle">Product Title</h2>
@@ -412,753 +863,6 @@
     </div>
   </div>
 </section>
-
-<style>
-.tfi-sr-page {
-  position: relative;
-  min-height: calc(100vh - 105px);
-  background: radial-gradient(circle at 50% 35%, #f8f8f6 0%, #eae9e5 65%, #e2e0db 100%);
-  color: #111111;
-  padding: 16px 0 34px;
-  overflow-x: hidden;
-  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
-}
-
-.tfi-sr-header {
-  position: relative;
-  z-index: 3;
-  margin-bottom: 10px;
-}
-
-.tfi-sr-crumb {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.76rem;
-  color: #7c736c;
-  margin-bottom: 6px;
-}
-.tfi-sr-crumb a {
-  color: #3f3a36;
-  text-decoration: none;
-}
-.tfi-sr-crumb a:hover {
-  text-decoration: underline;
-}
-
-.tfi-sr-title-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.tfi-sr-eyebrow {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  color: #e11d48;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-
-.tfi-sr-title {
-  color: #111111 !important;
-  font-family: var(--font-heading, 'Newsreader', Georgia, serif);
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-  font-weight: 700;
-  line-height: 1.15;
-  margin: 0 0 4px;
-}
-
-.tfi-sr-sub {
-  color: #57534e;
-  font-size: 0.88rem;
-  margin: 0;
-  max-width: 580px;
-}
-
-.tfi-sr-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tfi-sr-tab {
-  appearance: none;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid #d1cfc9;
-  color: #292524;
-  font-size: 0.79rem;
-  font-weight: 700;
-  padding: 7px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-.tfi-sr-tab:hover {
-  border-color: #111111;
-}
-.tfi-sr-tab.is-active {
-  background: #111111;
-  border-color: #111111;
-  color: #ffffff;
-}
-
-/* FLOATING GHOST-HANGER RAIL STAGE */
-.tfi-sr-stage-outer {
-  position: relative;
-  padding: 20px 0 10px;
-}
-
-/* Steel rod aligned directly where hook curves rest inside 680x907 hanger images */
-.tfi-sr-rail-wire {
-  position: absolute;
-  top: 44px;
-  left: 0;
-  right: 0;
-  height: 2.5px;
-  background: linear-gradient(180deg, #6e6e6e 0%, #c8c8c8 45%, #555555 100%);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
-  z-index: 1;
-}
-
-.tfi-sr-slider-shell {
-  position: relative;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 54px;
-  z-index: 2;
-}
-
-.tfi-sr-nav-btn {
-  position: absolute;
-  top: 52%;
-  transform: translateY(-50%);
-  z-index: 14;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  background: rgba(255, 255, 255, 0.92);
-  color: #111111;
-  font-size: 1.5rem;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
-  transition: all 0.2s ease;
-}
-.tfi-sr-nav-btn:hover {
-  background: #111111;
-  color: #ffffff;
-  border-color: #111111;
-}
-.tfi-sr-nav-prev { left: 8px; }
-.tfi-sr-nav-next { right: 8px; }
-
-.tfi-sr-viewport {
-  overflow-x: auto;
-  overflow-y: visible;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  padding: 0 8px 18px;
-}
-.tfi-sr-viewport::-webkit-scrollbar {
-  display: none;
-}
-
-/* ALL 10 GHOST GARMENTS VISIBLE IN ONE TIGHT BOUTIQUE RACK ON DESKTOP */
-.tfi-sr-rack {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  perspective: 1600px;
-  min-width: 100%;
-}
-.tfi-sr-rack[hidden] {
-  display: none !important;
-}
-
-.tfi-sr-rack-ghost {
-  width: 100%;
-  gap: 0;
-}
-
-.tfi-sr-rack-slider {
-  width: max-content;
-  gap: 14px;
-}
-
-/* HANGER BASE */
-.tfi-sr-hanger {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: pointer;
-  transform-style: preserve-3d;
-  outline: none;
-  position: relative;
-  transition:
-    flex 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-    margin 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.tfi-sr-rack-ghost .tfi-sr-hanger {
-  flex: 1 1 0;
-  min-width: 82px;
-  margin: 0 -10px;
-}
-
-.tfi-sr-rack-slider .tfi-sr-hanger {
-  flex: 0 0 180px;
-  width: 180px;
-}
-
-/* PRICE TAG CHIP AT HOOK NECKLINE */
-.tfi-sr-tag {
-  position: relative;
-  z-index: 4;
-  background: rgba(255, 255, 255, 0.94);
-  color: #111111;
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 999px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  white-space: nowrap;
-  margin-bottom: -14px;
-  transition: all 0.25s ease;
-}
-
-/* PURE TRANSPARENT GHOST GARMENT (ZERO CARD BORDER/BOX) */
-.tfi-sr-garment-sprite {
-  position: relative;
-  width: 100%;
-  height: 318px;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  transform: rotateY(56deg) translateZ(-16px) scale(0.94);
-  transform-origin: center center;
-  transition:
-    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.4s ease;
-  filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.14));
-}
-
-.tfi-sr-garment-sprite img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center top;
-  user-select: none;
-  pointer-events: none;
-}
-
-/* FALLBACK FOR OTHER PRODUCTS WITHOUT TRANSPARENT CUTOUTS */
-.tfi-sr-garment-card {
-  position: relative;
-  width: 100%;
-  height: 280px;
-  margin-top: 22px;
-  background: #ffffff;
-  border: 1px solid #e5e3de;
-  border-radius: 12px;
-  overflow: hidden;
-  transform: rotateY(22deg) scale(0.94);
-  transition:
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.45s ease;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
-}
-.tfi-sr-garment-card img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 8px;
-  box-sizing: border-box;
-  object-fit: contain;
-  object-position: center center;
-  user-select: none;
-  pointer-events: none;
-}
-
-.tfi-sr-inspect-pill {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%) translateY(8px);
-  background: rgba(17, 17, 17, 0.92);
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  padding: 6px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-}
-
-/* HOVERED / FOCUSED PIECE SWINGS FACE-FORWARD IN 3D */
-.tfi-sr-rack-ghost .tfi-sr-hanger.is-focused,
-.tfi-sr-rack-ghost .tfi-sr-hanger:hover,
-.tfi-sr-rack-ghost .tfi-sr-hanger:focus-visible {
-  flex: 2.35 1 0;
-  margin: 0 6px;
-  z-index: 10;
-}
-
-.tfi-sr-rack-slider .tfi-sr-hanger.is-focused,
-.tfi-sr-rack-slider .tfi-sr-hanger:hover,
-.tfi-sr-rack-slider .tfi-sr-hanger:focus-visible {
-  flex: 0 0 225px;
-  width: 225px;
-  z-index: 10;
-}
-
-.tfi-sr-hanger.is-focused .tfi-sr-garment-sprite,
-.tfi-sr-hanger:hover .tfi-sr-garment-sprite,
-.tfi-sr-hanger:focus-visible .tfi-sr-garment-sprite {
-  transform: rotateY(0deg) translateZ(36px) scale(1.06);
-  filter: drop-shadow(0 26px 22px rgba(0, 0, 0, 0.22));
-}
-
-.tfi-sr-hanger.is-focused .tfi-sr-garment-card,
-.tfi-sr-hanger:hover .tfi-sr-garment-card,
-.tfi-sr-hanger:focus-visible .tfi-sr-garment-card {
-  transform: rotateY(0deg) translateZ(26px) scale(1.04);
-  box-shadow: 0 22px 34px rgba(0, 0, 0, 0.16);
-}
-
-.tfi-sr-hanger.is-focused .tfi-sr-tag,
-.tfi-sr-hanger:hover .tfi-sr-tag,
-.tfi-sr-hanger:focus-visible .tfi-sr-tag {
-  background: #111111;
-  color: #ffffff;
-  border-color: #111111;
-}
-
-.tfi-sr-hanger.is-focused .tfi-sr-inspect-pill,
-.tfi-sr-hanger:hover .tfi-sr-inspect-pill,
-.tfi-sr-hanger:focus-visible .tfi-sr-inspect-pill {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* SUBTLE SWAY ON NEIGHBORING HANGERS */
-.tfi-sr-hanger.is-sway-left .tfi-sr-garment-sprite {
-  transform: rotateY(64deg) rotateZ(-2deg) translateZ(-22px) scale(0.92);
-}
-.tfi-sr-hanger.is-sway-right .tfi-sr-garment-sprite {
-  transform: rotateY(50deg) rotateZ(2deg) translateZ(-22px) scale(0.92);
-}
-
-.tfi-sr-floor-shadow {
-  max-width: 1080px;
-  height: 16px;
-  margin: 0 auto;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0) 72%);
-  pointer-events: none;
-}
-
-/* BOTTOM STUDIO HUD */
-.tfi-sr-hud {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
-  flex-wrap: wrap;
-}
-
-.tfi-sr-hud-top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 3px;
-}
-
-.tfi-sr-hud-kicker {
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: #e11d48;
-  text-transform: uppercase;
-}
-
-.tfi-sr-counter {
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: #292524;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid #d6d3cd;
-  padding: 1px 8px;
-  border-radius: 999px;
-}
-
-.tfi-sr-hud-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: #111111;
-  margin-bottom: 3px;
-}
-
-.tfi-sr-hud-price-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.92rem;
-}
-.tfi-sr-hud-price { font-weight: 800; color: #111111; }
-.tfi-sr-hud-cmp { color: #78716c; font-size: 0.84rem; }
-.tfi-sr-hud-off { color: #047857; font-weight: 800; font-size: 0.82rem; }
-
-.tfi-sr-hud-right { text-align: right; }
-.tfi-sr-hud-craft { font-size: 0.84rem; color: #44403c; margin: 0 0 5px; }
-.tfi-sr-hud-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-.tfi-sr-hint { font-size: 0.75rem; color: #78716c; }
-.tfi-sr-shop-link {
-  color: #111111;
-  font-weight: 800;
-  font-size: 0.84rem;
-  text-decoration: underline;
-}
-
-/* 360° SPLIT QUICK-INSPECT MODAL */
-.tfi-sr-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-.tfi-sr-modal[hidden] { display: none !important; }
-
-.tfi-sr-modal-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(17, 17, 17, 0.56);
-  backdrop-filter: blur(6px);
-}
-
-.tfi-sr-modal-sheet {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1040px;
-  max-height: 90vh;
-  background: #f8f7f4;
-  border-radius: 18px;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
-  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.3);
-}
-
-.tfi-sr-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 5;
-  background: #ffffff;
-  color: #111111;
-  border: 1px solid #d6d3cd;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 7px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.tfi-sr-close:hover { background: #111111; color: #ffffff; }
-
-.tfi-sr-viewer-pane {
-  position: relative;
-  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eae9e5 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 46px 24px 20px;
-  perspective: 1400px;
-  touch-action: pan-y;
-  cursor: grab;
-  user-select: none;
-}
-.tfi-sr-viewer-pane:active { cursor: grabbing; }
-
-.tfi-sr-drag-badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  max-width: calc(100% - 120px);
-  background: rgba(17, 17, 17, 0.08);
-  color: #292524;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 5px 11px;
-  border-radius: 999px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.tfi-sr-spin-stage {
-  width: 100%;
-  max-width: 390px;
-  height: 410px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 1400px;
-}
-
-.tfi-sr-card3d {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.14s ease-out;
-  filter: drop-shadow(0 24px 26px rgba(0, 0, 0, 0.18));
-}
-
-.tfi-sr-card3d img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-}
-
-.tfi-sr-viewer-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 12px;
-}
-.tfi-sr-angle-arrow {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid #d6d3cd;
-  background: #ffffff;
-  color: #111111;
-  font-size: 1.1rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.tfi-sr-angle-dots { display: flex; gap: 6px; }
-.tfi-sr-angle-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #c7c4be;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-.tfi-sr-angle-dot.is-active {
-  background: #111111;
-  width: 20px;
-  border-radius: 999px;
-}
-
-/* BUY BOX PANE */
-.tfi-sr-buy-pane {
-  background: #ffffff;
-  padding: 46px 32px 28px;
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-}
-.tfi-sr-buy-meta {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  color: #e11d48;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-.tfi-sr-buy-title {
-  color: #111111 !important;
-  font-size: 1.35rem;
-  font-weight: 800;
-  line-height: 1.28;
-  margin: 0 0 12px;
-}
-.tfi-sr-buy-price-row {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.tfi-sr-buy-price { font-size: 1.5rem; font-weight: 900; color: #111111; }
-.tfi-sr-buy-cmp { font-size: 1rem; color: #78716c; }
-.tfi-sr-buy-off {
-  background: #ecfdf5;
-  color: #047857;
-  font-size: 0.76rem;
-  font-weight: 800;
-  padding: 3px 8px;
-  border-radius: 999px;
-}
-.tfi-sr-combo-bar {
-  background: #fff1f2;
-  border: 1px solid #f6d4d4;
-  border-radius: 8px;
-  padding: 9px 12px;
-  font-size: 0.78rem;
-  color: #4b443f;
-  margin-bottom: 18px;
-}
-.tfi-sr-combo-bar code {
-  background: #ffffff;
-  color: #e11d48;
-  font-weight: 800;
-  padding: 1px 6px;
-  border-radius: 4px;
-  border: 1px solid #f6d4d4;
-}
-.tfi-sr-size-block { margin-bottom: 18px; }
-.tfi-sr-size-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #3f3a36;
-  margin-bottom: 8px;
-}
-.tfi-sr-size-head a { color: #e11d48; text-decoration: underline; font-size: 0.78rem; }
-.tfi-sr-size-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-.tfi-sr-size-pill {
-  min-width: 46px;
-  height: 38px;
-  padding: 0 12px;
-  border-radius: 8px;
-  border: 1.5px solid #d6d3cd;
-  background: #ffffff;
-  color: #111111;
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.tfi-sr-size-pill.is-selected { border-color: #111111; background: #111111; color: #ffffff; }
-.tfi-sr-size-pill:disabled { opacity: 0.4; text-decoration: line-through; cursor: not-allowed; }
-.tfi-sr-qty-cta-row { display: flex; gap: 10px; margin-bottom: 14px; }
-.tfi-sr-qty-box {
-  display: inline-flex;
-  align-items: center;
-  border: 1.5px solid #d6d3cd;
-  border-radius: 8px;
-  height: 46px;
-}
-.tfi-sr-qty-box button {
-  width: 34px;
-  height: 100%;
-  border: none;
-  background: transparent;
-  color: #111111;
-  font-size: 1.05rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.tfi-sr-qty-box span { min-width: 26px; text-align: center; font-weight: 800; font-size: 0.92rem; }
-.tfi-sr-atc-btn {
-  flex: 1;
-  height: 46px;
-  background: #111111;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  font-weight: 800;
-  font-size: 0.9rem;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-.tfi-sr-atc-btn:hover { background: #e11d48; }
-.tfi-sr-atc-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.tfi-sr-full-pdp-link {
-  display: inline-block;
-  color: #111111;
-  font-size: 0.84rem;
-  font-weight: 700;
-  text-decoration: underline;
-  margin-bottom: 16px;
-}
-.tfi-sr-buy-trust {
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid #f1f0ec;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 0.74rem;
-  color: #57534e;
-  font-weight: 600;
-}
-
-/* MOBILE RESPONSIVE */
-@media (max-width: 960px) {
-  .tfi-sr-rack-ghost {
-    width: max-content;
-    gap: 4px;
-  }
-  .tfi-sr-rack-ghost .tfi-sr-hanger {
-    flex: 0 0 144px;
-    width: 144px;
-    margin: 0;
-  }
-  .tfi-sr-rack-ghost .tfi-sr-hanger.is-focused {
-    flex: 0 0 184px;
-    width: 184px;
-  }
-}
-
-@media (max-width: 820px) {
-  .tfi-sr-slider-shell { padding: 0 38px; }
-  .tfi-sr-nav-btn { width: 34px; height: 34px; font-size: 1.25rem; }
-  .tfi-sr-nav-prev { left: 4px; }
-  .tfi-sr-nav-next { right: 4px; }
-  .tfi-sr-rail-wire { top: 41px; }
-  .tfi-sr-garment-sprite { height: 245px; transform: rotateY(22deg) scale(0.95); }
-  .tfi-sr-hud-right { text-align: left; }
-  .tfi-sr-hud-actions { justify-content: flex-start; }
-  .tfi-sr-modal-sheet {
-    grid-template-columns: 1fr;
-    max-height: 92vh;
-    overflow-y: auto;
-  }
-  .tfi-sr-viewer-pane { padding: 54px 16px 16px; }
-  .tfi-sr-spin-stage { height: 260px; }
-  .tfi-sr-buy-pane { padding: 20px 18px; }
-}
-</style>
 
 <script>
 (function() {
@@ -1309,6 +1013,7 @@
       racks.forEach(function(r) {
         var match = r.getAttribute('data-rack-key') === key;
         r.hidden = !match;
+        r.style.display = match ? '' : 'none';
         r.classList.toggle('is-active', match);
         if (match) {
           if (viewport) viewport.scrollTo({ left: 0, behavior: 'auto' });
@@ -1422,11 +1127,13 @@
 
     card3d.style.transform = 'rotateY(0deg)';
     modal.hidden = false;
+    modal.style.display = '';
     document.body.style.overflow = 'hidden';
   }
 
   function closeModal() {
     modal.hidden = true;
+    modal.style.display = 'none';
     document.body.style.overflow = '';
   }
 

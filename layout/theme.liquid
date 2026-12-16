@@ -319,6 +319,12 @@
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600&display=swap">
     </noscript>
   {% else %}
+    {% if template.suffix == '3d-showroom' %}
+      <link rel="preload" as="image" href="{{ 'tfi-3d-turt-melange.webp' | asset_url }}" fetchpriority="high">
+      <link rel="preload" as="image" href="{{ 'tfi-3d-spider-black.webp' | asset_url }}">
+      <link rel="preload" as="image" href="{{ 'tfi-3d-spider-red.webp' | asset_url }}">
+      <link rel="preload" as="image" href="{{ 'tfi-3d-fleece-white.webp' | asset_url }}">
+    {% endif %}
     <link rel="stylesheet" href="{{ 'tfi-style.css' | asset_url }}">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600&display=swap"></noscript>
