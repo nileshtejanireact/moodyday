@@ -120,14 +120,14 @@
     position: absolute;
     top: 22px;
     left: 51%;
-    min-width: 44px;
-    padding: 4px 7px 4px 10px;
+    min-width: 36px;
+    padding: 3px 6px 3px 9px;
     background: #faf9f5;
     border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 3px;
     box-shadow: 0 2px 7px rgba(0, 0, 0, 0.11);
     color: #1c1c1e;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.15;
@@ -233,6 +233,12 @@
   /* =========================================================
      FULL-SCREEN MINIMALIST WHITE SPLIT MODAL (Nike Atelier UI)
      ========================================================= */
+  .tfi-sr-modal,
+  .tfi-sr-modal *,
+  .tfi-sr-modal *::before,
+  .tfi-sr-modal *::after {
+    box-sizing: border-box;
+  }
   .tfi-sr-modal {
     position: fixed;
     inset: 0;
@@ -241,6 +247,7 @@
     display: none;
     opacity: 0;
     transition: opacity 0.22s ease;
+    overflow-x: hidden;
     overflow-y: auto;
     color: #111111;
   }
@@ -301,11 +308,12 @@
   .tfi-sr-modal-nav--next { right: 20px; }
 
   .tfi-sr-modal-split {
+    width: 100%;
     max-width: 1280px;
     min-height: 100vh;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     align-items: center;
     gap: clamp(28px, 5vw, 72px);
     padding: 0 clamp(24px, 5vw, 72px);
@@ -314,6 +322,7 @@
   /* Modal Left: Studio Wire + Crisp Hanger Garment */
   .tfi-sr-modal-left {
     position: relative;
+    min-width: 0;
     height: min(86vh, 760px);
     display: flex;
     flex-direction: column;
@@ -328,10 +337,11 @@
     left: 50%;
     transform: translateX(-50%);
     width: 1px;
-    height: 76px;
+    height: 92px;
     background: linear-gradient(to bottom, #b8b8be, #6c6c70);
     transition: opacity 0.2s ease;
     pointer-events: none;
+    z-index: 1;
   }
   .tfi-sr-modal-wire.is-hidden {
     opacity: 0;
@@ -371,6 +381,7 @@
   /* Modal Right: Pure Editorial Info & Controls */
   .tfi-sr-modal-right {
     width: 100%;
+    min-width: 0;
     max-width: 420px;
     padding: 36px 0;
     display: flex;
@@ -506,6 +517,7 @@
   /* Bottom Hairline Links */
   .tfi-sr-modal-foot {
     width: 100%;
+    min-width: 0;
     margin-top: 26px;
     padding-top: 16px;
     border-top: 1px solid #e6e6e9;
@@ -516,6 +528,8 @@
     font-size: 13px;
   }
   .tfi-sr-foot-name {
+    min-width: 0;
+    flex: 1;
     color: #6e6e73;
     white-space: nowrap;
     overflow: hidden;
@@ -551,18 +565,18 @@
       display: block;
     }
     .tfi-sr-modal-split {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 8px;
       padding: 58px 20px 44px;
       min-height: auto;
     }
     .tfi-sr-modal-left {
-      height: 46vh;
-      min-height: 290px;
-      padding-top: 14px;
+      height: 44vh;
+      min-height: 270px;
+      padding-top: 18px;
     }
     .tfi-sr-modal-wire {
-      height: 44px;
+      height: 62px;
     }
     .tfi-sr-modal-right {
       max-width: 100%;
@@ -682,7 +696,7 @@
               </svg>
             </span>
 
-            <span class="tfi-sr-tag" data-inr-price="{{ p.price }}">
+            <span class="tfi-sr-tag" data-inr-price="{{ p.price | divided_by: 100.0 }}">
               {{ p.price | money_without_trailing_zeros }}
             </span>
 
@@ -727,7 +741,7 @@
     <div class="tfi-sr-modal-right">
       <div class="tfi-sr-counter" id="tfiSrCounter">1 / {{ slot_count }}</div>
       <h2 class="tfi-sr-m-title" id="tfiSrMTitle">Garment Title</h2>
-      <div class="tfi-sr-m-price" id="tfiSrMPrice" data-inr-price="59900">&#8377;599</div>
+      <div class="tfi-sr-m-price" id="tfiSrMPrice" data-inr-price="599">&#8377;599</div>
 
       <div class="tfi-sr-view-tabs" role="tablist" aria-label="Garment angle">
         <button type="button" class="tfi-sr-view-tab is-active" data-view="front" role="tab" aria-selected="true">Front</button>
@@ -912,7 +926,8 @@
   function selectVariant(v) {
     activeVariant = v;
     var pricePaise = (v && v.price) ? v.price : (ITEMS[activeIdx] ? ITEMS[activeIdx].price : 59900);
-    mPrice.setAttribute('data-inr-price', String(pricePaise));
+    var priceInr = Math.round(Number(pricePaise) / 100);
+    mPrice.setAttribute('data-inr-price', String(priceInr));
     mPrice.textContent = formatInrFallback(pricePaise);
     syncCurrency();
 
