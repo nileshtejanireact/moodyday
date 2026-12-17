@@ -73,6 +73,10 @@
   }
 
   /* Individual Hanging Garment along the Curve */
+  .tfi-sr-rack:has(.tfi-sr-slot:hover) .tfi-sr-slot:not(:hover) {
+    opacity: 0.45;
+  }
+
   .tfi-sr-slot {
     position: absolute;
     transform: translateX(-50%);
@@ -89,15 +93,18 @@
     cursor: pointer;
     z-index: 6;
     transform-origin: top center;
-    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease, z-index 0s;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, filter 0.28s ease, z-index 0s;
     outline: none;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .tfi-sr-slot:hover,
-  .tfi-sr-slot:focus-visible {
-    transform: translateX(-50%) translateY(-4px) rotate(1.1deg) scale(1.045);
-    z-index: 25;
+  @media (hover: hover) and (pointer: fine) {
+    .tfi-sr-slot:hover,
+    .tfi-sr-slot:focus-visible {
+      transform: translateX(-50%) translateY(-4px) scale(1.04);
+      z-index: 40;
+      opacity: 1;
+    }
   }
 
   /* Overhead Chrome Hook */
@@ -160,18 +167,22 @@
     transform: rotate(-32deg);
     transform-origin: right center;
   }
-  .tfi-sr-slot:hover .tfi-sr-tag {
-    transform: rotate(0deg) scale(1.06);
-    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
-    background: #111111;
-    color: #ffffff;
-    border-color: #111111;
-  }
-  .tfi-sr-slot:hover .tfi-sr-tag::before {
-    background: #555555;
+  @media (hover: hover) and (pointer: fine) {
+    .tfi-sr-slot:hover .tfi-sr-tag {
+      top: 12px;
+      left: 60%;
+      transform: rotate(0deg) scale(1.06);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+    .tfi-sr-slot:hover .tfi-sr-tag::before {
+      background: #555555;
+    }
   }
 
-  /* Side-Profile Hanging Cutout */
+  /* Side-Profile Resting & Front-View Hover Sprites */
   .tfi-sr-garment-box {
     position: relative;
     width: 100%;
@@ -180,11 +191,9 @@
     align-items: flex-start;
     justify-content: center;
     margin-top: -4px;
+    perspective: 900px;
     filter: drop-shadow(3px 10px 14px rgba(0, 0, 0, 0.09));
     transition: filter 0.3s ease;
-  }
-  .tfi-sr-slot:hover .tfi-sr-garment-box {
-    filter: drop-shadow(4px 16px 22px rgba(0, 0, 0, 0.15));
   }
   .tfi-sr-side-sprite {
     width: auto;
@@ -194,6 +203,38 @@
     object-position: top center;
     display: block;
     pointer-events: none;
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+    transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tfi-sr-front-sprite {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    width: auto;
+    height: calc(100% + 16px);
+    max-width: none;
+    object-fit: contain;
+    object-position: top center;
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(-50%) rotateY(-72deg) scale(0.92);
+    transform-origin: top center;
+    transition: opacity 0.24s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tfi-sr-slot:hover .tfi-sr-garment-box {
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.16));
+    }
+    .tfi-sr-slot:hover .tfi-sr-side-sprite {
+      opacity: 0;
+      transform: rotateY(70deg) scale(0.88);
+    }
+    .tfi-sr-slot:hover .tfi-sr-front-sprite {
+      opacity: 1;
+      transform: translateX(-50%) rotateY(0deg) scale(1.06);
+    }
   }
 
   /* Minimal Hover Caption Strip at Bottom */
@@ -548,6 +589,9 @@
   }
 
   /* Mobile Rail Controls & Modal Responsive */
+  .tfi-sr-mob-arrow {
+    display: none;
+  }
   .tfi-sr-mobile-hint {
     display: none;
     text-align: center;
@@ -557,30 +601,85 @@
     padding-bottom: 14px;
   }
   @media (max-width: 960px) {
+    .tfi-sr-page {
+      min-height: calc(100vh - 88px);
+      min-height: calc(100dvh - 88px);
+    }
+    .tfi-sr-eyebrow {
+      padding: 18px 14px 6px;
+      font-size: 10px;
+      letter-spacing: 0.13em;
+    }
     .tfi-sr-stage {
       justify-content: flex-start;
-      padding: 12px 16px 24px;
+      padding: 10px 12px 16px;
     }
+    .tfi-sr-rack {
+      min-width: 1020px;
+      height: 410px;
+    }
+    .tfi-sr-garment-box {
+      height: 315px;
+    }
+    .tfi-sr-mob-arrow {
+      position: absolute;
+      top: 52%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      color: #111111;
+      font-size: 17px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 25;
+      cursor: pointer;
+    }
+    .tfi-sr-mob-arrow--prev { left: 10px; }
+    .tfi-sr-mob-arrow--next { right: 10px; }
     .tfi-sr-mobile-hint {
       display: block;
     }
     .tfi-sr-modal-split {
       grid-template-columns: minmax(0, 1fr);
-      gap: 8px;
-      padding: 58px 20px 44px;
+      gap: 6px;
+      padding: 52px 18px 40px;
       min-height: auto;
     }
     .tfi-sr-modal-left {
-      height: 44vh;
-      min-height: 270px;
-      padding-top: 18px;
+      height: 42vh;
+      min-height: 260px;
+      padding-top: 16px;
     }
     .tfi-sr-modal-wire {
-      height: 62px;
+      height: 58px;
     }
     .tfi-sr-modal-right {
       max-width: 100%;
-      padding: 12px 0 24px;
+      padding: 10px 0 20px;
+    }
+    .tfi-sr-m-title {
+      font-size: 21px;
+    }
+    .tfi-sr-m-price {
+      margin-bottom: 18px;
+    }
+    .tfi-sr-view-tabs {
+      margin-bottom: 20px;
+    }
+    .tfi-sr-size-row {
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .tfi-sr-size-pill {
+      min-width: 40px;
+      height: 40px;
+      font-size: 12.5px;
     }
     .tfi-sr-modal-close {
       top: 14px;
@@ -709,12 +808,22 @@
                 fetchpriority="high"
                 decoding="sync"
               >
+              <img
+                src="{{ front_asset | asset_url }}"
+                alt="{{ p.title | escape }} front view — Tshirt Factory India"
+                class="tfi-sr-front-sprite"
+                loading="eager"
+                decoding="async"
+              >
             </span>
           </button>
         {%- endif -%}
       {%- endfor -%}
     </div>
   </div>
+
+  <button type="button" class="tfi-sr-mob-arrow tfi-sr-mob-arrow--prev" id="tfiSrMobPrev" aria-label="Scroll rack left">&lsaquo;</button>
+  <button type="button" class="tfi-sr-mob-arrow tfi-sr-mob-arrow--next" id="tfiSrMobNext" aria-label="Scroll rack right">&rsaquo;</button>
 
   <div class="tfi-sr-mobile-hint">Swipe rack &amp; tap any garment to inspect Front / Back</div>
 
@@ -1083,6 +1192,18 @@
     if (e.key === 'ArrowLeft') populateModal(activeIdx - 1);
     if (e.key === 'ArrowRight') populateModal(activeIdx + 1);
   });
+
+  var stageEl = document.getElementById('tfiSrStage');
+  var mobPrev = document.getElementById('tfiSrMobPrev');
+  var mobNext = document.getElementById('tfiSrMobNext');
+  if (stageEl && mobPrev && mobNext) {
+    mobPrev.addEventListener('click', function() {
+      stageEl.scrollBy({ left: -240, behavior: 'smooth' });
+    });
+    mobNext.addEventListener('click', function() {
+      stageEl.scrollBy({ left: 240, behavior: 'smooth' });
+    });
+  }
 
   // Sync tag prices cleanly with global INR/USD switcher
   syncCurrency();
