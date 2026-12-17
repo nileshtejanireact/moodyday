@@ -1,1248 +1,1105 @@
-<!-- ========================================================
-     TSHIRT FACTORY INDIA — 3D ATELIER HANGING RACK SHOWROOM
-     Top-Mounted Critical CSS (0ms First Paint, Zero FOUC)
-     Transparent WebP Ghost-Hanger Cutouts + 360° Spin Modal
-     ======================================================== -->
-
 <style id="tfi-showroom-css">
-.tfi-sr-page {
-  position: relative;
-  min-height: calc(100vh - 105px);
-  background: radial-gradient(circle at 50% 35%, #f8f8f6 0%, #eae9e5 65%, #e2e0db 100%);
-  color: #111111;
-  padding: 16px 0 34px;
-  overflow-x: hidden;
-  font-family: var(--font-body, 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif);
-}
-.tfi-sr-page .wrap {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 32px;
-  box-sizing: border-box;
-}
-.tfi-sr-header {
-  position: relative;
-  z-index: 3;
-  margin-bottom: 10px;
-}
-.tfi-sr-crumb {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.76rem;
-  color: #7c736c;
-  margin-bottom: 6px;
-}
-.tfi-sr-crumb a { color: #3f3a36; text-decoration: none; }
-.tfi-sr-crumb a:hover { text-decoration: underline; }
-.tfi-sr-title-row {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-.tfi-sr-eyebrow {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  color: #e11d48;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-.tfi-sr-title {
-  color: #111111 !important;
-  font-family: var(--serif, var(--font-heading, 'Cormorant Garamond', Georgia, serif));
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-  font-weight: 700;
-  line-height: 1.15;
-  margin: 0 0 4px;
-}
-.tfi-sr-sub {
-  color: #57534e;
-  font-size: 0.88rem;
-  margin: 0;
-  max-width: 580px;
-}
-.tfi-sr-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.tfi-sr-tab {
-  appearance: none;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid #d1cfc9;
-  color: #292524;
-  font-size: 0.79rem;
-  font-weight: 700;
-  padding: 7px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-.tfi-sr-tab:hover { border-color: #111111; }
-.tfi-sr-tab.is-active { background: #111111; border-color: #111111; color: #ffffff; }
+  /* Editorial Atelier 3D Showroom — Immediate above-the-fold styles (Zero FOUC) */
+  .tfi-sr-page {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 110px);
+    min-height: calc(100dvh - 110px);
+    background: #ffffff;
+    color: #111111;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
 
-/* STEEL RAIL STAGE */
-.tfi-sr-stage-outer { position: relative; padding: 20px 0 10px; }
-.tfi-sr-rail-wire {
-  position: absolute;
-  top: 44px;
-  left: 0;
-  right: 0;
-  height: 2.5px;
-  background: linear-gradient(180deg, #6e6e6e 0%, #c8c8c8 45%, #555555 100%);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
-  z-index: 1;
-}
-.tfi-sr-slider-shell {
-  position: relative;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 54px;
-  z-index: 2;
-}
-.tfi-sr-nav-btn {
-  position: absolute;
-  top: 52%;
-  transform: translateY(-50%);
-  z-index: 14;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  background: rgba(255, 255, 255, 0.92);
-  color: #111111;
-  font-size: 1.5rem;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
-  transition: all 0.2s ease;
-}
-.tfi-sr-nav-btn:hover { background: #111111; color: #ffffff; border-color: #111111; }
-.tfi-sr-nav-prev { left: 8px; }
-.tfi-sr-nav-next { right: 8px; }
-.tfi-sr-viewport {
-  overflow-x: auto;
-  overflow-y: visible;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  padding: 0 8px 18px;
-}
-.tfi-sr-viewport::-webkit-scrollbar { display: none; }
-.tfi-sr-rack {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  perspective: 1600px;
-  min-width: 100%;
-}
-.tfi-sr-rack[hidden] { display: none !important; }
-.tfi-sr-rack-ghost { width: 100%; gap: 0; min-height: 332px; }
-.tfi-sr-rack-slider { width: max-content; gap: 14px; min-height: 316px; }
+  .tfi-sr-eyebrow {
+    margin: 0;
+    padding: 28px 16px 10px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #888888;
+    line-height: 1.4;
+  }
+  .tfi-sr-eyebrow strong {
+    color: #111111;
+    font-weight: 700;
+  }
+  .tfi-sr-eyebrow span {
+    margin: 0 10px;
+    color: #cccccc;
+    font-weight: 300;
+  }
 
-.tfi-sr-hanger {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: pointer;
-  transform-style: preserve-3d;
-  outline: none;
-  position: relative;
-  transition:
-    flex 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-    margin 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.tfi-sr-rack-ghost .tfi-sr-hanger { flex: 1 1 0; min-width: 82px; margin: 0 -10px; }
-.tfi-sr-rack-slider .tfi-sr-hanger { flex: 0 0 180px; width: 180px; }
+  /* Curved Steel Rail + Hangers Canvas */
+  .tfi-sr-stage {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 18px 0 44px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+  .tfi-sr-stage::-webkit-scrollbar {
+    display: none;
+  }
 
-.tfi-sr-tag {
-  position: relative;
-  z-index: 4;
-  background: rgba(255, 255, 255, 0.94);
-  color: #111111;
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 999px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  white-space: nowrap;
-  margin-bottom: -14px;
-  transition: all 0.25s ease;
-}
+  .tfi-sr-rack {
+    position: relative;
+    width: 100%;
+    min-width: 1080px;
+    height: clamp(430px, 66vh, 620px);
+    flex-shrink: 0;
+  }
 
-.tfi-sr-garment-sprite {
-  position: relative;
-  width: 100%;
-  height: 318px;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  transform: rotateY(56deg) translateZ(-16px) scale(0.94);
-  transform-origin: center center;
-  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
-  filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.14));
-}
-.tfi-sr-garment-sprite img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center top;
-  user-select: none;
-  pointer-events: none;
-}
+  .tfi-sr-rail-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    pointer-events: none;
+    z-index: 4;
+  }
 
-.tfi-sr-garment-card {
-  position: relative;
-  width: 100%;
-  height: 280px;
-  margin-top: 22px;
-  background: #ffffff;
-  border: 1px solid #e5e3de;
-  border-radius: 12px;
-  overflow: hidden;
-  transform: rotateY(22deg) scale(0.94);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
-}
-.tfi-sr-garment-card img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 8px;
-  box-sizing: border-box;
-  object-fit: contain;
-  object-position: center center;
-  user-select: none;
-  pointer-events: none;
-}
+  /* Individual Hanging Garment along the Curve */
+  .tfi-sr-slot {
+    position: absolute;
+    transform: translateX(-50%);
+    width: 7.4%;
+    min-width: 82px;
+    max-width: 118px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    z-index: 6;
+    transform-origin: top center;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease, z-index 0s;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-.tfi-sr-inspect-pill {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%) translateY(8px);
-  background: rgba(17, 17, 17, 0.92);
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  padding: 6px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-}
+  .tfi-sr-slot:hover,
+  .tfi-sr-slot:focus-visible {
+    transform: translateX(-50%) translateY(-4px) rotate(1.1deg) scale(1.045);
+    z-index: 25;
+  }
 
-.tfi-sr-rack-ghost .tfi-sr-hanger.is-focused,
-.tfi-sr-rack-ghost .tfi-sr-hanger:hover,
-.tfi-sr-rack-ghost .tfi-sr-hanger:focus-visible { flex: 2.35 1 0; margin: 0 6px; z-index: 10; }
-.tfi-sr-rack-slider .tfi-sr-hanger.is-focused,
-.tfi-sr-rack-slider .tfi-sr-hanger:hover,
-.tfi-sr-rack-slider .tfi-sr-hanger:focus-visible { flex: 0 0 225px; width: 225px; z-index: 10; }
+  /* Overhead Chrome Hook */
+  .tfi-sr-hook {
+    position: relative;
+    width: 16px;
+    height: 28px;
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+  .tfi-sr-hook svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
 
-.tfi-sr-hanger.is-focused .tfi-sr-garment-sprite,
-.tfi-sr-hanger:hover .tfi-sr-garment-sprite,
-.tfi-sr-hanger:focus-visible .tfi-sr-garment-sprite {
-  transform: rotateY(0deg) translateZ(36px) scale(1.06);
-  filter: drop-shadow(0 26px 22px rgba(0, 0, 0, 0.22));
-}
-.tfi-sr-hanger.is-focused .tfi-sr-garment-card,
-.tfi-sr-hanger:hover .tfi-sr-garment-card,
-.tfi-sr-hanger:focus-visible .tfi-sr-garment-card {
-  transform: rotateY(0deg) translateZ(26px) scale(1.04);
-  box-shadow: 0 22px 34px rgba(0, 0, 0, 0.16);
-}
-.tfi-sr-hanger.is-focused .tfi-sr-tag,
-.tfi-sr-hanger:hover .tfi-sr-tag,
-.tfi-sr-hanger:focus-visible .tfi-sr-tag { background: #111111; color: #ffffff; border-color: #111111; }
-.tfi-sr-hanger.is-focused .tfi-sr-inspect-pill,
-.tfi-sr-hanger:hover .tfi-sr-inspect-pill,
-.tfi-sr-hanger:focus-visible .tfi-sr-inspect-pill { opacity: 1; transform: translateX(-50%) translateY(0); }
+  /* Tilted Paper Hang Tag Pinned at Neck */
+  .tfi-sr-tag {
+    position: absolute;
+    top: 22px;
+    left: 51%;
+    min-width: 44px;
+    padding: 4px 7px 4px 10px;
+    background: #faf9f5;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 3px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.11);
+    color: #1c1c1e;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    white-space: nowrap;
+    transform: rotate(var(--tag-tilt, -5deg));
+    transform-origin: 4px 4px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background 0.2s ease, color 0.2s ease;
+    z-index: 12;
+    pointer-events: none;
+  }
+  .tfi-sr-tag::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    width: 3.5px;
+    height: 3.5px;
+    border-radius: 50%;
+    background: #d0cec7;
+    transform: translateY(-50%);
+  }
+  .tfi-sr-tag::after {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: -1px;
+    width: 10px;
+    height: 1px;
+    background: rgba(110, 110, 115, 0.55);
+    transform: rotate(-32deg);
+    transform-origin: right center;
+  }
+  .tfi-sr-slot:hover .tfi-sr-tag {
+    transform: rotate(0deg) scale(1.06);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
+    background: #111111;
+    color: #ffffff;
+    border-color: #111111;
+  }
+  .tfi-sr-slot:hover .tfi-sr-tag::before {
+    background: #555555;
+  }
 
-.tfi-sr-hanger.is-sway-left .tfi-sr-garment-sprite { transform: rotateY(64deg) rotateZ(-2deg) translateZ(-22px) scale(0.92); }
-.tfi-sr-hanger.is-sway-right .tfi-sr-garment-sprite { transform: rotateY(50deg) rotateZ(2deg) translateZ(-22px) scale(0.92); }
+  /* Side-Profile Hanging Cutout */
+  .tfi-sr-garment-box {
+    position: relative;
+    width: 100%;
+    height: clamp(270px, 43vh, 415px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin-top: -4px;
+    filter: drop-shadow(3px 10px 14px rgba(0, 0, 0, 0.09));
+    transition: filter 0.3s ease;
+  }
+  .tfi-sr-slot:hover .tfi-sr-garment-box {
+    filter: drop-shadow(4px 16px 22px rgba(0, 0, 0, 0.15));
+  }
+  .tfi-sr-side-sprite {
+    width: auto;
+    height: 100%;
+    max-width: 112%;
+    object-fit: contain;
+    object-position: top center;
+    display: block;
+    pointer-events: none;
+  }
 
-.tfi-sr-floor-shadow {
-  max-width: 1080px;
-  height: 16px;
-  margin: 0 auto;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0) 72%);
-  pointer-events: none;
-}
+  /* Minimal Hover Caption Strip at Bottom */
+  .tfi-sr-hover-cap {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translate(-50%, 8px);
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 8px 18px;
+    border-radius: 9999px;
+    font-size: 12px;
+    color: #111111;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 30;
+  }
+  .tfi-sr-hover-cap.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  .tfi-sr-hover-cap b {
+    font-weight: 700;
+  }
+  .tfi-sr-hover-cap span {
+    color: #777777;
+    margin-left: 8px;
+    font-size: 11px;
+  }
 
-/* HUD */
-.tfi-sr-hud {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
-  flex-wrap: wrap;
-}
-.tfi-sr-hud-top { display: flex; align-items: center; gap: 10px; margin-bottom: 3px; }
-.tfi-sr-hud-kicker { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; color: #e11d48; text-transform: uppercase; }
-.tfi-sr-counter {
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: #292524;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid #d6d3cd;
-  padding: 1px 8px;
-  border-radius: 999px;
-}
-.tfi-sr-hud-title { font-size: 1.05rem; font-weight: 800; color: #111111; margin-bottom: 3px; }
-.tfi-sr-hud-price-row { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; }
-.tfi-sr-hud-price { font-weight: 800; color: #111111; }
-.tfi-sr-hud-cmp { color: #78716c; font-size: 0.84rem; }
-.tfi-sr-hud-off { color: #047857; font-weight: 800; font-size: 0.82rem; }
-.tfi-sr-hud-right { text-align: right; }
-.tfi-sr-hud-craft { font-size: 0.84rem; color: #44403c; margin: 0 0 5px; }
-.tfi-sr-hud-actions { display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-wrap: wrap; }
-.tfi-sr-hint { font-size: 0.75rem; color: #78716c; }
-.tfi-sr-shop-link { color: #111111; font-weight: 800; font-size: 0.84rem; text-decoration: underline; }
+  /* =========================================================
+     FULL-SCREEN MINIMALIST WHITE SPLIT MODAL (Nike Atelier UI)
+     ========================================================= */
+  .tfi-sr-modal {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    z-index: 2147483000;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    overflow-y: auto;
+    color: #111111;
+  }
+  .tfi-sr-modal.is-open {
+    display: block;
+    opacity: 1;
+  }
 
-/* MODAL */
-.tfi-sr-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-.tfi-sr-modal[hidden] { display: none !important; }
-.tfi-sr-modal-backdrop { position: absolute; inset: 0; background: rgba(17, 17, 17, 0.56); backdrop-filter: blur(6px); }
-.tfi-sr-modal-sheet {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1040px;
-  max-height: 90vh;
-  background: #f8f7f4;
-  border-radius: 18px;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
-  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.3);
-}
-.tfi-sr-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 5;
-  background: #ffffff;
-  color: #111111;
-  border: 1px solid #d6d3cd;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 7px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.tfi-sr-close:hover { background: #111111; color: #ffffff; }
-.tfi-sr-viewer-pane {
-  position: relative;
-  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eae9e5 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 46px 24px 20px;
-  perspective: 1400px;
-  touch-action: pan-y;
-  cursor: grab;
-  user-select: none;
-}
-.tfi-sr-viewer-pane:active { cursor: grabbing; }
-.tfi-sr-drag-badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  max-width: calc(100% - 120px);
-  background: rgba(17, 17, 17, 0.08);
-  color: #292524;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 5px 11px;
-  border-radius: 999px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.tfi-sr-spin-stage { width: 100%; max-width: 390px; height: 410px; display: flex; align-items: center; justify-content: center; perspective: 1400px; }
-.tfi-sr-card3d { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: transform 0.14s ease-out; filter: drop-shadow(0 24px 26px rgba(0, 0, 0, 0.18)); }
-.tfi-sr-card3d img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
-.tfi-sr-viewer-controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
-.tfi-sr-angle-arrow { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #d6d3cd; background: #ffffff; color: #111111; font-size: 1.1rem; line-height: 1; cursor: pointer; }
-.tfi-sr-angle-dots { display: flex; gap: 6px; }
-.tfi-sr-angle-dot { width: 8px; height: 8px; border-radius: 50%; background: #c7c4be; border: none; padding: 0; cursor: pointer; }
-.tfi-sr-angle-dot.is-active { background: #111111; width: 20px; border-radius: 999px; }
+  .tfi-sr-modal-close {
+    position: fixed;
+    top: 22px;
+    right: 28px;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #e5e5e5;
+    border-radius: 9999px;
+    height: 36px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #333333;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+  .tfi-sr-modal-close:hover {
+    background: #111111;
+    border-color: #111111;
+    color: #ffffff;
+  }
 
-.tfi-sr-buy-pane { background: #ffffff; padding: 46px 32px 28px; display: flex; flex-direction: column; overflow-y: auto; }
-.tfi-sr-buy-meta { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; color: #e11d48; text-transform: uppercase; margin-bottom: 6px; }
-.tfi-sr-buy-title { color: #111111 !important; font-size: 1.35rem; font-weight: 800; line-height: 1.28; margin: 0 0 12px; }
-.tfi-sr-buy-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
-.tfi-sr-buy-price { font-size: 1.5rem; font-weight: 900; color: #111111; }
-.tfi-sr-buy-cmp { font-size: 1rem; color: #78716c; }
-.tfi-sr-buy-off { background: #ecfdf5; color: #047857; font-size: 0.76rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
-.tfi-sr-combo-bar { background: #fff1f2; border: 1px solid #f6d4d4; border-radius: 8px; padding: 9px 12px; font-size: 0.78rem; color: #4b443f; margin-bottom: 18px; }
-.tfi-sr-combo-bar code { background: #ffffff; color: #e11d48; font-weight: 800; padding: 1px 6px; border-radius: 4px; border: 1px solid #f6d4d4; }
-.tfi-sr-size-block { margin-bottom: 18px; }
-.tfi-sr-size-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 700; color: #3f3a36; margin-bottom: 8px; }
-.tfi-sr-size-head a { color: #e11d48; text-decoration: underline; font-size: 0.78rem; }
-.tfi-sr-size-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-.tfi-sr-size-pill { min-width: 46px; height: 38px; padding: 0 12px; border-radius: 8px; border: 1.5px solid #d6d3cd; background: #ffffff; color: #111111; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
-.tfi-sr-size-pill.is-selected { border-color: #111111; background: #111111; color: #ffffff; }
-.tfi-sr-size-pill:disabled { opacity: 0.4; text-decoration: line-through; cursor: not-allowed; }
-.tfi-sr-qty-cta-row { display: flex; gap: 10px; margin-bottom: 14px; }
-.tfi-sr-qty-box { display: inline-flex; align-items: center; border: 1.5px solid #d6d3cd; border-radius: 8px; height: 46px; }
-.tfi-sr-qty-box button { width: 34px; height: 100%; border: none; background: transparent; color: #111111; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
-.tfi-sr-qty-box span { min-width: 26px; text-align: center; font-weight: 800; font-size: 0.92rem; }
-.tfi-sr-atc-btn { flex: 1; height: 46px; background: #111111; color: #ffffff; border: none; border-radius: 8px; font-weight: 800; font-size: 0.9rem; letter-spacing: 0.06em; cursor: pointer; transition: background 0.15s ease; }
-.tfi-sr-atc-btn:hover { background: #e11d48; }
-.tfi-sr-atc-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.tfi-sr-full-pdp-link { display: inline-block; color: #111111; font-size: 0.84rem; font-weight: 700; text-decoration: underline; margin-bottom: 16px; }
-.tfi-sr-buy-trust { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f0ec; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.74rem; color: #57534e; font-weight: 600; }
+  .tfi-sr-modal-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #ebebeb;
+    background: rgba(255, 255, 255, 0.92);
+    color: #222222;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 15;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+  .tfi-sr-modal-nav:hover {
+    background: #111111;
+    border-color: #111111;
+    color: #ffffff;
+  }
+  .tfi-sr-modal-nav--prev { left: 20px; }
+  .tfi-sr-modal-nav--next { right: 20px; }
 
-@media (max-width: 960px) {
-  .tfi-sr-rack-ghost { width: max-content; gap: 4px; min-height: 260px; }
-  .tfi-sr-rack-ghost .tfi-sr-hanger { flex: 0 0 144px; width: 144px; margin: 0; }
-  .tfi-sr-rack-ghost .tfi-sr-hanger.is-focused { flex: 0 0 184px; width: 184px; }
-}
-@media (max-width: 820px) {
-  .tfi-sr-page .wrap { padding: 0 12px; }
-  .tfi-sr-slider-shell { padding: 0 38px; }
-  .tfi-sr-nav-btn { width: 34px; height: 34px; font-size: 1.25rem; }
-  .tfi-sr-nav-prev { left: 4px; }
-  .tfi-sr-nav-next { right: 4px; }
-  .tfi-sr-rail-wire { top: 41px; }
-  .tfi-sr-garment-sprite { height: 245px; transform: rotateY(22deg) scale(0.95); }
-  .tfi-sr-hud-right { text-align: left; }
-  .tfi-sr-hud-actions { justify-content: flex-start; }
-  .tfi-sr-modal-sheet { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; }
-  .tfi-sr-viewer-pane { padding: 54px 16px 16px; }
-  .tfi-sr-spin-stage { height: 260px; }
-  .tfi-sr-buy-pane { padding: 20px 18px; }
-}
+  .tfi-sr-modal-split {
+    max-width: 1280px;
+    min-height: 100vh;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: clamp(28px, 5vw, 72px);
+    padding: 0 clamp(24px, 5vw, 72px);
+  }
+
+  /* Modal Left: Studio Wire + Crisp Hanger Garment */
+  .tfi-sr-modal-left {
+    position: relative;
+    height: min(86vh, 760px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 24px;
+    perspective: 1100px;
+  }
+  .tfi-sr-modal-wire {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 76px;
+    background: linear-gradient(to bottom, #b8b8be, #6c6c70);
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+  }
+  .tfi-sr-modal-wire.is-hidden {
+    opacity: 0;
+  }
+  .tfi-sr-modal-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    transition: transform 0.22s ease-out;
+  }
+  .tfi-sr-modal-stage:active {
+    cursor: grabbing;
+  }
+  .tfi-sr-modal-img {
+    max-width: 88%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    transition: opacity 0.18s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tfi-sr-modal-img.is-switching {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  .tfi-sr-modal-img.is-back-photo {
+    max-height: 92%;
+    border-radius: 6px;
+  }
+
+  /* Modal Right: Pure Editorial Info & Controls */
+  .tfi-sr-modal-right {
+    width: 100%;
+    max-width: 420px;
+    padding: 36px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tfi-sr-counter {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #8c8c92;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+
+  .tfi-sr-m-title {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 2.3vw, 28px);
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+
+  .tfi-sr-m-price {
+    font-size: 17px;
+    font-weight: 600;
+    color: #111111;
+    margin-bottom: 24px;
+  }
+
+  /* Front | Back Underlined Tabs */
+  .tfi-sr-view-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 28px;
+  }
+  .tfi-sr-view-tab {
+    background: transparent;
+    border: 0;
+    border-bottom: 1.5px solid transparent;
+    padding: 0 0 5px;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: #9a9aa0;
+    cursor: pointer;
+    transition: color 0.16s ease, border-color 0.16s ease;
+  }
+  .tfi-sr-view-tab:hover {
+    color: #333333;
+  }
+  .tfi-sr-view-tab.is-active {
+    color: #111111;
+    font-weight: 500;
+    border-bottom-color: #111111;
+  }
+
+  /* Circular Outline Size Pills */
+  .tfi-sr-size-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8c8c92;
+    margin-bottom: 12px;
+  }
+  .tfi-sr-size-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .tfi-sr-size-pill {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    border: 1px solid #d8d8dc;
+    background: #ffffff;
+    color: #111111;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .tfi-sr-size-pill:hover:not(:disabled) {
+    border-color: #111111;
+  }
+  .tfi-sr-size-pill.is-active {
+    background: #000000;
+    border-color: #000000;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .tfi-sr-size-pill:disabled {
+    opacity: 0.35;
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+
+  /* Primary Solid Black Pill Add To Cart Button */
+  .tfi-sr-atc {
+    width: 100%;
+    height: 50px;
+    border-radius: 9999px;
+    border: 0;
+    background: #000000;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.16s ease, transform 0.12s ease;
+  }
+  .tfi-sr-atc:hover:not(:disabled) {
+    background: #222222;
+  }
+  .tfi-sr-atc:active:not(:disabled) {
+    transform: scale(0.99);
+  }
+  .tfi-sr-atc:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Bottom Hairline Links */
+  .tfi-sr-modal-foot {
+    width: 100%;
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid #e6e6e9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 13px;
+  }
+  .tfi-sr-foot-name {
+    color: #6e6e73;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tfi-sr-foot-link {
+    color: #111111;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease;
+  }
+  .tfi-sr-foot-link:hover {
+    border-bottom-color: #111111;
+  }
+
+  /* Mobile Rail Controls & Modal Responsive */
+  .tfi-sr-mobile-hint {
+    display: none;
+    text-align: center;
+    font-size: 11px;
+    color: #888888;
+    letter-spacing: 0.06em;
+    padding-bottom: 14px;
+  }
+  @media (max-width: 960px) {
+    .tfi-sr-stage {
+      justify-content: flex-start;
+      padding: 12px 16px 24px;
+    }
+    .tfi-sr-mobile-hint {
+      display: block;
+    }
+    .tfi-sr-modal-split {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 58px 20px 44px;
+      min-height: auto;
+    }
+    .tfi-sr-modal-left {
+      height: 46vh;
+      min-height: 290px;
+      padding-top: 14px;
+    }
+    .tfi-sr-modal-wire {
+      height: 44px;
+    }
+    .tfi-sr-modal-right {
+      max-width: 100%;
+      padding: 12px 0 24px;
+    }
+    .tfi-sr-modal-close {
+      top: 14px;
+      right: 16px;
+    }
+    .tfi-sr-modal-nav {
+      display: none;
+    }
+  }
 </style>
 
-{%- liquid
-  assign c_hoodies = collections['mens-hoodies']
-  assign c_unisex = collections['womens-hoodies-sweatshirts']
-  assign c_oversized = collections['mens-oversized-t-shirts']
-  assign c_all = collections['all']
-  if c_hoodies == blank or c_hoodies.products_count == 0
-    assign c_hoodies = c_all
-  endif
-  if c_unisex == blank or c_unisex.products_count == 0
-    assign c_unisex = c_all
-  endif
-  if c_oversized == blank or c_oversized.products_count == 0
-    assign c_oversized = c_all
-  endif
+{%- comment -%} Map the 10 verified live products to side-profile cutouts, front hanger WebPs, and exact Back image indices {%- endcomment -%}
+{%- assign rack_handles = "mens-spider-printed-cotton-hoodie-black|unisex-hooded-fleece-sweatshirt-white|mens-ribbed-slim-fit-knitted-turtleneck-sweater-charcoal-grey|mens-textured-waffle-self-design-oversized-t-shirt-desert-beige|unisex-hooded-fleece-sweatshirt-olive|mens-spider-printed-cotton-hoodie-red|mens-ribbed-slim-fit-knitted-turtleneck-sweater-grey-melange|mens-spider-printed-cotton-hoodie-navy-blue|womens-ribbed-slim-fit-knitted-turtleneck-sweater-maroon|mens-ribbed-slim-fit-knitted-turtleneck-sweater-neon-green|unisex-hooded-fleece-sweatshirt-white|mens-spider-printed-cotton-hoodie-black|mens-textured-waffle-self-design-oversized-t-shirt-desert-beige|unisex-hooded-fleece-sweatshirt-olive|mens-ribbed-slim-fit-knitted-turtleneck-sweater-charcoal-grey" | split: "|" -%}
 
-  assign cur_pairs = 'mens-spider-printed-cotton-hoodie-black|tfi-3d-spider-black.webp,unisex-hooded-fleece-sweatshirt-white|tfi-3d-fleece-white.webp,mens-ribbed-slim-fit-knitted-turtleneck-sweater-charcoal-grey|tfi-3d-turt-charcoal.webp,unisex-hooded-fleece-sweatshirt-olive|tfi-3d-fleece-olive.webp,mens-spider-printed-cotton-hoodie-red|tfi-3d-spider-red.webp,mens-ribbed-slim-fit-knitted-turtleneck-sweater-grey-melange|tfi-3d-turt-melange.webp,mens-spider-printed-cotton-hoodie-navy-blue|tfi-3d-spider-navy.webp,womens-ribbed-slim-fit-knitted-turtleneck-sweater-maroon|tfi-3d-turt-maroon.webp,mens-ribbed-slim-fit-knitted-turtleneck-sweater-neon-green|tfi-3d-turt-neon.webp,mens-textured-waffle-self-design-oversized-t-shirt-desert-beige|tfi-3d-waffle-beige.webp' | split: ','
+<section class="tfi-sr-page" id="tfiShowroomSection">
+  <h1 class="tfi-sr-eyebrow">
+    <strong>NEW COLLECTION</strong><span>|</span>SURAT FACTORY DIRECT
+  </h1>
 
-  assign init_p = all_products['mens-ribbed-slim-fit-knitted-turtleneck-sweater-grey-melange']
-  assign init_title = init_p.title | replace: 'BAGHADBILLO ', '' | replace: 'WearIndia ', '' | default: '3D Hanging Collection'
-  assign init_var = init_p.selected_or_first_available_variant
-  assign init_price_inr = init_var.price | divided_by: 100.0 | round
-  assign init_cmp_inr = init_var.compare_at_price | default: init_var.price | divided_by: 100.0 | round
-  assign init_pct = 0
-  if init_cmp_inr > init_price_inr
-    assign init_diff = init_cmp_inr | minus: init_price_inr
-    assign init_pct = init_diff | times: 100 | divided_by: init_cmp_inr
-  endif
--%}
+  <div class="tfi-sr-stage" id="tfiSrStage">
+    <div class="tfi-sr-rack" id="tfiSrRack">
+      <!-- Gentle Catenary Chrome Rail SVG matching Reference -->
+      <svg class="tfi-sr-rail-svg" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="tfiChromeRod" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#dfe3e8"/>
+            <stop offset="32%" stop-color="#f7f9fc"/>
+            <stop offset="65%" stop-color="#8b929d"/>
+            <stop offset="100%" stop-color="#616770"/>
+          </linearGradient>
+          <filter id="tfiRodShadow" x="-5%" y="-20%" width="110%" height="200%">
+            <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.16"/>
+          </filter>
+        </defs>
+        <path d="M -20,22 Q 720,54 1460,22" fill="none" stroke="url(#tfiChromeRod)" stroke-width="6.5" stroke-linecap="round" filter="url(#tfiRodShadow)"/>
+      </svg>
 
-<section class="tfi-sr-page" id="tfiShowroom-{{ section.id }}">
-  <!-- TOP ATELIER HEADER & RACK SWITCHER -->
-  <header class="wrap tfi-sr-header">
-    <nav class="tfi-sr-crumb" aria-label="Breadcrumb">
-      <a href="/">Home</a>
-      <span>/</span>
-      <span>3D Showroom</span>
-    </nav>
+      {%- assign slot_count = 0 -%}
+      {%- for h in rack_handles -%}
+        {%- assign p = all_products[h] -%}
+        {%- if p != blank and p.available -%}
+          {%- assign slot_idx = slot_count -%}
+          {%- assign slot_count = slot_count | plus: 1 -%}
+          {%- case h -%}
+            {%- when 'mens-spider-printed-cotton-hoodie-black' -%}
+              {%- assign side_asset = 'tfi-3d-side-spider-black.webp' -%}
+              {%- assign front_asset = 'tfi-3d-spider-black.webp' -%}
+              {%- assign back_idx = 3 -%}
+            {%- when 'unisex-hooded-fleece-sweatshirt-white' -%}
+              {%- assign side_asset = 'tfi-3d-side-fleece-white.webp' -%}
+              {%- assign front_asset = 'tfi-3d-fleece-white.webp' -%}
+              {%- assign back_idx = 1 -%}
+            {%- when 'mens-ribbed-slim-fit-knitted-turtleneck-sweater-charcoal-grey' -%}
+              {%- assign side_asset = 'tfi-3d-side-turt-charcoal.webp' -%}
+              {%- assign front_asset = 'tfi-3d-turt-charcoal.webp' -%}
+              {%- assign back_idx = 1 -%}
+            {%- when 'unisex-hooded-fleece-sweatshirt-olive' -%}
+              {%- assign side_asset = 'tfi-3d-side-fleece-olive.webp' -%}
+              {%- assign front_asset = 'tfi-3d-fleece-olive.webp' -%}
+              {%- assign back_idx = 1 -%}
+            {%- when 'mens-spider-printed-cotton-hoodie-red' -%}
+              {%- assign side_asset = 'tfi-3d-side-spider-red.webp' -%}
+              {%- assign front_asset = 'tfi-3d-spider-red.webp' -%}
+              {%- assign back_idx = 3 -%}
+            {%- when 'mens-ribbed-slim-fit-knitted-turtleneck-sweater-grey-melange' -%}
+              {%- assign side_asset = 'tfi-3d-side-turt-melange.webp' -%}
+              {%- assign front_asset = 'tfi-3d-turt-melange.webp' -%}
+              {%- assign back_idx = 2 -%}
+            {%- when 'mens-spider-printed-cotton-hoodie-navy-blue' -%}
+              {%- assign side_asset = 'tfi-3d-side-spider-navy.webp' -%}
+              {%- assign front_asset = 'tfi-3d-spider-navy.webp' -%}
+              {%- assign back_idx = 3 -%}
+            {%- when 'womens-ribbed-slim-fit-knitted-turtleneck-sweater-maroon' -%}
+              {%- assign side_asset = 'tfi-3d-side-turt-maroon.webp' -%}
+              {%- assign front_asset = 'tfi-3d-turt-maroon.webp' -%}
+              {%- assign back_idx = 2 -%}
+            {%- when 'mens-ribbed-slim-fit-knitted-turtleneck-sweater-neon-green' -%}
+              {%- assign side_asset = 'tfi-3d-side-turt-neon.webp' -%}
+              {%- assign front_asset = 'tfi-3d-turt-neon.webp' -%}
+              {%- assign back_idx = 3 -%}
+            {%- when 'mens-textured-waffle-self-design-oversized-t-shirt-desert-beige' -%}
+              {%- assign side_asset = 'tfi-3d-side-waffle-beige.webp' -%}
+              {%- assign front_asset = 'tfi-3d-waffle-beige.webp' -%}
+              {%- assign back_idx = 4 -%}
+          {%- endcase -%}
 
-    <div class="tfi-sr-title-row">
-      <div>
-        <span class="tfi-sr-eyebrow">{{ section.settings.eyebrow | default: 'NEW DROP · SURAT MILL ATELIER' }}</span>
-        <h1 class="tfi-sr-title">{{ section.settings.heading | default: '3D Hanging Apparel Showroom' }}</h1>
-        <p class="tfi-sr-sub">{{ section.settings.subtext | default: 'Hover across the rail or step one-by-one with the arrows. Click any garment to spin angles in 3D and order at direct factory rates.' }}</p>
-      </div>
+          {%- assign t_norm = slot_idx | times: 1.0 | divided_by: 14.0 -%}
+          {%- assign left_pct = t_norm | times: 92.2 | plus: 3.9 -%}
+          {%- assign u_val = left_pct | times: 14.4 | plus: 20.0 | divided_by: 1480.0 -%}
+          {%- assign one_minus_u = 1.0 | minus: u_val -%}
+          {%- assign rod_y = u_val | times: one_minus_u | times: 64.0 | plus: 22.0 -%}
+          {%- assign hook_top = rod_y | minus: 4.0 -%}
+          {%- assign mod2 = slot_idx | modulo: 2 -%}
+          {%- assign tilt_deg = -6 -%}
+          {%- if mod2 == 1 -%}{%- assign tilt_deg = 4 -%}{%- endif -%}
+          {%- assign mod3 = slot_idx | modulo: 3 -%}
+          {%- if mod3 == 2 -%}{%- assign tilt_deg = -8 -%}{%- endif -%}
 
-      <div class="tfi-sr-tabs" role="tablist" aria-label="Showroom Racks">
-        <button type="button" class="tfi-sr-tab is-active" data-rack="atelier" role="tab" aria-selected="true">
-          ✨ Atelier Rack
-        </button>
-        <button type="button" class="tfi-sr-tab" data-rack="hoodies" role="tab" aria-selected="false">
-          🧥 Hoodies &amp; Knitwear
-        </button>
-        <button type="button" class="tfi-sr-tab" data-rack="unisex" role="tab" aria-selected="false">
-          🔥 Winter Fleece
-        </button>
-        <button type="button" class="tfi-sr-tab" data-rack="oversized" role="tab" aria-selected="false">
-          👕 240 GSM Oversized
-        </button>
-      </div>
-    </div>
-  </header>
+          <button
+            type="button"
+            class="tfi-sr-slot"
+            data-slot-index="{{ slot_idx }}"
+            data-handle="{{ p.handle }}"
+            data-title="{{ p.title | escape }}"
+            data-inr="{{ p.price }}"
+            style="left: {{ left_pct }}%; top: {{ hook_top }}px; --tag-tilt: {{ tilt_deg }}deg;"
+            aria-label="Inspect {{ p.title | escape }}"
+          >
+            <span class="tfi-sr-hook" aria-hidden="true">
+              <svg viewBox="0 0 16 28" fill="none">
+                <path d="M8,1 C4.5,1 3,3.5 3,6 C3,8.5 8,9.5 8,13 L8,26" stroke="#6f757d" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="8" cy="25" r="2.2" fill="#8b5a2b"/>
+              </svg>
+            </span>
 
-  <!-- 3D HANGING GARMENT RAIL STAGE -->
-  <div class="tfi-sr-stage-outer">
-    <div class="tfi-sr-rail-wire" aria-hidden="true"></div>
+            <span class="tfi-sr-tag" data-inr-price="{{ p.price }}">
+              {{ p.price | money_without_trailing_zeros }}
+            </span>
 
-    <div class="tfi-sr-slider-shell">
-      <button type="button" class="tfi-sr-nav-btn tfi-sr-nav-prev" id="tfiSrPrev" aria-label="Previous piece">‹</button>
-
-      <div class="tfi-sr-viewport" id="tfiSrViewport">
-        <!-- RACK 0: CURATED 10-PIECE TRANSPARENT WEBP GHOST-HANGER RAIL -->
-        <div class="tfi-sr-rack tfi-sr-rack-ghost is-active" id="tfiRack-atelier" data-rack-key="atelier">
-          {% for pair in cur_pairs %}
-            {%- assign kv = pair | split: '|' -%}
-            {%- assign h_key = kv[0] -%}
-            {%- assign asset_img = kv[1] -%}
-            {%- assign p = all_products[h_key] -%}
-            {% if p != blank and p.title != blank %}
-              {%- assign clean_p_title = p.title | replace: 'BAGHADBILLO ', '' | replace: 'WearIndia ', '' -%}
-              {%- assign first_var = p.selected_or_first_available_variant -%}
-              {%- assign cmp = first_var.compare_at_price | default: first_var.price -%}
-              {%- assign pct = 0 -%}
-              {%- if cmp > first_var.price -%}
-                {%- assign diff = cmp | minus: first_var.price -%}
-                {%- assign pct = diff | times: 100 | divided_by: cmp -%}
-              {%- endif -%}
-              {%- assign init_cls = '' -%}
-              {%- if forloop.index == 6 -%}{%- assign init_cls = 'is-focused' -%}{%- elsif forloop.index == 5 -%}{%- assign init_cls = 'is-sway-left' -%}{%- elsif forloop.index == 7 -%}{%- assign init_cls = 'is-sway-right' -%}{%- endif -%}
-              <article
-                class="tfi-sr-hanger tfi-sr-ghost-item {{ init_cls }}"
-                tabindex="0"
-                role="button"
-                aria-label="Inspect {{ clean_p_title | escape }} in 3D"
-                data-pid="{{ p.id }}"
-                data-title="{{ clean_p_title | escape }}"
-                data-url="{{ p.url }}"
-                data-type="{{ p.type | default: 'Factory Direct Apparel' | escape }}"
-                data-price-inr="{{ first_var.price | divided_by: 100.0 | round }}"
-                data-compare-inr="{{ cmp | divided_by: 100.0 | round }}"
-                data-pct="{{ pct }}"
+            <span class="tfi-sr-garment-box">
+              <img
+                src="{{ side_asset | asset_url }}"
+                alt="{{ p.title | escape }} side profile — Tshirt Factory India"
+                class="tfi-sr-side-sprite"
+                loading="eager"
+                fetchpriority="high"
+                decoding="sync"
               >
-                <span class="tfi-sr-tag" data-inr-price="{{ first_var.price | divided_by: 100.0 | round }}">₹{{ first_var.price | divided_by: 100.0 | round }}</span>
-                <div class="tfi-sr-garment-sprite">
-                  <img
-                    src="{{ asset_img | asset_url }}"
-                    alt="{{ clean_p_title | escape }} - Tshirt Factory India 3D Hanging Garment"
-                    width="680"
-                    height="907"
-                    loading="eager"
-                    decoding="async"
-                    {% if forloop.index == 6 or forloop.index == 1 %}fetchpriority="high"{% endif %}
-                  >
-                  <span class="tfi-sr-inspect-pill">Click to 3D Spin ↗</span>
-                </div>
-              </article>
-            {% endif %}
-          {% endfor %}
-        </div>
-
-        <!-- RACK 1: HOODIES & KNITWEAR -->
-        <div class="tfi-sr-rack tfi-sr-rack-slider" id="tfiRack-hoodies" data-rack-key="hoodies" hidden style="display:none">
-          {% for p in c_hoodies.products limit: 16 %}
-            {%- assign clean_p_title = p.title | replace: 'BAGHADBILLO ', '' | replace: 'WearIndia ', '' -%}
-            {%- assign first_var = p.selected_or_first_available_variant -%}
-            {%- assign cmp = first_var.compare_at_price | default: first_var.price -%}
-            {%- assign pct = 0 -%}
-            {%- if cmp > first_var.price -%}
-              {%- assign diff = cmp | minus: first_var.price -%}
-              {%- assign pct = diff | times: 100 | divided_by: cmp -%}
-            {%- endif -%}
-            {%- assign matched_ghost = '' -%}
-            {%- for pair in cur_pairs -%}
-              {%- assign kv = pair | split: '|' -%}
-              {%- if kv[0] == p.handle -%}{%- assign matched_ghost = kv[1] -%}{%- endif -%}
-            {%- endfor -%}
-            <article
-              class="tfi-sr-hanger {% if matched_ghost != '' %}tfi-sr-ghost-item{% else %}tfi-sr-photo-item{% endif %}"
-              tabindex="0"
-              role="button"
-              aria-label="Inspect {{ clean_p_title | escape }} in 3D"
-              data-pid="{{ p.id }}"
-              data-title="{{ clean_p_title | escape }}"
-              data-url="{{ p.url }}"
-              data-type="{{ p.type | default: 'Factory Direct Apparel' | escape }}"
-              data-price-inr="{{ first_var.price | divided_by: 100.0 | round }}"
-              data-compare-inr="{{ cmp | divided_by: 100.0 | round }}"
-              data-pct="{{ pct }}"
-            >
-              <span class="tfi-sr-tag" data-inr-price="{{ first_var.price | divided_by: 100.0 | round }}">₹{{ first_var.price | divided_by: 100.0 | round }}</span>
-              <div class="{% if matched_ghost != '' %}tfi-sr-garment-sprite{% else %}tfi-sr-garment-card{% endif %}">
-                {% if matched_ghost != '' %}
-                  <img src="{{ matched_ghost | asset_url }}" alt="{{ clean_p_title | escape }}" width="680" height="907" loading="lazy" decoding="async">
-                {% elsif p.featured_image %}
-                  <img src="{{ p.featured_image | image_url: width: 640 }}" alt="{{ clean_p_title | escape }}" width="480" height="640" loading="lazy" decoding="async">
-                {% endif %}
-                <span class="tfi-sr-inspect-pill">Inspect 360° ↗</span>
-              </div>
-            </article>
-          {% endfor %}
-        </div>
-
-        <!-- RACK 2: WINTER FLEECE -->
-        <div class="tfi-sr-rack tfi-sr-rack-slider" id="tfiRack-unisex" data-rack-key="unisex" hidden style="display:none">
-          {% for p in c_unisex.products limit: 16 %}
-            {%- assign clean_p_title = p.title | replace: 'BAGHADBILLO ', '' | replace: 'WearIndia ', '' -%}
-            {%- assign first_var = p.selected_or_first_available_variant -%}
-            {%- assign cmp = first_var.compare_at_price | default: first_var.price -%}
-            {%- assign pct = 0 -%}
-            {%- if cmp > first_var.price -%}
-              {%- assign diff = cmp | minus: first_var.price -%}
-              {%- assign pct = diff | times: 100 | divided_by: cmp -%}
-            {%- endif -%}
-            {%- assign matched_ghost = '' -%}
-            {%- for pair in cur_pairs -%}
-              {%- assign kv = pair | split: '|' -%}
-              {%- if kv[0] == p.handle -%}{%- assign matched_ghost = kv[1] -%}{%- endif -%}
-            {%- endfor -%}
-            <article
-              class="tfi-sr-hanger {% if matched_ghost != '' %}tfi-sr-ghost-item{% else %}tfi-sr-photo-item{% endif %}"
-              tabindex="0"
-              role="button"
-              aria-label="Inspect {{ clean_p_title | escape }} in 3D"
-              data-pid="{{ p.id }}"
-              data-title="{{ clean_p_title | escape }}"
-              data-url="{{ p.url }}"
-              data-type="{{ p.type | default: 'Heavyweight Fleece' | escape }}"
-              data-price-inr="{{ first_var.price | divided_by: 100.0 | round }}"
-              data-compare-inr="{{ cmp | divided_by: 100.0 | round }}"
-              data-pct="{{ pct }}"
-            >
-              <span class="tfi-sr-tag" data-inr-price="{{ first_var.price | divided_by: 100.0 | round }}">₹{{ first_var.price | divided_by: 100.0 | round }}</span>
-              <div class="{% if matched_ghost != '' %}tfi-sr-garment-sprite{% else %}tfi-sr-garment-card{% endif %}">
-                {% if matched_ghost != '' %}
-                  <img src="{{ matched_ghost | asset_url }}" alt="{{ clean_p_title | escape }}" width="680" height="907" loading="lazy" decoding="async">
-                {% elsif p.featured_image %}
-                  <img src="{{ p.featured_image | image_url: width: 640 }}" alt="{{ clean_p_title | escape }}" width="480" height="640" loading="lazy" decoding="async">
-                {% endif %}
-                <span class="tfi-sr-inspect-pill">Inspect 360° ↗</span>
-              </div>
-            </article>
-          {% endfor %}
-        </div>
-
-        <!-- RACK 3: OVERSIZED WAFFLE TEES -->
-        <div class="tfi-sr-rack tfi-sr-rack-slider" id="tfiRack-oversized" data-rack-key="oversized" hidden style="display:none">
-          {% for p in c_oversized.products limit: 16 %}
-            {%- assign clean_p_title = p.title | replace: 'BAGHADBILLO ', '' | replace: 'WearIndia ', '' -%}
-            {%- assign first_var = p.selected_or_first_available_variant -%}
-            {%- assign cmp = first_var.compare_at_price | default: first_var.price -%}
-            {%- assign pct = 0 -%}
-            {%- if cmp > first_var.price -%}
-              {%- assign diff = cmp | minus: first_var.price -%}
-              {%- assign pct = diff | times: 100 | divided_by: cmp -%}
-            {%- endif -%}
-            {%- assign matched_ghost = '' -%}
-            {%- for pair in cur_pairs -%}
-              {%- assign kv = pair | split: '|' -%}
-              {%- if kv[0] == p.handle -%}{%- assign matched_ghost = kv[1] -%}{%- endif -%}
-            {%- endfor -%}
-            <article
-              class="tfi-sr-hanger {% if matched_ghost != '' %}tfi-sr-ghost-item{% else %}tfi-sr-photo-item{% endif %}"
-              tabindex="0"
-              role="button"
-              aria-label="Inspect {{ clean_p_title | escape }} in 3D"
-              data-pid="{{ p.id }}"
-              data-title="{{ clean_p_title | escape }}"
-              data-url="{{ p.url }}"
-              data-type="{{ p.type | default: '240 GSM Oversized' | escape }}"
-              data-price-inr="{{ first_var.price | divided_by: 100.0 | round }}"
-              data-compare-inr="{{ cmp | divided_by: 100.0 | round }}"
-              data-pct="{{ pct }}"
-            >
-              <span class="tfi-sr-tag" data-inr-price="{{ first_var.price | divided_by: 100.0 | round }}">₹{{ first_var.price | divided_by: 100.0 | round }}</span>
-              <div class="{% if matched_ghost != '' %}tfi-sr-garment-sprite{% else %}tfi-sr-garment-card{% endif %}">
-                {% if matched_ghost != '' %}
-                  <img src="{{ matched_ghost | asset_url }}" alt="{{ clean_p_title | escape }}" width="680" height="907" loading="lazy" decoding="async">
-                {% elsif p.featured_image %}
-                  <img src="{{ p.featured_image | image_url: width: 640 }}" alt="{{ clean_p_title | escape }}" width="480" height="640" loading="lazy" decoding="async">
-                {% endif %}
-                <span class="tfi-sr-inspect-pill">Inspect 360° ↗</span>
-              </div>
-            </article>
-          {% endfor %}
-        </div>
-      </div>
-
-      <button type="button" class="tfi-sr-nav-btn tfi-sr-nav-next" id="tfiSrNext" aria-label="Next piece">›</button>
-    </div>
-
-    <div class="tfi-sr-floor-shadow" aria-hidden="true"></div>
-  </div>
-
-  <!-- STUDIO HUD BAR (PRE-POPULATED FOR 0ms ZERO-SHIFT RENDER) -->
-  <div class="wrap tfi-sr-hud">
-    <div class="tfi-sr-hud-left">
-      <div class="tfi-sr-hud-top">
-        <span class="tfi-sr-hud-kicker" id="tfiSrHudKicker">{{ init_p.type | default: 'SURAT MILL' | upcase }} · ON RAIL</span>
-        <span class="tfi-sr-counter" id="tfiSrCounter">6 / 10</span>
-      </div>
-      <div class="tfi-sr-hud-title" id="tfiSrHudTitle">{{ init_title }}</div>
-      <div class="tfi-sr-hud-price-row">
-        <span class="tfi-sr-hud-price" id="tfiSrHudPrice" data-inr-price="{{ init_price_inr }}">₹{{ init_price_inr }}</span>
-        {% if init_cmp_inr > init_price_inr %}
-          <s class="tfi-sr-hud-cmp" id="tfiSrHudCmp" data-inr-price="{{ init_cmp_inr }}">₹{{ init_cmp_inr }}</s>
-          <span class="tfi-sr-hud-off" id="tfiSrHudOff">{{ init_pct }}% OFF</span>
-        {% else %}
-          <s class="tfi-sr-hud-cmp" id="tfiSrHudCmp" style="display:none"></s>
-          <span class="tfi-sr-hud-off" id="tfiSrHudOff"></span>
-        {% endif %}
-      </div>
-    </div>
-
-    <div class="tfi-sr-hud-right">
-      <p class="tfi-sr-hud-craft">Crafted in heavyweight combed cotton. Engineered in Surat.</p>
-      <div class="tfi-sr-hud-actions">
-        <span class="tfi-sr-hint">Hover a piece · Click to look closer</span>
-        <a href="/collections/all" class="tfi-sr-shop-link">Shop Full Catalog →</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- PRODUCT JSON CATALOG DATA -->
-  <script type="application/json" id="tfiShowroomCatalogJson">
-    {
-      {%- assign emitted_ids = ',' -%}
-      {%- assign first_json = true -%}
-
-      {%- for pair in cur_pairs -%}
-        {%- assign kv = pair | split: '|' -%}
-        {%- assign p = all_products[kv[0]] -%}
-        {%- if p != blank and p.title != blank -%}
-          {%- assign token = ',' | append: p.id | append: ',' -%}
-          {%- unless emitted_ids contains token -%}
-            {%- assign emitted_ids = emitted_ids | append: p.id | append: ',' -%}
-            {%- unless first_json -%},{%- endunless -%}{%- assign first_json = false -%}
-            {%- assign clean_p_title = p.title | replace: 'BAGHADBILLO ', '' | replace: 'WearIndia ', '' -%}
-            "{{ p.id }}": {
-              "id": {{ p.id }},
-              "title": {{ clean_p_title | json }},
-              "url": {{ p.url | json }},
-              "type": {{ p.type | default: 'Factory Direct Apparel' | json }},
-              "ghostSprite": {{ kv[1] | asset_url | json }},
-              "images": [
-                {{ kv[1] | asset_url | json }}
-                {%- for img in p.images limit: 7 -%}
-                  ,{{ img | image_url: width: 1000 | json }}
-                {%- endfor -%}
-              ],
-              "variants": [
-                {%- for v in p.variants -%}
-                  {
-                    "id": {{ v.id }},
-                    "title": {{ v.title | json }},
-                    "available": {{ v.available | json }},
-                    "priceInr": {{ v.price | divided_by: 100.0 | round }},
-                    "compareInr": {{ v.compare_at_price | default: v.price | divided_by: 100.0 | round }}
-                  }{%- unless forloop.last -%},{%- endunless -%}
-                {%- endfor -%}
-              ]
-            }
-          {%- endunless -%}
+            </span>
+          </button>
         {%- endif -%}
       {%- endfor -%}
+    </div>
+  </div>
 
-      {%- assign rack_lists = 'hoodies,unisex,oversized' | split: ',' -%}
-      {%- for rk in rack_lists -%}
-        {%- if rk == 'hoodies' -%}{%- assign src_col = c_hoodies -%}{%- elsif rk == 'unisex' -%}{%- assign src_col = c_unisex -%}{%- else -%}{%- assign src_col = c_oversized -%}{%- endif -%}
-        {%- for p in src_col.products limit: 16 -%}
-          {%- assign token = ',' | append: p.id | append: ',' -%}
-          {%- unless emitted_ids contains token -%}
-            {%- assign emitted_ids = emitted_ids | append: p.id | append: ',' -%}
-            {%- unless first_json -%},{%- endunless -%}{%- assign first_json = false -%}
-            {%- assign clean_p_title = p.title | replace: 'BAGHADBILLO ', '' | replace: 'WearIndia ', '' -%}
-            "{{ p.id }}": {
-              "id": {{ p.id }},
-              "title": {{ clean_p_title | json }},
-              "url": {{ p.url | json }},
-              "type": {{ p.type | default: 'Factory Direct Apparel' | json }},
-              "ghostSprite": "",
-              "images": [
-                {%- for img in p.images limit: 8 -%}
-                  {{ img | image_url: width: 1000 | json }}{%- unless forloop.last -%},{%- endunless -%}
-                {%- endfor -%}
-              ],
-              "variants": [
-                {%- for v in p.variants -%}
-                  {
-                    "id": {{ v.id }},
-                    "title": {{ v.title | json }},
-                    "available": {{ v.available | json }},
-                    "priceInr": {{ v.price | divided_by: 100.0 | round }},
-                    "compareInr": {{ v.compare_at_price | default: v.price | divided_by: 100.0 | round }}
-                  }{%- unless forloop.last -%},{%- endunless -%}
-                {%- endfor -%}
-              ]
-            }
-          {%- endunless -%}
-        {%- endfor -%}
-      {%- endfor -%}
-    }
-  </script>
+  <div class="tfi-sr-mobile-hint">Swipe rack &amp; tap any garment to inspect Front / Back</div>
 
-  <!-- 360° SPLIT QUICK-INSPECT MODAL (INLINE DISPLAY:NONE GUARD AGAINST UNSTYLED FLASH) -->
-  <div class="tfi-sr-modal" id="tfiSrModal" role="dialog" aria-modal="true" aria-labelledby="tfiSrModalTitle" hidden style="display:none">
-    <div class="tfi-sr-modal-backdrop" id="tfiSrModalBackdrop"></div>
-    <div class="tfi-sr-modal-sheet">
-      <button type="button" class="tfi-sr-close" id="tfiSrCloseBtn" aria-label="Close 3D Inspector">Close ✕</button>
+  <div class="tfi-sr-hover-cap" id="tfiSrHoverCap" aria-hidden="true"></div>
+</section>
 
-      <div class="tfi-sr-viewer-pane" id="tfiSrViewerPane">
-        <div class="tfi-sr-drag-badge">↔ Drag to rotate 360°</div>
-        <div class="tfi-sr-spin-stage" id="tfiSrSpinStage">
-          <div class="tfi-sr-card3d" id="tfiSrCard3d">
-            <img id="tfiSrModalImg" src="" alt="" width="800" height="1000">
-          </div>
-        </div>
+<!-- Full-Screen Minimalist Split Atelier Modal -->
+<div class="tfi-sr-modal" id="tfiSrModal" role="dialog" aria-modal="true" aria-labelledby="tfiSrMTitle" hidden>
+  <button type="button" class="tfi-sr-modal-close" id="tfiSrModalClose" aria-label="Close showroom modal">
+    Close <span aria-hidden="true">&times;</span>
+  </button>
 
-        <div class="tfi-sr-viewer-controls">
-          <button type="button" class="tfi-sr-angle-arrow" id="tfiSrPrevAngle" aria-label="Previous Angle">‹</button>
-          <div class="tfi-sr-angle-dots" id="tfiSrAngleDots"></div>
-          <button type="button" class="tfi-sr-angle-arrow" id="tfiSrNextAngle" aria-label="Next Angle">›</button>
-        </div>
+  <button type="button" class="tfi-sr-modal-nav tfi-sr-modal-nav--prev" id="tfiSrModalPrev" aria-label="Previous garment">&lsaquo;</button>
+  <button type="button" class="tfi-sr-modal-nav tfi-sr-modal-nav--next" id="tfiSrModalNext" aria-label="Next garment">&rsaquo;</button>
+
+  <div class="tfi-sr-modal-split">
+    <div class="tfi-sr-modal-left">
+      <div class="tfi-sr-modal-wire" id="tfiSrModalWire" aria-hidden="true"></div>
+      <div class="tfi-sr-modal-stage" id="tfiSrModalStage">
+        <img id="tfiSrModalImg" class="tfi-sr-modal-img" src="" alt="">
+      </div>
+    </div>
+
+    <div class="tfi-sr-modal-right">
+      <div class="tfi-sr-counter" id="tfiSrCounter">1 / {{ slot_count }}</div>
+      <h2 class="tfi-sr-m-title" id="tfiSrMTitle">Garment Title</h2>
+      <div class="tfi-sr-m-price" id="tfiSrMPrice" data-inr-price="59900">&#8377;599</div>
+
+      <div class="tfi-sr-view-tabs" role="tablist" aria-label="Garment angle">
+        <button type="button" class="tfi-sr-view-tab is-active" data-view="front" role="tab" aria-selected="true">Front</button>
+        <button type="button" class="tfi-sr-view-tab" data-view="back" role="tab" aria-selected="false">Back</button>
       </div>
 
-      <div class="tfi-sr-buy-pane">
-        <div class="tfi-sr-buy-meta">Divra Clothing · Surat Mill Direct</div>
-        <h2 class="tfi-sr-buy-title" id="tfiSrModalTitle">Product Title</h2>
+      <div class="tfi-sr-size-label">SIZE</div>
+      <div class="tfi-sr-size-row" id="tfiSrSizeRow"></div>
 
-        <div class="tfi-sr-buy-price-row">
-          <span class="tfi-sr-buy-price" id="tfiSrModalPrice">₹599</span>
-          <s class="tfi-sr-buy-cmp" id="tfiSrModalCmp">₹2,599</s>
-          <span class="tfi-sr-buy-off" id="tfiSrModalOff">77% OFF</span>
-        </div>
+      <button type="button" class="tfi-sr-atc" id="tfiSrAtcBtn">Add to cart</button>
 
-        <div class="tfi-sr-combo-bar">
-          <b>Combo Offer:</b> Buy 2 Save 8% · Buy 3+ Save 17% · Extra 10% OFF: <code>WELCOME10</code>
-        </div>
-
-        <div class="tfi-sr-size-block">
-          <div class="tfi-sr-size-head">
-            <span>Select Size</span>
-            <a href="/pages/size-chart-t-shirt" target="_blank" rel="noopener">Size Guide ↗</a>
-          </div>
-          <div class="tfi-sr-size-grid" id="tfiSrSizeGrid"></div>
-        </div>
-
-        <div class="tfi-sr-qty-cta-row">
-          <div class="tfi-sr-qty-box">
-            <button type="button" id="tfiSrQtyMinus" aria-label="Decrease quantity">−</button>
-            <span id="tfiSrQtyVal">1</span>
-            <button type="button" id="tfiSrQtyPlus" aria-label="Increase quantity">+</button>
-          </div>
-          <button type="button" class="tfi-sr-atc-btn" id="tfiSrAtcBtn">ADD TO CART</button>
-        </div>
-
-        <a href="#" class="tfi-sr-full-pdp-link" id="tfiSrFullLink">View Full Specifications &amp; Size Chart →</a>
-
-        <div class="tfi-sr-buy-trust">
-          <span>⚡ 24–48h Dispatch</span>
-          <span>🔄 7-Day Exchange</span>
-          <span>🧾 Official GST Invoice</span>
-        </div>
+      <div class="tfi-sr-modal-foot">
+        <span class="tfi-sr-foot-name" id="tfiSrFootName">Garment Title</span>
+        <a class="tfi-sr-foot-link" id="tfiSrFootLink" href="#">View product page</a>
       </div>
     </div>
   </div>
-</section>
+</div>
+
+<!-- Embedded Showroom Catalog JSON (0 external API lag) -->
+<script type="application/json" id="tfiShowroomCatalogJson">
+[
+  {%- assign emitted = false -%}
+  {%- for h in rack_handles -%}
+    {%- assign p = all_products[h] -%}
+    {%- if p != blank and p.available -%}
+      {%- case h -%}
+        {%- when 'mens-spider-printed-cotton-hoodie-black' -%}
+          {%- assign front_asset = 'tfi-3d-spider-black.webp' -%}
+          {%- assign back_idx = 3 -%}
+        {%- when 'unisex-hooded-fleece-sweatshirt-white' -%}
+          {%- assign front_asset = 'tfi-3d-fleece-white.webp' -%}
+          {%- assign back_idx = 1 -%}
+        {%- when 'mens-ribbed-slim-fit-knitted-turtleneck-sweater-charcoal-grey' -%}
+          {%- assign front_asset = 'tfi-3d-turt-charcoal.webp' -%}
+          {%- assign back_idx = 1 -%}
+        {%- when 'unisex-hooded-fleece-sweatshirt-olive' -%}
+          {%- assign front_asset = 'tfi-3d-fleece-olive.webp' -%}
+          {%- assign back_idx = 1 -%}
+        {%- when 'mens-spider-printed-cotton-hoodie-red' -%}
+          {%- assign front_asset = 'tfi-3d-spider-red.webp' -%}
+          {%- assign back_idx = 3 -%}
+        {%- when 'mens-ribbed-slim-fit-knitted-turtleneck-sweater-grey-melange' -%}
+          {%- assign front_asset = 'tfi-3d-turt-melange.webp' -%}
+          {%- assign back_idx = 2 -%}
+        {%- when 'mens-spider-printed-cotton-hoodie-navy-blue' -%}
+          {%- assign front_asset = 'tfi-3d-spider-navy.webp' -%}
+          {%- assign back_idx = 3 -%}
+        {%- when 'womens-ribbed-slim-fit-knitted-turtleneck-sweater-maroon' -%}
+          {%- assign front_asset = 'tfi-3d-turt-maroon.webp' -%}
+          {%- assign back_idx = 2 -%}
+        {%- when 'mens-ribbed-slim-fit-knitted-turtleneck-sweater-neon-green' -%}
+          {%- assign front_asset = 'tfi-3d-turt-neon.webp' -%}
+          {%- assign back_idx = 3 -%}
+        {%- when 'mens-textured-waffle-self-design-oversized-t-shirt-desert-beige' -%}
+          {%- assign front_asset = 'tfi-3d-waffle-beige.webp' -%}
+          {%- assign back_idx = 4 -%}
+      {%- endcase -%}
+      {%- assign back_img = p.images[back_idx] | default: p.images[1] | default: p.featured_image -%}
+      {%- if emitted -%},{%- endif -%}
+      {%- assign emitted = true -%}
+      {
+        "handle": {{ p.handle | json }},
+        "title": {{ p.title | json }},
+        "url": {{ p.url | json }},
+        "price": {{ p.price | json }},
+        "frontImg": {{ front_asset | asset_url | json }},
+        "backImg": {{ back_img | image_url: width: 1100 | json }},
+        "variants": [
+          {%- for v in p.variants -%}
+            {%- unless forloop.first -%},{%- endunless -%}
+            {
+              "id": {{ v.id | json }},
+              "title": {{ v.title | json }},
+              "available": {{ v.available | json }},
+              "price": {{ v.price | json }}
+            }
+          {%- endfor -%}
+        ]
+      }
+    {%- endif -%}
+  {%- endfor -%}
+]
+</script>
 
 <script>
 (function() {
-  var root = document.getElementById('tfiShowroom-{{ section.id }}');
-  if (!root) return;
-
   var catalogEl = document.getElementById('tfiShowroomCatalogJson');
-  var catalog = {};
-  try { catalog = JSON.parse(catalogEl.textContent); } catch (e) { catalog = {}; }
-
-  var viewport = document.getElementById('tfiSrViewport');
-  var prevBtn = document.getElementById('tfiSrPrev');
-  var nextBtn = document.getElementById('tfiSrNext');
-  var tabs = root.querySelectorAll('.tfi-sr-tab');
-  var racks = root.querySelectorAll('.tfi-sr-rack');
-  var hudKicker = document.getElementById('tfiSrHudKicker');
-  var hudCounter = document.getElementById('tfiSrCounter');
-  var hudTitle = document.getElementById('tfiSrHudTitle');
-  var hudPrice = document.getElementById('tfiSrHudPrice');
-  var hudCmp = document.getElementById('tfiSrHudCmp');
-  var hudOff = document.getElementById('tfiSrHudOff');
-
-  function formatMoneyInr(inr) {
-    var val = parseFloat(inr || 0);
-    if (window.tfiInstantDomestic === false || document.documentElement.classList.contains('tfi-global')) {
-      var usd = val * 0.0116;
-      return '$' + (usd < 10 ? usd.toFixed(2) : Math.round(usd)) + ' USD';
-    }
-    return '₹' + Math.round(val).toLocaleString('en-IN');
+  if (!catalogEl) return;
+  var ITEMS = [];
+  try {
+    ITEMS = JSON.parse(catalogEl.textContent || '[]');
+  } catch (e) {
+    return;
   }
+  if (!ITEMS.length) return;
 
-  function syncShowroomCurrency() {
-    if (typeof window.updateAllStorePrices === 'function') {
-      try { window.updateAllStorePrices(); } catch (e) {}
-    }
-  }
-
-  function getActiveRack() {
-    return root.querySelector('.tfi-sr-rack.is-active');
-  }
-
-  function centerHangerInViewport(hanger) {
-    if (!viewport || !hanger) return;
-    if (viewport.scrollWidth <= viewport.clientWidth + 4) return;
-    var targetLeft = hanger.offsetLeft - (viewport.clientWidth - hanger.offsetWidth) / 2;
-    viewport.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
-  }
-
-  function updateHudFromHanger(hanger, idx, total) {
-    if (!hanger) return;
-    var title = hanger.getAttribute('data-title') || '';
-    var ptype = hanger.getAttribute('data-type') || 'SURAT MILL';
-    var pinr = parseFloat(hanger.getAttribute('data-price-inr') || '0');
-    var cinr = parseFloat(hanger.getAttribute('data-compare-inr') || '0');
-    var pct = parseInt(hanger.getAttribute('data-pct') || '0', 10);
-
-    hudKicker.textContent = ptype.toUpperCase() + ' · ON RAIL';
-    hudCounter.textContent = (idx + 1) + ' / ' + total;
-    hudTitle.textContent = title;
-    hudPrice.textContent = formatMoneyInr(pinr);
-    hudPrice.setAttribute('data-inr-price', pinr);
-    if (cinr > pinr) {
-      hudCmp.textContent = formatMoneyInr(cinr);
-      hudCmp.setAttribute('data-inr-price', cinr);
-      hudCmp.style.display = 'inline';
-    } else {
-      hudCmp.style.display = 'none';
-    }
-    hudOff.textContent = pct > 0 ? pct + '% OFF' : '';
-    syncShowroomCurrency();
-  }
-
-  function setFocusedHanger(rack, targetHanger, updateHud, scrollIntoCenter) {
-    var items = Array.prototype.slice.call(rack.querySelectorAll('.tfi-sr-hanger'));
-    if (!items.length) return;
-    var idx = items.indexOf(targetHanger);
-    if (idx < 0) idx = 0;
-    items.forEach(function(item, i) {
-      item.classList.remove('is-focused', 'is-sway-left', 'is-sway-right');
-      if (i === idx) item.classList.add('is-focused');
-      else if (i === idx - 1) item.classList.add('is-sway-left');
-      else if (i === idx + 1) item.classList.add('is-sway-right');
-    });
-    if (updateHud !== false) updateHudFromHanger(items[idx], idx, items.length);
-    if (scrollIntoCenter) centerHangerInViewport(items[idx]);
-  }
-
-  function stepActiveRack(delta) {
-    var rack = getActiveRack();
-    if (!rack) return;
-    var items = Array.prototype.slice.call(rack.querySelectorAll('.tfi-sr-hanger'));
-    if (!items.length) return;
-    var current = rack.querySelector('.tfi-sr-hanger.is-focused');
-    var curIdx = current ? items.indexOf(current) : 0;
-    var nextIdx = (curIdx + delta + items.length) % items.length;
-    setFocusedHanger(rack, items[nextIdx], true, true);
-  }
-
-  if (prevBtn) prevBtn.addEventListener('click', function() { stepActiveRack(-1); });
-  if (nextBtn) nextBtn.addEventListener('click', function() { stepActiveRack(1); });
-
-  function bindRack(rack) {
-    var items = Array.prototype.slice.call(rack.querySelectorAll('.tfi-sr-hanger'));
-    if (items.length) {
-      var isActiveInit = rack.classList.contains('is-active') && !rack.hidden;
-      var startIdx = (rack.classList.contains('tfi-sr-rack-ghost') && window.innerWidth > 960) ? Math.floor(items.length / 2) : 0;
-      setFocusedHanger(rack, items[startIdx], isActiveInit, false);
-    }
-
-    items.forEach(function(hanger) {
-      hanger.addEventListener('mouseenter', function() {
-        setFocusedHanger(rack, hanger, true, false);
-      });
-      hanger.addEventListener('focus', function() {
-        setFocusedHanger(rack, hanger, true, true);
-      });
-      hanger.addEventListener('click', function() {
-        if (window.innerWidth <= 820 && !hanger.classList.contains('is-focused')) {
-          setFocusedHanger(rack, hanger, true, true);
-          return;
-        }
-        openShowroomModal(hanger.getAttribute('data-pid'));
-      });
-      hanger.addEventListener('keydown', function(e) {
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          stepActiveRack(1);
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          stepActiveRack(-1);
-        } else if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openShowroomModal(hanger.getAttribute('data-pid'));
-        }
-      });
-    });
-  }
-
-  racks.forEach(bindRack);
-
-  tabs.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var key = btn.getAttribute('data-rack');
-      tabs.forEach(function(t) {
-        t.classList.toggle('is-active', t === btn);
-        t.setAttribute('aria-selected', t === btn ? 'true' : 'false');
-      });
-      racks.forEach(function(r) {
-        var match = r.getAttribute('data-rack-key') === key;
-        r.hidden = !match;
-        r.style.display = match ? '' : 'none';
-        r.classList.toggle('is-active', match);
-        if (match) {
-          if (viewport) viewport.scrollTo({ left: 0, behavior: 'auto' });
-          var firstFocus = r.querySelector('.tfi-sr-hanger.is-focused') || r.querySelector('.tfi-sr-hanger');
-          if (firstFocus) setFocusedHanger(r, firstFocus, true, false);
-        }
-      });
-    });
-  });
-
-  /* MODAL + DRAG-TO-SPIN 3D INTERACTION */
+  var slots = document.querySelectorAll('.tfi-sr-slot');
+  var hoverCap = document.getElementById('tfiSrHoverCap');
   var modal = document.getElementById('tfiSrModal');
-  var modalBackdrop = document.getElementById('tfiSrModalBackdrop');
-  var closeBtn = document.getElementById('tfiSrCloseBtn');
-  var viewerPane = document.getElementById('tfiSrViewerPane');
-  var card3d = document.getElementById('tfiSrCard3d');
+  var modalClose = document.getElementById('tfiSrModalClose');
+  var modalPrev = document.getElementById('tfiSrModalPrev');
+  var modalNext = document.getElementById('tfiSrModalNext');
+  var modalWire = document.getElementById('tfiSrModalWire');
+  var modalStage = document.getElementById('tfiSrModalStage');
   var modalImg = document.getElementById('tfiSrModalImg');
-  var angleDots = document.getElementById('tfiSrAngleDots');
-  var prevAngleBtn = document.getElementById('tfiSrPrevAngle');
-  var nextAngleBtn = document.getElementById('tfiSrNextAngle');
-  var modalTitle = document.getElementById('tfiSrModalTitle');
-  var modalPrice = document.getElementById('tfiSrModalPrice');
-  var modalCmp = document.getElementById('tfiSrModalCmp');
-  var modalOff = document.getElementById('tfiSrModalOff');
-  var sizeGrid = document.getElementById('tfiSrSizeGrid');
-  var qtyMinus = document.getElementById('tfiSrQtyMinus');
-  var qtyPlus = document.getElementById('tfiSrQtyPlus');
-  var qtyVal = document.getElementById('tfiSrQtyVal');
+  var counterEl = document.getElementById('tfiSrCounter');
+  var mTitle = document.getElementById('tfiSrMTitle');
+  var mPrice = document.getElementById('tfiSrMPrice');
+  var viewTabs = document.querySelectorAll('.tfi-sr-view-tab');
+  var sizeRow = document.getElementById('tfiSrSizeRow');
   var atcBtn = document.getElementById('tfiSrAtcBtn');
-  var fullLink = document.getElementById('tfiSrFullLink');
+  var footName = document.getElementById('tfiSrFootName');
+  var footLink = document.getElementById('tfiSrFootLink');
 
-  var activeProd = null;
-  var activeAngleIdx = 0;
+  var activeIdx = 0;
+  var activeView = 'front';
   var activeVariant = null;
-  var activeQty = 1;
 
-  function renderModalAngle(idx) {
-    if (!activeProd || !activeProd.images.length) return;
-    var n = activeProd.images.length;
-    activeAngleIdx = ((idx % n) + n) % n;
-    modalImg.src = activeProd.images[activeAngleIdx];
-    modalImg.alt = activeProd.title + ' - View ' + (activeAngleIdx + 1);
-    var dots = angleDots.querySelectorAll('.tfi-sr-angle-dot');
-    dots.forEach(function(d, i) { d.classList.toggle('is-active', i === activeAngleIdx); });
-  }
-
-  function renderModalPrice(v) {
-    if (!v) return;
-    modalPrice.textContent = formatMoneyInr(v.priceInr);
-    modalPrice.setAttribute('data-inr-price', v.priceInr);
-    if (v.compareInr > v.priceInr) {
-      modalCmp.textContent = formatMoneyInr(v.compareInr);
-      modalCmp.setAttribute('data-inr-price', v.compareInr);
-      modalCmp.style.display = 'inline';
-      var pct = Math.round(((v.compareInr - v.priceInr) / v.compareInr) * 100);
-      modalOff.textContent = pct + '% OFF';
-      modalOff.style.display = 'inline-block';
-    } else {
-      modalCmp.style.display = 'none';
-      modalOff.style.display = 'none';
+  function syncCurrency() {
+    if (typeof window.updateAllStorePrices === 'function') {
+      window.updateAllStorePrices();
     }
-    atcBtn.disabled = !v.available;
-    atcBtn.textContent = v.available ? 'ADD TO CART' : 'SOLD OUT';
-    syncShowroomCurrency();
   }
 
-  function openShowroomModal(pid) {
-    var p = catalog[pid];
-    if (!p) return;
-    activeProd = p;
-    activeAngleIdx = 0;
-    activeQty = 1;
-    qtyVal.textContent = '1';
+  function renderHoverCaption(idx, show) {
+    if (!hoverCap) return;
+    if (!show || idx < 0 || idx >= ITEMS.length) {
+      hoverCap.classList.remove('is-visible');
+      return;
+    }
+    var item = ITEMS[idx];
+    hoverCap.innerHTML = '<b>' + escapeHtml(item.title) + '</b><span>Click to inspect Front &amp; Back</span>';
+    hoverCap.classList.add('is-visible');
+  }
 
-    modalTitle.textContent = p.title;
-    fullLink.href = p.url || '#';
-
-    angleDots.innerHTML = '';
-    (p.images || []).forEach(function(_, i) {
-      var dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'tfi-sr-angle-dot' + (i === 0 ? ' is-active' : '');
-      dot.setAttribute('aria-label', 'View angle ' + (i + 1));
-      dot.addEventListener('click', function() { renderModalAngle(i); });
-      angleDots.appendChild(dot);
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, function(ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
     });
-    renderModalAngle(0);
+  }
 
-    sizeGrid.innerHTML = '';
-    activeVariant = null;
-    (p.variants || []).forEach(function(v) {
+  function formatInrFallback(paise) {
+    var rs = Math.round(Number(paise || 0) / 100);
+    return '\u20B9' + rs.toLocaleString('en-IN');
+  }
+
+  function updateModalImage(withTransition) {
+    var item = ITEMS[activeIdx];
+    if (!item || !modalImg) return;
+    var nextSrc = activeView === 'back' ? item.backImg : item.frontImg;
+    var isBack = activeView === 'back';
+
+    if (modalWire) {
+      modalWire.classList.toggle('is-hidden', isBack);
+    }
+
+    if (withTransition) {
+      modalImg.classList.add('is-switching');
+      setTimeout(function() {
+        modalImg.src = nextSrc;
+        modalImg.alt = item.title + (isBack ? ' Back View' : ' Front Hanger View');
+        modalImg.classList.toggle('is-back-photo', isBack);
+        requestAnimationFrame(function() {
+          modalImg.classList.remove('is-switching');
+        });
+      }, 130);
+    } else {
+      modalImg.src = nextSrc;
+      modalImg.alt = item.title + (isBack ? ' Back View' : ' Front Hanger View');
+      modalImg.classList.toggle('is-back-photo', isBack);
+      modalImg.classList.remove('is-switching');
+    }
+
+    for (var i = 0; i < viewTabs.length; i++) {
+      var isCur = viewTabs[i].getAttribute('data-view') === activeView;
+      viewTabs[i].classList.toggle('is-active', isCur);
+      viewTabs[i].setAttribute('aria-selected', isCur ? 'true' : 'false');
+    }
+  }
+
+  function selectVariant(v) {
+    activeVariant = v;
+    var pricePaise = (v && v.price) ? v.price : (ITEMS[activeIdx] ? ITEMS[activeIdx].price : 59900);
+    mPrice.setAttribute('data-inr-price', String(pricePaise));
+    mPrice.textContent = formatInrFallback(pricePaise);
+    syncCurrency();
+
+    var pills = sizeRow.querySelectorAll('.tfi-sr-size-pill');
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].classList.toggle('is-active', v && pills[i].getAttribute('data-vid') === String(v.id));
+    }
+
+    if (v && v.available) {
+      atcBtn.disabled = false;
+      atcBtn.textContent = 'Add to cart';
+    } else {
+      atcBtn.disabled = true;
+      atcBtn.textContent = 'Sold out';
+    }
+  }
+
+  function populateModal(idx) {
+    activeIdx = ((idx % ITEMS.length) + ITEMS.length) % ITEMS.length;
+    var item = ITEMS[activeIdx];
+    activeView = 'front';
+
+    counterEl.textContent = (activeIdx + 1) + ' / ' + ITEMS.length;
+    mTitle.textContent = item.title;
+    footName.textContent = item.title;
+    footLink.href = item.url;
+
+    // Preload paired Back view smoothly
+    if (item.backImg) {
+      var pre = new Image();
+      pre.src = item.backImg;
+    }
+
+    sizeRow.innerHTML = '';
+    var defaultVar = null;
+    for (var i = 0; i < item.variants.length; i++) {
+      var v = item.variants[i];
+      if (!defaultVar && v.available) defaultVar = v;
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'tfi-sr-size-pill';
-      btn.textContent = v.title === 'Default Title' ? 'Standard' : v.title;
+      btn.setAttribute('data-vid', String(v.id));
+      btn.textContent = v.title === 'Default Title' ? 'One Size' : v.title;
       if (!v.available) btn.disabled = true;
-      if (!activeVariant && v.available) {
-        activeVariant = v;
-        btn.classList.add('is-selected');
-      }
-      btn.addEventListener('click', function() {
-        sizeGrid.querySelectorAll('.tfi-sr-size-pill').forEach(function(b) { b.classList.remove('is-selected'); });
-        btn.classList.add('is-selected');
-        activeVariant = v;
-        renderModalPrice(v);
-      });
-      sizeGrid.appendChild(btn);
-    });
-    if (!activeVariant && p.variants && p.variants.length) activeVariant = p.variants[0];
-    renderModalPrice(activeVariant);
+      (function(variantObj) {
+        btn.addEventListener('click', function() {
+          selectVariant(variantObj);
+        });
+      })(v);
+      sizeRow.appendChild(btn);
+    }
+    if (!defaultVar && item.variants.length) defaultVar = item.variants[0];
+    selectVariant(defaultVar);
+    updateModalImage(false);
+  }
 
-    card3d.style.transform = 'rotateY(0deg)';
+  function openModal(idx) {
+    populateModal(idx);
     modal.hidden = false;
-    modal.style.display = '';
     document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function() {
+      modal.classList.add('is-open');
+    });
   }
 
   function closeModal() {
-    modal.hidden = true;
-    modal.style.display = 'none';
+    modal.classList.remove('is-open');
     document.body.style.overflow = '';
-  }
-
-  closeBtn.addEventListener('click', closeModal);
-  modalBackdrop.addEventListener('click', closeModal);
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && !modal.hidden) closeModal();
-  });
-
-  prevAngleBtn.addEventListener('click', function() { renderModalAngle(activeAngleIdx - 1); });
-  nextAngleBtn.addEventListener('click', function() { renderModalAngle(activeAngleIdx + 1); });
-
-  var dragging = false;
-  var dragStartX = 0;
-  var stepThreshold = 38;
-
-  viewerPane.addEventListener('pointerdown', function(e) {
-    if (e.target.closest('.tfi-sr-viewer-controls')) return;
-    dragging = true;
-    dragStartX = e.clientX;
-    if (viewerPane.setPointerCapture) viewerPane.setPointerCapture(e.pointerId);
-  });
-
-  viewerPane.addEventListener('pointermove', function(e) {
-    if (!dragging) return;
-    var dx = e.clientX - dragStartX;
-    var yaw = Math.max(-28, Math.min(28, dx * 0.45));
-    card3d.style.transform = 'rotateY(' + yaw.toFixed(1) + 'deg)';
-    if (Math.abs(dx) >= stepThreshold) {
-      var dir = dx > 0 ? 1 : -1;
-      renderModalAngle(activeAngleIdx + dir);
-      dragStartX = e.clientX;
-    }
-  });
-
-  function stopDrag() {
-    if (!dragging) return;
-    dragging = false;
-    card3d.style.transform = 'rotateY(0deg)';
-  }
-  viewerPane.addEventListener('pointerup', stopDrag);
-  viewerPane.addEventListener('pointercancel', stopDrag);
-
-  qtyMinus.addEventListener('click', function() {
-    activeQty = Math.max(1, activeQty - 1);
-    qtyVal.textContent = String(activeQty);
-  });
-  qtyPlus.addEventListener('click', function() {
-    activeQty = Math.min(50, activeQty + 1);
-    qtyVal.textContent = String(activeQty);
-  });
-
-  atcBtn.addEventListener('click', function() {
-    if (!activeVariant || !activeVariant.available) return;
-    atcBtn.disabled = true;
-    atcBtn.textContent = 'ADDING...';
-    fetch('/cart/add.js', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ id: activeVariant.id, quantity: activeQty })
-    })
-    .then(function(r) {
-      if (!r.ok) throw new Error('Cart add failed');
-      return r.json();
-    })
-    .then(function() {
-      closeModal();
-      if (typeof window.openCart === 'function') {
-        window.openCart();
-      } else if (typeof window.updateCartDrawer === 'function') {
-        window.updateCartDrawer();
-      } else {
-        window.location.href = '/cart';
+    setTimeout(function() {
+      if (!modal.classList.contains('is-open')) {
+        modal.hidden = true;
       }
-    })
-    .catch(function() {
-      alert('Unable to add item right now. Please try again.');
-    })
-    .finally(function() {
-      atcBtn.disabled = false;
-      atcBtn.textContent = 'ADD TO CART';
+    }, 220);
+  }
+
+  for (var s = 0; s < slots.length; s++) {
+    (function(el) {
+      var idx = parseInt(el.getAttribute('data-slot-index') || '0', 10);
+      el.addEventListener('mouseenter', function() { renderHoverCaption(idx, true); });
+      el.addEventListener('mouseleave', function() { renderHoverCaption(-1, false); });
+      el.addEventListener('click', function() { openModal(idx); });
+    })(slots[s]);
+  }
+
+  for (var t = 0; t < viewTabs.length; t++) {
+    (function(tab) {
+      tab.addEventListener('click', function() {
+        var nextView = tab.getAttribute('data-view');
+        if (nextView && nextView !== activeView) {
+          activeView = nextView;
+          updateModalImage(true);
+        }
+      });
+    })(viewTabs[t]);
+  }
+
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modalPrev) modalPrev.addEventListener('click', function() { populateModal(activeIdx - 1); });
+  if (modalNext) modalNext.addEventListener('click', function() { populateModal(activeIdx + 1); });
+
+  // Subtle 3D tilt parallax while moving cursor over the modal garment
+  if (modalStage && modalImg) {
+    modalStage.addEventListener('mousemove', function(e) {
+      var rect = modalStage.getBoundingClientRect();
+      var nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      var ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      modalStage.style.transform = 'rotateY(' + (nx * 10).toFixed(2) + 'deg) rotateX(' + (-ny * 4).toFixed(2) + 'deg)';
     });
+    modalStage.addEventListener('mouseleave', function() {
+      modalStage.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+  }
+
+  // Add to cart -> close modal -> open cart drawer
+  if (atcBtn) {
+    atcBtn.addEventListener('click', function() {
+      if (!activeVariant || !activeVariant.available) return;
+      atcBtn.disabled = true;
+      atcBtn.textContent = 'Adding...';
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ id: activeVariant.id, quantity: 1 })
+      })
+      .then(function(res) {
+        if (!res.ok) throw new Error('Cart error');
+        return res.json();
+      })
+      .then(function() {
+        atcBtn.textContent = 'Added \u2713';
+        if (typeof window.updateCartDrawer === 'function') {
+          window.updateCartDrawer();
+        }
+        setTimeout(function() {
+          closeModal();
+          atcBtn.disabled = false;
+          atcBtn.textContent = 'Add to cart';
+          if (typeof window.openCart === 'function') {
+            window.openCart();
+          }
+        }, 280);
+      })
+      .catch(function() {
+        atcBtn.disabled = false;
+        atcBtn.textContent = 'Try again';
+      });
+    });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (!modal.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft') populateModal(activeIdx - 1);
+    if (e.key === 'ArrowRight') populateModal(activeIdx + 1);
   });
 
-  syncShowroomCurrency();
+  // Sync tag prices cleanly with global INR/USD switcher
+  syncCurrency();
 })();
 </script>
 
 {% schema %}
 {
-  "name": "3D Apparel Showroom",
+  "name": "TFI 3D Showroom",
   "settings": [
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow Label",
-      "default": "NEW DROP · SURAT MILL ATELIER"
+      "label": "Eyebrow",
+      "default": "NEW COLLECTION | SURAT FACTORY DIRECT"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "3D Hanging Apparel Showroom"
+      "default": "3D Interactive Apparel Showroom"
     },
     {
-      "type": "textarea",
+      "type": "text",
       "id": "subtext",
-      "label": "Subtitle",
-      "default": "Hover across the rail or step one-by-one with the arrows. Click any garment to spin angles in 3D and order at direct factory rates."
+      "label": "Subtext",
+      "default": "Browse our curved showroom rail and click any garment to view front and back details."
+    }
+  ],
+  "presets": [
+    {
+      "name": "TFI 3D Showroom"
     }
   ]
 }
